@@ -1372,7 +1372,7 @@ jobs:
       - name: "[PAGES] Deploy Linux Package Repository"
         if: steps.pages-check.outputs.enabled == 'true'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: "[TELEMETRY] Linux Repository Deployment Status"
         id: linux-repo-status
