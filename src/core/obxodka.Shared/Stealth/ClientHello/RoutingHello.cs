@@ -176,20 +176,20 @@ public static class RoutingHello
     public static string GetUserAgent(TlsBrowserProfile profile) => profile switch
     {
         TlsBrowserProfile.Chrome or TlsBrowserProfile.ChromePostQuantum =>
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
         TlsBrowserProfile.Yandex =>
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 YaBrowser/25.2.0.0 Yowser/2.5 Safari/537.36",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 YaBrowser/26.4.0.0 Yowser/2.5 Safari/537.36",
         TlsBrowserProfile.Edge =>
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 Edg/133.0.0.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0",
         TlsBrowserProfile.Opera =>
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/130.0.0.0",
         TlsBrowserProfile.Firefox =>
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:148.0) Gecko/20100101 Firefox/148.0",
         TlsBrowserProfile.SafariIos =>
-            "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Mobile/15E148 Safari/604.1",
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1",
         TlsBrowserProfile.SafariMac =>
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15",
-        _ => "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15",
+        _ => "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
     };
 
     //применяет http-заголовки запроса в строгом соответствии с выбранным профилем браузера
@@ -210,28 +210,28 @@ public static class RoutingHello
         if (profile is TlsBrowserProfile.Chrome or TlsBrowserProfile.ChromePostQuantum)
         {
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua",
-                "\"Not(A:Brand\";v=\"99\", \"Google Chrome\";v=\"133\", \"Chromium\";v=\"133\"");
+                "\"Not;A=Brand\";v=\"99\", \"Google Chrome\";v=\"155\", \"Chromium\";v=\"155\"");
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua-mobile", "?0");
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua-platform", "\"Windows\"");
         }
         else if (profile is TlsBrowserProfile.Yandex)
         {
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua",
-                "\"Not(A:Brand\";v=\"99\", \"Chromium\";v=\"133\", \"Yandex\";v=\"25\"");
+                "\"Not;A=Brand\";v=\"99\", \"Chromium\";v=\"155\", \"Yandex\";v=\"26\"");
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua-mobile", "?0");
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua-platform", "\"Windows\"");
         }
         else if (profile is TlsBrowserProfile.Edge)
         {
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua",
-                "\"Not(A:Brand\";v=\"99\", \"Microsoft Edge\";v=\"133\", \"Chromium\";v=\"133\"");
+                "\"Not;A=Brand\";v=\"99\", \"Microsoft Edge\";v=\"155\", \"Chromium\";v=\"155\"");
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua-mobile", "?0");
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua-platform", "\"Windows\"");
         }
         else if (profile is TlsBrowserProfile.Opera)
         {
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua",
-                "\"Not(A:Brand\";v=\"99\", \"Opera\";v=\"118\", \"Chromium\";v=\"133\"");
+                "\"Not;A=Brand\";v=\"99\", \"Opera\";v=\"130\", \"Chromium\";v=\"155\"");
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua-mobile", "?0");
             _ = request.Headers.TryAddWithoutValidation("sec-ch-ua-platform", "\"Windows\"");
         }
@@ -251,25 +251,25 @@ public static class RoutingHello
 
         if (profile is TlsBrowserProfile.Chrome or TlsBrowserProfile.ChromePostQuantum)
         {
-            options.SetRequestHeader("sec-ch-ua", "\"Not(A:Brand\";v=\"99\", \"Google Chrome\";v=\"133\", \"Chromium\";v=\"133\"");
+            options.SetRequestHeader("sec-ch-ua", "\"Not;A=Brand\";v=\"99\", \"Google Chrome\";v=\"155\", \"Chromium\";v=\"155\"");
             options.SetRequestHeader("sec-ch-ua-mobile", "?0");
             options.SetRequestHeader("sec-ch-ua-platform", "\"Windows\"");
         }
         else if (profile is TlsBrowserProfile.Yandex)
         {
-            options.SetRequestHeader("sec-ch-ua", "\"Not(A:Brand\";v=\"99\", \"Chromium\";v=\"133\", \"Yandex\";v=\"25\"");
+            options.SetRequestHeader("sec-ch-ua", "\"Not;A=Brand\";v=\"99\", \"Chromium\";v=\"155\", \"Yandex\";v=\"26\"");
             options.SetRequestHeader("sec-ch-ua-mobile", "?0");
             options.SetRequestHeader("sec-ch-ua-platform", "\"Windows\"");
         }
         else if (profile is TlsBrowserProfile.Edge)
         {
-            options.SetRequestHeader("sec-ch-ua", "\"Not(A:Brand\";v=\"99\", \"Microsoft Edge\";v=\"133\", \"Chromium\";v=\"133\"");
+            options.SetRequestHeader("sec-ch-ua", "\"Not;A=Brand\";v=\"99\", \"Microsoft Edge\";v=\"155\", \"Chromium\";v=\"155\"");
             options.SetRequestHeader("sec-ch-ua-mobile", "?0");
             options.SetRequestHeader("sec-ch-ua-platform", "\"Windows\"");
         }
         else if (profile is TlsBrowserProfile.Opera)
         {
-            options.SetRequestHeader("sec-ch-ua", "\"Not(A:Brand\";v=\"99\", \"Opera\";v=\"118\", \"Chromium\";v=\"133\"");
+            options.SetRequestHeader("sec-ch-ua", "\"Not;A=Brand\";v=\"99\", \"Opera\";v=\"130\", \"Chromium\";v=\"155\"");
             options.SetRequestHeader("sec-ch-ua-mobile", "?0");
             options.SetRequestHeader("sec-ch-ua-platform", "\"Windows\"");
         }
@@ -374,20 +374,20 @@ public static class RoutingHello
     public static string GetDecoyJsonResponse(TlsBrowserProfile profile) => profile switch
     {
         TlsBrowserProfile.Edge => /*lang=json,strict*/
-            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"133.0.0.0\",\"engine\":\"EdgeHTML\"}",
+            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"155.0.0.0\",\"engine\":\"EdgeHTML\"}",
         TlsBrowserProfile.Yandex => /*lang=json,strict*/
-            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"25.2.0\",\"engine\":\"YaBrowser\"}",
+            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"26.4.0\",\"engine\":\"YaBrowser\"}",
         TlsBrowserProfile.Opera => /*lang=json,strict*/
-            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"118.0.0.0\",\"engine\":\"Blink\"}",
+            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"130.0.0.0\",\"engine\":\"Blink\"}",
         TlsBrowserProfile.Firefox => /*lang=json,strict*/
-            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"135.0\",\"engine\":\"Gecko\"}",
+            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"148.0\",\"engine\":\"Gecko\"}",
         TlsBrowserProfile.SafariIos => /*lang=json,strict*/
-            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"18.3\",\"engine\":\"WebKit\"}",
+            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"18.6\",\"engine\":\"WebKit\"}",
         TlsBrowserProfile.SafariMac => /*lang=json,strict*/
-            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"18.3\",\"engine\":\"WebKit\"}",
+            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"18.6\",\"engine\":\"WebKit\"}",
         TlsBrowserProfile.Chrome or TlsBrowserProfile.ChromePostQuantum => /*lang=json,strict*/
-            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"133.0\",\"engine\":\"Blink\"}",
-        _ => /*lang=json,strict*/ "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"133.0\",\"engine\":\"Blink\"}"
+            "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"155.0\",\"engine\":\"Blink\"}",
+        _ => /*lang=json,strict*/ "{\"status\":\"ok\",\"service\":\"sync\",\"version\":\"155.0\",\"engine\":\"Blink\"}"
     };
 
     //реалистичный mime тип исходящего запроса под путь эндпоинта
