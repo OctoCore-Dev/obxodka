@@ -32,7 +32,14 @@ public sealed partial class OctopusEngine
         {
             using (engineCts)
             {
-                await engineCts.CancelAsync().ConfigureAwait(false);
+                try
+                {
+                    await engineCts.CancelAsync().ConfigureAwait(false);
+                }
+                catch (Exception ex) when (ex is ObjectDisposedException or AggregateException)
+                {
+                    //источник отмены уже освобожден при параллельной остановке движка
+                }
             }
         }
 
@@ -68,8 +75,15 @@ public sealed partial class OctopusEngine
         var engineCts = Interlocked.Exchange(ref _cts, null);
         if (engineCts is not null)
         {
-            engineCts.Cancel();
-            engineCts.Dispose();
+            try
+            {
+                engineCts.Cancel();
+                engineCts.Dispose();
+            }
+            catch (Exception ex) when (ex is ObjectDisposedException or AggregateException)
+            {
+                //источник отмены уже освобожден при параллельной остановке движка
+            }
         }
 
         Interlocked.Exchange(ref _clientCert, null)?.Dispose();
@@ -239,6 +253,21 @@ public sealed partial class OctopusEngine
             }
 
             var step = _rotationRing[i];
+
+            //пропускаем оставшиеся прямые шаги к уже помеченному 16кб-фризом узлу если дальше в кольце есть резерв
+            if (step is
+                {
+                    IsShield: false,
+                    Kind: TransportProtocolKind.ObxodkaXhttp or TransportProtocolKind.ObxodkaReality
+                } &&
+                IsNodeByteCapped(step.Host) &&
+                HasNonCappedFallbackAfter(_rotationRing, i))
+            {
+                AppLogger.Log(
+                    $"[OCTOPUS-RING] Skipping byte-capped direct step {i + 1}/{_rotationRing.Count} ({step.Kind} @ {step.Host}) -> advancing to fallback.");
+                continue;
+            }
+
             ConnectedServerIp = step.Host;
             ConnectedServerPort = step.Port;
             ActiveTargetSni = step.TargetSni;
@@ -542,8 +571,24 @@ public sealed partial class OctopusEngine
             throw new UnauthorizedAccessException("Old certificate", ex);
         }
 
-        _cts = new CancellationTokenSource();
-        using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token, ct);
+        var newEngineCts = new CancellationTokenSource();
+        var prevEngineCts = Interlocked.Exchange(ref _cts, newEngineCts);
+        if (prevEngineCts is not null)
+        {
+            using (prevEngineCts)
+            {
+                try
+                {
+                    await prevEngineCts.CancelAsync().ConfigureAwait(false);
+                }
+                catch (Exception ex) when (ex is ObjectDisposedException or AggregateException)
+                {
+                    //предыдущий источник отмены уже освобожден
+                }
+            }
+        }
+
+        using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(newEngineCts.Token, ct);
         var transportToken = linkedCts.Token;
         ActiveRays = 1;
 
@@ -636,7 +681,7 @@ public sealed partial class OctopusEngine
         Justification = "Владение передается в _transport через Interlocked.Exchange либо освобождается через DisposeAsync в finally")]
     public async Task<bool> TryRotateProtocolAsync(string reason, CancellationToken ct = default)
     {
-        if (_clientCert is null || _cts is null || _cts.IsCancellationRequested)
+        if (_clientCert is null || !TryGetActiveEngineToken(out _))
         {
             return false;
         }
@@ -686,7 +731,7 @@ public sealed partial class OctopusEngine
 
             for (var offset = 1; offset <= totalSteps; offset++)
             {
-                if (_cts is null || _cts.IsCancellationRequested || ct.IsCancellationRequested)
+                if (!TryGetActiveEngineToken(out var engineToken) || ct.IsCancellationRequested)
                 {
                     break;
                 }
@@ -732,19 +777,26 @@ public sealed partial class OctopusEngine
                     //разделяем таймауты: многокандидатному connect даем 15с, а проверке rx свой чистый бюджет 3.5с
                     var connectTimeout = TimeSpan.FromSeconds(15);
                     using var connectTimeoutCts = new CancellationTokenSource(connectTimeout);
-                    using var connectLinkedCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token, ct, connectTimeoutCts.Token);
+                    using var connectLinkedCts = CancellationTokenSource.CreateLinkedTokenSource(engineToken, ct, connectTimeoutCts.Token);
 
                     var (newIp, newIp6) = await candidateTransport.ConnectAsync(nextStep.Host, _clientCert.Thumbprint, connectLinkedCts.Token)
                         .ConfigureAwait(false);
 
                     //временно переключаем активный транспорт для честного живого эхо-зонда на новом канале
                     _ = Interlocked.Exchange(ref _transport, candidateTransport);
-                    using var verifyLinkedCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token, ct);
+                    using var verifyLinkedCts = CancellationTokenSource.CreateLinkedTokenSource(engineToken, ct);
                     var verified = await VerifyDownlinkAsync(TimeSpan.FromMilliseconds(3500), true, verifyLinkedCts.Token).ConfigureAwait(false);
+                    if (verified && !nextStep.IsShield &&
+                        (!IPAddress.TryParse(nextStep.Host, out var nextLiteralIp) || !IPAddress.IsLoopback(nextLiteralIp)) &&
+                        candidateTransport is IAntiFreezeTransport antiFreezeTransport)
+                    {
+                        verified = await antiFreezeTransport.VerifyThroughputOrActivateHydraAsync(verifyLinkedCts.Token).ConfigureAwait(false);
+                    }
+
                     if (!verified)
                     {
                         AppLogger.LogWarning(
-                            $"[OCTOPUS-ROTATE] Candidate {nextStep.Kind} @ {nextStep.Host} yielded 0 RX. Advancing ring...");
+                            $"[OCTOPUS-ROTATE] Candidate {nextStep.Kind} @ {nextStep.Host} failed RX/throughput verification. Advancing ring...");
                         if (candidateTransport is IHealthAwareTransport badCandidate)
                         {
                             badCandidate.ReportUnhealthyEndpoint();
@@ -921,5 +973,42 @@ public sealed partial class OctopusEngine
             ? factory.DisplayName
             : step.Kind.ToString();
         return VpnStatusMessages.FormatProtocolName(rawName, step.IsShield);
+    }
+
+    //безопасное получение активного токена отмены движка без гонки objectdisposedexception
+    private bool TryGetActiveEngineToken(out CancellationToken token)
+    {
+        var cts = Volatile.Read(ref _cts);
+        if (cts is null)
+        {
+            token = CancellationToken.None;
+            return false;
+        }
+
+        try
+        {
+            token = cts.Token;
+            return !token.IsCancellationRequested;
+        }
+        catch (ObjectDisposedException)
+        {
+            token = CancellationToken.None;
+            return false;
+        }
+    }
+
+    //проверяет наличие в оставшейся части кольца хотя бы одного не-забаненного или shield-шага
+    internal static bool HasNonCappedFallbackAfter(IReadOnlyList<ProtocolRouteStep> ring, int currentIndex)
+    {
+        for (var j = currentIndex + 1; j < ring.Count; j++)
+        {
+            var next = ring[j];
+            if (next.IsShield || !IsNodeByteCapped(next.Host))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
