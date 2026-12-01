@@ -443,8 +443,8 @@ public sealed partial class WindowsVpnService
         }
     }
 
-    //проверка нахождения двух адресов в одной подсети
-    private static bool IsInSameSubnet(IPAddress ip, IPAddress gw, IPAddress? mask)
+    //проверка нахождения двух адресов в одной подсети (включая /32 point-to-point pppoe/wwan)
+    internal static bool IsInSameSubnet(IPAddress ip, IPAddress gw, IPAddress? mask)
     {
         if (ip.AddressFamily != AddressFamily.InterNetwork || gw.AddressFamily != AddressFamily.InterNetwork)
         {
@@ -459,6 +459,12 @@ public sealed partial class WindowsVpnService
             maskBytes = [255, 255, 255, 0];
         }
 
+        //для pppoe и мобильных модемов (/32 маска 255.255.255.255) шлюз на том же адаптере всегда достижим напрямую
+        if (maskBytes[0] == 255 && maskBytes[1] == 255 && maskBytes[2] == 255 && maskBytes[3] == 255)
+        {
+            return !gw.Equals(IPAddress.Any) && !IPAddress.IsLoopback(gw);
+        }
+
         for (var i = 0; i < 4; i++)
         {
             if ((ipBytes[i] & maskBytes[i]) != (gwBytes[i] & maskBytes[i]))
@@ -470,15 +476,18 @@ public sealed partial class WindowsVpnService
         return true;
     }
 
+    //проверка пригодности пары шлюз+интерфейс для прокладки ipv4 маршрута (включая on-link 0.0.0.0 на pppoe)
+    internal static bool IsUsablePhysicalGateway(string? gateway, int interfaceIndex) =>
+        !string.IsNullOrEmpty(gateway) &&
+        !gateway.Contains(':') &&
+        (gateway != "0.0.0.0" || interfaceIndex > 0);
+
     //определение шлюза по умолчанию и физического интерфейса
     private static (string Gateway, int InterfaceIndex) GetDefaultGatewayInfo(string? targetIp = null)
     {
-        if (!string.IsNullOrEmpty(s_savedPhysicalGateway) &&
-            !s_savedPhysicalGateway.Contains(':') &&
-            s_savedPhysicalGateway != "0.0.0.0" &&
-            s_savedPhysicalIfIndex > 0)
+        if (IsUsablePhysicalGateway(s_savedPhysicalGateway, s_savedPhysicalIfIndex) && s_savedPhysicalIfIndex > 0)
         {
-            return (s_savedPhysicalGateway, s_savedPhysicalIfIndex);
+            return (s_savedPhysicalGateway!, s_savedPhysicalIfIndex);
         }
 
         var targetStr = !string.IsNullOrEmpty(targetIp) && IPAddress.TryParse(targetIp, out _) ? targetIp : "1.1.1.1";
@@ -509,9 +518,9 @@ public sealed partial class WindowsVpnService
                         }
 
                         var ifIndex = TryGetIpv4IfIndex(card);
-                        if (ifIndex < 0)
+                        if (ifIndex <= 0)
                         {
-                            ifIndex = 0;
+                            continue;
                         }
 
                         var mask = unicast.IPv4Mask;
@@ -524,17 +533,25 @@ public sealed partial class WindowsVpnService
                                                  IsInSameSubnet(localIp, g.Address, mask))?
                             .Address.ToString();
 
-                        if (ifIndex <= 0 || string.IsNullOrEmpty(gw) || gw == "0.0.0.0")
+                        //для point-to-point pppoe/wwan допускаем on-link шлюз 0.0.0.0 если маска /32 и есть явный ifIndex
+                        if (string.IsNullOrEmpty(gw) &&
+                            mask is not null &&
+                            mask.ToString() == "255.255.255.255")
+                        {
+                            gw = "0.0.0.0";
+                        }
+
+                        if (!IsUsablePhysicalGateway(gw, ifIndex))
                         {
                             continue;
                         }
 
                         AppLogger.Log(
                             $"[GATEWAY] Kernel socket FIB routed {targetStr} -> Local {localIp}, IfIndex: {ifIndex}, Gateway: {gw}");
-                        s_savedPhysicalGateway = gw;
+                        s_savedPhysicalGateway = gw!;
                         s_savedPhysicalIfIndex = ifIndex;
                         s_savedPhysicalLocalIp = localIp;
-                        return (gw, ifIndex);
+                        return (gw!, ifIndex);
                     }
                 }
             }
@@ -545,8 +562,7 @@ public sealed partial class WindowsVpnService
         }
 
         var win32Route = QueryBestRouteWin32(targetStr);
-        if (win32Route.InterfaceIndex > 0 &&
-            !string.IsNullOrEmpty(win32Route.Gateway) && !win32Route.Gateway.Contains(':') && win32Route.Gateway != "0.0.0.0")
+        if (win32Route.InterfaceIndex > 0 && IsUsablePhysicalGateway(win32Route.Gateway, win32Route.InterfaceIndex))
         {
             AppLogger.Log($"[GATEWAY] Win32 GetBestRoute found gateway: '{win32Route.Gateway}', IfIndex: {win32Route.InterfaceIndex}");
             s_savedPhysicalGateway = win32Route.Gateway;
@@ -563,10 +579,9 @@ public sealed partial class WindowsVpnService
             return (tableGw, tableIf);
         }
 
-        if (!string.IsNullOrEmpty(s_savedPhysicalGateway) && !s_savedPhysicalGateway.Contains(':') && s_savedPhysicalGateway != "0.0.0.0" &&
-            s_savedPhysicalIfIndex > 0)
+        if (IsUsablePhysicalGateway(s_savedPhysicalGateway, s_savedPhysicalIfIndex) && s_savedPhysicalIfIndex > 0)
         {
-            return (s_savedPhysicalGateway, s_savedPhysicalIfIndex);
+            return (s_savedPhysicalGateway!, s_savedPhysicalIfIndex);
         }
 
         return ("", 0);
@@ -581,20 +596,34 @@ public sealed partial class WindowsVpnService
         }
 
         var (gw, physicalIfIndex) = GetDefaultGatewayInfo(targetIp);
-        if (!string.IsNullOrEmpty(gw) && gw != "0.0.0.0" && !gw.Contains(':'))
+        if (IsUsablePhysicalGateway(gw, physicalIfIndex))
         {
             var physIf = physicalIfIndex > 0 ? (uint)physicalIfIndex : 0u;
             Win32NetworkHelper.DeleteIpv4Routes((targetIp, "255.255.255.255"));
             var exitCode = Win32NetworkHelper.AddIpv4Route(targetIp, "255.255.255.255", gw, physIf);
-            AppLogger.Log(
-                $"[ROUTE PIN] Physical host route for {targetIp} via {gw} (ifIndex {physicalIfIndex}, metric 1): code={exitCode}");
-            if (exitCode == 0 || physicalIfIndex <= 0)
+            if (exitCode == 0)
+            {
+                AppLogger.Log(
+                    $"[ROUTE PIN] Physical host route for {targetIp} via {gw} (ifIndex {physicalIfIndex}, metric 1): code={exitCode}");
+                return Task.CompletedTask;
+            }
+
+            AppLogger.LogWarning(
+                $"[ROUTE PIN WARN] Physical host route for {targetIp} via {gw} (ifIndex {physicalIfIndex}) failed: code={exitCode}");
+            if (physicalIfIndex <= 0 || gw == "0.0.0.0")
             {
                 return Task.CompletedTask;
             }
 
             var fbCode = Win32NetworkHelper.AddIpv4Route(targetIp, "255.255.255.255", gw, 0);
-            AppLogger.Log($"[ROUTE PIN] Fallback host route for {targetIp} via {gw} (metric 1): code={fbCode}");
+            if (fbCode == 0)
+            {
+                AppLogger.Log($"[ROUTE PIN] Fallback host route for {targetIp} via {gw} (metric 1): code={fbCode}");
+            }
+            else
+            {
+                AppLogger.LogWarning($"[ROUTE PIN WARN] Fallback host route for {targetIp} via {gw} failed: code={fbCode}");
+            }
         }
         else
         {
@@ -618,12 +647,17 @@ public sealed partial class WindowsVpnService
 
         if (enable)
         {
-            if (!string.IsNullOrEmpty(gw) && gw != "0.0.0.0" && !gw.Contains(':'))
+            if (IsUsablePhysicalGateway(gw, physicalIfIndex))
             {
                 var physIf = physicalIfIndex > 0 ? (uint)physicalIfIndex : 0u;
                 foreach (var serverIp in serverIps.Where(static serverIp => !string.IsNullOrEmpty(serverIp) && IPAddress.TryParse(serverIp, out _)))
                 {
-                    _ = Win32NetworkHelper.AddIpv4Route(serverIp, "255.255.255.255", gw, physIf);
+                    var hostCode = Win32NetworkHelper.AddIpv4Route(serverIp, "255.255.255.255", gw, physIf);
+                    if (hostCode != 0)
+                    {
+                        AppLogger.LogWarning(
+                            $"[ROUTE WARN] Failed to add /32 bypass route for {serverIp} via {gw} (ifIndex {physicalIfIndex}): code={hostCode}");
+                    }
                 }
             }
 
@@ -636,10 +670,19 @@ public sealed partial class WindowsVpnService
                 _ = Win32NetworkHelper.ConfigureIpInterface(tunLuid, Win32NetworkHelper.AfInet, null, 1);
                 var r2Code = Win32NetworkHelper.AddIpv4Route("0.0.0.0", "128.0.0.0", tunGateway, tunIfIndex);
                 var r3Code = Win32NetworkHelper.AddIpv4Route("128.0.0.0", "128.0.0.0", tunGateway, tunIfIndex);
-                AppLogger.Log($"[ROUTE] Add IPv4 Tun Routes (iphlpapi): R2={r2Code}, R3={r3Code}");
+                if (r2Code != 0 || r3Code != 0)
+                {
+                    AppLogger.LogWarning(
+                        $"[ROUTE WARN] Add IPv4 Tun Routes (iphlpapi) failed: R2={r2Code}, R3={r3Code}, tunIfIndex={tunIfIndex}");
+                }
+                else
+                {
+                    AppLogger.Log($"[ROUTE] Add IPv4 Tun Routes (iphlpapi): R2={r2Code}, R3={r3Code}");
+                }
+
                 _ = Win32NetworkHelper.FlushDnsCache();
 
-                if (!string.IsNullOrEmpty(gw) && gw != "0.0.0.0" && !gw.Contains(':'))
+                if (IsUsablePhysicalGateway(gw, physicalIfIndex))
                 {
                     WindowsSplitTunnelEngine.ConfigurePhysicalGateway(gw, physicalIfIndex, s_savedPhysicalLocalIp, primaryIp);
                     ApplyPrivateSubnetBypassRoutes(gw, physicalIfIndex);
