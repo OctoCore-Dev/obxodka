@@ -1,4 +1,5 @@
 using System.Security.Cryptography.X509Certificates;
+using obxodka.Platforms.Windows;
 using obxodka.Shared.Stealth.Tls13;
 
 namespace obxodka.Client.Tests.Protocols;
@@ -63,7 +64,7 @@ public sealed class ObxV8RealityAndStealthTests
             using var accepted = await listener.AcceptAsync(cts.Token);
             await using var net = new NetworkStream(accepted, ownsSocket: false);
 
-            var initial = new byte[2048];
+            var initial = new byte[4096];
             var n = await net.ReadAsync(initial, cts.Token);
             Assert.True(n > 100);
 
@@ -297,6 +298,15 @@ public sealed class ObxV8RealityAndStealthTests
 
             Assert.NotEmpty(keyShareGroups);
             Assert.All(keyShareGroups, g => Assert.Contains(g, supportedGroups));
+            Assert.Contains((ushort)0x11ec, supportedGroups);
+            Assert.Contains((ushort)0x001d, supportedGroups);
+            Assert.Contains((ushort)0x11ec, keyShareGroups);
+            Assert.Contains((ushort)0x001d, keyShareGroups);
+            Assert.Contains((ushort)0x44cd, seenExtTypes);
+            Assert.Contains((ushort)0xca34, seenExtTypes);
+            Assert.Contains((ushort)0xfe0d, seenExtTypes);
+            Assert.Contains((ushort)0x001b, seenExtTypes);
+            Assert.DoesNotContain((ushort)0x4469, seenExtTypes);
         }
     }
 
@@ -341,7 +351,7 @@ public sealed class ObxV8RealityAndStealthTests
                 {
                     using (sock)
                     {
-                        var initBuf = new byte[2048];
+                        var initBuf = new byte[4096];
                         var n = await sock.ReceiveAsync(initBuf, SocketFlags.None, cts.Token);
                         if (!ObxRealityAuth.TryVerifyClientHello(
                                 initBuf.AsSpan(0, n),
@@ -492,6 +502,77 @@ public sealed class ObxV8RealityAndStealthTests
             OctopusEngine.DynamicSslPublicKeyHash = prevDynPin;
             OctopusEngine.DirectOriginCertHash = prevOriginPin;
         }
+    }
+
+    [Fact]
+    public void MtuWatchdog_DetectsDataPlaneBlackholeSeparatelyFromControlPong()
+    {
+        //малый фоновый tx с живым контрольным каналом не должен вызывать ложную ротацию
+        Assert.False(OctopusEngine.ShouldRotateForDataPlaneBlackhole(dataStallTicks: 40, bytesSentDuringDataStall: 4096));
+        Assert.False(OctopusEngine.ShouldRotateForDataPlaneBlackhole(dataStallTicks: 80, bytesSentDuringDataStall: 16384));
+
+        //уход >= 32 кб трафика за 12+ секунд при 0 rx данных должен инициировать ротацию даже при живом cmdpong
+        Assert.True(OctopusEngine.ShouldRotateForDataPlaneBlackhole(dataStallTicks: 60, bytesSentDuringDataStall: 32768));
+
+        //контрольный канал молчит: ранняя ротация при >=4кб на 45 тике или на 55 тике
+        Assert.False(OctopusEngine.ShouldRotateForRxStall(controlDeadTicks: 44, bytesSentDuringStall: 8192));
+        Assert.True(OctopusEngine.ShouldRotateForRxStall(controlDeadTicks: 45, bytesSentDuringStall: 4096));
+        Assert.True(OctopusEngine.ShouldRotateForRxStall(controlDeadTicks: 55, bytesSentDuringStall: 512));
+    }
+
+    [Fact]
+    public void XhttpDownlinkFrameLengthValidation_RejectsZeroAndOversizedFrames()
+    {
+        Assert.False(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(0, 131072));
+        Assert.False(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(ObxodkaFraming.HeaderSize - 1, 131072));
+        Assert.False(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(131073, 131072));
+        Assert.True(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(ObxodkaFraming.HeaderSize, 131072));
+        Assert.True(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(1500, 131072));
+    }
+
+    [Fact]
+    public void RotationRing_HasNonCappedFallbackAfter_SkipsByteCappedDirectOnlyWhenFallbackExists()
+    {
+        const string cappedHost = "198.51.100.77";
+        OctopusEngine.MarkNodeByteCapped(cappedHost);
+
+        ProtocolRouteStep[] ringWithShield =
+        [
+            new(TransportProtocolKind.ObxodkaReality, cappedHost, 443, "cdn.jsdelivr.net", false, false),
+            new(TransportProtocolKind.ObxodkaXhttp, cappedHost, 443, "cdn.jsdelivr.net", false, false),
+            new(TransportProtocolKind.ObxodkaXhttp, "cdn.example.net", 443, "cdn.example.net", true, true)
+        ];
+
+        Assert.True(OctopusEngine.HasNonCappedFallbackAfter(ringWithShield, 0));
+        Assert.True(OctopusEngine.HasNonCappedFallbackAfter(ringWithShield, 1));
+        Assert.False(OctopusEngine.HasNonCappedFallbackAfter(ringWithShield, 2));
+
+        ProtocolRouteStep[] directOnlyRing =
+        [
+            new(TransportProtocolKind.ObxodkaReality, cappedHost, 443, "cdn.jsdelivr.net", false, false),
+            new(TransportProtocolKind.ObxodkaXhttp, cappedHost, 443, "cdn.jsdelivr.net", false, false)
+        ];
+
+        Assert.False(OctopusEngine.HasNonCappedFallbackAfter(directOnlyRing, 0));
+    }
+
+    [Fact]
+    public void WindowsRouting_SupportsPppoeSlash32AndOnLinkGateways()
+    {
+        Assert.True(WindowsVpnService.IsInSameSubnet(
+            IPAddress.Parse("100.64.12.5"),
+            IPAddress.Parse("10.0.0.1"),
+            IPAddress.Parse("255.255.255.255")));
+        Assert.False(WindowsVpnService.IsInSameSubnet(
+            IPAddress.Parse("192.168.1.10"),
+            IPAddress.Parse("10.0.0.1"),
+            IPAddress.Parse("255.255.255.0")));
+
+        Assert.True(WindowsVpnService.IsUsablePhysicalGateway("192.168.1.1", 0));
+        Assert.True(WindowsVpnService.IsUsablePhysicalGateway("0.0.0.0", 12));
+        Assert.False(WindowsVpnService.IsUsablePhysicalGateway("0.0.0.0", 0));
+        Assert.False(WindowsVpnService.IsUsablePhysicalGateway("", 12));
+        Assert.False(WindowsVpnService.IsUsablePhysicalGateway("fe80::1", 12));
     }
 
     private sealed class CaptureOnlyStream(MemoryStream sink) : Stream

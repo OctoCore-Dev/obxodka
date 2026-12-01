@@ -614,11 +614,11 @@ public sealed class StealthProtocolTests
     [Theory]
     [InlineData(TlsBrowserProfile.Edge, "EdgeHTML")]
     [InlineData(TlsBrowserProfile.Yandex, "YaBrowser")]
-    [InlineData(TlsBrowserProfile.Opera, "118.0.0.0")]
+    [InlineData(TlsBrowserProfile.Opera, "130.0.0.0")]
     [InlineData(TlsBrowserProfile.Firefox, "Gecko")]
     [InlineData(TlsBrowserProfile.SafariIos, "WebKit")]
     [InlineData(TlsBrowserProfile.SafariMac, "WebKit")]
-    [InlineData(TlsBrowserProfile.Chrome, "133.0")]
+    [InlineData(TlsBrowserProfile.Chrome, "155.0")]
     public void GetDecoyJsonResponseMatchesDetectedBrowser(TlsBrowserProfile profile, string expectedSubstring)
     {
         var json = RoutingHello.GetDecoyJsonResponse(profile);
@@ -881,14 +881,20 @@ public sealed class StealthProtocolTests
     }
 
     [Fact]
-    public void ChromiumHelloEmitsAlpsExtension0x4469InsteadOfInvalidCookie0x002c()
+    public void ChromiumHelloEmitsChrome155Alps0x44cdTrustAnchorsAndGreaseEch()
     {
         var hello = RoutingHello.BuildHello(TlsBrowserProfile.Chrome, "example.com"u8);
-        Assert.True(hello.Length > 60);
+        Assert.True(hello.Length > 1500);
 
-        //ищем расширение alps 0x44 0x69 с длиной 0x00 0x05 и списком 0x00 0x03 0x02 'h' '2'
-        ReadOnlySpan<byte> expectedAlps = [0x44, 0x69, 0x00, 0x05, 0x00, 0x03, 0x02, 0x68, 0x32];
-        Assert.True(hello.AsSpan().IndexOf(expectedAlps) >= 0);
+        //проверяем новое расширение alps 0x44cd (h2), trust_anchors 0xca34 и grease ech 0xfe0d
+        ReadOnlySpan<byte> expectedAlpsNew = [0x44, 0xcd, 0x00, 0x05, 0x00, 0x03, 0x02, 0x68, 0x32];
+        Assert.True(hello.AsSpan().IndexOf(expectedAlpsNew) >= 0);
+
+        ReadOnlySpan<byte> expectedTrustAnchorsHeader = [0xca, 0x34];
+        Assert.True(hello.AsSpan().IndexOf(expectedTrustAnchorsHeader) >= 0);
+
+        ReadOnlySpan<byte> expectedGreaseEchHeader = [0xfe, 0x0d];
+        Assert.True(hello.AsSpan().IndexOf(expectedGreaseEchHeader) >= 0);
     }
 
     [Fact]
