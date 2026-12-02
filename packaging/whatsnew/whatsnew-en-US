@@ -1,4 +1,4 @@
-- Faster Android builds and startup with R8 DEX optimization, Media3 ProGuard rules, and billing recovery.
-- Improved OBX-V9 Hydra, Reality, XHTTP, and Cloudflare WS resilience against 16-24 KB DPI throttling.
-- Added cross-platform Windows CLI (Winget), Linux CLI, and Avalonia Desktop packages (apt, dnf, pacman).
-- Hardened TLS security, Let's Encrypt backup SPKI pins, and overall stability improvements.
+- Upgraded TLS/HTTP mimicry to Chrome 155 (X25519MLKEM768, ML-DSA, ALPS 0x44cd, trust_anchors, GREASE ECH) and Firefox 148 to bypass DPI throttling.
+- Faster Cloudflare Shield fallback on 16 KB freezes and hardened XHTTP transport (XMUX H2 rotation, keepalive pings, buffer guards).
+- Fixed Windows 0 RX issues (PPPoE /32 and on-link gateways, WFP self-lockout guards, cached Edge IP routing).
+- Eliminated reconnect CTS disposal races and improved overall stability.

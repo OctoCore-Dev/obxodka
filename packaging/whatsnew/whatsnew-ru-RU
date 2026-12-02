@@ -1,4 +1,4 @@
-- Ускорение Android (оптимизация R8 DEX, Media3 ProGuard и стабильный биллинг).
-- Повышена устойчивость транспортов OBX-V9 Hydra, Reality, XHTTP и Cloudflare WS против 16-24 КБ фризов.
-- Добавлены пакеты Windows CLI (Winget), Linux CLI и Avalonia Desktop (apt, dnf, pacman).
-- Усилена безопасность TLS, резервные SPKI-пины Let's Encrypt и общие улучшения стабильности.
+- Обновлена TLS/HTTP мимикрия до Chrome 155 (X25519MLKEM768, ML-DSA, ALPS 0x44cd, trust_anchors, GREASE ECH) и Firefox 148 против блокировок ТСПУ.
+- Ускорен переход на Cloudflare Shield при 16 КБ фризе и улучшена стабильность XHTTP (XMUX ротация H2, keepalive, защита буфера).
+- Исправлены 0 RX на Windows (PPPoE /32 и on-link шлюзы, предохранители WFP, регистрация Edge IP).
+- Устранены сбои при переподключении и гонка отмены сессии (CTS).
