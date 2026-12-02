@@ -358,7 +358,18 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
             UseProxy = false,
             Proxy = null,
             ConnectTimeout = TimeSpan.FromSeconds(4),
-            PooledConnectionIdleTimeout = Timeout.InfiniteTimeSpan,
+            //xmux ротация uplink h2 сокетов раз в 95-165с и h2 keepalive ping для быстрого детектирования полумертвого edge
+            PooledConnectionLifetime = pinToActiveIp
+                ? TimeSpan.FromSeconds(RandomNumberGenerator.GetInt32(95, 165))
+                : Timeout.InfiniteTimeSpan,
+            PooledConnectionIdleTimeout = pinToActiveIp
+                ? TimeSpan.FromSeconds(45)
+                : Timeout.InfiniteTimeSpan,
+            KeepAlivePingPolicy = pinToActiveIp
+                ? HttpKeepAlivePingPolicy.WithActiveRequests
+                : HttpKeepAlivePingPolicy.Always,
+            KeepAlivePingDelay = TimeSpan.FromSeconds(pinToActiveIp ? 15 : 12),
+            KeepAlivePingTimeout = TimeSpan.FromSeconds(5),
             EnableMultipleHttp2Connections = true,
             InitialHttp2StreamWindowSize = 8388608,
             SslOptions = SslOptionsFactory.Create(
@@ -498,6 +509,12 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
             {
                 while (!ct.IsCancellationRequested)
                 {
+                    if (rxFilled >= rxBuf.Length)
+                    {
+                        AppLogger.LogError($"[OBXODKA-XHTTP] Downlink buffer saturated ({rxFilled}/{rxBuf.Length}B) without complete frame, closing.");
+                        return;
+                    }
+
                     var readCount = await stream.ReadAsync(rxBuf.AsMemory(rxFilled, rxBuf.Length - rxFilled), ct).ConfigureAwait(false);
                     if (readCount <= 0)
                     {
@@ -513,6 +530,12 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
                                 sessionKey))
                         {
                             AppLogger.LogError("[OBXODKA-XHTTP] Frame header decode error, closing.");
+                            return;
+                        }
+
+                        if (!IsValidDownlinkFrameLength(totalLen, rxBuf.Length))
+                        {
+                            AppLogger.LogError($"[OBXODKA-XHTTP] Invalid or oversized downlink frame length {totalLen}B (buf={rxBuf.Length}B), closing.");
                             return;
                         }
 
@@ -870,16 +893,37 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
     {
         try
         {
-            await PostBatchAsync(
-                    upClient,
-                    baseEndpoint,
-                    hostHeader,
-                    profile,
-                    hsHeader,
-                    timestampSec,
-                    rentedBuffer.AsMemory(0, bodyLength),
-                    ct)
-                .ConfigureAwait(false);
+            try
+            {
+                await PostBatchAsync(
+                        upClient,
+                        baseEndpoint,
+                        hostHeader,
+                        profile,
+                        hsHeader,
+                        timestampSec,
+                        rentedBuffer.AsMemory(0, bodyLength),
+                        ct)
+                    .ConfigureAwait(false);
+            }
+            catch (Exception firstEx) when (!ct.IsCancellationRequested &&
+                                            firstEx is IOException or SocketException or HttpRequestException &&
+                                            (firstEx is not HttpRequestException httpEx ||
+                                             httpEx.StatusCode is not (HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)))
+            {
+                //один быстрый повтор батча при разовом h2 goaway или смене edge воркера без обрыва всей сессии
+                AppLogger.LogWarning($"[OBXODKA-XHTTP] Transient uplink POST error ({firstEx.Message}), retrying once...");
+                await PostBatchAsync(
+                        upClient,
+                        baseEndpoint,
+                        hostHeader,
+                        profile,
+                        hsHeader,
+                        timestampSec,
+                        rentedBuffer.AsMemory(0, bodyLength),
+                        ct)
+                    .ConfigureAwait(false);
+            }
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -904,6 +948,10 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
             }
         }
     }
+
+    //проверка допустимости длины входящего фрейма относительно буфера чтения
+    internal static bool IsValidDownlinkFrameLength(int totalLen, int bufferLength) =>
+        totalLen >= ObxodkaFraming.HeaderSize && totalLen <= bufferLength;
 
     private static async Task PostBatchAsync(
         HttpClient upClient,

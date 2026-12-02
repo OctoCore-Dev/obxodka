@@ -161,8 +161,7 @@ public sealed partial class OctopusEngine
     //запуск фонового мониторинга трафика и обнаружения мертвого канала
     private void StartTrafficMonitor()
     {
-        var token = _cts?.Token ?? CancellationToken.None;
-        if (token == CancellationToken.None)
+        if (!TryGetActiveEngineToken(out var token))
         {
             return;
         }
@@ -171,12 +170,15 @@ public sealed partial class OctopusEngine
         {
             long lastSent = 0;
             long lastReceived = 0;
-            long rxStallStartSent = 0;
+            long controlStallStartSent = 0;
+            long dataStallStartSent = 0;
             long windowLargeTx = 0;
             long windowLargeRx = 0;
             var windowTicks = 0;
             var mtuBlackholeWindows = 0;
-            var deadTicks = 0;
+            var controlDeadTicks = 0;
+            var dataStallTicks = 0;
+            var idleTicks = 0;
 
             OnPingUpdated += OnPing;
 
@@ -191,12 +193,15 @@ public sealed partial class OctopusEngine
                     var armedTicks = Volatile.Read(ref _watchdogArmedTicks);
                     if (armedTicks == 0)
                     {
-                        deadTicks = 0;
+                        controlDeadTicks = 0;
+                        dataStallTicks = 0;
+                        idleTicks = 0;
                         windowTicks = 0;
                         mtuBlackholeWindows = 0;
                         lastSent = currentSent;
                         lastReceived = currentReceived;
-                        rxStallStartSent = currentSent;
+                        controlStallStartSent = currentSent;
+                        dataStallStartSent = currentSent;
                         windowLargeTx = Volatile.Read(ref _largeTxPackets);
                         windowLargeRx = Volatile.Read(ref _largeRxPackets);
                         await Task.Delay(200, token).ConfigureAwait(false);
@@ -205,64 +210,84 @@ public sealed partial class OctopusEngine
 
                     if (currentSent > lastSent && currentReceived == lastReceived)
                     {
-                        deadTicks++;
+                        controlDeadTicks++;
+                        dataStallTicks++;
+                        idleTicks = 0;
                         var elapsedMs = Environment.TickCount64 - armedTicks;
-                        var bytesSentDuringStall = currentSent - rxStallStartSent;
+                        var controlStallBytes = currentSent - controlStallStartSent;
+                        var dataStallBytes = currentSent - dataStallStartSent;
 
                         //ранний эхо-зонд при застое rx для быстрой проверки канала (зондируем на 3с и 5с)
-                        if (ShouldSendWatchdogPing(deadTicks))
+                        if (ShouldSendWatchdogPing(controlDeadTicks))
                         {
                             _ = _transport?.SendPingProbeAsync();
                         }
 
-                        //раннее переключение по круговому кольцу при подтвержденном провале входящего трафика
-                        if (ShouldRotateForRxStall(deadTicks, bytesSentDuringStall))
+                        //раннее переключение по кольцу: либо замолчал контрольный канал (нет pong), либо явный data-plane blackhole (>=32кб tx / 0 rx)
+                        var rotateReason = ShouldRotateForRxStall(controlDeadTicks, controlStallBytes)
+                            ? "MidSessionRxStall"
+                            : ShouldRotateForDataPlaneBlackhole(dataStallTicks, dataStallBytes)
+                                ? "DataPlaneBlackhole"
+                                : null;
+
+                        if (rotateReason is not null)
                         {
-                            var rotated = await TryRotateProtocolAsync("MidSessionRxStall", token).ConfigureAwait(false);
+                            var rotated = await TryRotateProtocolAsync(rotateReason, token).ConfigureAwait(false);
                             if (rotated)
                             {
-                                deadTicks = 0;
+                                controlDeadTicks = 0;
+                                dataStallTicks = 0;
+                                idleTicks = 0;
                                 lastSent = TotalBytesSent;
                                 lastReceived = TotalBytesReceived;
-                                rxStallStartSent = lastSent;
+                                controlStallStartSent = lastSent;
+                                dataStallStartSent = lastSent;
                                 continue;
                             }
                         }
 
                         var isInitialBlackhole = currentReceived < 5000 &&
                                                  elapsedMs is >= 10000 and < 60000 &&
-                                                 (currentSent > 12000 || bytesSentDuringStall > 8192) &&
-                                                 deadTicks >= 55;
+                                                 (currentSent > 12000 || dataStallBytes > 8192) &&
+                                                 controlDeadTicks >= 55;
 
                         var isDead = isInitialBlackhole ||
-                                     bytesSentDuringStall > 32768 && deadTicks >= 65 ||
-                                     currentReceived < 5000 && deadTicks >= 70 ||
-                                     deadTicks >= 90;
+                                     controlStallBytes > 32768 && controlDeadTicks >= 65 ||
+                                     currentReceived < 5000 && controlDeadTicks >= 70 ||
+                                     controlDeadTicks >= 90 ||
+                                     dataStallBytes >= 65536 && dataStallTicks >= 90;
 
                         if (isDead)
                         {
                             if (await TryRotateProtocolAsync("DeadConnectionRecovery", token).ConfigureAwait(false))
                             {
-                                deadTicks = 0;
+                                controlDeadTicks = 0;
+                                dataStallTicks = 0;
+                                idleTicks = 0;
                                 lastSent = TotalBytesSent;
                                 lastReceived = TotalBytesReceived;
-                                rxStallStartSent = lastSent;
+                                controlStallStartSent = lastSent;
+                                dataStallStartSent = lastSent;
                                 continue;
                             }
 
                             AppLogger.LogWarning(
-                                $"[ENGINE] Dead connection detected across entire ring. InitialBlackhole={isInitialBlackhole}, TX={currentSent}, RX={currentReceived}, StallTX={bytesSentDuringStall}, DeadTicks={deadTicks}");
+                                $"[ENGINE] Dead connection detected across entire ring. InitialBlackhole={isInitialBlackhole}, TX={currentSent}, RX={currentReceived}, StallTX={dataStallBytes}, ControlDeadTicks={controlDeadTicks}, DataStallTicks={dataStallTicks}");
                             OnDeadConnectionDetected?.Invoke();
                             break;
                         }
                     }
                     else if (currentReceived > lastReceived)
                     {
-                        deadTicks = 0;
-                        rxStallStartSent = currentSent;
+                        controlDeadTicks = 0;
+                        dataStallTicks = 0;
+                        idleTicks = 0;
+                        controlStallStartSent = currentSent;
+                        dataStallStartSent = currentSent;
                     }
                     else
                     {
+                        idleTicks++;
                         //контроль тихой заморозки без активного tx (протухший keepalive/edge у cloudflare или тспу)
                         var lastHealthy = Volatile.Read(ref _lastHealthyRxTicks);
                         if (lastHealthy > 0)
@@ -272,12 +297,15 @@ public sealed partial class OctopusEngine
                             {
                                 case >= 18.0 when Environment.TickCount64 - armedTicks >= 5000 &&
                                                   await TryRotateProtocolAsync("PongSilenceTimeout", token).ConfigureAwait(false):
-                                    deadTicks = 0;
+                                    controlDeadTicks = 0;
+                                    dataStallTicks = 0;
+                                    idleTicks = 0;
                                     lastSent = TotalBytesSent;
                                     lastReceived = TotalBytesReceived;
-                                    rxStallStartSent = lastSent;
+                                    controlStallStartSent = lastSent;
+                                    dataStallStartSent = lastSent;
                                     continue;
-                                case >= 14.0 when deadTicks % 10 == 0:
+                                case >= 14.0 when idleTicks % 10 == 0:
                                     _ = _transport?.SendPingProbeAsync();
                                     break;
                             }
@@ -345,17 +373,22 @@ public sealed partial class OctopusEngine
 
             void OnPing(long _)
             {
-                deadTicks = 0;
-                rxStallStartSent = TotalBytesSent;
+                //живой cmdpong сбрасывает таймер контрольного канала, но не скрывает data-plane blackhole при большом tx
+                controlDeadTicks = 0;
+                controlStallStartSent = TotalBytesSent;
             }
         }, token);
     }
 
     //проверка момента отправки активного эхо-зонда при застое входящего трафика
-    private static bool ShouldSendWatchdogPing(int deadTicks) =>
+    internal static bool ShouldSendWatchdogPing(int deadTicks) =>
         deadTicks is 15 or 25 || deadTicks >= 35 && deadTicks % 15 == 0;
 
-    //проверка необходимости ранней ротации протокола при зависании входящего трафика
-    private static bool ShouldRotateForRxStall(int deadTicks, long bytesSentDuringStall) =>
-        deadTicks >= 55 || deadTicks >= 45 && bytesSentDuringStall >= 4096;
+    //проверка необходимости ранней ротации протокола при зависании контрольного канала
+    internal static bool ShouldRotateForRxStall(int controlDeadTicks, long bytesSentDuringStall) =>
+        controlDeadTicks >= 55 || controlDeadTicks >= 45 && bytesSentDuringStall >= 4096;
+
+    //проверка провала плоскости данных (cmdpong идет, но >=32кб трафика ушли без единого ответного ip-пакета)
+    internal static bool ShouldRotateForDataPlaneBlackhole(int dataStallTicks, long bytesSentDuringDataStall) =>
+        dataStallTicks >= 60 && bytesSentDuringDataStall >= 32768;
 }
