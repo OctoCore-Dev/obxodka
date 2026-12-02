@@ -341,12 +341,14 @@ internal static partial class Win32NetworkHelper
             var bestMetric = uint.MaxValue;
             uint bestNextHop = 0;
             uint bestIf = 0;
+            var bestOnLinkMetric = uint.MaxValue;
+            uint bestOnLinkIf = 0;
 
             Span<byte> gwBytes = stackalloc byte[4];
             for (var i = 0; i < count; i++)
             {
                 var row = rows[i];
-                if (row.DwForwardDest != 0 || row.DwForwardMask != 0 || row.DwForwardNextHop == 0)
+                if (row.DwForwardDest != 0 || row.DwForwardMask != 0 || row.DwForwardIfIndex == 0)
                 {
                     continue;
                 }
@@ -356,23 +358,39 @@ internal static partial class Win32NetworkHelper
                     continue;
                 }
 
-                if (row.DwForwardMetric1 < bestMetric)
+                if (row.DwForwardNextHop != 0)
                 {
-                    bestMetric = row.DwForwardMetric1;
-                    bestNextHop = row.DwForwardNextHop;
-                    bestIf = row.DwForwardIfIndex;
+                    if (row.DwForwardMetric1 < bestMetric)
+                    {
+                        bestMetric = row.DwForwardMetric1;
+                        bestNextHop = row.DwForwardNextHop;
+                        bestIf = row.DwForwardIfIndex;
+                    }
+                }
+                else if (row.DwForwardMetric1 < bestOnLinkMetric)
+                {
+                    //резервный on-link маршрут по умолчанию для pppoe и wwan адаптеров (nexthop 0.0.0.0)
+                    bestOnLinkMetric = row.DwForwardMetric1;
+                    bestOnLinkIf = row.DwForwardIfIndex;
                 }
             }
 
-            if (bestNextHop == 0 || bestIf == 0)
+            if (bestNextHop != 0 && bestIf != 0)
             {
-                return false;
+                MemoryMarshal.Write(gwBytes, in bestNextHop);
+                gateway = new IPAddress(gwBytes).ToString();
+                ifIndex = (int)bestIf;
+                return gateway != "0.0.0.0";
             }
 
-            MemoryMarshal.Write(gwBytes, in bestNextHop);
-            gateway = new IPAddress(gwBytes).ToString();
-            ifIndex = (int)bestIf;
-            return gateway != "0.0.0.0";
+            if (bestOnLinkIf != 0)
+            {
+                gateway = "0.0.0.0";
+                ifIndex = (int)bestOnLinkIf;
+                return true;
+            }
+
+            return false;
         }
         finally
         {

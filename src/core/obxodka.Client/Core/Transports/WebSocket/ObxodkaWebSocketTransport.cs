@@ -154,7 +154,7 @@ public sealed partial class ObxodkaWebSocketTransport(
                 var nowQuerySec = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 var uriBuilder = new UriBuilder("wss", connectHost, candidatePort, wsPath)
                 {
-                    Query = $"cid={cid}&_t={nowQuerySec}&v=133.0"
+                    Query = $"cid={cid}&_t={nowQuerySec}"
                 };
 
                 AppLogger.Log(

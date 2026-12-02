@@ -511,7 +511,7 @@ public sealed class Tls13CryptoStream : Stream
         ReadOnlySpan<byte> clientX25519Pub32,
         out byte[] handshakeMsg)
     {
-        var buf = new byte[1024];
+        var buf = new byte[4096];
         var offset = 0;
 
         buf[offset++] = 0x01; // ClientHello
@@ -539,23 +539,13 @@ public sealed class Tls13CryptoStream : Stream
 
         var greaseGroup = TlsGreaseHelper.GetRandomGrease();
         var greaseVersion = TlsGreaseHelper.GetRandomGrease();
+        var greaseSigAlg = TlsGreaseHelper.GetRandomGrease();
 
-        //ciphersuites chromium (grease + tls 1.3 + ecdhe fallback для ja4 идентичности с chrome)
-        ReadOnlySpan<ushort> ciphers =
-        [
-            greaseCipher,
-            0x1301,
-            0x1302,
-            0x1303,
-            0xc02b,
-            0xc02f,
-            0xc02c,
-            0xc030,
-            0xcca9,
-            0xcca8
-        ];
-
-        BinaryPrimitives.WriteUInt16BigEndian(buf.AsSpan(offset, 2), (ushort)(ciphers.Length * 2));
+        //полный список из 15 шифрокомплектов chrome 155 + ведущий grease для ja4 t13d1517h2
+        var ciphers = ChromiumHello.Chrome155Ciphers;
+        BinaryPrimitives.WriteUInt16BigEndian(buf.AsSpan(offset, 2), (ushort)((1 + ciphers.Length) * 2));
+        offset += 2;
+        BinaryPrimitives.WriteUInt16BigEndian(buf.AsSpan(offset, 2), greaseCipher);
         offset += 2;
         foreach (var c in ciphers)
         {
@@ -571,82 +561,140 @@ public sealed class Tls13CryptoStream : Stream
 
         WriteExt(buf, ref offset, greaseExt1, []);
 
-        if (!string.IsNullOrWhiteSpace(sniHost) && !IPAddress.TryParse(sniHost, out _))
-        {
-            var sniBytes = Encoding.ASCII.GetBytes(sniHost.Trim());
-            var sniExt = new byte[5 + sniBytes.Length];
-            BinaryPrimitives.WriteUInt16BigEndian(sniExt.AsSpan(0, 2), (ushort)(3 + sniBytes.Length));
-            sniExt[2] = 0x00;
-            BinaryPrimitives.WriteUInt16BigEndian(sniExt.AsSpan(3, 2), (ushort)sniBytes.Length);
-            sniBytes.CopyTo(sniExt.AsSpan(5));
-            WriteExt(buf, ref offset, 0x0000, sniExt);
-        }
+        //перемешивание внутренних расширений как в boringssl chrome 155
+        Span<byte> innerOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+        ChromiumHello.ShuffleOrder(innerOrder);
 
-        WriteExt(buf, ref offset, 0x0017, []);
-        WriteExt(buf, ref offset, 0xff01, [0x00]);
-
-        //supported_groups (единый greaseGroup с key_share по rfc 8446 + x25519 + secp256r1 + secp384r1)
-        Span<byte> groupsBody = stackalloc byte[10];
-        BinaryPrimitives.WriteUInt16BigEndian(groupsBody[..2], 8);
-        BinaryPrimitives.WriteUInt16BigEndian(groupsBody.Slice(2, 2), greaseGroup);
-        BinaryPrimitives.WriteUInt16BigEndian(groupsBody.Slice(4, 2), 0x001d);
-        BinaryPrimitives.WriteUInt16BigEndian(groupsBody.Slice(6, 2), 0x0017);
-        BinaryPrimitives.WriteUInt16BigEndian(groupsBody.Slice(8, 2), 0x0018);
-        WriteExt(buf, ref offset, 0x000a, groupsBody);
-
-        WriteExt(buf, ref offset, 0x000b, [0x01, 0x00]);
-        WriteExt(buf, ref offset, 0x0023, []);
-        WriteExt(buf, ref offset, 0x0010, [0x00, 0x0c, 0x02, 0x68, 0x32, 0x08, 0x68, 0x74, 0x74, 0x70, 0x2f, 0x31, 0x2e, 0x31]);
-        WriteExt(buf, ref offset, 0x0005, [0x01, 0x00, 0x00, 0x00, 0x00]);
-
-        //signature_algorithms
-        ReadOnlySpan<byte> sigAlgs =
-        [
-            0x00, 0x10,
-            0x04, 0x03,
-            0x08, 0x04,
-            0x04, 0x01,
-            0x05, 0x03,
-            0x08, 0x05,
-            0x05, 0x01,
-            0x08, 0x06,
-            0x06, 0x01
-        ];
-        WriteExt(buf, ref offset, 0x000d, sigAlgs);
-
-        WriteExt(buf, ref offset, 0x0012, []); // signed_certificate_timestamp
-
-        //key_share: тот же greaseGroup (1b) + x25519 (32b)
-        Span<byte> ksBody = stackalloc byte[43];
-        BinaryPrimitives.WriteUInt16BigEndian(ksBody[..2], 41);
-        BinaryPrimitives.WriteUInt16BigEndian(ksBody.Slice(2, 2), greaseGroup);
-        BinaryPrimitives.WriteUInt16BigEndian(ksBody.Slice(4, 2), 1);
-        ksBody[6] = 0x00;
-        BinaryPrimitives.WriteUInt16BigEndian(ksBody.Slice(7, 2), 0x001d);
-        BinaryPrimitives.WriteUInt16BigEndian(ksBody.Slice(9, 2), 32);
-        clientX25519Pub32.CopyTo(ksBody.Slice(11, 32));
-        WriteExt(buf, ref offset, 0x0033, ksBody);
-
-        WriteExt(buf, ref offset, 0x002d, [0x01, 0x01]); // psk_key_exchange_modes
-
-        //supported_versions (grease + tls 1.3 + tls 1.2)
+        var sigList = ChromiumHello.Chrome155SignatureAlgorithms;
+        Span<byte> groupsBody = stackalloc byte[12];
+        Span<byte> sigAlgs = stackalloc byte[2 + (1 + sigList.Length) * 2];
         Span<byte> verBody = stackalloc byte[7];
-        verBody[0] = 6;
-        BinaryPrimitives.WriteUInt16BigEndian(verBody.Slice(1, 2), greaseVersion);
-        BinaryPrimitives.WriteUInt16BigEndian(verBody.Slice(3, 2), 0x0304);
-        BinaryPrimitives.WriteUInt16BigEndian(verBody.Slice(5, 2), 0x0303);
-        WriteExt(buf, ref offset, 0x002b, verBody);
 
-        WriteExt(buf, ref offset, 0x4469, [0x00, 0x03, 0x02, 0x68, 0x32]); // ALPS h2
-        WriteExt(buf, ref offset, greaseExt2, [0x00]);
-
-        //выравнивание размера clienthello до стандартных 512 байт chromium (extension 0x0015 padding)
-        var targetHandshakeTotal = 512;
-        if (offset + 4 < targetHandshakeTotal)
+        foreach (var extId in innerOrder)
         {
-            var padLen = targetHandshakeTotal - (offset + 4);
-            WriteExt(buf, ref offset, 0x0015, new byte[padLen]);
+            switch (extId)
+            {
+                case 0:
+                    if (!string.IsNullOrWhiteSpace(sniHost) && !IPAddress.TryParse(sniHost, out _))
+                    {
+                        var sniBytes = Encoding.ASCII.GetBytes(sniHost.Trim());
+                        var sniExt = new byte[5 + sniBytes.Length];
+                        BinaryPrimitives.WriteUInt16BigEndian(sniExt.AsSpan(0, 2), (ushort)(3 + sniBytes.Length));
+                        sniExt[2] = 0x00;
+                        BinaryPrimitives.WriteUInt16BigEndian(sniExt.AsSpan(3, 2), (ushort)sniBytes.Length);
+                        sniBytes.CopyTo(sniExt.AsSpan(5));
+                        WriteExt(buf, ref offset, 0x0000, sniExt);
+                    }
+
+                    break;
+                case 1:
+                    WriteExt(buf, ref offset, 0x0017, []); // extended_master_secret
+                    break;
+                case 2:
+                    WriteExt(buf, ref offset, 0xff01, [0x00]); // renegotiation_info
+                    break;
+                case 3:
+                    //supported_groups (grease + x25519mlkem768 + x25519 + secp256r1 + secp384r1)
+                    BinaryPrimitives.WriteUInt16BigEndian(groupsBody[..2], 10);
+                    BinaryPrimitives.WriteUInt16BigEndian(groupsBody.Slice(2, 2), greaseGroup);
+                    BinaryPrimitives.WriteUInt16BigEndian(groupsBody.Slice(4, 2), 0x11ec);
+                    BinaryPrimitives.WriteUInt16BigEndian(groupsBody.Slice(6, 2), 0x001d);
+                    BinaryPrimitives.WriteUInt16BigEndian(groupsBody.Slice(8, 2), 0x0017);
+                    BinaryPrimitives.WriteUInt16BigEndian(groupsBody.Slice(10, 2), 0x0018);
+                    WriteExt(buf, ref offset, 0x000a, groupsBody);
+                    break;
+                case 4:
+                    WriteExt(buf, ref offset, 0x000b, [0x01, 0x00]); // ec_point_formats
+                    break;
+                case 5:
+                    WriteExt(buf, ref offset, 0x0023, []); // session_ticket
+                    break;
+                case 6:
+                    WriteExt(buf, ref offset, 0x0010, [0x00, 0x0c, 0x02, 0x68, 0x32, 0x08, 0x68, 0x74, 0x74, 0x70, 0x2f, 0x31, 0x2e, 0x31]);
+                    break;
+                case 7:
+                    WriteExt(buf, ref offset, 0x0005, [0x01, 0x00, 0x00, 0x00, 0x00]); // status_request
+                    break;
+                case 8:
+                    //signature_algorithms chrome 155 (grease + mldsa44/65/87 + классические алгоритмы)
+                    BinaryPrimitives.WriteUInt16BigEndian(sigAlgs[..2], (ushort)((1 + sigList.Length) * 2));
+                    BinaryPrimitives.WriteUInt16BigEndian(sigAlgs.Slice(2, 2), greaseSigAlg);
+                    for (var i = 0; i < sigList.Length; i++)
+                    {
+                        BinaryPrimitives.WriteUInt16BigEndian(sigAlgs.Slice(4 + i * 2, 2), sigList[i]);
+                    }
+
+                    WriteExt(buf, ref offset, 0x000d, sigAlgs);
+                    break;
+                case 9:
+                    WriteExt(buf, ref offset, 0x0012, []); // signed_certificate_timestamp
+                    break;
+                case 10:
+                    //key_share chrome 155: greaseGroup (1b) + x25519mlkem768 (1216b с x25519 в хвосте) + x25519 (32b)
+                    const int ksTotalEntriesLen = 5 + 4 + 1216 + 4 + 32;
+                    var ksBody = ArrayPool<byte>.Shared.Rent(2 + ksTotalEntriesLen);
+                    try
+                    {
+                        var ksOff = 0;
+                        BinaryPrimitives.WriteUInt16BigEndian(ksBody.AsSpan(ksOff, 2), ksTotalEntriesLen);
+                        ksOff += 2;
+                        BinaryPrimitives.WriteUInt16BigEndian(ksBody.AsSpan(ksOff, 2), greaseGroup);
+                        ksOff += 2;
+                        BinaryPrimitives.WriteUInt16BigEndian(ksBody.AsSpan(ksOff, 2), 1);
+                        ksOff += 2;
+                        ksBody[ksOff++] = 0x00;
+
+                        BinaryPrimitives.WriteUInt16BigEndian(ksBody.AsSpan(ksOff, 2), 0x11ec);
+                        ksOff += 2;
+                        BinaryPrimitives.WriteUInt16BigEndian(ksBody.AsSpan(ksOff, 2), 1216);
+                        ksOff += 2;
+                        RandomNumberGenerator.Fill(ksBody.AsSpan(ksOff, 1184));
+                        ksOff += 1184;
+                        clientX25519Pub32.CopyTo(ksBody.AsSpan(ksOff, 32));
+                        ksOff += 32;
+
+                        BinaryPrimitives.WriteUInt16BigEndian(ksBody.AsSpan(ksOff, 2), 0x001d);
+                        ksOff += 2;
+                        BinaryPrimitives.WriteUInt16BigEndian(ksBody.AsSpan(ksOff, 2), 32);
+                        ksOff += 2;
+                        clientX25519Pub32.CopyTo(ksBody.AsSpan(ksOff, 32));
+                        ksOff += 32;
+
+                        WriteExt(buf, ref offset, 0x0033, ksBody.AsSpan(0, ksOff));
+                    }
+                    finally
+                    {
+                        ArrayPool<byte>.Shared.Return(ksBody);
+                    }
+
+                    break;
+                case 11:
+                    WriteExt(buf, ref offset, 0x002d, [0x01, 0x01]); // psk_key_exchange_modes
+                    break;
+                case 12:
+                    //supported_versions (grease + tls 1.3 + tls 1.2)
+                    verBody[0] = 6;
+                    BinaryPrimitives.WriteUInt16BigEndian(verBody.Slice(1, 2), greaseVersion);
+                    BinaryPrimitives.WriteUInt16BigEndian(verBody.Slice(3, 2), 0x0304);
+                    BinaryPrimitives.WriteUInt16BigEndian(verBody.Slice(5, 2), 0x0303);
+                    WriteExt(buf, ref offset, 0x002b, verBody);
+                    break;
+                case 13:
+                    WriteExt(buf, ref offset, 0x001b, [0x02, 0x00, 0x02]); // compress_certificate brotli
+                    break;
+                case 14:
+                    WriteExt(buf, ref offset, 0x44cd, [0x00, 0x03, 0x02, 0x68, 0x32]); // ALPS new h2
+                    break;
+                case 15:
+                    WriteExt(buf, ref offset, 0xca34, ChromiumHello.Chrome155TrustAnchorsBody); // trust_anchors
+                    break;
+                case 16:
+                    ChromiumHello.WriteGreaseEchExtension(buf, ref offset); // grease ech
+                    break;
+            }
         }
+
+        WriteExt(buf, ref offset, greaseExt2, [0x00]);
 
         var extTotal = offset - extLenPos - 2;
         BinaryPrimitives.WriteUInt16BigEndian(buf.AsSpan(extLenPos, 2), (ushort)extTotal);

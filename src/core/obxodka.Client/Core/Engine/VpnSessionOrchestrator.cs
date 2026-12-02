@@ -1087,7 +1087,20 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
     private CancellationToken GetActiveSessionToken()
     {
         var cts = Volatile.Read(ref _sessionCts);
-        return cts?.Token ?? CancellationToken.None;
+        if (cts is null)
+        {
+            return CancellationToken.None;
+        }
+
+        try
+        {
+            return cts.Token;
+        }
+        catch (ObjectDisposedException)
+        {
+            //сессия уже остановлена и источник отмены освобожден в параллельном потоке
+            return new CancellationToken(canceled: true);
+        }
     }
 
     private void UpdateState(AppVpnState newState)

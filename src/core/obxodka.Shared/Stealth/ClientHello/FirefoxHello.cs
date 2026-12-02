@@ -32,7 +32,7 @@ public static class FirefoxHello
         ReadOnlySpan<byte> sni,
         ReadOnlySpan<byte> sessionId = default)
     {
-        var buffer = GC.AllocateUninitializedArray<byte>(1024);
+        var buffer = GC.AllocateUninitializedArray<byte>(2560);
         var offset = 0;
 
         //заголовок handshake clienthello
@@ -166,7 +166,8 @@ public static class FirefoxHello
         BinaryPrimitives.WriteUInt16BigEndian(buffer.AsSpan(offset, 2), 0x000a);
         offset += 2;
 
-        ReadOnlySpan<ushort> groups = [0x001d, 0x0017, 0x0018, 0x0019];
+        //группы firefox 148 с постквантовым гибридом x25519mlkem768
+        ReadOnlySpan<ushort> groups = [0x11ec, 0x001d, 0x0017, 0x0018, 0x0019];
         var listByteLen = groups.Length * 2;
         BinaryPrimitives.WriteUInt16BigEndian(buffer.AsSpan(offset, 2), (ushort)(listByteLen + 2));
         offset += 2;
@@ -203,6 +204,15 @@ public static class FirefoxHello
 
         var listLengthPos = offset;
         offset += 2;
+
+        //гибридная доля x25519mlkem768 + классическая x25519 как в firefox 148
+        BinaryPrimitives.WriteUInt16BigEndian(buffer.AsSpan(offset, 2), 0x11ec);
+        offset += 2;
+        const ushort pqKeyShareLen = 1216;
+        BinaryPrimitives.WriteUInt16BigEndian(buffer.AsSpan(offset, 2), pqKeyShareLen);
+        offset += 2;
+        RandomNumberGenerator.Fill(buffer.AsSpan(offset, pqKeyShareLen));
+        offset += pqKeyShareLen;
 
         BinaryPrimitives.WriteUInt16BigEndian(buffer.AsSpan(offset, 2), 0x001d);
         offset += 2;

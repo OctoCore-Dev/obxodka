@@ -256,24 +256,24 @@ internal static partial class Win32WfpLeakGuard
             var newIds = new List<ulong>(64);
 
             //приоритет 15: разрешить трафик внутри туннеля wintun (v4 и v6)
+            var tunPermitted = true;
             if (s_tunLuid != 0)
             {
-                AddPermitInterfaceRulesUnsafe(s_tunLuid, newIds);
+                tunPermitted = AddPermitInterfaceRulesUnsafe(s_tunLuid, newIds);
             }
 
             //приоритет 15: разрешить loopback (127.0.0.0/8 и ::1)
             AddPermitLoopbackRulesUnsafe(newIds);
 
             //приоритет 15: разрешить сам процесс обходки (транспортные сокеты и резолв)
-            if (!string.IsNullOrWhiteSpace(Environment.ProcessPath))
-            {
-                AddPermitAppRulesUnsafe(Environment.ProcessPath, "Obxodka Allow Self", newIds);
-            }
+            var selfPermitted = !string.IsNullOrWhiteSpace(Environment.ProcessPath) &&
+                                AddPermitAppRulesUnsafe(Environment.ProcessPath, "Obxodka Allow Self", newIds);
 
             //приоритет 14: жестко блокировать прямой dns (порт 53) мимо туннеля и loopback
             AddBlockDnsPortRulesUnsafe(newIds);
 
             //приоритет 13: разрешить ip vpn-серверов на физическом адаптере
+            var allowedServerCount = 0;
             foreach (var serverIp in s_serverIps)
             {
                 if (!IPAddress.TryParse(serverIp, out var parsed))
@@ -287,13 +287,23 @@ internal static partial class Win32WfpLeakGuard
                     if (TryAddPermitIpv4RemoteSubnetUnsafe(hostIp, 0xFFFFFFFFu, 13, "Obxodka Allow ServerV4", out var id))
                     {
                         newIds.Add(id);
+                        allowedServerCount++;
                     }
                 }
                 else if (parsed.AddressFamily == AddressFamily.InterNetworkV6 &&
                          TryAddPermitIpv6RemoteSubnetUnsafe(parsed, 128, "Obxodka Allow ServerV6", out var id6))
                 {
                     newIds.Add(id6);
+                    allowedServerCount++;
                 }
+            }
+
+            //предохранитель от самоблокировки (0 rx): не включаем block-all если не встало разрешение туннеля или процесса/сервера
+            if (!tunPermitted || !selfPermitted && allowedServerCount == 0)
+            {
+                AppLogger.LogWarning(
+                    $"[WFP WARN] Aborting WFP anti-leak rules to prevent 0 RX self-lockout (tunLuid={s_tunLuid}, tunPermitted={tunPermitted}, selfPermitted={selfPermitted}, allowedServers={allowedServerCount}).");
+                return;
             }
 
             //приоритет 13: разрешить локальную сеть (lan / link-local / dhcp / multicast link)
@@ -346,7 +356,7 @@ internal static partial class Win32WfpLeakGuard
     }
 
     //разрешение трафика через интерфейс туннеля wintun по его luid
-    private static void AddPermitInterfaceRulesUnsafe(ulong luid, List<ulong> outIds)
+    private static bool AddPermitInterfaceRulesUnsafe(ulong luid, List<ulong> outIds)
     {
         unsafe
         {
@@ -358,15 +368,22 @@ internal static partial class Win32WfpLeakGuard
                 ConditionValue = new FwpConditionValue0 { Type = FwpUint64, Ptr = (IntPtr)(&luidCopy) }
             };
 
-            if (TryAddSimpleFilterUnsafe(s_layerAleAuthConnectV4, FwpActionPermit, 15, "Obxodka Allow TunV4", (IntPtr)(&cond), 1, out var id4))
+            var ok4 = TryAddSimpleFilterUnsafe(s_layerAleAuthConnectV4, FwpActionPermit, 15, "Obxodka Allow TunV4", (IntPtr)(&cond), 1, out var id4);
+            if (ok4)
             {
                 outIds.Add(id4);
+            }
+            else
+            {
+                AppLogger.LogWarning($"[WFP WARN] Failed to add Allow TunV4 filter for luid={luid}.");
             }
 
             if (TryAddSimpleFilterUnsafe(s_layerAleAuthConnectV6, FwpActionPermit, 15, "Obxodka Allow TunV6", (IntPtr)(&cond), 1, out var id6))
             {
                 outIds.Add(id6);
             }
+
+            return ok4;
         }
     }
 
@@ -395,16 +412,19 @@ internal static partial class Win32WfpLeakGuard
     }
 
     //разрешение трафика конкретного исполняемого файла по пути через ale app id
-    private static void AddPermitAppRulesUnsafe(string exePath, string filterName, List<ulong> outIds, byte weight = 15)
+    private static bool AddPermitAppRulesUnsafe(string exePath, string filterName, List<ulong> outIds, byte weight = 15)
     {
         if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath))
         {
-            return;
+            AppLogger.LogWarning($"[WFP WARN] Cannot resolve AppId for '{filterName}': executable path missing ('{exePath}').");
+            return false;
         }
 
-        if (FwpmGetAppIdFromFileName0(exePath, out var appBlobPtr) != ErrorSuccess || appBlobPtr == IntPtr.Zero)
+        var appStatus = FwpmGetAppIdFromFileName0(exePath, out var appBlobPtr);
+        if (appStatus != ErrorSuccess || appBlobPtr == IntPtr.Zero)
         {
-            return;
+            AppLogger.LogWarning($"[WFP WARN] FwpmGetAppIdFromFileName0 failed for '{filterName}' ({exePath}): code=0x{appStatus:X}");
+            return false;
         }
 
         try
@@ -418,7 +438,8 @@ internal static partial class Win32WfpLeakGuard
                     ConditionValue = new FwpConditionValue0 { Type = FwpByteBlobType, Ptr = appBlobPtr }
                 };
 
-                if (TryAddSimpleFilterUnsafe(s_layerAleAuthConnectV4, FwpActionPermit, weight, filterName, (IntPtr)(&cond), 1, out var id4))
+                var ok4 = TryAddSimpleFilterUnsafe(s_layerAleAuthConnectV4, FwpActionPermit, weight, filterName, (IntPtr)(&cond), 1, out var id4);
+                if (ok4)
                 {
                     outIds.Add(id4);
                 }
@@ -427,6 +448,8 @@ internal static partial class Win32WfpLeakGuard
                 {
                     outIds.Add(id6);
                 }
+
+                return ok4;
             }
         }
         finally

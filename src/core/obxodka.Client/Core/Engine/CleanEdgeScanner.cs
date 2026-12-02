@@ -81,6 +81,8 @@ internal static class CleanEdgeScanner
             var healthyCached = FilterHealthy(cached.Ips);
             if (healthyCached.Length > 0)
             {
+                //обязательно регистрируем кэшированные edge ip в bypass-маршрутах и wfp новой сессии
+                await OctopusEngine.Current.RegisterExternalEdgeAddressesAsync(healthyCached, ct).ConfigureAwait(false);
                 return healthyCached;
             }
         }

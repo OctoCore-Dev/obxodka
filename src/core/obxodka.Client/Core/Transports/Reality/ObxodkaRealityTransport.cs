@@ -190,7 +190,22 @@ public sealed class ObxodkaRealityTransport(
         AppLogger.LogWarning(
             $"[OBX-HYDRA] Single socket stalled at {passedSingle}/18 echo frames (~{passedSingle * 1150 / 1024} KB) — TSPU 16KB TCP freeze detected! Activating Sub-12KB Hydra Carousel...");
 
-        await EnableHydraCarouselAsync(ct).ConfigureAwait(false);
+        try
+        {
+            await EnableHydraCarouselAsync(ct).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or TimeoutException or IOException or SocketException
+                                       or ObjectDisposedException)
+        {
+            if (ct.IsCancellationRequested)
+            {
+                throw;
+            }
+
+            AppLogger.LogWarning($"[OBX-HYDRA] Leg rotation failed after TSPU freeze ({ex.Message}). Escalating to next ring step...");
+            return false;
+        }
+
         var passedHydra = await RunBulkEchoProbeAsync(probeCount: 22, payloadSize: 1120, timeoutMs: 3600, ct).ConfigureAwait(false);
         var ok = passedHydra >= 18;
         AppLogger.Log(
@@ -667,10 +682,27 @@ public sealed class ObxodkaRealityTransport(
                 _ = Interlocked.Increment(ref _hydraLegCounter);
             }
 
-            var nextLeg = await PromoteWarmSocketToLegAsync(selectedWarm, hydraActive: true, ct).ConfigureAwait(false);
-            using var hsWaitCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            hsWaitCts.CancelAfter(TimeSpan.FromMilliseconds(2200));
-            _ = await nextLeg.HandshakeReady.Task.WaitAsync(hsWaitCts.Token).ConfigureAwait(false);
+            RealityLeg? nextLeg = null;
+            try
+            {
+                nextLeg = await PromoteWarmSocketToLegAsync(selectedWarm, hydraActive: true, ct).ConfigureAwait(false);
+                using var hsWaitCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                hsWaitCts.CancelAfter(TimeSpan.FromMilliseconds(2200));
+                _ = await nextLeg.HandshakeReady.Task.WaitAsync(hsWaitCts.Token).ConfigureAwait(false);
+            }
+            catch
+            {
+                if (nextLeg is not null)
+                {
+                    await nextLeg.DisposeAsync().ConfigureAwait(false);
+                }
+                else
+                {
+                    await selectedWarm.DisposeAsync().ConfigureAwait(false);
+                }
+
+                throw;
+            }
 
             var oldLeg = Interlocked.Exchange(ref _activeLeg, nextLeg);
             if (oldLeg is not null)
