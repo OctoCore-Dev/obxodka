@@ -19,18 +19,50 @@ mkdir -p \
 
 HAS_GPG="false"
 GPG_KEY_ID=""
+GNUPGHOME_TMP=""
+cleanup_gpg() {
+  if [ -n "${GNUPGHOME_TMP:-}" ] && [ -d "$GNUPGHOME_TMP" ]; then
+    rm -rf "$GNUPGHOME_TMP"
+  fi
+}
+trap cleanup_gpg EXIT
+
+gpg_import_key() {
+  local key_file="$1"
+  if [ -n "${GPG_PASSPHRASE:-}" ]; then
+    gpg --batch --no-tty --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --import "$key_file" >/dev/null 2>&1
+  else
+    gpg --batch --no-tty --import "$key_file" >/dev/null 2>&1
+  fi
+}
+
 if [ -n "${GPG_PRIVATE_KEY:-}" ]; then
   echo "[GPG] Импорт закрытого ключа подписи репозитория..."
-  export GNUPGHOME
-  GNUPGHOME="$(mktemp -d)"
+  GNUPGHOME_TMP="$(mktemp -d)"
+  export GNUPGHOME="$GNUPGHOME_TMP"
   chmod 700 "$GNUPGHOME"
-  printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
-  GPG_KEY_ID="$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/ {print $5; exit}')"
+
+  RAW_KEY_FILE="$GNUPGHOME/raw.key"
+  DEC_KEY_FILE="$GNUPGHOME/decoded.key"
+  # нормализуем переносы строк (crlf и экранированные \n)
+  printf '%s\n' "$GPG_PRIVATE_KEY" | sed 's/\\n/\n/g' | tr -d '\r' > "$RAW_KEY_FILE"
+
+  if ! gpg_import_key "$RAW_KEY_FILE"; then
+    # если секрет закодирован в base64 (ascii-armored или бинарный openpgp)
+    if printf '%s' "$GPG_PRIVATE_KEY" | tr -d ' \t\r\n' | base64 -d > "$DEC_KEY_FILE" 2>/dev/null; then
+      gpg_import_key "$DEC_KEY_FILE" || true
+    fi
+  fi
+
+  rm -f "$RAW_KEY_FILE" "$DEC_KEY_FILE"
+  GPG_KEY_ID="$(gpg --batch --no-tty --list-secret-keys --with-colons 2>/dev/null | awk -F: '/^sec:/ {print $5; exit}')"
   if [ -n "$GPG_KEY_ID" ]; then
     HAS_GPG="true"
-    gpg --armor --export "$GPG_KEY_ID" > "$OUT_DIR/gpg.key"
+    gpg --batch --no-tty --armor --export "$GPG_KEY_ID" > "$OUT_DIR/gpg.key"
     cp "$OUT_DIR/gpg.key" "$OUT_DIR/gpg.asc"
     echo "[GPG] Ключ $GPG_KEY_ID импортирован и экспортирован в gpg.key."
+  else
+    echo "::warning::[GPG] Секрет GPG_PRIVATE_KEY задан, но не содержит валидного закрытого OpenPGP-ключа (проверены ASCII-armor и Base64). Публикация продолжится без GPG-подписи — проверьте секрет GPG_PRIVATE_KEY."
   fi
 else
   echo "::warning::[GPG] Секрет GPG_PRIVATE_KEY не задан — пакеты и метаданные будут опубликованы без GPG-подписи."
@@ -40,10 +72,10 @@ gpg_sign_detach() {
   local target="$1"
   local sig="${2:-${target}.sig}"
   if [ -n "${GPG_PASSPHRASE:-}" ]; then
-    gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
+    gpg --batch --no-tty --yes --digest-algo SHA256 --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
       --local-user "$GPG_KEY_ID" --detach-sign --output "$sig" "$target"
   else
-    gpg --batch --yes --local-user "$GPG_KEY_ID" --detach-sign --output "$sig" "$target"
+    gpg --batch --no-tty --yes --digest-algo SHA256 --local-user "$GPG_KEY_ID" --detach-sign --output "$sig" "$target"
   fi
 }
 
@@ -51,10 +83,10 @@ gpg_sign_armor() {
   local target="$1"
   local sig="$2"
   if [ -n "${GPG_PASSPHRASE:-}" ]; then
-    gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
+    gpg --batch --no-tty --yes --digest-algo SHA256 --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
       --local-user "$GPG_KEY_ID" --armor --detach-sign --output "$sig" "$target"
   else
-    gpg --batch --yes --local-user "$GPG_KEY_ID" --armor --detach-sign --output "$sig" "$target"
+    gpg --batch --no-tty --yes --digest-algo SHA256 --local-user "$GPG_KEY_ID" --armor --detach-sign --output "$sig" "$target"
   fi
 }
 
@@ -62,10 +94,10 @@ gpg_clearsign() {
   local target="$1"
   local out="$2"
   if [ -n "${GPG_PASSPHRASE:-}" ]; then
-    gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
+    gpg --batch --no-tty --yes --digest-algo SHA256 --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
       --local-user "$GPG_KEY_ID" --clearsign --output "$out" "$target"
   else
-    gpg --batch --yes --local-user "$GPG_KEY_ID" --clearsign --output "$out" "$target"
+    gpg --batch --no-tty --yes --digest-algo SHA256 --local-user "$GPG_KEY_ID" --clearsign --output "$out" "$target"
   fi
 }
 
