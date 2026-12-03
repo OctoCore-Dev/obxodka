@@ -15,9 +15,15 @@ public static class TelemetryFilter
             "[TEST-ONLY]",
             "[TELEMETRY",
             "api/Vpn/telemetry",
-            "OperationCanceledException",
+            "OperationCanceled",
             "TaskCanceledException",
             "The operation was canceled",
+            "Network is unreachable",
+            "Network is down",
+            "No route to host",
+            "Отсутствует подключение к сети",
+            "Подключение к физической сети потеряно",
+            "[API DIRECT DPI ERROR]",
             "429",
             "TooManyRequests",
             "слишком много запросов",
@@ -69,11 +75,8 @@ public static class TelemetryFilter
             return false;
         }
 
-        //отсеиваем отмену пользователем и штатный разрыв сокета
-        if (ex is OperationCanceledException or TaskCanceledException or SocketException
-            {
-                SocketErrorCode: SocketError.OperationAborted or SocketError.Interrupted
-            })
+        //отсеиваем отмену пользователем, отсутствие физической сети и штатный разрыв сокета
+        if (IsExpectedNetworkOrCancellationException(ex))
         {
             return false;
         }
@@ -100,6 +103,32 @@ public static class TelemetryFilter
         s_recentErrorSignatures[signature] = nowTicks;
         CleanupStaleSignatures(nowTicks);
         return true;
+    }
+
+    //проверка исключения и цепочки внутренних ошибок на штатную отмену или отсутствие сети
+    private static bool IsExpectedNetworkOrCancellationException(Exception? ex)
+    {
+        for (var current = ex; current is not null; current = current.InnerException)
+        {
+            if (current is OperationCanceledException or TaskCanceledException or PhysicalNetworkUnavailableException)
+            {
+                return true;
+            }
+
+            if (current is SocketException
+                {
+                    SocketErrorCode: SocketError.OperationAborted
+                        or SocketError.Interrupted
+                        or SocketError.NetworkUnreachable
+                        or SocketError.NetworkDown
+                        or SocketError.HostUnreachable
+                })
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     //расчет сигнатуры ошибки для сравнения
