@@ -58,7 +58,7 @@ jobs:
           dotnet list package --vulnerable --include-transitive
 
       - name: "[INIT] Initialize CodeQL Database"
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: csharp
           config-file: ./.github/codeql/codeql-config.yml
@@ -88,7 +88,7 @@ jobs:
           }
 
       - name: "[ANALYZE] Execute Deep CodeQL Security Inspection"
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: "/language:csharp"
 
@@ -124,7 +124,7 @@ jobs:
         run: dotnet workload install maui-android
 
       - name: "[INIT] Initialize CodeQL Database (Android)"
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: csharp
           config-file: ./.github/codeql/codeql-config.yml
@@ -137,6 +137,6 @@ jobs:
           dotnet build src/apps/obxodka.Maui/obxodka.Maui.csproj -f net11.0-android -c Release -p:EnableMauiLinux=true
 
       - name: "[ANALYZE] Execute Deep CodeQL Security Inspection (Android)"
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: "/language:csharp-android"
