@@ -1361,7 +1361,7 @@ jobs:
 
       - name: "[PAGES] Configure GitHub Pages"
         if: steps.pages-check.outputs.enabled == 'true'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: "[PAGES] Upload Repository Site Artifact"
         if: steps.pages-check.outputs.enabled == 'true'
