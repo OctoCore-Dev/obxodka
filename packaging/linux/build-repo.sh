@@ -27,12 +27,15 @@ cleanup_gpg() {
 }
 trap cleanup_gpg EXIT
 
+GPG_PASSPHRASE="$(printf '%s' "${GPG_PASSPHRASE:-}" | tr -d '\r\n')"
+
 gpg_import_key() {
   local key_file="$1"
-  if [ -n "${GPG_PASSPHRASE:-}" ]; then
-    gpg --batch --no-tty --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --import "$key_file" >/dev/null 2>&1
+  local log_file="${GNUPGHOME:-/tmp}/import.log"
+  if [ -n "$GPG_PASSPHRASE" ]; then
+    gpg --batch --no-tty --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --import "$key_file" >"$log_file" 2>&1
   else
-    gpg --batch --no-tty --import "$key_file" >/dev/null 2>&1
+    gpg --batch --no-tty --import "$key_file" >"$log_file" 2>&1
   fi
 }
 
@@ -50,6 +53,9 @@ if [ -n "${GPG_PRIVATE_KEY:-}" ]; then
   if ! gpg_import_key "$RAW_KEY_FILE"; then
     # если секрет закодирован в base64 (ascii-armored или бинарный openpgp)
     if printf '%s' "$GPG_PRIVATE_KEY" | tr -d ' \t\r\n' | base64 -d > "$DEC_KEY_FILE" 2>/dev/null; then
+      if grep -q 'BEGIN PGP' "$DEC_KEY_FILE" 2>/dev/null; then
+        tr -d '\r' < "$DEC_KEY_FILE" > "${DEC_KEY_FILE}.lf" && mv "${DEC_KEY_FILE}.lf" "$DEC_KEY_FILE"
+      fi
       gpg_import_key "$DEC_KEY_FILE" || true
     fi
   fi
@@ -62,7 +68,8 @@ if [ -n "${GPG_PRIVATE_KEY:-}" ]; then
     cp "$OUT_DIR/gpg.key" "$OUT_DIR/gpg.asc"
     echo "[GPG] Ключ $GPG_KEY_ID импортирован и экспортирован в gpg.key."
   else
-    echo "::warning::[GPG] Секрет GPG_PRIVATE_KEY задан, но не содержит валидного закрытого OpenPGP-ключа (проверены ASCII-armor и Base64). Публикация продолжится без GPG-подписи — проверьте секрет GPG_PRIVATE_KEY."
+    GPG_ERR="$(tr '\n' ' ' < "$GNUPGHOME/import.log" 2>/dev/null || true)"
+    echo "::warning::[GPG] Не удалось импортировать GPG_PRIVATE_KEY ($GPG_ERR). Публикация продолжится без GPG-подписи — проверьте секреты GPG_PRIVATE_KEY и GPG_PASSPHRASE."
   fi
 else
   echo "::warning::[GPG] Секрет GPG_PRIVATE_KEY не задан — пакеты и метаданные будут опубликованы без GPG-подписи."
