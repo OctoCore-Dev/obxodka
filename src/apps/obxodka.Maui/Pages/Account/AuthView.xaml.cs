@@ -5,6 +5,7 @@ public sealed partial class AuthView : IAdaptivePage
 {
     private ApiService _apiService = null!;
     private bool _isVerifying;
+    private bool _suppressAutoVerify;
     private MainPage _parent = null!;
     private IQrScannerService? _qrScanner;
 
@@ -23,12 +24,9 @@ public sealed partial class AuthView : IAdaptivePage
         UpdateSeasonalLogo();
     }
 
-    //обновление сезонного логотипа приложения
-    private void UpdateSeasonalLogo()
-    {
-        var isHalloween = ThemeManager.Instance?.ActiveTheme?.Id.Contains("halloween", StringComparison.OrdinalIgnoreCase) == true;
-        AppLogoImage.Source = isHalloween ? "app_logo_halloween.png" : "app_logo.png";
-    }
+    //обновление сезонного логотипа приложения через единый хелпер
+    public void UpdateSeasonalLogo() =>
+        AppLogoImage.Source = SeasonalCoordinator.Current.GetEffectiveLogoAsset();
 
     //анимация плавного появления формы
     public async Task PlayEntranceAnimationAsync()
@@ -131,7 +129,16 @@ public sealed partial class AuthView : IAdaptivePage
             CodeInputView.Opacity = 1;
         }
 
-        CodeEntry.Text = code.Trim();
+        _suppressAutoVerify = true;
+        try
+        {
+            CodeEntry.Text = code.Trim();
+        }
+        finally
+        {
+            _suppressAutoVerify = false;
+        }
+
         await VerifyCodeInternalAsync();
     }
 
@@ -293,6 +300,11 @@ public sealed partial class AuthView : IAdaptivePage
     //автоматическая верификация при заполнении всех 6 цифр
     private void OnCodeEntryTextChanged(object? sender, TextChangedEventArgs e)
     {
+        if (_suppressAutoVerify)
+        {
+            return;
+        }
+
         var newText = e.NewTextValue?.Trim();
         if (newText is { Length: 6 } && newText.All(char.IsAsciiDigit) && !_isVerifying)
         {
