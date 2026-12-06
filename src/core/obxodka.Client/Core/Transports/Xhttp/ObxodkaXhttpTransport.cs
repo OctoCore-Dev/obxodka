@@ -84,9 +84,14 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
 
             try
             {
+                //подбор независимого зеркала для асимметричного uplink (разбиваем корреляцию get/post на разные cdn-домены)
+                var uplinkCandidate = TryPickAsymmetricUplinkCandidate(candidate, candidates) ?? candidate;
+                var isSameUplinkHost = string.Equals(uplinkCandidate.ServerHost, candidate.ServerHost, StringComparison.OrdinalIgnoreCase);
+
                 downInvoker = new HttpMessageInvoker(
                     CreateXhttpHandler(candidate.TargetSni, candidate.ServerHost, candidate.BrowserProfile, false), true);
-                upClient = new HttpClient(CreateXhttpHandler(candidate.TargetSni, candidate.ServerHost, candidate.BrowserProfile, true),
+                upClient = new HttpClient(
+                    CreateXhttpHandler(uplinkCandidate.TargetSni, uplinkCandidate.ServerHost, uplinkCandidate.BrowserProfile, isSameUplinkHost),
                     true)
                 {
                     Timeout = TimeSpan.FromSeconds(7)
@@ -141,10 +146,15 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
                 Volatile.Write(ref _sessionKey, downKey);
                 ownershipTransferred = true;
 
+                var uplinkUriBuilder = new UriBuilder("https", uplinkCandidate.ConnectHost, uplinkCandidate.Port, uplinkCandidate.Path)
+                {
+                    Query = $"v={cid}"
+                };
+
                 var readerTask = Task.Run(() => ReaderLoopAsync(downResp, downStream, downKey, _cts.Token), _cts.Token);
                 var writerTask =
                     Task.Run(
-                        () => WriterLoopAsync(upClient, uriBuilder.Uri, candidate.HostHeader, candidate.BrowserProfile, thumbprint,
+                        () => WriterLoopAsync(upClient, uplinkUriBuilder.Uri, uplinkCandidate.HostHeader, uplinkCandidate.BrowserProfile, thumbprint,
                             _cts.Token), _cts.Token);
                 _activeLoopTasks = [readerTask, writerTask];
 
@@ -358,9 +368,9 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
             UseProxy = false,
             Proxy = null,
             ConnectTimeout = TimeSpan.FromSeconds(4),
-            //xmux ротация uplink h2 сокетов раз в 95-165с и h2 keepalive ping для быстрого детектирования полумертвого edge
+            //xmux ротация uplink h2 сокетов раз в 45-90с (анти-16кб и анти-корреляция) и h2 keepalive ping
             PooledConnectionLifetime = pinToActiveIp
-                ? TimeSpan.FromSeconds(RandomNumberGenerator.GetInt32(95, 165))
+                ? TimeSpan.FromSeconds(RandomNumberGenerator.GetInt32(45, 90))
                 : Timeout.InfiniteTimeSpan,
             PooledConnectionIdleTimeout = pinToActiveIp
                 ? TimeSpan.FromSeconds(45)
@@ -720,7 +730,7 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
         CancellationToken ct)
     {
         const int maxConcurrentPosts = 3;
-        const int batchBufferSize = 131072;
+        const int batchBufferSize = 12288; //12 кб лимит батча ниже порога 16-кб заморозки тспу
         using var inflightGate = new SemaphoreSlim(maxConcurrentPosts, maxConcurrentPosts);
         var inflightTasks = new List<Task>(maxConcurrentPosts * 2);
         long uplinkTxBytes = 0;
@@ -947,6 +957,39 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
                 //семафор слотов уже освобожден при закрытии транспорта
             }
         }
+    }
+
+    //подбор отдельного доменного зеркала для uplink post чтобы разнести get и post по разным cdn-узлам
+    private static SniWebSocketCandidate? TryPickAsymmetricUplinkCandidate(
+        SniWebSocketCandidate downlinkCandidate,
+        IReadOnlyList<SniWebSocketCandidate> candidates)
+    {
+        if (IPAddress.TryParse(downlinkCandidate.ServerHost, out _))
+        {
+            return null;
+        }
+
+        //предпочитаем другой внешний cdn (например второй домен gcore), иначе любой другой доменный кандидат
+        foreach (var cand in candidates)
+        {
+            if (!IPAddress.TryParse(cand.ServerHost, out _) &&
+                !string.Equals(cand.ServerHost, downlinkCandidate.ServerHost, StringComparison.OrdinalIgnoreCase) &&
+                SniEngine.IsExternalCdnHost(cand.ServerHost) == SniEngine.IsExternalCdnHost(downlinkCandidate.ServerHost))
+            {
+                return cand;
+            }
+        }
+
+        foreach (var cand in candidates)
+        {
+            if (!IPAddress.TryParse(cand.ServerHost, out _) &&
+                !string.Equals(cand.ServerHost, downlinkCandidate.ServerHost, StringComparison.OrdinalIgnoreCase))
+            {
+                return cand;
+            }
+        }
+
+        return null;
     }
 
     //проверка допустимости длины входящего фрейма относительно буфера чтения

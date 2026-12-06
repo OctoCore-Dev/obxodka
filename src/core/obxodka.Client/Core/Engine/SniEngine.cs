@@ -149,10 +149,20 @@ public static class SniEngine
             {
                 return true;
             }
+
+            if (IsExternalCdnHost(trimmed))
+            {
+                return true;
+            }
         }
 
         return false;
     }
+
+    //проверка принадлежности хоста к внешним cdn-провайдерам (gcore и др.)
+    public static bool IsExternalCdnHost(string? host) =>
+        !string.IsNullOrWhiteSpace(host) &&
+        host.Trim().EndsWith(".gcorecdn.com", StringComparison.OrdinalIgnoreCase);
 
     //единое определение режима щита, ssl-пиннинга и целевого sni для выбранного сервера
     public static bool ConfigureServerSecurity(VpnServerDto server, out string targetSni)
@@ -389,10 +399,11 @@ public static class SniEngine
         return AppConfig.PrimaryDomain;
     }
 
-    //сортировка зеркал: чередование пулов с приоритетом альтернативных корневых доменов перед primary (188.114.96.x)
+    //сортировка зеркал: сначала альтернативные cdn (gcore), затем не-primary пулы и в конце primary (cloudflare)
     private static List<string> GetPrioritizedMirrorHosts()
     {
         var primary = AppConfig.PrimaryDomain;
+        List<string> externalCdnPools = [];
         List<string> altPools = [];
         List<string> primaryPool = [];
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -404,7 +415,8 @@ public static class SniEngine
 
         Classify(primary);
 
-        List<string> merged = [with(altPools.Count + primaryPool.Count)];
+        List<string> merged = [with(externalCdnPools.Count + altPools.Count + primaryPool.Count)];
+        merged.AddRange(externalCdnPools);
         var maxCount = Math.Max(altPools.Count, primaryPool.Count);
         for (var i = 0; i < maxCount; i++)
         {
@@ -434,9 +446,13 @@ public static class SniEngine
                 return;
             }
 
-            if (!string.IsNullOrWhiteSpace(primary) &&
-                (trimmed.Equals(primary, StringComparison.OrdinalIgnoreCase) ||
-                 trimmed.EndsWith($".{primary}", StringComparison.OrdinalIgnoreCase)))
+            if (IsExternalCdnHost(trimmed))
+            {
+                externalCdnPools.Add(trimmed);
+            }
+            else if (!string.IsNullOrWhiteSpace(primary) &&
+                     (trimmed.Equals(primary, StringComparison.OrdinalIgnoreCase) ||
+                      trimmed.EndsWith($".{primary}", StringComparison.OrdinalIgnoreCase)))
             {
                 primaryPool.Add(trimmed);
             }
