@@ -47,6 +47,7 @@ public sealed partial class ThemeParticlesOverlay : SKCanvasView, IDisposable
     private readonly SKPath _starPath = CreateStarPath();
     private readonly SKPath _petalPath = CreatePetalPath();
     private readonly SKPath _diamondPath = CreateDiamondPath();
+    private readonly SKPath _snowflakePath = CreateSnowflakePath();
     private readonly SKPathBuilder _wavePathBuilder = new();
     private SKPath? _rayUnitPath;
     private readonly SKColorFilter?[] _tintFilterCache = new SKColorFilter?[32];
@@ -615,6 +616,7 @@ public sealed partial class ThemeParticlesOverlay : SKCanvasView, IDisposable
         _starPath.Dispose();
         _petalPath.Dispose();
         _diamondPath.Dispose();
+        _snowflakePath.Dispose();
         _wavePathBuilder.Dispose();
         _rayUnitPath?.Dispose();
         _auroraRibbonShader0?.Dispose();

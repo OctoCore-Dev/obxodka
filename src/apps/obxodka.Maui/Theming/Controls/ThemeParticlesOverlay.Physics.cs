@@ -52,6 +52,58 @@ public sealed partial class ThemeParticlesOverlay
         }
     }
 
+    //новогодний салют на едином холсте в момент боя курантов 00:00
+    public void TriggerNewYearCelebration()
+    {
+        var w = Width > 1 ? (float)Width : Math.Max(_lastWidth, 640f);
+        var h = Height > 1 ? (float)Height : Math.Max(_lastHeight, 480f);
+        ReadOnlySpan<SKColor> palette =
+        [
+            new SKColor(255, 209, 102, 255),
+            new SKColor(0, 255, 255, 255),
+            new SKColor(255, 46, 147, 255),
+            new SKColor(192, 132, 252, 255),
+            new SKColor(255, 255, 255, 255)
+        ];
+
+        ReadOnlySpan<(float Rx, float Ry)> centers =
+        [
+            (0.26f, 0.28f),
+            (0.50f, 0.22f),
+            (0.74f, 0.30f)
+        ];
+
+        for (var c = 0; c < centers.Length; c++)
+        {
+            var cx = w * centers[c].Rx;
+            var cy = h * centers[c].Ry;
+            for (var i = 0; i < 18 && _burstParticles.Count < 72; i++)
+            {
+                var angle = (float)(i * (Math.PI * 2 / 18) + _random.NextDouble() * 0.25);
+                var speed = (float)(2.2 + _random.NextDouble() * 4.4);
+                var life = (float)(0.85 + _random.NextDouble() * 0.75);
+                var color = palette[_random.Next(palette.Length)];
+
+                _burstParticles.Add(new BurstParticle
+                {
+                    X = cx,
+                    Y = cy,
+                    Vx = MathF.Cos(angle) * speed,
+                    Vy = MathF.Sin(angle) * speed,
+                    Size = (float)(3.2 + _random.NextDouble() * 4.2),
+                    Alpha = 1.0f,
+                    Life = 0f,
+                    MaxLife = life,
+                    Color = color
+                });
+            }
+        }
+
+        IsVisible = true;
+        StartAnimation();
+        InvalidateSurface();
+    }
+
     //динамическая реакция скорости частиц на сетевой трафик vpn
     public void SetTrafficSpeedMbps(double totalMbps)
     {

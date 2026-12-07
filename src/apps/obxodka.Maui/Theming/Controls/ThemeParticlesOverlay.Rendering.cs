@@ -218,8 +218,28 @@ public sealed partial class ThemeParticlesOverlay
                         canvas.DrawPath(_starPath, _fallbackPaint);
                         canvas.Restore();
                     }
-                    else if (_particleTypeName.Contains("snow", StringComparison.OrdinalIgnoreCase) ||
-                             _particleTypeName.Contains("bubble", StringComparison.OrdinalIgnoreCase) ||
+                    else if (_particleTypeName.Contains("snow", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var softAlpha = (byte)(alphaByte * 0.24f);
+                        _glowPaint.Color = _particleColor.WithAlpha(softAlpha);
+                        canvas.DrawCircle(0, 0, r * 1.45f, _glowPaint);
+
+                        if (r >= 4.0f)
+                        {
+                            _strokePaint.Color = _particleColor.WithAlpha(alphaByte);
+                            _strokePaint.StrokeWidth = 1.35f;
+                            _strokePaint.StrokeCap = SKStrokeCap.Round;
+                            _ = canvas.Save();
+                            canvas.Scale(r * 0.115f);
+                            canvas.DrawPath(_snowflakePath, _strokePaint);
+                            canvas.Restore();
+                        }
+                        else
+                        {
+                            canvas.DrawCircle(0, 0, r * 0.62f, _fallbackPaint);
+                        }
+                    }
+                    else if (_particleTypeName.Contains("bubble", StringComparison.OrdinalIgnoreCase) ||
                              _particleTypeName.Contains("firefl", StringComparison.OrdinalIgnoreCase))
                     {
                         canvas.DrawCircle(0, 0, r * 0.65f, _fallbackPaint);

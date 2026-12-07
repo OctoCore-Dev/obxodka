@@ -371,4 +371,37 @@ public sealed partial class ThemeParticlesOverlay
         builder.Close();
         return builder.Detach();
     }
+
+    //генерация кэшированного векторного пути шестилучевой снежинки без аллокаций в кадре
+    private static SKPath CreateSnowflakePath()
+    {
+        using var builder = new SKPathBuilder();
+        const float arm = 10f;
+        const float branchStart = 5.4f;
+        const float branchLen = 3.2f;
+        const float branchSpread = 0.52f;
+
+        for (var i = 0; i < 6; i++)
+        {
+            var angle = i * (MathF.PI / 3f);
+            var cos = MathF.Cos(angle);
+            var sin = MathF.Sin(angle);
+
+            builder.MoveTo(0, 0);
+            builder.LineTo(cos * arm, sin * arm);
+
+            var bx = cos * branchStart;
+            var by = sin * branchStart;
+
+            var leftAngle = angle - branchSpread;
+            builder.MoveTo(bx, by);
+            builder.LineTo(bx + MathF.Cos(leftAngle) * branchLen, by + MathF.Sin(leftAngle) * branchLen);
+
+            var rightAngle = angle + branchSpread;
+            builder.MoveTo(bx, by);
+            builder.LineTo(bx + MathF.Cos(rightAngle) * branchLen, by + MathF.Sin(rightAngle) * branchLen);
+        }
+
+        return builder.Detach();
+    }
 }

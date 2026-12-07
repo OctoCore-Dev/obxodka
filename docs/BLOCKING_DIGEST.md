@@ -4,6 +4,51 @@
 
 ---
 
+## [07.12.2026 16:57 UTC+5] — Мониторинг за 24–48 часов (05–07.12.2026): массовые сбои мобильных сетей и «белые списки» в 25–40+ регионах, «заморозка на 16 КБ» без `RST`/`FIN`, ML-DPI на `443`/`8443` и аудит `AppSecrets.cs` / `AllowedSniPool`
+
+### 1. Сетевые инциденты, фильтрация ТСПУ и действия РКН (5–7 декабря 2026)
+- **Массовые сбои мобильного интернета и режим «белых списков» (5–7 декабря 2026)**:
+  - Зафиксирована новая волна перебоев мобильной связи у **МТС, «МегаФона», «Билайна», T2 и Yota** более чем в **25–40 регионах РФ** (Москва, Санкт-Петербург, Свердловская, Новосибирская, Самарская, Ростовская, Челябинская, Нижегородская области, Краснодарский и Красноярский края, Татарстан и др.).
+  - Ограничения вводятся на фоне мер безопасности против БПЛА и перенастроек ТСПУ: мобильная передача данных переводится в режим **«белых списков»** (доступны преимущественно госсервисы, банки и ключевые отечественные площадки), тогда как зарубежные ресурсы и VPN-трафик отсекаются.
+- **«Заморозка на 16 КБ» (16 384 байт) без `RST`/`FIN` (`ntc.party`, Habr, *Red Atlas*)**:
+  - На мобильных сетях **МТС, «Билайна» и «МегаФона»** подтверждается точечная фильтрация к подсетям **Hetzner, OVH, DigitalOcean, Vultr** и ряду CDN-узлов: TCP и TLS-handshake проходят успешно, но после передачи первых **~14–25 КБ** (характерный порог **16 384 байт**) поток молча замирает без отправки `TCP RST` или `FIN`. Обычные пинги и проверка портов продолжают показывать доступность IP.
+- **Поведенческий ML-DPI и сокращение времени реакции (`ntc.party`, Habr)**:
+  - ТСПУ используют первые пакеты соединения (SYN, TLS `ClientHello`, `JA3`/`JA4`, TCP-опции `MSS`/`Window Scale`/`SACK`/`Timestamps`, а также длину/padding `ClientHello`) для пассивного сбора контекста и последующей блокировки или троттлинга на рубеже 16 КБ.
+  - Отмечается сокращение времени автоматического бана новых конфигураций и одиночных VPN-IP до **минут**, а также «плавающие» сбои легитимных зарубежных хостингов на фоне обновления правил против `VLESS/Reality`, `XHTTP` и прочих современных транспортов.
+- **TLS SNI / ClientHello, Cloudflare ECH и порты 443 / 8443 (`ntc.party`, Habr, GlobalCheck)**:
+  - **Cloudflare ECH** (`encrypted_client_hello` + внешний SNI `cloudflare-ech.com`) стабильно «замораживается» ТСПУ методом тихого дропа пакетов без `RST`, вызывая таймауты около минуты до отката. На `ntc.party` фиксируется активный подбор `--dpi-desync`-стратегий и «белых SNI» для `zapret`/`ByeDPI`.
+  - **Порты 443 и 8443**: контролируются поведенческим DPI равнозначно; `8443` как альтернативный HTTPS/прокси-порт остаётся под усиленным мониторингом.
+- **WireGuard и Shadowsocks (`ntc.party`, «ЗаТелеком», «РосКомСвобода»)**:
+  - **WireGuard**: «чистый» протокол мгновенно детектируется и блокируется по статическим отпечаткам UDP-рукопожатия; работоспособны только обфусцированные варианты (например, *AmneziaWG*) или инкапсуляция.
+  - **Shadowsocks**: классические и слабо маскированные потоки подвергаются эвристическому/ML-детектированию и троттлингу.
+- **YouTube, Discord, Roblox, Apple и Google**:
+  - **YouTube и Discord**: сохраняются жёсткое замедление/ограничение YouTube и официальная блокировка Discord (в РФ доступ только через обход DPI/VPN; на фоне спроса продолжают появляться вредоносные подделки «ускорителей»).
+  - **Roblox**: после официальной разблокировки в июне 2026 года (с выполнением требований регулятора и отключением общего чата) работает в штатном режиме; жалобы носят локальный характер на фоне общих сбоев мобильных сетей.
+  - **Apple и Google**: сохраняется блокировка **FaceTime** (введённая в конце 2025 года), а также периодическая нестабильность зарубежных CDN/облачных узлов из-за фильтрации ТСПУ.
+  - *Источники*: «ЗаТелеком» и «РосКомСвобода» освещают эскалацию DPI и регуляторные меры; **GlobalCheck** показывает базовую доступность IP/доменов, но не выявляет «заморозку на 16 КБ» и региональный шейпинг.
+- **Падение эффективного Path MTU (`ntc.party`, Habr, мобильные сети и ШПД)**:
+  - Несоответствие MTU/MSS и фрагментация пакетов на мобильных сетях (GTP/CGNAT) и ШПД с ТСПУ провоцируют обрывы после handshake и срабатывание статистических эвристик ML-DPI; безопасный рабочий диапазон остаётся **`1280–1360` байт** (для мобильных сетей — **`1280`**).
+
+### 2. Аудит `AppSecrets.cs` и `AllowedSniPool`
+- **Статус `src/core/obxodka.Shared/Config/AppSecrets.cs`**: файл по указанному пути **отсутствует**. Актуальный класс `AppSecrets` находится в [`src/core/obxodka.Client/Security/AppSecrets.cs`](file:///c:/Users/irovb/code/obxodka/src/core/obxodka.Client/Security/AppSecrets.cs) и содержит только SPKI-пины (`DirectServerSpkiPin`, `BackupPublicKeyHashes`), XOR-маскированный `InternalPfxPassword` и методы кодирования/декодирования `obx://`.
+- **Статус `AllowedSniPool`**: полностью отсутствует в `src/` (проверено поиском по всему дереву `src/`). В [`src/core/obxodka.Client/Core/Engine/SniEngine.cs`](file:///c:/Users/irovb/code/obxodka/src/core/obxodka.Client/Core/Engine/SniEngine.cs) для прямого `ObxodkaStream` используется **Zero-SNI**, а для WebSocket / XHTTP — собственные домены зеркал (`BootstrapConfig.Mirrors` и `AppConfig.PrimaryDomain`). ECH не используется.
+- **Уязвимые места в смежных конфигах**:
+  - [`src/core/obxodka.Client/Config/DnsDefaults.cs`](file:///c:/Users/irovb/code/obxodka/src/core/obxodka.Client/Config/DnsDefaults.cs#L31-L39) (`DohResolvers`): содержит китайские и западные DoH (`doh.pub`, `dns.alidns.com`, `cloudflare-dns.com`, `dns.adguard.com`, `1.1.1.1/dns-query`, `8.8.8.8/resolve`), но не имеет ни одного российского DoH-резерва (уязвимо при вводе «белых списков» и фильтрации зарубежного DoH).
+  - [`src/core/obxodka.Client/Config/MirrorConfig.cs`](file:///c:/Users/irovb/code/obxodka/src/core/obxodka.Client/Config/MirrorConfig.cs#L13-L19) (`RemoteServersDiscoveryUrls`): discovery `servers.json` завязан только на `cdn.jsdelivr.net`, `raw.githubusercontent.com`, `fastly.jsdelivr.net`, `gcore.jsdelivr.net`.
+  - [`src/core/obxodka.Client/Core/Engine/OctopusEngine.MtuWatchdog.cs`](file:///c:/Users/irovb/code/obxodka/src/core/obxodka.Client/Core/Engine/OctopusEngine.MtuWatchdog.cs#L22) (`ArmTrafficWatchdog`): `ScheduleSmartMtuScan(4000)` ждёт 4 секунды на прямом `ObxodkaStream` (для edge-транспортов сразу вызывается `LockEdgeTransportMtu` с `1280`).
+- **Рекомендуемые замены**:
+  - Для `AllowedSniPool`: не возвращать пул публичных доменов (`*.apple.com`, `google.com`, `cloudflare-ech.com`) — сохранять **Zero-SNI** для прямого IP и собственные ротируемые домены зеркал (вне зон `.RU`/`.РФ`) для WS/XHTTP.
+  - Для `DnsDefaults.cs`: добавить российский DoH-резолвер (например, `https://common.dot.dns.yandex.net/dns-query`) как резерв при блокировке зарубежных DoH.
+  - Для `MirrorConfig.cs`: добавить собственный discovery-URL вне `jsdelivr.net` и `raw.githubusercontent.com`.
+
+### 3. Конкретные действия для кодовой базы Obxodka
+1. **Детектор «заморозки на 16 КБ» без `RST`/`FIN` и ускорение failover**: на прямом `ObxodkaStream` к VPS (Hetzner/OVH/DO/Vultr) при успешном handshake и остановке входящего потока в районе первых ~16 КБ оперативно переключаться на edge-транспорты (WS/XHTTP) без длительного ожидания таймаута.
+2. **Добавить российский DoH-резерв в [`DnsDefaults.cs`](file:///c:/Users/irovb/code/obxodka/src/core/obxodka.Client/Config/DnsDefaults.cs#L31-L39)**: включить отечественный DoH-эндпоинт в `DohResolvers` для устойчивости резолвинга при фильтрации `1.1.1.1` / `8.8.8.8` / `cloudflare-dns.com`.
+3. **Добавить независимый discovery-URL в [`MirrorConfig.cs`](file:///c:/Users/irovb/code/obxodka/src/core/obxodka.Client/Config/MirrorConfig.cs#L13-L19)**: продублировать `servers.json` на собственном домене/зеркале вне `jsdelivr.net` и `raw.githubusercontent.com`.
+4. **Ускорить калибровку MTU в [`OctopusEngine.MtuWatchdog.cs`](file:///c:/Users/irovb/code/obxodka/src/core/obxodka.Client/Core/Engine/OctopusEngine.MtuWatchdog.cs#L22)**: снизить задержку `ScheduleSmartMtuScan(4000)` до `1500–2000` мс (или стартовать с `1280` на мобильных сетях) для исключения фрагментации первых пакетов на ТСПУ.
+
+---
+
 ## [03.12.2026 05:47 UTC+5] — Мониторинг за 24–48 часов (01–03.12.2026): сбои мобильных сетей и «белые списки», ускорение авто-банов до минут, «заморозка на 16 КБ» и аудит `AppSecrets.cs` / `AllowedSniPool`
 
 ### 1. Сетевые инциденты, фильтрация ТСПУ и действия РКН (1–3 декабря 2026)

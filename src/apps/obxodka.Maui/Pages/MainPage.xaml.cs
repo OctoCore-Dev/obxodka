@@ -10,9 +10,11 @@ public sealed partial class MainPage : IDisposable
     private readonly IAppUpdaterService? _appUpdaterService;
     private readonly IQrScannerService? _qrScanner;
     private readonly ThemeManager _themeManager;
+    private static SeasonalCoordinator Seasonal => SeasonalCoordinator.Current;
     private Color _activeParticleAccent = Colors.Transparent;
     private Color _activeParticlePrimary = Colors.Transparent;
     private List<string>? _activeParticleSpritePaths;
+    private string? _activeScreenOverlayPath;
     private string _activeTab = "";
     private FrameSlice? _activeThemeFrameSlice;
     private string? _activeThemeScreenFramePath;
@@ -64,6 +66,9 @@ public sealed partial class MainPage : IDisposable
         Current = this;
         InitializeComponent();
 
+        //синхронно выставляем сезонный логотип сплэша до первого кадра
+        SplashIcon.Source = Seasonal.GetEffectiveSplashAsset();
+
         VpnService = vpnService;
         _apiService = apiService;
         _appManager = appManager;
@@ -92,6 +97,10 @@ public sealed partial class MainPage : IDisposable
 
         _themeManager.RestoreActiveThemeAtStartup();
         UpdateAllViewsOpacity();
+        Seasonal.StateChanged -= OnSeasonalStateChanged;
+        Seasonal.StateChanged += OnSeasonalStateChanged;
+        Seasonal.StartWatching();
+        ApplySeasonalVisuals(triggerCelebration: false);
 
         if (!SplashOverlay.IsVisible)
         {
@@ -263,6 +272,7 @@ public sealed partial class MainPage : IDisposable
         _themeManager.ParallaxEnabledChanged -= OnThemeParallaxEnabledChanged;
         _themeManager.CardOpacityChanged -= OnCardOpacityChanged;
         _themeManager.GlowIntensityChanged -= OnGlowIntensityChanged;
+        Seasonal.StateChanged -= OnSeasonalStateChanged;
 
         if (_tabContentConfiguration is not null)
         {
@@ -532,6 +542,8 @@ public sealed partial class MainPage : IDisposable
                         WinUiMainPageHelper.DisableHitTest(SplashOverlay);
 #endif
                     }
+
+                    _ = RunSeasonalLifecycleTasksAsync();
 
                     if (session is { IsLoggedIn: true, JwtToken.Length: > 0 })
                     {

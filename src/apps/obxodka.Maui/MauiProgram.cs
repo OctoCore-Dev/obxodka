@@ -63,6 +63,7 @@ internal static class MauiProgram
 
         builder.Services.AddSingleton<AuthManager>();
         builder.Services.AddSingleton<ThemeManager>();
+        builder.Services.AddSingleton(_ => SeasonalCoordinator.Current);
         builder.Services.AddSingleton<IPreferencesService, MauiPreferencesService>();
         builder.Services.AddSingleton<IMainThreadService, MauiMainThreadService>();
 

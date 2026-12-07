@@ -1,4 +1,4 @@
-- Multi-CDN support (Gcore CDN + Cloudflare) with asymmetric Split-HTTP (separate GET/POST domains and 12 KB batch slicing against 16 KB DPI freezes)
-- Resilient direct-IP JSON DoH resolvers (1.12.12.12, 223.5.5.5) for DNS blocking resilience
-- Faster API mirror failover during OTP and QR sign-in without duplicate verify calls
-- Thread-safe file logging with shared access on Windows and offline telemetry noise filtering
+- Unified local-time seasonal system: hardware VSync winter vector snow on Single Canvas (default theme only), seasonal logos and splash screen
+- Automatic background preload of the official New Year theme in December, midnight celebration fireworks at 00:00 Jan 1, one-click theme offer, and automatic rollback after holidays
+- Dedicated toggle for seasonal effects and icons in the Theme Store
+- Updated blocking resilience digest and client stability improvements

@@ -286,17 +286,23 @@ public sealed partial class MainPage
                 _ = Color.TryParse(e.Manifest.Core.Colors.Primary, out var primary);
                 _ = Color.TryParse(e.Manifest.Core.Colors.Accent ?? string.Empty, out var accent);
                 _activeParticleSpritePaths = e.ParticleSpritePaths;
+                _activeScreenOverlayPath = e.ScreenOverlayPath;
                 _activeVfx = e.Manifest.Vfx;
                 _activeParticlePrimary = primary;
                 _activeParticleAccent = accent;
 
-                ThemeParticles.Configure(
-                    e.ParticleSpritePaths,
-                    e.Manifest.Vfx,
-                    primary,
-                    accent,
-                    _themeManager.ParticlesEnabled,
-                    e.ScreenOverlayPath);
+                ApplyParticlesForCurrentState();
+
+                //если пользователь вручную переключил тему на другую, очищаем служебный маркер сезонного отката
+                var appliedSeasonalId = Preferences.Default.Get(AppPreferenceKeys.SeasonalAppliedThemeId, string.Empty);
+                if (!string.IsNullOrWhiteSpace(appliedSeasonalId) &&
+                    !string.Equals(appliedSeasonalId, e.Manifest.Id, StringComparison.OrdinalIgnoreCase))
+                {
+                    SeasonalCoordinator.ClearSeasonalAppliedMarkers();
+                }
+
+                DesktopSidebar.UpdateSeasonalLogo();
+                _tabContentAuth?.UpdateSeasonalLogo();
 
                 if (_tabContentVpn is not null)
                 {
@@ -453,14 +459,16 @@ public sealed partial class MainPage
                 _isDecorationsFaded = false;
                 MainContentContainer.Margin = new Thickness(0);
 
-                ThemeParticles.Configure(null, null, null, null, false);
                 _activeThemeScreenFramePath = null;
                 _activeThemeFrameSlice = null;
                 _hasThemeCornerDecorations = false;
                 _activeParticleSpritePaths = null;
+                _activeScreenOverlayPath = null;
                 _activeVfx = null;
                 _activeParticlePrimary = Colors.Transparent;
                 _activeParticleAccent = Colors.Transparent;
+                SeasonalCoordinator.ClearSeasonalAppliedMarkers();
+                ApplySeasonalVisuals(triggerCelebration: false);
 
                 ThemeAudioService.ReleaseMediaResources();
 
@@ -499,13 +507,81 @@ public sealed partial class MainPage
     }
 
     private void OnThemeParticlesEnabledChanged(bool enabled) =>
-        MainThread.BeginInvokeOnMainThread(() =>
+        MainThread.BeginInvokeOnMainThread(ApplyParticlesForCurrentState);
+
+    //единый выбор частиц на single canvas: кастомная тема всегда главнее, иначе зимний снег по сезону
+    private void ApplyParticlesForCurrentState()
+    {
+        if (_themeManager.ActiveTheme is not null)
+        {
             ThemeParticles.Configure(
                 _activeParticleSpritePaths,
                 _activeVfx,
                 _activeParticlePrimary,
                 _activeParticleAccent,
-                enabled));
+                _themeManager.ParticlesEnabled,
+                _activeScreenOverlayPath);
+            return;
+        }
+
+        var snowVfx = Seasonal.GetSeasonalSnowVfx(null);
+        if (snowVfx is not null && _themeManager.ParticlesEnabled)
+        {
+            ThemeParticles.Configure(
+                (IEnumerable<string>?)null,
+                snowVfx,
+                Color.FromArgb("#60CDFF"),
+                Color.FromArgb("#E6F6FF"),
+                particlesEnabled: true);
+        }
+        else
+        {
+            ThemeParticles.Configure((IEnumerable<string>?)null, null, null, null, false);
+        }
+    }
+
+    //единое обновление всех сезонных визуалов (сплэш, логотипы, снег и салют)
+    private void ApplySeasonalVisuals(bool triggerCelebration)
+    {
+        var activeThemeId = _themeManager.ActiveTheme?.Id;
+        SplashIcon.Source = Seasonal.GetEffectiveSplashAsset(activeThemeId);
+        DesktopSidebar.UpdateSeasonalLogo();
+        _tabContentAuth?.UpdateSeasonalLogo();
+        ApplyParticlesForCurrentState();
+
+        if (triggerCelebration && Seasonal.SeasonalEffectsEnabled)
+        {
+            ThemeParticles.TriggerNewYearCelebration();
+        }
+    }
+
+    //реакция на живой переход фазы сезона (например ровно в 00:00 1 января) или переключение настройки
+    private void OnSeasonalStateChanged(SeasonalProfile profile, bool isMidnightCelebration) =>
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            ApplySeasonalVisuals(triggerCelebration: isMidnightCelebration);
+            _ = RunSeasonalLifecycleTasksAsync();
+        });
+
+    //фоновый цикл предзагрузки новогодней темы, автоотката после праздников и предложения темы 1 января
+    private async Task RunSeasonalLifecycleTasksAsync()
+    {
+        try
+        {
+            await Seasonal.ApplyAutoRollbackIfSeasonEndedAsync(_themeManager).ConfigureAwait(false);
+            _ = Task.Run(async () => await Seasonal.PreloadSeasonalThemeIfNeededAsync(_themeManager).ConfigureAwait(false));
+
+            await Seasonal.TryOfferSeasonalThemeAsync(
+                _themeManager,
+                (title, message, confirm, cancel) =>
+                    MainThread.InvokeOnMainThreadAsync(() => NeoAlert.ShowConfirmAsync(title, message, confirm, cancel)))
+                .ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            AppLogger.LogWarning($"[MainPage] Ошибка сезонного жизненного цикла: {ex.Message}");
+        }
+    }
 
     private void OnThemeFramesEnabledChanged(bool enabled)
     {
