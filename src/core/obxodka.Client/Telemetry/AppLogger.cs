@@ -14,8 +14,10 @@ public static class AppLogger
         });
 
     private static readonly Lock s_lock = new();
+    private static readonly Lock s_writerLock = new();
     private static readonly List<string> s_recentLogs = [with(250)];
     private static StreamWriter? s_writer;
+    private static string s_logDir = string.Empty;
     private static bool s_isInitialized;
     private static long s_currentFileBytes;
 
@@ -45,36 +47,88 @@ public static class AppLogger
     {
         try
         {
-            var logDir = TelemetryFilter.IsTestEnvironment
+            s_logDir = TelemetryFilter.IsTestEnvironment
                 ? Path.Join(Path.GetTempPath(), "obxodka_test_logs")
                 : Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "obxodka", "logs");
-            _ = Directory.CreateDirectory(logDir);
+            _ = Directory.CreateDirectory(s_logDir);
 
-            LogFilePath = Path.Join(logDir, "client.log");
-            CrashLogFilePath = Path.Join(logDir, "crash.log");
+            LogFilePath = Path.Join(s_logDir, "client.log");
+            CrashLogFilePath = Path.Join(s_logDir, "crash.log");
 
-            //проверка размера файла и чистка если больше 1 мб
+            var shouldTruncate = false;
             if (File.Exists(LogFilePath))
             {
                 var fi = new FileInfo(LogFilePath);
-                if (fi.Length > MaxLogFileBytes)
-                {
-                    File.Delete(LogFilePath);
-                }
+                shouldTruncate = fi.Length > MaxLogFileBytes;
             }
 
-            var fs = new FileStream(LogFilePath, FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
-            s_currentFileBytes = fs.Length;
-            s_writer = new StreamWriter(fs, Encoding.UTF8)
+            lock (s_writerLock)
             {
-                AutoFlush = false
-            };
+                OpenWriterLocked(shouldTruncate);
+            }
 
             LogPass($"[SESSION] Новая сессия запущена: {DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}");
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             Console.Error.WriteLine($"[AppLogger] Ошибка инициализации логгера: {ex.Message}");
+        }
+    }
+
+    //открытие файла лога с совместным доступом и безопасным резервным именем при блокировке другим процессом
+    private static void OpenWriterLocked(bool truncateExisting)
+    {
+        var primaryPath = Path.Join(s_logDir, "client.log");
+        if (TryAssignLogWriterLocked(primaryPath, truncateExisting))
+        {
+            return;
+        }
+
+        //если client.log заблокирован другим процессом без FileShare.Write, пишем в отдельный файл процесса
+        var fallbackPath = Path.Join(s_logDir, $"client-{Environment.ProcessId}.log");
+        _ = TryAssignLogWriterLocked(fallbackPath, truncateExisting);
+    }
+
+    //попытка открыть поток записи лога с разрешением чтения, записи и удаления другим процессам
+    private static bool TryAssignLogWriterLocked(string path, bool truncateExisting)
+    {
+        if (truncateExisting && File.Exists(path))
+        {
+            try
+            {
+                File.Delete(path);
+            }
+            catch (IOException)
+            {
+                //если файл открыт читателем, попробуем открыть поток на дозапись ниже
+            }
+        }
+
+        if (TryOpenFileStream(path, truncateExisting ? FileMode.Create : FileMode.Append))
+        {
+            return true;
+        }
+
+        return truncateExisting && TryOpenFileStream(path, FileMode.Append);
+    }
+
+    //открытие файлового потока лога и привязка к s_writer без утечки дескриптора
+    private static bool TryOpenFileStream(string path, FileMode mode)
+    {
+        try
+        {
+            var fs = new FileStream(path, mode, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
+            s_currentFileBytes = fs.Length;
+            s_writer = new StreamWriter(fs, Encoding.UTF8)
+            {
+                AutoFlush = false
+            };
+            LogFilePath = path;
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
         }
     }
 
@@ -94,18 +148,7 @@ public static class AppLogger
 
             if (flushCounter > 0)
             {
-                try
-                {
-                    if (s_writer != null)
-                    {
-                        await s_writer.FlushAsync().ConfigureAwait(false);
-                    }
-                }
-                catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
-                {
-                    //подавление ошибки сброса буфера записи логов
-                }
-
+                FlushRecentLogsToFile();
                 flushCounter = 0;
             }
         }
@@ -118,34 +161,32 @@ public static class AppLogger
         {
             var line = $"[{item.Timestamp:HH:mm:ss.fff}] [{item.Level}] {item.Message}";
 
-            if (s_writer != null)
+            lock (s_writerLock)
             {
+                if (s_writer is null)
+                {
+                    return;
+                }
+
                 s_writer.WriteLine(line);
                 s_currentFileBytes += Encoding.UTF8.GetByteCount(line) + 2;
 
                 //сброс буфера если размер файла превысил 1 мб
                 if (s_currentFileBytes > MaxLogFileBytes)
                 {
-                    s_writer.Flush();
-                    s_writer.Dispose();
+                    var oldWriter = s_writer;
+                    s_writer = null;
                     try
                     {
-                        if (File.Exists(LogFilePath))
-                        {
-                            File.Delete(LogFilePath);
-                        }
-
-                        var fs = new FileStream(LogFilePath, FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
-                        s_currentFileBytes = 0;
-                        s_writer = new StreamWriter(fs, Encoding.UTF8)
-                        {
-                            AutoFlush = false
-                        };
+                        oldWriter.Flush();
+                        oldWriter.Dispose();
                     }
-                    catch (Exception ex) when (ex is not OutOfMemoryException)
+                    catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
                     {
-                        //подавление ошибки ротации файла лога
+                        //подавление ошибки закрытия старого потока при ротации
                     }
+
+                    OpenWriterLocked(truncateExisting: true);
                 }
             }
         }
@@ -253,12 +294,25 @@ public static class AppLogger
                 ? $"{message} | Exception: {FormatExceptionDetails(ex)}"
                 : message;
             var crashEntry = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss.fff UTC}] [FATAL CRASH] {fullMessage}\n";
-            File.AppendAllText(CrashLogFilePath, crashEntry);
+            AppendSharedText(CrashLogFilePath, crashEntry);
         }
         catch (Exception logEx) when (logEx is not OutOfMemoryException)
         {
             //подавление ошибки записи аварийного лога на диск
         }
+    }
+
+    //дозапись текста в файл с разрешением параллельного чтения и записи
+    internal static void AppendSharedText(string path, string content)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            return;
+        }
+
+        using var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
+        using var sw = new StreamWriter(fs, Encoding.UTF8);
+        sw.Write(content);
     }
 
     //внутренняя запись ошибки с единой пересылкой в телеметрию и sentry
@@ -323,7 +377,10 @@ public static class AppLogger
     {
         try
         {
-            s_writer?.Flush();
+            lock (s_writerLock)
+            {
+                s_writer?.Flush();
+            }
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {

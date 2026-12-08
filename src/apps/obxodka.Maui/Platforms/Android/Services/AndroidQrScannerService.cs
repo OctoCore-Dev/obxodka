@@ -52,7 +52,7 @@ public sealed class AndroidQrScannerService : IQrScannerService
             if (msg.Contains("API_NOT_AVAILABLE", StringComparison.OrdinalIgnoreCase) ||
                 msg.Contains("Google Play Services", StringComparison.OrdinalIgnoreCase))
             {
-                throw new InvalidOperationException("Сервисы Google Play недоступны на устройстве. Введите 6-значный код вручную.", ex);
+                throw new InvalidOperationException(AuthMessages.QrNoGoogleServicesHint, ex);
             }
 
             throw;
@@ -83,7 +83,7 @@ public sealed class AndroidQrScannerService : IQrScannerService
                 ? "Модуль сканера загружается из Google Play. Повторите попытку через минуту."
                 : msg.Contains("API_NOT_AVAILABLE", StringComparison.OrdinalIgnoreCase) ||
                   msg.Contains("Google Play Services", StringComparison.OrdinalIgnoreCase)
-                    ? "Сервисы Google Play недоступны на устройстве. Введите 6-значный код вручную."
+                    ? AuthMessages.QrNoGoogleServicesHint
                     : string.IsNullOrWhiteSpace(msg)
                         ? "Ошибка запуска сканера QR-кода."
                         : msg;

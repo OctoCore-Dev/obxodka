@@ -178,10 +178,10 @@ public sealed class ObxodkaRealityTransport(
 
         if (IsHydraCarouselActive)
         {
-            return await RunBulkEchoProbeAsync(probeCount: 20, payloadSize: 1120, timeoutMs: 2800, ct).ConfigureAwait(false) >= 16;
+            return await RunBulkEchoProbeAsync(probeCount: 20, payloadSize: 1120, timeoutMs: 4200, ct).ConfigureAwait(false) >= 16;
         }
 
-        var passedSingle = await RunBulkEchoProbeAsync(probeCount: 18, payloadSize: 1150, timeoutMs: 1600, ct).ConfigureAwait(false);
+        var passedSingle = await RunBulkEchoProbeAsync(probeCount: 18, payloadSize: 1150, timeoutMs: 2600, ct).ConfigureAwait(false);
         if (passedSingle >= 14)
         {
             return true;
@@ -206,7 +206,7 @@ public sealed class ObxodkaRealityTransport(
             return false;
         }
 
-        var passedHydra = await RunBulkEchoProbeAsync(probeCount: 22, payloadSize: 1120, timeoutMs: 3600, ct).ConfigureAwait(false);
+        var passedHydra = await RunBulkEchoProbeAsync(probeCount: 22, payloadSize: 1120, timeoutMs: 5000, ct).ConfigureAwait(false);
         var ok = passedHydra >= 18;
         AppLogger.Log(
             $"[OBX-HYDRA] Post-activation 25KB verification: {passedHydra}/22 frames delivered across {HydraRotationsCount} rotated leg(s) (Result={(ok ? "PASS" : "FAIL")}).");
@@ -901,13 +901,12 @@ public sealed class ObxodkaRealityTransport(
                     var parts = info[3..].Split('|');
                     var ip4 = parts[0];
                     var ip6 = parts.Length > 1 ? parts[1] : string.Empty;
-                    foreach (var p in parts.Where(static p => p.StartsWith("MTU:", StringComparison.OrdinalIgnoreCase)))
+                    foreach (var sMtu in parts
+                        .Where(static p => p.StartsWith("MTU:", StringComparison.OrdinalIgnoreCase))
+                        .Select(static p => int.TryParse(p[4..], out var mtu) ? mtu : -1)
+                        .Where(static mtu => mtu is >= SmartMtuEngine.MinMtu and <= SmartMtuEngine.MaxMtu))
                     {
-                        if (int.TryParse(p[4..], out var sMtu) &&
-                            sMtu is >= SmartMtuEngine.MinMtu and <= SmartMtuEngine.MaxMtu)
-                        {
-                            OnMtuUpdated?.Invoke(sMtu);
-                        }
+                        OnMtuUpdated?.Invoke(sMtu);
                     }
 
                     _assignedIp = ip4;

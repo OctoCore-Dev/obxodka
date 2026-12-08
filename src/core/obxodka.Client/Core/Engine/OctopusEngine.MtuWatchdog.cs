@@ -147,7 +147,7 @@ public sealed partial class OctopusEngine
 
             SmartMtuEngine.CurrentMtu = optimalMtu;
             EmitStatus(VpnStatusMessages.MtuSyncingWithServer(SmartMtuEngine.CurrentMtu));
-            await (_transport?.SendMtuSyncAsync(optimalMtu) ?? Task.CompletedTask).ConfigureAwait(false);
+            await transport.SendMtuSyncAsync(optimalMtu).ConfigureAwait(false);
             OnMtuUpdated?.Invoke(optimalMtu);
             EmitStatus(VpnStatusMessages.MtuLocked(SmartMtuEngine.CurrentMtu));
             return SmartMtuEngine.CurrentMtu;
@@ -246,16 +246,20 @@ public sealed partial class OctopusEngine
                             }
                         }
 
-                        var isInitialBlackhole = currentReceived < 5000 &&
-                                                 elapsedMs is >= 10000 and < 60000 &&
-                                                 (currentSent > 12000 || dataStallBytes > 8192) &&
-                                                 controlDeadTicks >= 55;
+                        var isInitialBlackhole = IsInitialBlackhole(
+                            currentSent,
+                            currentReceived,
+                            elapsedMs,
+                            dataStallBytes,
+                            controlDeadTicks);
 
-                        var isDead = isInitialBlackhole ||
-                                     controlStallBytes > 32768 && controlDeadTicks >= 65 ||
-                                     currentReceived < 5000 && controlDeadTicks >= 70 ||
-                                     controlDeadTicks >= 90 ||
-                                     dataStallBytes >= 65536 && dataStallTicks >= 90;
+                        var isDead = IsDeadConnection(
+                            isInitialBlackhole,
+                            currentReceived,
+                            controlStallBytes,
+                            dataStallBytes,
+                            controlDeadTicks,
+                            dataStallTicks);
 
                         if (isDead)
                         {
@@ -391,4 +395,48 @@ public sealed partial class OctopusEngine
     //проверка провала плоскости данных (cmdpong идет, но >=32кб трафика ушли без единого ответного ip-пакета)
     internal static bool ShouldRotateForDataPlaneBlackhole(int dataStallTicks, long bytesSentDuringDataStall) =>
         dataStallTicks >= 60 && bytesSentDuringDataStall >= 32768;
+
+    //проверка начального blackhole-сценария сразу после старта сессии
+    internal static bool IsInitialBlackhole(
+        long currentSent,
+        long currentReceived,
+        long elapsedMs,
+        long dataStallBytes,
+        int controlDeadTicks)
+    {
+        if (currentReceived >= 5000 || controlDeadTicks < 55)
+        {
+            return false;
+        }
+
+        return elapsedMs is >= 10000 and < 60000
+            && (currentSent > 12000 || dataStallBytes > 8192);
+    }
+
+    //проверка полной деградации канала для запуска восстановления протокола
+    internal static bool IsDeadConnection(
+        bool isInitialBlackhole,
+        long currentReceived,
+        long controlStallBytes,
+        long dataStallBytes,
+        int controlDeadTicks,
+        int dataStallTicks)
+    {
+        if (isInitialBlackhole || controlDeadTicks >= 90)
+        {
+            return true;
+        }
+
+        if (dataStallBytes >= 65536 && dataStallTicks >= 90)
+        {
+            return true;
+        }
+
+        if (controlStallBytes > 32768 && controlDeadTicks >= 65)
+        {
+            return true;
+        }
+
+        return currentReceived < 5000 && controlDeadTicks >= 70;
+    }
 }

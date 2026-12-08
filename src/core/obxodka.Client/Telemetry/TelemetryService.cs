@@ -37,7 +37,7 @@ public sealed class TelemetryService : ITelemetryService, IDisposable
                 return;
             }
 
-            var text = await File.ReadAllTextAsync(crashPath, ct).ConfigureAwait(false);
+            var text = await ReadSharedTextAsync(crashPath, ct).ConfigureAwait(false);
             if (string.IsNullOrWhiteSpace(text))
             {
                 File.Delete(crashPath);
@@ -104,7 +104,7 @@ public sealed class TelemetryService : ITelemetryService, IDisposable
             //запись в файл crash.log на случай падения процесса
             var entry =
                 $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss.fff UTC}] [FATAL CRASH]\nMessage: {message}\nStackTrace:\n{stackTrace}\n----------------------------------------\n";
-            await File.AppendAllTextAsync(AppLogger.CrashLogFilePath, entry, ct).ConfigureAwait(false);
+            await AppendSharedTextAsync(AppLogger.CrashLogFilePath, entry, ct).ConfigureAwait(false);
 
             //попытка отправить сразу если есть сеть
             if (IsTelemetryEnabled && PlatformServices.Connectivity.NetworkAccess != AppNetworkAccess.None &&
@@ -210,6 +210,31 @@ public sealed class TelemetryService : ITelemetryService, IDisposable
         finally
         {
             _ = _sendLock.Release();
+        }
+    }
+
+    //чтение аварийного лога с совместным доступом без блокировки записи
+    private static async Task<string> ReadSharedTextAsync(string path, CancellationToken ct)
+    {
+        var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 4096, useAsync: true);
+        await using (fs.ConfigureAwait(false))
+        {
+            using var sr = new StreamReader(fs, Encoding.UTF8);
+            return await sr.ReadToEndAsync(ct).ConfigureAwait(false);
+        }
+    }
+
+    //дозапись аварийного лога с совместным доступом без блокировки других процессов
+    private static async Task AppendSharedTextAsync(string path, string content, CancellationToken ct)
+    {
+        var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete, 4096, useAsync: true);
+        await using (fs.ConfigureAwait(false))
+        {
+            var sw = new StreamWriter(fs, Encoding.UTF8);
+            await using (sw.ConfigureAwait(false))
+            {
+                await sw.WriteAsync(content.AsMemory(), ct).ConfigureAwait(false);
+            }
         }
     }
 }

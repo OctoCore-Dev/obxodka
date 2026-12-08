@@ -201,6 +201,7 @@ public sealed partial class MainPage
         {
             try
             {
+                Seasonal.RefreshNow();
                 if (_activeTab != "auth")
                 {
                     SyncLiveBackgroundVpnState();
@@ -229,6 +230,7 @@ public sealed partial class MainPage
     private void OnWindowActivated()
     {
         _isWindowActive = true;
+        Seasonal.RefreshNow();
         MainThread.BeginInvokeOnMainThread(() =>
         {
             if (_isThemeVideoActive && ThemeBackgroundVideo.IsVisible)

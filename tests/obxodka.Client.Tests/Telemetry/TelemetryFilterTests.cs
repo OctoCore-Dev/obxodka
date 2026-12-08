@@ -93,4 +93,24 @@ public sealed class TelemetryFilterTests
         Assert.False(TelemetryFilter.ShouldSendToServer("[ERROR] POST api/Vpn/telemetry timed out"));
         Assert.True(TelemetryFilter.ShouldSendToServer("[WINDOWS] [WARN] [OCTOPUS-ROTATE] MidSessionRxStall: trying step 2/4"));
     }
+
+    [Theory]
+    [InlineData("[ANDROID] [ERROR] [VPN-ORCHESTRATOR FATAL] Connection pipeline failed: Отсутствует подключение к сети (Wi-Fi или сетевой кабель отключены).")]
+    [InlineData("[ANDROID] [ERROR] [API DIRECT DPI ERROR] GET 70.34.201.253 (obxodka.one): OperationCanceled (70.34.201.253:443)")]
+    [InlineData("[ANDROID] [ERROR] [API DIRECT DPI ERROR] GET 70.34.201.253 (obxodka.one): net_http_ssl_connection_failed")]
+    [InlineData("[ANDROID] [ERROR] [TCP FAIL] Socket failed to connect to 70.34.201.253:8443 after 19ms: Network is unreachable")]
+    public void ShouldSendToServer_FiltersOfflineAndDirectDpiProbeNoise(string message) =>
+        Assert.False(TelemetryFilter.ShouldSendToServer(message));
+
+    [Fact]
+    public void ShouldSendToServer_FiltersNestedOfflineAndUnreachableExceptions()
+    {
+        var physicalOffline = new PhysicalNetworkUnavailableException("Wi-Fi отключен");
+        Assert.False(TelemetryFilter.ShouldSendToServer("Pipeline failed", physicalOffline));
+
+        var wrappedUnreachable = new HttpRequestException(
+            "Connect failed",
+            new SocketException((int)SocketError.NetworkUnreachable));
+        Assert.False(TelemetryFilter.ShouldSendToServer("Direct connect failed", wrappedUnreachable));
+    }
 }

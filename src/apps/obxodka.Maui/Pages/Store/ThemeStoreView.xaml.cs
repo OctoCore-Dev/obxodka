@@ -213,6 +213,7 @@ public sealed partial class ThemeStoreView : IAdaptivePage
         SwitchClickSounds.IsToggled = _themeManager.ClickSoundsEnabled;
         SwitchAmbientSound.IsToggled = _themeManager.AmbientEnabled;
         SwitchParticles.IsToggled = _themeManager.ParticlesEnabled;
+        SwitchSeasonal.IsToggled = SeasonalCoordinator.Current.SeasonalEffectsEnabled;
         SwitchFrames.IsToggled = _themeManager.FramesEnabled;
         SwitchVideoBackground.IsToggled = _themeManager.VideoEnabled;
         SwitchAlwaysPlayVideo.IsToggled = _themeManager.AlwaysPlayVideoEnabled;

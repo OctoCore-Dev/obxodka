@@ -1361,7 +1361,7 @@ jobs:
 
       - name: "[PAGES] Configure GitHub Pages"
         if: steps.pages-check.outputs.enabled == 'true'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: "[PAGES] Upload Repository Site Artifact"
         if: steps.pages-check.outputs.enabled == 'true'
@@ -1372,7 +1372,7 @@ jobs:
       - name: "[PAGES] Deploy Linux Package Repository"
         if: steps.pages-check.outputs.enabled == 'true'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: "[TELEMETRY] Linux Repository Deployment Status"
         id: linux-repo-status

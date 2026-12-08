@@ -100,7 +100,12 @@ internal static class CleanEdgeScanner
             }
         }
 
-        var scanned = await ScanCleanAnycastPoolAsync(targetSni, port, ct).ConfigureAwait(false);
+        var useCloudflarePool = !SniEngine.IsExternalCdnHost(targetSni);
+        var scanned = useCloudflarePool
+            ? await ScanCleanAnycastPoolAsync(targetSni, port, GenerateProbeBatch(6), ct).ConfigureAwait(false)
+            : dnsIps.Length > 0
+                ? await ScanCleanAnycastPoolAsync(targetSni, port, dnsIps, ct).ConfigureAwait(false)
+                : [];
         var merged = MergeCandidates(scanned, dnsIps);
 
         if (merged.Length > 0)
@@ -137,7 +142,11 @@ internal static class CleanEdgeScanner
     }
 
     //параллельное зондирование пула anycast-подсетей с отсевом заморозки 16 кб
-    private static async Task<IPAddress[]> ScanCleanAnycastPoolAsync(string targetSni, int port, CancellationToken ct)
+    private static async Task<IPAddress[]> ScanCleanAnycastPoolAsync(
+        string targetSni,
+        int port,
+        IPAddress[] batch,
+        CancellationToken ct)
     {
         var entered = await s_scanGate.WaitAsync(TimeSpan.FromMilliseconds(1800), ct).ConfigureAwait(false);
         if (!entered)
@@ -157,7 +166,11 @@ internal static class CleanEdgeScanner
                 }
             }
 
-            var batch = GenerateProbeBatch(6);
+            if (batch.Length == 0)
+            {
+                return [];
+            }
+
             using var scanCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
             scanCts.CancelAfter(TimeSpan.FromMilliseconds(1750));
 

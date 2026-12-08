@@ -174,7 +174,14 @@ public sealed class ProtocolRotationAndXhttpTests
     {
         var xhttpCandidates = SniEngine.BuildXhttpCandidates(AppConfig.PrimaryDomain, 443, null);
         Assert.NotEmpty(xhttpCandidates);
-        Assert.Contains("octocore.dev", xhttpCandidates[0].ServerHost, StringComparison.OrdinalIgnoreCase);
+        Assert.EndsWith(".gcorecdn.com", xhttpCandidates[0].ServerHost, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(xhttpCandidates, c => c.ServerHost.Contains("octocore.dev", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(xhttpCandidates, c => SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port is 8443 or 2053);
+        Assert.Contains(xhttpCandidates, c => !SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port == 8443);
+        Assert.Contains(xhttpCandidates, c => !SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port == 2053);
+
+        var wsCandidates = SniEngine.BuildWebSocketCandidates(AppConfig.PrimaryDomain, 443, null);
+        Assert.DoesNotContain(wsCandidates, c => SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port is 8443 or 2053);
     }
 
     [Fact]
@@ -206,6 +213,31 @@ public sealed class ProtocolRotationAndXhttpTests
         };
 
         Assert.Equal(expected, formatted);
+    }
+
+    [Fact]
+    public void SniEngine_DetectsExternalGcoreCdnAndPrioritizesOverCloudflare()
+    {
+        Assert.True(SniEngine.IsExternalCdnHost("static-edge-i7v3stm7.gcorecdn.com"));
+        Assert.False(SniEngine.IsExternalCdnHost(AppConfig.PrimaryDomain));
+
+        var strategy = SniEngine.ResolveTransportStrategy("static-edge-i7v3stm7.gcorecdn.com", "static-edge-i7v3stm7.gcorecdn.com", false);
+        Assert.True(strategy.UseWebSocket);
+        Assert.True(strategy.ClearDynamicPinning);
+        Assert.Equal("static-edge-i7v3stm7.gcorecdn.com", strategy.EffectiveSni);
+
+        var ring = SniEngine.BuildProtocolRotationRing(
+            [
+                new(AppConfig.PrimaryDomain, 443, "Shield", true, 5, null, "Cloudflare", "SE", "shield",
+                    ["static-edge-i7v3stm7.gcorecdn.com", "media-sync-i7v3stm7.gcorecdn.com", AppConfig.PrimaryDomain])
+            ],
+            AppConfig.PrimaryDomain,
+            443,
+            null,
+            true);
+
+        var xhttpStep = ring.First(s => s.Kind == TransportProtocolKind.ObxodkaXhttp && s.IsShield);
+        Assert.EndsWith(".gcorecdn.com", xhttpStep.Host, StringComparison.OrdinalIgnoreCase);
     }
 
     private sealed class StubProtocolFactory(TransportProtocolKind kind, string displayName) : ITransportProtocolFactory

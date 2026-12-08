@@ -22,6 +22,7 @@ overrides:
       - libfontconfig1
       - iproute2
       - ca-certificates
+      - libicu78 | libicu76 | libicu74 | libicu72 | libicu70 | libicu67
     recommends:
       - libcap2-bin
   rpm:
@@ -32,6 +33,7 @@ overrides:
       - fontconfig
       - iproute
       - ca-certificates
+      - libicu
     recommends:
       - libcap
   archlinux:
@@ -43,6 +45,7 @@ overrides:
       - iproute2
       - ca-certificates
       - libcap
+      - icu
 
 contents:
   - src: "${STAGE_DIR}/"

@@ -42,6 +42,14 @@ public sealed class ApiService(HttpClient client)
                 {
                     targetIp = parsedIp;
                 }
+                else if (host.Equals("doh.pub", StringComparison.OrdinalIgnoreCase))
+                {
+                    targetIp = IPAddress.Parse("1.12.12.12");
+                }
+                else if (host.Equals("dns.alidns.com", StringComparison.OrdinalIgnoreCase))
+                {
+                    targetIp = IPAddress.Parse("223.5.5.5");
+                }
                 else if (host.Equals("cloudflare-dns.com", StringComparison.OrdinalIgnoreCase))
                 {
                     targetIp = IPAddress.Parse("1.1.1.1");
@@ -440,6 +448,10 @@ public sealed class ApiService(HttpClient client)
         }
 
         HttpClient[] domainClients = [client, s_fallbackNative.Value, s_fallbackHttp2.Value];
+        //быстрый таймаут на одно зеркало чтобы при тспу-зависании cloudflare не ждать 30 секунд (для smtp даем запас 15с)
+        var perAttemptTimeout = url.Contains("request-code", StringComparison.OrdinalIgnoreCase)
+            ? TimeSpan.FromSeconds(15)
+            : TimeSpan.FromSeconds(10);
         Exception? lastEx = null;
         string? lastHttpError = null;
 
@@ -458,7 +470,9 @@ public sealed class ApiService(HttpClient client)
                     }
 
                     await PrepareRequestAsync(request, includeAuth).ConfigureAwait(false);
-                    using var response = await currentClient.SendAsync(request, ct).ConfigureAwait(false);
+                    using var attemptCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    attemptCts.CancelAfter(perAttemptTimeout);
+                    using var response = await currentClient.SendAsync(request, attemptCts.Token).ConfigureAwait(false);
 
                     if (response.StatusCode == HttpStatusCode.Unauthorized)
                     {
@@ -467,7 +481,7 @@ public sealed class ApiService(HttpClient client)
                             NotifyUnauthorized();
                         }
 
-                        var authErr = !includeAuth ? await ReadHttpErrorAsync(response, ct).ConfigureAwait(false) : null;
+                        var authErr = !includeAuth ? await ReadHttpErrorAsync(response, attemptCts.Token).ConfigureAwait(false) : null;
                         return (false, null, string.IsNullOrWhiteSpace(authErr)
                             ? "Сессия истекла или устройство было удалено."
                             : authErr);
@@ -478,13 +492,13 @@ public sealed class ApiService(HttpClient client)
                         AppConfig.ApiBaseUrl = baseCandidate;
                         if (responseInfo is not null)
                         {
-                            return (true, await response.Content.ReadFromJsonAsync(responseInfo, ct).ConfigureAwait(false), null);
+                            return (true, await response.Content.ReadFromJsonAsync(responseInfo, attemptCts.Token).ConfigureAwait(false), null);
                         }
 
                         return (true, null, null);
                     }
 
-                    var errorMsg = await ReadHttpErrorAsync(response, ct).ConfigureAwait(false);
+                    var errorMsg = await ReadHttpErrorAsync(response, attemptCts.Token).ConfigureAwait(false);
                     //блокировки waf/cloudflare (403) и транзиентные сбои 5xx переключаются на следующее зеркало и прямой dpi канал
                     if (response.StatusCode != HttpStatusCode.Forbidden && (int)response.StatusCode < 500)
                     {
@@ -500,14 +514,14 @@ public sealed class ApiService(HttpClient client)
                     throw;
                 }
                 catch (Exception ex) when (ex is HttpRequestException or IOException or SocketException or TimeoutException
-                                               or TaskCanceledException or AuthenticationException or JsonException
+                                               or OperationCanceledException or AuthenticationException or JsonException
                                                or InvalidOperationException)
                 {
                     lastEx = ex;
                     var innerInfo = ex.InnerException != null ? $" -> {ex.InnerException.GetType().Name}: {ex.InnerException.Message}" : "";
                     AppLogger.LogWarning($"[API] {method} {reqUrl} direct attempt failed: {ex.Message}{innerInfo}");
 
-                    var isTlsBlock = ex is TaskCanceledException or TimeoutException ||
+                    var isTlsBlock = ex is OperationCanceledException or TimeoutException ||
                                      ex is HttpRequestException && (ex.Message.Contains("SSL", StringComparison.OrdinalIgnoreCase) ||
                                                                     ex.Message.Contains("handshake", StringComparison.OrdinalIgnoreCase) ||
                                                                     ex.Message.Contains("reset", StringComparison.OrdinalIgnoreCase) ||

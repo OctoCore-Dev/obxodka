@@ -32,4 +32,12 @@ public static class AppPreferenceKeys
     public const string UserVpnConfig = "user_vpn_config";
     public const string HwidCache = "hwid_cache";
     public const string CachedClusterServersJson = "cached_cluster_servers_json";
+
+    //сезонные эффекты, иконки и автопредложение праздничной темы
+    public const string SeasonalEffectsEnabled = "seasonal_effects_enabled";
+    public const string SeasonalPromptHandledKey = "seasonal_prompt_handled_key";
+    public const string SeasonalAppliedThemeId = "seasonal_applied_theme_id";
+    public const string SeasonalAppliedSeasonKey = "seasonal_applied_season_key";
+    public const string SeasonalPreviousThemeId = "seasonal_previous_theme_id";
+    public const string SeasonalLastPreloadUtcTicks = "seasonal_last_preload_utc_ticks";
 }

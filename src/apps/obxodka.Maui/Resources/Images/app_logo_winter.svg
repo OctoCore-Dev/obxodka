@@ -1,0 +1,82 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="w1_octoGrad" x1="36" y1="40" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00FFFF"/>
+            <stop offset="50%" stop-color="#C084FC"/>
+            <stop offset="100%" stop-color="#FF2E93"/>
+        </linearGradient>
+        <linearGradient id="w1_shieldBg" x1="128" y1="15" x2="128" y2="240" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0F2D59"/>
+            <stop offset="55%" stop-color="#1A2C6B"/>
+            <stop offset="100%" stop-color="#2E1A66"/>
+        </linearGradient>
+        <linearGradient id="w1_borderGrad" x1="32" y1="15" x2="224" y2="240" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E0F7FF"/>
+            <stop offset="40%" stop-color="#60CDFF"/>
+            <stop offset="100%" stop-color="#A855F7"/>
+        </linearGradient>
+        <linearGradient id="w1_snowCap" x1="128" y1="10" x2="128" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="70%" stop-color="#E6F6FF"/>
+            <stop offset="100%" stop-color="#B8E4FF"/>
+        </linearGradient>
+        <linearGradient id="w1_icicle" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.85"/>
+        </linearGradient>
+        <radialGradient id="w1_frostGlow" cx="128" cy="90" r="95" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#0F2D59" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+
+    <!-- Base Shield -->
+    <path d="M128 15 L32 45 V120 C32 185 128 240 128 240 C128 240 224 185 224 120 V45 L128 15 Z"
+          fill="url(#w1_shieldBg)"
+          stroke="url(#w1_borderGrad)"
+          stroke-width="8"
+          stroke-linejoin="round"/>
+
+    <!-- Frost ambient glow -->
+    <circle cx="128" cy="96" r="84" fill="url(#w1_frostGlow)"/>
+
+    <!-- Background snowflakes -->
+    <g stroke="#E0F7FF" stroke-width="2" stroke-linecap="round" opacity="0.55">
+        <path d="M58 84 V98 M51 91 H65 M53 86 L63 96 M63 86 L53 96"/>
+        <path d="M198 86 V100 M191 93 H205 M193 88 L203 98 M203 88 L193 98"/>
+    </g>
+    <circle cx="64" cy="116" r="2.5" fill="#E0F7FF" opacity="0.5"/>
+    <circle cx="192" cy="116" r="2.5" fill="#E0F7FF" opacity="0.5"/>
+    <circle cx="80" cy="68" r="2" fill="#FFFFFF" opacity="0.65"/>
+    <circle cx="176" cy="68" r="2" fill="#FFFFFF" opacity="0.65"/>
+
+    <!-- Signature Octopus -->
+    <g fill="url(#w1_octoGrad)">
+        <path d="M128 55 C95 55 75 75 75 105 C75 125 88 138 100 142 C108 145 115 138 128 138 C141 138 148 145 156 142 C168 138 181 125 181 105 C181 75 161 55 128 55 Z"/>
+        <path d="M102 112 C98 112 95 115 95 118 C95 121 98 124 102 124 C106 124 109 121 109 118 C109 115 106 112 102 112 Z" fill="#0F2D59" opacity="0.55"/>
+        <path d="M154 112 C150 112 147 115 147 118 C147 121 150 124 154 124 C158 124 161 121 161 118 C161 115 158 112 154 112 Z" fill="#0F2D59" opacity="0.55"/>
+        <path d="M116 140 C110 160 105 185 112 205 C115 212 124 212 126 205 C128 195 124 175 128 155 C132 175 128 195 130 205 C132 212 141 212 144 205 C151 185 146 160 140 140 Z"/>
+        <path d="M92 136 C80 145 60 155 52 172 C46 185 54 198 66 194 C76 190 82 175 92 165 C96 161 100 148 95 142 Z"/>
+        <path d="M80 118 C62 122 45 132 40 148 C36 162 46 172 56 166 C66 160 72 146 84 136 Z"/>
+        <path d="M164 136 C176 145 196 155 204 172 C210 185 202 198 190 194 C180 190 174 175 164 165 C160 161 156 148 161 142 Z"/>
+        <path d="M176 118 C194 122 211 132 216 148 C220 162 210 172 200 166 C190 160 184 146 172 136 Z"/>
+    </g>
+
+    <!-- Soft snow dusting on top of octopus head -->
+    <path d="M96 67 C106 56 118 53 128 53 C139 53 151 57 160 67 C154 74 145 71 137 74 C131 76 125 71 118 74 C110 77 101 73 96 67 Z"
+          fill="url(#w1_snowCap)" opacity="0.95"/>
+
+    <!-- Plush Snow Cap across top of shield -->
+    <path d="M128 10 C112 10 80 22 40 36 C30 40 26 46 28 53 C31 61 42 61 50 56 C57 52 63 60 73 57 C82 54 88 45 99 44 C111 43 117 50 128 50 C139 50 146 42 157 44 C168 46 174 55 184 57 C194 59 200 52 208 56 C216 61 226 60 228 52 C230 45 226 40 216 36 C176 22 144 10 128 10 Z"
+          fill="url(#w1_snowCap)"/>
+
+    <!-- Crisp subtle icicles under snow cap -->
+    <path d="M40 57 L44 76 L49 56 Z" fill="url(#w1_icicle)"/>
+    <path d="M68 57 L71 70 L75 56 Z" fill="url(#w1_icicle)" opacity="0.85"/>
+    <path d="M210 56 L214 75 L218 57 Z" fill="url(#w1_icicle)"/>
+    <path d="M182 56 L185 68 L189 56 Z" fill="url(#w1_icicle)" opacity="0.85"/>
+
+    <!-- Sparkle highlights on snow -->
+    <circle cx="116" cy="24" r="3" fill="#FFFFFF"/>
+    <circle cx="144" cy="27" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+</svg>

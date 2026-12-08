@@ -56,6 +56,7 @@ global using obxodka.Core.Transports;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
 global using obxodka.Shared.MtuEngine;
+global using obxodka.Shared.Seasonal;
 #endif
 
 #if OBXODKA_PLATFORM_WINDOWS
@@ -77,6 +78,7 @@ global using obxodka.Models;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
 global using obxodka.Shared.MtuEngine;
+global using obxodka.Shared.Seasonal;
 #endif
 
 #if OBXODKA_CLI
@@ -94,6 +96,7 @@ global using obxodka.Platforms.Windows;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
 global using obxodka.Shared.MtuEngine;
+global using obxodka.Shared.Seasonal;
 #endif
 
 #if OBXODKA_AVALONIA
@@ -119,6 +122,7 @@ global using obxodka.Platforms.Windows;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
 global using obxodka.Shared.MtuEngine;
+global using obxodka.Shared.Seasonal;
 #endif
 
 #if OBXODKA_MAUI && (ANDROID || WINDOWS || IOS || MACCATALYST)
@@ -160,6 +164,7 @@ global using obxodka.Pages.Vpn;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
 global using obxodka.Shared.MtuEngine;
+global using obxodka.Shared.Seasonal;
 global using obxodka.Shared.Themes;
 global using Plugin.InAppBilling;
 global using RoundRectangle = Microsoft.Maui.Controls.Shapes.RoundRectangle;
@@ -224,6 +229,7 @@ global using obxodka.Models;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
 global using obxodka.Shared.MtuEngine;
+global using obxodka.Shared.Seasonal;
 global using obxodka.Shared.Stealth;
 global using obxodka.Shared.Stealth.ClientHello;
 global using obxodka.Shared.Themes;

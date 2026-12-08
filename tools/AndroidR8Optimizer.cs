@@ -19,7 +19,7 @@ using System.Text.RegularExpressions;
 //автономный .NET 11 file-based оптимизатор и аудитор R8 для Android (без .csproj и ps1)
 return AndroidR8OptimizerApp.Run(args);
 
-static partial class AndroidR8OptimizerApp
+internal static partial class AndroidR8OptimizerApp
 {
     private static readonly string[] s_ignoredPrefixes =
     [
@@ -67,11 +67,8 @@ static partial class AndroidR8OptimizerApp
         var projectRefHits = 0;
 
         //сканируем все слинкованные .dll через System.Reflection.Metadata
-        foreach (var root in SplitPaths(dllDirsRaw))
+        foreach (var root in SplitPaths(dllDirsRaw).Where(Directory.Exists))
         {
-            if (!Directory.Exists(root))
-                continue;
-
             foreach (var dll in Directory.EnumerateFiles(root, "*.dll", SearchOption.AllDirectories))
             {
                 dllCount++;
@@ -82,15 +79,11 @@ static partial class AndroidR8OptimizerApp
         //сканируем нативные .so библиотеки на FindClass-вызовы в Java
         if (!string.IsNullOrWhiteSpace(soDirsRaw))
         {
-            foreach (var root in SplitPaths(soDirsRaw))
+            foreach (var root in SplitPaths(soDirsRaw).Where(Directory.Exists))
             {
-                if (!Directory.Exists(root))
-                    continue;
-
-                foreach (var so in Directory.EnumerateFiles(root, "*.so", SearchOption.AllDirectories))
+                foreach (var so in Directory.EnumerateFiles(root, "*.so", SearchOption.AllDirectories)
+                    .Where(static so => !so.EndsWith(".dbg.so", StringComparison.OrdinalIgnoreCase)))
                 {
-                    if (so.EndsWith(".dbg.so", StringComparison.OrdinalIgnoreCase))
-                        continue;
                     ScanNativeSo(so, jniClasses, ref soHits);
                 }
             }
@@ -103,36 +96,38 @@ static partial class AndroidR8OptimizerApp
             {
                 var sep = line.IndexOf(';');
                 if (sep <= 0 || sep >= line.Length - 1)
+                {
                     continue;
+                }
 
                 var javaName = line[(sep + 1)..].Trim().Replace('/', '.');
                 if (IsValidJavaClassName(javaName) && !IsFrameworkClass(javaName) && jniClasses.Add(javaName))
+                {
                     acwHits++;
+                }
             }
         }
 
         //подхватываем классы из всех proguard_project_references.cfg (если сгенерированы ILLink)
         if (!string.IsNullOrWhiteSpace(projectRefsFile))
         {
-            foreach (var candidate in SplitPaths(projectRefsFile))
-            {
-                var files = Directory.Exists(candidate)
+            var refFiles = SplitPaths(projectRefsFile).SelectMany(static candidate =>
+                Directory.Exists(candidate)
                     ? Directory.EnumerateFiles(candidate, "proguard_project_references.cfg", SearchOption.AllDirectories)
-                    : File.Exists(candidate) ? [candidate] : [];
+                    : File.Exists(candidate) ? [candidate] : []);
 
-                foreach (var f in files)
+            foreach (var f in refFiles)
+            {
+                foreach (var trimmed in File.ReadLines(f)
+                    .Select(static line => line.Trim())
+                    .Where(static trimmed => trimmed.StartsWith("-keep class ", StringComparison.Ordinal)))
                 {
-                    foreach (var line in File.ReadLines(f))
+                    var rest = trimmed["-keep class ".Length..].Trim();
+                    var spaceIdx = rest.IndexOf(' ');
+                    var javaName = spaceIdx > 0 ? rest[..spaceIdx] : rest;
+                    if (IsValidJavaClassName(javaName) && !IsFrameworkClass(javaName) && jniClasses.Add(javaName))
                     {
-                        var trimmed = line.Trim();
-                        if (!trimmed.StartsWith("-keep class ", StringComparison.Ordinal))
-                            continue;
-
-                        var rest = trimmed["-keep class ".Length..].Trim();
-                        var spaceIdx = rest.IndexOf(' ');
-                        var javaName = spaceIdx > 0 ? rest[..spaceIdx] : rest;
-                        if (IsValidJavaClassName(javaName) && !IsFrameworkClass(javaName) && jniClasses.Add(javaName))
-                            projectRefHits++;
+                        projectRefHits++;
                     }
                 }
             }
@@ -164,28 +159,32 @@ static partial class AndroidR8OptimizerApp
             using var fs = File.OpenRead(dllPath);
             using var pe = new PEReader(fs);
             if (!pe.HasMetadata)
+            {
                 return;
+            }
 
             var reader = pe.GetMetadataReader();
 
             //читаем все атрибуты [Register(...)] и [JniTypeSignature(...)]
-            foreach (var caHandle in reader.CustomAttributes)
+            foreach (var ca in reader.CustomAttributes.Select(reader.GetCustomAttribute))
             {
-                var ca = reader.GetCustomAttribute(caHandle);
                 var attrName = GetAttributeTypeName(reader, ca.Constructor);
                 if (attrName is not ("RegisterAttribute" or "JniTypeSignatureAttribute" or "JniSignatureAttribute"))
+                {
                     continue;
+                }
 
                 var blob = reader.GetBlobReader(ca.Value);
                 if (blob.Length < 4 || blob.ReadUInt16() != 0x0001)
+                {
                     continue;
+                }
 
                 //первый строковый аргумент — jni-имя класса или метода
                 var first = TryReadSerString(ref blob);
-                if (!string.IsNullOrEmpty(first))
+                if (!string.IsNullOrEmpty(first) && TryAddJniNameOrDescriptor(first, classes))
                 {
-                    if (TryAddJniNameOrDescriptor(first, classes))
-                        registerAttrHits++;
+                    registerAttrHits++;
                 }
 
                 //второй строковый аргумент — jni-сигнатура метода с типами параметров и возврата
@@ -227,12 +226,10 @@ static partial class AndroidR8OptimizerApp
     {
         var bytes = File.ReadAllBytes(soPath);
         var ascii = Encoding.ASCII.GetString(bytes);
-        foreach (Match m in NativeFindClassRegex().Matches(ascii))
-        {
-            var raw = m.Groups[1].Value;
-            if (TryAddJniSlashName(raw, classes))
-                soHits++;
-        }
+        soHits += NativeFindClassRegex()
+            .Matches(ascii)
+            .Select(static m => m.Groups[1].Value)
+            .Count(raw => TryAddJniSlashName(raw, classes));
     }
 
     private static string? GetAttributeTypeName(MetadataReader reader, EntityHandle ctorHandle)
@@ -265,26 +262,30 @@ static partial class AndroidR8OptimizerApp
     private static string? TryReadSerString(ref BlobReader blob)
     {
         if (blob.RemainingBytes <= 0)
+        {
             return null;
+        }
 
         var peek = blob.ReadByte();
         if (peek == 0xFF)
+        {
             return null;
+        }
 
         blob.Offset--;
         if (!blob.TryReadCompressedInteger(out var byteLen) || byteLen <= 0 || byteLen > blob.RemainingBytes)
+        {
             return null;
+        }
 
         return blob.ReadUTF8(byteLen);
     }
 
     private static void ExtractDescriptorsFromSignature(string sig, SortedSet<string> classes, ref int hits)
     {
-        foreach (Match m in JniDescriptorRegex().Matches(sig))
-        {
-            if (TryAddJniSlashName(m.Groups[1].Value, classes))
-                hits++;
-        }
+        hits += JniDescriptorRegex()
+            .Matches(sig)
+            .Count(m => TryAddJniSlashName(m.Groups[1].Value, classes));
     }
 
     private static bool TryAddJniNameOrDescriptor(string value, SortedSet<string> classes)
@@ -309,34 +310,54 @@ static partial class AndroidR8OptimizerApp
     {
         var raw = rawSlash.Trim();
         if (raw.StartsWith('L') && raw.EndsWith(';'))
+        {
             raw = raw[1..^1];
+        }
+
         if (raw.StartsWith('['))
+        {
             raw = raw.TrimStart('[');
+        }
+
         if (raw.StartsWith('L') && raw.EndsWith(';'))
+        {
             raw = raw[1..^1];
+        }
 
         if (raw.Length is < 8 or > 220 || raw.Contains("//", StringComparison.Ordinal) || raw.EndsWith('$'))
+        {
             return false;
+        }
 
         //отсекаем пути к файлам, url и строковые шаблоны
         if (raw.Contains(' ') || raw.Contains(':') || raw.Contains('.') || raw.Contains('\\'))
+        {
             return false;
+        }
 
         var slashCount = 0;
         foreach (var ch in raw)
         {
             if (ch == '/')
+            {
                 slashCount++;
+            }
             else if (!char.IsLetterOrDigit(ch) && ch is not ('_' or '$'))
+            {
                 return false;
+            }
         }
 
         if (slashCount < 2)
+        {
             return false;
+        }
 
         var cls = raw.Replace('/', '.');
         if (!IsValidJavaClassName(cls) || IsFrameworkClass(cls))
+        {
             return false;
+        }
 
         var added = classes.Add(cls);
 
@@ -346,7 +367,9 @@ static partial class AndroidR8OptimizerApp
         {
             var outer = cls[..dollarIdx];
             if (IsValidJavaClassName(outer) && !IsFrameworkClass(outer))
+            {
                 classes.Add(outer);
+            }
         }
 
         return added;
@@ -355,25 +378,35 @@ static partial class AndroidR8OptimizerApp
     private static bool IsValidJavaClassName(string cls)
     {
         if (cls.Length is < 5 or > 220)
+        {
             return false;
+        }
 
         var lastDot = cls.LastIndexOf('.');
         if (lastDot <= 0 || lastDot >= cls.Length - 1)
+        {
             return false;
+        }
 
         var simple = cls[(lastDot + 1)..];
         if (simple.Length == 0)
+        {
             return false;
+        }
 
         //пропускаем чисто нижний регистр в конце (обычно это имя пакета, а не класса)
         if (!char.IsUpper(simple[0]) && !cls.StartsWith("crc64", StringComparison.Ordinal))
+        {
             return false;
+        }
 
         //пропускаем системные android.* кроме android.support.*
         if (cls.StartsWith("android.", StringComparison.Ordinal) &&
             !cls.StartsWith("android.support.", StringComparison.Ordinal) &&
             !cls.StartsWith("android.runtime.", StringComparison.Ordinal))
+        {
             return false;
+        }
 
         return true;
     }
@@ -383,7 +416,9 @@ static partial class AndroidR8OptimizerApp
         foreach (var prefix in s_ignoredPrefixes)
         {
             if (cls.StartsWith(prefix, StringComparison.Ordinal))
+            {
                 return true;
+            }
         }
 
         return false;
@@ -454,7 +489,9 @@ static partial class AndroidR8OptimizerApp
     private static int RunAudit(string[] args)
     {
         if (args.Length == 0 || !File.Exists(args[0]))
+        {
             return Fail("укажите путь к существующему .aab файлу после --audit");
+        }
 
         var aabPath = args[0];
         var opts = ParseArgs(args[1..]);
@@ -465,7 +502,9 @@ static partial class AndroidR8OptimizerApp
         //1. проверка r8.json
         var r8Entry = zip.GetEntry("BUNDLE-METADATA/com.android.tools/r8.json");
         if (r8Entry is null)
+        {
             return Fail("в AAB отсутствует BUNDLE-METADATA/com.android.tools/r8.json");
+        }
 
         using var r8Doc = JsonDocument.Parse(r8Entry.Open());
         var stats = r8Doc.RootElement.GetProperty("stats");
@@ -475,31 +514,34 @@ static partial class AndroidR8OptimizerApp
 
         long dexBytes = 0;
         foreach (var df in r8Doc.RootElement.GetProperty("dexFiles").EnumerateArray())
+        {
             dexBytes += df.GetProperty("sizeInBytes").GetInt64();
+        }
 
         Console.WriteLine(string.Create(
             CultureInfo.InvariantCulture,
             $"[R8] DEX={dexBytes / 1048576.0:F2}MB | Optimization={optPct:F2}% | Shrinking={shrinkPct:F2}% | Obfuscation={obfPct:F2}%"));
         if (optPct < minPct || shrinkPct < minPct || obfPct < minPct)
+        {
             return Fail($"метрика R8 ниже порога {minPct}%");
+        }
 
         //2. проверка 16kb elf alignment всех 64-bit .so
         var okElf = 0;
         var badElf = new List<string>();
-        foreach (var entry in zip.Entries)
+        foreach (var entry in zip.Entries.Where(static e =>
+            e.FullName.EndsWith(".so", StringComparison.OrdinalIgnoreCase) &&
+            (e.FullName.Contains("/arm64-v8a/", StringComparison.Ordinal) ||
+             e.FullName.Contains("/x86_64/", StringComparison.Ordinal))))
         {
-            if (!entry.FullName.EndsWith(".so", StringComparison.OrdinalIgnoreCase))
-                continue;
-            if (!entry.FullName.Contains("/arm64-v8a/", StringComparison.Ordinal) &&
-                !entry.FullName.Contains("/x86_64/", StringComparison.Ordinal))
-                continue;
-
             using var s = entry.Open();
             using var ms = new MemoryStream();
             s.CopyTo(ms);
             var data = ms.ToArray();
             if (data.Length < 64 || data[0] != 0x7F || data[1] != (byte)'E' || data[2] != (byte)'L' || data[3] != (byte)'F' || data[4] != 2)
+            {
                 continue;
+            }
 
             var phoff = (int)BinaryPrimitives.ReadUInt64LittleEndian(data.AsSpan(32, 8));
             var phentsize = BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(54, 2));
@@ -509,25 +551,36 @@ static partial class AndroidR8OptimizerApp
             {
                 var off = phoff + i * phentsize;
                 if (off + 56 > data.Length)
+                {
                     break;
+                }
+
                 var pType = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(off, 4));
                 if (pType == 1) //PT_LOAD
                 {
                     var align = BinaryPrimitives.ReadUInt64LittleEndian(data.AsSpan(off + 48, 8));
                     if (minAlign is null || align < minAlign.Value)
+                    {
                         minAlign = align;
+                    }
                 }
             }
 
             if (minAlign is < 16384)
+            {
                 badElf.Add($"{entry.FullName} ({minAlign}B)");
+            }
             else
+            {
                 okElf++;
+            }
         }
 
         Console.WriteLine($"[16KB] 64-bit .so ELF check: OK={okElf}, BAD={badElf.Count}");
         if (badElf.Count > 0)
+        {
             return Fail("обнаружены невыровненные .so: " + string.Join(", ", badElf));
+        }
 
         //3. проверка proguard.map и нативных отладочных символов
         var mapEntry = zip.GetEntry("BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map");
@@ -537,7 +590,9 @@ static partial class AndroidR8OptimizerApp
             .ToArray();
         Console.WriteLine($"[SYMBOLS] proguard.map={mapEntry is not null}, native debug symbols={dbgSymbols.Length}");
         if (mapEntry is null || dbgSymbols.Length == 0)
+        {
             return Fail("отсутствует proguard.map или нативные отладочные символы");
+        }
 
         //4. сверка статистики классов в proguard.map и проверка jni-классов из сгенерированного списка
         var clsMap = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -546,10 +601,16 @@ static partial class AndroidR8OptimizerApp
             while (sr.ReadLine() is { } line)
             {
                 if (line.Length == 0 || line[0] == ' ' || line[0] == '#' || !line.EndsWith(':'))
+                {
                     continue;
+                }
+
                 var arrow = line.IndexOf(" -> ", StringComparison.Ordinal);
                 if (arrow <= 0)
+                {
                     continue;
+                }
+
                 var orig = line[..arrow];
                 var obf = line[(arrow + 4)..^1];
                 clsMap[orig] = obf;
@@ -565,10 +626,9 @@ static partial class AndroidR8OptimizerApp
         {
             var checkedRules = 0;
             var renamedOrRemoved = new List<string>();
-            foreach (var line in File.ReadLines(jniRulesFile))
+            foreach (var line in File.ReadLines(jniRulesFile)
+                .Where(static l => l.StartsWith("-keep,allowoptimization class ", StringComparison.Ordinal)))
             {
-                if (!line.StartsWith("-keep,allowoptimization class ", StringComparison.Ordinal))
-                    continue;
                 var rest = line["-keep,allowoptimization class ".Length..];
                 var sp = rest.IndexOf(' ');
                 var cls = sp > 0 ? rest[..sp] : rest;
@@ -576,7 +636,9 @@ static partial class AndroidR8OptimizerApp
                 {
                     checkedRules++;
                     if (mapped != cls)
+                    {
                         renamedOrRemoved.Add($"{cls} -> {mapped}");
+                    }
                 }
             }
 
@@ -584,7 +646,10 @@ static partial class AndroidR8OptimizerApp
             if (renamedOrRemoved.Count > 0)
             {
                 foreach (var bad in renamedOrRemoved.Take(15))
+                {
                     Console.Error.WriteLine($"  BROKEN JNI: {bad}");
+                }
+
                 return Fail("обнаружены переименованные или удаленные JNI-классы!");
             }
         }
@@ -599,10 +664,10 @@ static partial class AndroidR8OptimizerApp
         {
             if (args[i].StartsWith("--", StringComparison.Ordinal))
             {
-                if (i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal))
-                    dict[args[i]] = args[++i];
-                else
-                    dict[args[i]] = "true";
+                var key = args[i];
+                dict[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal)
+                    ? args[++i]
+                    : "true";
             }
         }
 
@@ -616,7 +681,9 @@ static partial class AndroidR8OptimizerApp
     {
         var dir = Path.GetDirectoryName(filePath);
         if (!string.IsNullOrEmpty(dir))
+        {
             Directory.CreateDirectory(dir);
+        }
     }
 
     private static int Fail(string message)

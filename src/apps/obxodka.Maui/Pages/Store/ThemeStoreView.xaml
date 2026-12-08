@@ -524,6 +524,44 @@
                         </Grid>
 
                         <BoxView
+                            HeightRequest="1"
+                            Color="{DynamicResource BorderSubtle}" />
+
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+                            <Border
+                                Grid.Column="0"
+                                BackgroundColor="{DynamicResource PrimaryDim}"
+                                HeightRequest="36"
+                                StrokeShape="RoundRectangle 18"
+                                StrokeThickness="0"
+                                VerticalOptions="Center"
+                                WidthRequest="36">
+                                <mi:MauiIcon
+                                    HorizontalOptions="Center"
+                                    Icon="{mi:Fluent Icon=WeatherSnowflake24}"
+                                    IconColor="{DynamicResource Primary}"
+                                    IconSize="18"
+                                    VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label
+                                    FontFamily="{DynamicResource AppFontBold}"
+                                    FontSize="14"
+                                    Text="Сезонные эффекты и иконки"
+                                    TextColor="{DynamicResource TextPrimary}" />
+                                <Label
+                                    FontSize="11"
+                                    Style="{StaticResource LabelMuted}"
+                                    Text="Зимний снег, праздничные иконки и новогодняя тема по вашей дате" />
+                            </VerticalStackLayout>
+                            <Switch
+                                x:Name="SwitchSeasonal"
+                                Grid.Column="2"
+                                Toggled="OnSeasonalToggled"
+                                VerticalOptions="Center" />
+                        </Grid>
+
+                        <BoxView
                             x:Name="SepVfxFrames"
                             HeightRequest="1"
                             Color="{DynamicResource BorderSubtle}" />

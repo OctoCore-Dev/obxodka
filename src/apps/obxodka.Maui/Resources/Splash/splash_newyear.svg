@@ -1,0 +1,101 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="ny1_octoGrad" x1="28" y1="36" x2="228" y2="226" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00FFFF"/>
+            <stop offset="50%" stop-color="#C084FC"/>
+            <stop offset="100%" stop-color="#FF2E93"/>
+        </linearGradient>
+        <linearGradient id="ny1_shieldBg" x1="128" y1="8" x2="128" y2="248" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0A192F"/>
+            <stop offset="55%" stop-color="#142742"/>
+            <stop offset="100%" stop-color="#24133D"/>
+        </linearGradient>
+        <linearGradient id="ny1_borderGrad" x1="12" y1="8" x2="244" y2="248" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFD166"/>
+            <stop offset="45%" stop-color="#FF2E63"/>
+            <stop offset="100%" stop-color="#00FFFF"/>
+        </linearGradient>
+        <radialGradient id="ny1_goldGlow" cx="128" cy="100" r="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFD166" stop-opacity="0.32"/>
+            <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#0A192F" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ny1_santaHat" x1="84" y1="6" x2="180" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF3B5C"/>
+            <stop offset="65%" stop-color="#DC2626"/>
+            <stop offset="100%" stop-color="#991B1B"/>
+        </linearGradient>
+        <linearGradient id="ny1_giftBox" x1="128" y1="150" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFD166"/>
+            <stop offset="100%" stop-color="#D97706"/>
+        </linearGradient>
+        <linearGradient id="ny1_giftLid" x1="128" y1="142" x2="128" y2="162" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFE599"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+        </linearGradient>
+        <linearGradient id="ny1_ribbon" x1="128" y1="138" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00FFFF"/>
+            <stop offset="100%" stop-color="#0EA5E9"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Full-impact Shield (matches halloween-style proportions) -->
+    <path d="M128 8 L14 42 V128 C14 204 128 248 128 248 C128 248 242 204 242 128 V42 L128 8 Z"
+          fill="url(#ny1_shieldBg)"
+          stroke="url(#ny1_borderGrad)"
+          stroke-width="9"
+          stroke-linejoin="round"/>
+
+    <!-- Warm festive glow -->
+    <circle cx="128" cy="100" r="82" fill="url(#ny1_goldGlow)"/>
+
+    <!-- Golden stars -->
+    <path d="M52 68 L54.5 75 L61.5 77.5 L54.5 80 L52 87 L49.5 80 L42.5 77.5 L49.5 75 Z" fill="#FFD166" opacity="0.9"/>
+    <path d="M204 66 L206 71.5 L211.5 73.5 L206 75.5 L204 81 L202 75.5 L196.5 73.5 L202 71.5 Z" fill="#FFD166" opacity="0.9"/>
+    <circle cx="44" cy="106" r="2.5" fill="#00FFFF" opacity="0.65"/>
+    <circle cx="212" cy="104" r="2.5" fill="#00FFFF" opacity="0.65"/>
+
+    <!-- Signature Octopus -->
+    <g fill="url(#ny1_octoGrad)">
+        <path d="M128 48 C88 48 64 72 64 108 C64 132 79 147 94 152 C104 155 113 147 128 147 C143 147 152 155 162 152 C177 147 192 132 192 108 C192 72 168 48 128 48 Z"/>
+        <path d="M68 122 C47 126 28 138 22 155 C18 170 28 182 41 176 C53 170 60 155 74 143 Z"/>
+        <path d="M188 122 C209 126 228 138 234 155 C238 170 228 182 215 176 C203 170 196 155 182 143 Z"/>
+        <path d="M84 144 C68 154 48 166 38 185 C32 200 42 213 57 209 C69 205 76 188 88 176 C94 172 98 157 90 150 Z"/>
+        <path d="M172 144 C188 154 208 166 218 185 C224 200 214 213 199 209 C187 205 180 188 168 176 C162 172 158 157 166 150 Z"/>
+    </g>
+
+    <!-- Happy festive eyes & rosy cheeks -->
+    <path d="M88 112 Q99 100 110 112" stroke="#0A1428" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <path d="M146 112 Q157 100 168 112" stroke="#0A1428" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <circle cx="80" cy="122" r="6.5" fill="#FF2E93" opacity="0.6"/>
+    <circle cx="176" cy="122" r="6.5" fill="#FF2E93" opacity="0.6"/>
+
+    <!-- Santa Hat tilted jauntily -->
+    <path d="M80 56 C86 24 114 8 156 14 C174 17 188 30 194 46 C181 42 170 43 162 50 C148 44 106 46 80 56 Z"
+          fill="url(#ny1_santaHat)"/>
+    <!-- Plush White Pom-Pom -->
+    <circle cx="195" cy="48" r="12" fill="#FFFFFF"/>
+    <circle cx="192" cy="45" r="4" fill="#E0F7FF" opacity="0.8"/>
+    <!-- Fluffy White Hat Trim -->
+    <rect x="72" y="48" width="106" height="17" rx="8.5" fill="#FFFFFF"/>
+    <path d="M84 56 Q125 60 166 56" stroke="#DBEAFE" stroke-width="2.5" stroke-linecap="round" opacity="0.7" fill="none"/>
+
+    <!-- Glowing Golden Gift Box held by octopus -->
+    <rect x="86" y="156" width="84" height="66" rx="10" fill="url(#ny1_giftBox)"/>
+    <rect x="80" y="144" width="96" height="20" rx="7" fill="url(#ny1_giftLid)"/>
+    <!-- Neon Cyan Ribbon -->
+    <rect x="120" y="144" width="16" height="78" fill="url(#ny1_ribbon)"/>
+    <rect x="86" y="182" width="84" height="14" fill="url(#ny1_ribbon)"/>
+    <!-- Ribbon Bow -->
+    <path d="M128 144 C114 128 96 130 100 144 C104 150 118 148 128 144 Z" fill="#00FFFF"/>
+    <path d="M128 144 C142 128 160 130 156 144 C152 150 138 148 128 144 Z" fill="#00FFFF"/>
+    <circle cx="128" cy="144" r="5" fill="#FFFFFF"/>
+
+    <!-- Little tentacle tips hugging the gift -->
+    <g fill="url(#ny1_octoGrad)">
+        <circle cx="84" cy="194" r="9"/>
+        <circle cx="172" cy="194" r="9"/>
+        <circle cx="82" cy="191" r="2.8" fill="#FFFFFF" opacity="0.8"/>
+        <circle cx="170" cy="191" r="2.8" fill="#FFFFFF" opacity="0.8"/>
+    </g>
+</svg>

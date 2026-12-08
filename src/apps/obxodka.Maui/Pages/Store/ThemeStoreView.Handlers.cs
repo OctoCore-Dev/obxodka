@@ -253,6 +253,14 @@ public sealed partial class ThemeStoreView
         }
     }
 
+    private void OnSeasonalToggled(object? sender, ToggledEventArgs e)
+    {
+        if (SeasonalCoordinator.Current.SeasonalEffectsEnabled != e.Value)
+        {
+            SeasonalCoordinator.Current.SeasonalEffectsEnabled = e.Value;
+        }
+    }
+
     private void OnFramesToggled(object? sender, ToggledEventArgs e)
     {
         if (_themeManager != null && _themeManager.FramesEnabled != e.Value)
@@ -457,6 +465,7 @@ public sealed partial class ThemeStoreView
         SwitchClickSounds.OnColor = primaryColor;
         SwitchAmbientSound.OnColor = primaryColor;
         SwitchParticles.OnColor = primaryColor;
+        SwitchSeasonal.OnColor = primaryColor;
         SwitchFrames.OnColor = primaryColor;
         SwitchVideoBackground.OnColor = primaryColor;
         SwitchAlwaysPlayVideo.OnColor = primaryColor;

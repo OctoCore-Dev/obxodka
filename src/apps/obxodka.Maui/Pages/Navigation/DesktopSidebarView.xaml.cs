@@ -149,11 +149,9 @@ public sealed partial class DesktopSidebarView
     public void Initialize(IAppUpdaterService? appUpdaterService = null) =>
         _appUpdaterService = appUpdaterService;
 
-    //обновление сезонной версии логотипа
-    private void UpdateSeasonalLogo() =>
-        AppLogoImage.Source = ThemeManager.Instance?.ActiveTheme?.Id.Contains("halloween", StringComparison.OrdinalIgnoreCase) == true
-            ? "app_logo_halloween.png"
-            : "app_logo.png";
+    //обновление сезонной версии логотипа через единый хелпер
+    public void UpdateSeasonalLogo() =>
+        AppLogoImage.Source = SeasonalCoordinator.Current.GetEffectiveLogoAsset();
 
     //анимация появления боковой панели
     public async Task PlayEntranceAnimationAsync()

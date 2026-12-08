@@ -27,9 +27,11 @@ public static class DnsDefaults
         "208.67.220.220"
     ];
 
-    //публичные doh серверы для защищенного поиска ip
+    //публичные doh серверы для защищенного поиска ip (включая живые json-эндпоинты для рф)
     public static readonly string[] DohResolvers =
     [
+        "https://doh.pub/dns-query",
+        "https://dns.alidns.com/resolve",
         "https://cloudflare-dns.com/dns-query",
         "https://dns.adguard.com/dns-query",
         "https://1.1.1.1/dns-query",
