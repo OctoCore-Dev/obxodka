@@ -1,4 +1,4 @@
-- Upgraded TLS/HTTP mimicry to Chrome 155 (X25519MLKEM768, ML-DSA, ALPS 0x44cd, trust_anchors, GREASE ECH) and Firefox 148 to bypass DPI throttling.
-- Faster Cloudflare Shield fallback on 16 KB freezes and hardened XHTTP transport (XMUX H2 rotation, keepalive pings, buffer guards).
-- Fixed Windows 0 RX issues (PPPoE /32 and on-link gateways, WFP self-lockout guards, cached Edge IP routing).
-- Eliminated reconnect CTS disposal races and improved overall stability.
+- Added Gcore CDN support, asymmetric XHTTP (up to 12 KB), and DoH for resilient censorship bypass.
+- Faster mirror failover, fixed CDN fallback ports, and tuned Reality Hydra timeouts for mobile networks.
+- Added unified winter and New Year seasonal theming.
+- Improved QR login hint when Google Play Services are unavailable and fixed Linux libicu packaging.
