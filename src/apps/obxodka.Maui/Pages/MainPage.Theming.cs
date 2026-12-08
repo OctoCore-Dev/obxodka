@@ -528,7 +528,7 @@ public sealed partial class MainPage
         if (snowVfx is not null && _themeManager.ParticlesEnabled)
         {
             ThemeParticles.Configure(
-                (IEnumerable<string>?)null,
+                null,
                 snowVfx,
                 Color.FromArgb("#60CDFF"),
                 Color.FromArgb("#E6F6FF"),
@@ -536,7 +536,7 @@ public sealed partial class MainPage
         }
         else
         {
-            ThemeParticles.Configure((IEnumerable<string>?)null, null, null, null, false);
+            ThemeParticles.Configure(null, null, null, null, false);
         }
     }
 

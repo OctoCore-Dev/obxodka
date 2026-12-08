@@ -617,13 +617,12 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
                     var parts = info[3..].Split('|');
                     var assignedIp = parts[0];
                     var assignedIpV6 = parts.Length > 1 ? parts[1] : string.Empty;
-                    foreach (var part in parts.Where(static part => part.StartsWith("MTU:", StringComparison.OrdinalIgnoreCase)))
+                    foreach (var sMtu in parts
+                        .Where(static part => part.StartsWith("MTU:", StringComparison.OrdinalIgnoreCase))
+                        .Select(static part => int.TryParse(part[4..], out var mtu) ? mtu : -1)
+                        .Where(static mtu => mtu is >= SmartMtuEngine.MinMtu and <= SmartMtuEngine.MaxMtu))
                     {
-                        if (int.TryParse(part[4..], out var sMtu) &&
-                            sMtu is >= SmartMtuEngine.MinMtu and <= SmartMtuEngine.MaxMtu)
-                        {
-                            OnMtuUpdated?.Invoke(sMtu);
-                        }
+                        OnMtuUpdated?.Invoke(sMtu);
                     }
 
                     _assignedIp = assignedIp;

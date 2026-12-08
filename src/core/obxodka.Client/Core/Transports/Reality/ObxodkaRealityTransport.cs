@@ -901,13 +901,12 @@ public sealed class ObxodkaRealityTransport(
                     var parts = info[3..].Split('|');
                     var ip4 = parts[0];
                     var ip6 = parts.Length > 1 ? parts[1] : string.Empty;
-                    foreach (var p in parts.Where(static p => p.StartsWith("MTU:", StringComparison.OrdinalIgnoreCase)))
+                    foreach (var sMtu in parts
+                        .Where(static p => p.StartsWith("MTU:", StringComparison.OrdinalIgnoreCase))
+                        .Select(static p => int.TryParse(p[4..], out var mtu) ? mtu : -1)
+                        .Where(static mtu => mtu is >= SmartMtuEngine.MinMtu and <= SmartMtuEngine.MaxMtu))
                     {
-                        if (int.TryParse(p[4..], out var sMtu) &&
-                            sMtu is >= SmartMtuEngine.MinMtu and <= SmartMtuEngine.MaxMtu)
-                        {
-                            OnMtuUpdated?.Invoke(sMtu);
-                        }
+                        OnMtuUpdated?.Invoke(sMtu);
                     }
 
                     _assignedIp = ip4;
