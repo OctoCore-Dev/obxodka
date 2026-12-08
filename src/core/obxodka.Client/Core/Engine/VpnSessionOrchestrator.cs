@@ -446,6 +446,15 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                 return;
             }
 
+            if (ex is PhysicalNetworkUnavailableException)
+            {
+                //отсутствие физического интернета у пользователя — штатное состояние, не пишем fatal и не шлем в sentry
+                UpdateState(AppVpnState.Disconnected);
+                OnLogUpdated?.Invoke(ex.Message);
+                DispatchError(ex.Message);
+                return;
+            }
+
             AppLogger.LogError($"[VPN-ORCHESTRATOR FATAL] Connection pipeline failed: {ex.Message}", ex);
             var activePort = _engine.ConnectedServerPort > 0 ? _engine.ConnectedServerPort : serverPort;
             var errMsg = ex is TimeoutException || ex.InnerException is TimeoutException

@@ -176,10 +176,20 @@ public sealed partial class AuthView : IAdaptivePage
                 await ShowLoginErrorAsync(AuthMessages.QrInvalidPayload);
             }
         }
+        catch (InvalidOperationException ex)
+        {
+            //не логируем отсутствие google play services или камеры в sentry, сразу подсказываем вход по 6-значному коду
+            await NeoAlert.ShowAsync(
+                AuthMessages.QrScannerUnavailableTitle,
+                ex.Message,
+                "Понятно");
+        }
         catch (Exception ex)
         {
-            AppLogger.LogError($"[QR SCAN ERROR] {ex.Message}", ex);
-            await ShowLoginErrorAsync(ApiErrorHandler.ParseGeneralError(ex.Message, AuthMessages.QrScanFailed));
+            await NeoAlert.ShowAsync(
+                AuthMessages.QrScannerUnavailableTitle,
+                ApiErrorHandler.ParseGeneralError(ex.Message, AuthMessages.QrScanFailed),
+                "Понятно");
         }
     }
 
@@ -260,34 +270,8 @@ public sealed partial class AuthView : IAdaptivePage
         }
 
         DomainSuggestionsList.Children.Clear();
-        foreach (var fullEmail in matches.Select(domain => $"{localPart}@{domain}"))
+        foreach (var btn in matches.Select(domain => CreateDomainSuggestionButton($"{localPart}@{domain}")))
         {
-            var btn = new Button
-            {
-                Text = fullEmail,
-                BackgroundColor = Colors.Transparent,
-                TextColor =
-                    Application.Current?.Resources.TryGetValue("TextPrimary", out var tp) == true && tp is Color tColor
-                        ? tColor
-                        : Colors.White,
-                FontFamily =
-                    Application.Current?.Resources.TryGetValue("AppFontMedium", out var fm) == true && fm is string fStr ? fStr : null,
-                FontSize = 13,
-                HeightRequest = 34,
-                HorizontalOptions = LayoutOptions.Fill,
-                Padding = new Thickness(12, 0),
-                CornerRadius = 6,
-                BorderWidth = 0
-            };
-
-            btn.Clicked += async (s, ev) =>
-            {
-                await UiAnimations.HideSuggestionsDropdownAsync(DomainSuggestionsCard);
-                EmailEntry.Text = fullEmail;
-                EmailEntry.CursorPosition = fullEmail.Length;
-                _ = EmailEntry.Focus();
-            };
-
             DomainSuggestionsList.Children.Add(btn);
         }
 
@@ -310,6 +294,38 @@ public sealed partial class AuthView : IAdaptivePage
         {
             _ = VerifyCodeInternalAsync();
         }
+    }
+
+    //создание кнопки автоподстановки домена почты
+    private Button CreateDomainSuggestionButton(string fullEmail)
+    {
+        var btn = new Button
+        {
+            Text = fullEmail,
+            BackgroundColor = Colors.Transparent,
+            TextColor =
+                Application.Current?.Resources.TryGetValue("TextPrimary", out var tp) == true && tp is Color tColor
+                    ? tColor
+                    : Colors.White,
+            FontFamily =
+                Application.Current?.Resources.TryGetValue("AppFontMedium", out var fm) == true && fm is string fStr ? fStr : null,
+            FontSize = 13,
+            HeightRequest = 34,
+            HorizontalOptions = LayoutOptions.Fill,
+            Padding = new Thickness(12, 0),
+            CornerRadius = 6,
+            BorderWidth = 0
+        };
+
+        btn.Clicked += async (_, _) =>
+        {
+            await UiAnimations.HideSuggestionsDropdownAsync(DomainSuggestionsCard);
+            EmailEntry.Text = fullEmail;
+            EmailEntry.CursorPosition = fullEmail.Length;
+            _ = EmailEntry.Focus();
+        };
+
+        return btn;
     }
 
     //запрос одноразового кода на почту
