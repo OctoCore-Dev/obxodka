@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "label": "Google Play",
   "message": "Deployed v6.4.4",
-  "color": "00C853"
+  "label": "Google Play",
+  "color": "00C853",
+  "schemaVersion": 1
 }
