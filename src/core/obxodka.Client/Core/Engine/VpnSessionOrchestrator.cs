@@ -455,7 +455,11 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                 return;
             }
 
-            AppLogger.LogError($"[VPN-ORCHESTRATOR FATAL] Connection pipeline failed: {ex.Message}", ex);
+            var ringSummary = _engine.LastRingFailureSummary;
+            var telemetryMessage = string.IsNullOrWhiteSpace(ringSummary)
+                ? $"[VPN-ORCHESTRATOR FATAL] Connection pipeline failed: {ex.Message}"
+                : $"[VPN-ORCHESTRATOR FATAL] Connection pipeline failed: {ex.Message} | Ring: {ringSummary}";
+            AppLogger.LogError(telemetryMessage, ex);
             var activePort = _engine.ConnectedServerPort > 0 ? _engine.ConnectedServerPort : serverPort;
             var errMsg = ex is TimeoutException || ex.InnerException is TimeoutException
                 ? $"Таймаут подключения: сервер {_currentServerIp}:{activePort} не ответил на TLS хэндшейк."

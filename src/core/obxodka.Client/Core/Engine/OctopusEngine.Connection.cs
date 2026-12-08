@@ -222,6 +222,9 @@ public sealed partial class OctopusEngine
         return false;
     }
 
+    //сводка причин отказов всех шагов последнего прохода по кольцу для диагностики
+    public string? LastRingFailureSummary { get; private set; }
+
     //подключение к vpn серверу по круговому конвейеру протоколов и серверов с обязательной проверкой rx > 0
     [SuppressMessage("Reliability", "CA2000:Ликвидировать объекты перед потерей области",
         Justification = "Владение транспортом хранится в _transport и освобождается при замене или в DisposeAsync")]
@@ -242,7 +245,9 @@ public sealed partial class OctopusEngine
 
         await EnsureClientCertLoadedAsync().ConfigureAwait(false);
         _rotationRing = [.. ring];
+        LastRingFailureSummary = null;
 
+        List<string> stepFailures = [];
         Exception? lastException = null;
         for (var i = 0; i < _rotationRing.Count; i++)
         {
@@ -331,25 +336,32 @@ public sealed partial class OctopusEngine
                 }
 
                 //жесткая проверка двустороннего трафика: без реального rx/cmdpong шаг считается мертвым
-                var verified = await VerifyDownlinkAsync(TimeSpan.FromMilliseconds(3500), true, stepToken).ConfigureAwait(false);
+                var downlinkOk = await VerifyDownlinkAsync(TimeSpan.FromMilliseconds(3500), true, stepToken).ConfigureAwait(false);
+                var throughputFailed = false;
+                var verified = downlinkOk;
                 if (verified && !step.IsShield &&
                     (!IPAddress.TryParse(step.Host, out var stepLiteralIp) || !IPAddress.IsLoopback(stepLiteralIp)) &&
                     transport is IAntiFreezeTransport antiFreezeTransport)
                 {
                     verified = await antiFreezeTransport.VerifyThroughputOrActivateHydraAsync(stepToken).ConfigureAwait(false);
+                    throughputFailed = !verified;
                 }
 
                 if (!verified)
                 {
+                    var failureTag = throughputFailed ? "16KB-freeze" : "0-RX";
                     AppLogger.LogWarning(
-                        $"[OCTOPUS-RING] Step {i + 1}/{_rotationRing.Count} ({transport.ProtocolName} @ {step.Host}) returned 0 RX. Rotating...");
+                        $"[OCTOPUS-RING] Step {i + 1}/{_rotationRing.Count} ({transport.ProtocolName} @ {step.Host}) failed ({failureTag}). Rotating...");
+                    stepFailures.Add($"{transport.ProtocolName}@{step.Host}:{step.Port}={failureTag}");
                     if (transport is IHealthAwareTransport healthAware)
                     {
                         healthAware.ReportUnhealthyEndpoint();
                     }
 
-                    lastException =
-                        new TimeoutException(
+                    lastException = throughputFailed
+                        ? new TimeoutException(
+                            $"Протокол {transport.ProtocolName} ({step.Host}:{step.Port}) ограничен провайдером (зависание после 16 КБ).")
+                        : new TimeoutException(
                             $"Протокол {transport.ProtocolName} ({step.Host}:{step.Port}) не получил ответных пакетов (0 RX).");
                     if (i + 1 < _rotationRing.Count)
                     {
@@ -362,6 +374,7 @@ public sealed partial class OctopusEngine
                 }
 
                 _rotationStepIndex = i;
+                LastRingFailureSummary = null;
                 Volatile.Write(ref _lastHealthyRxTicks, Stopwatch.GetTimestamp());
                 AppLogger.Log(
                     $"[OCTOPUS-RING] Connected & verified (RX OK): {transport.ProtocolName} @ {step.Host}:{step.Port} -> IPv4={ip}, IPv6={ip6}");
@@ -377,6 +390,7 @@ public sealed partial class OctopusEngine
             catch (Exception ex) when (ex is not OutOfMemoryException and not UnauthorizedAccessException)
             {
                 lastException = ex;
+                stepFailures.Add($"{step.Kind}@{step.Host}:{step.Port}={SummarizeStepFailure(ex)}");
                 AppLogger.LogWarning(
                     $"[OCTOPUS-RING] Step {i + 1}/{_rotationRing.Count} ({step.Kind} @ {step.Host}:{step.Port}) failed: {ex.Message}");
                 if (transport is IHealthAwareTransport healthAware)
@@ -393,9 +407,28 @@ public sealed partial class OctopusEngine
             }
         }
 
+        if (stepFailures.Count > 0)
+        {
+            LastRingFailureSummary = string.Join(" | ", stepFailures);
+            AppLogger.LogWarning($"[OCTOPUS-RING] All {_rotationRing.Count} step(s) failed: {LastRingFailureSummary}");
+        }
+
         await DisposeAsync().ConfigureAwait(false);
         throw lastException ??
               new InvalidOperationException("Не удалось установить двустороннее соединение (0 RX) ни по одному из протоколов.");
+    }
+
+    //краткая нормализация ошибки шага кольца для сводной диагностики в телеметрии
+    private static string SummarizeStepFailure(Exception ex)
+    {
+        var root = ex.InnerException ?? ex;
+        var msg = root.Message;
+        if (string.IsNullOrWhiteSpace(msg))
+        {
+            return root.GetType().Name;
+        }
+
+        return msg.Length > 72 ? $"{root.GetType().Name}:{msg[..72]}" : $"{root.GetType().Name}:{msg}";
     }
 
     //загрузка и валидация клиентского сертификата из сохранённой сессии

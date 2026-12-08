@@ -500,10 +500,20 @@ public static class SniEngine
                 addedMirrorsOn443++;
             }
 
-            var altHost8443 = prioritizedMirrors.Count > 0 ? prioritizedMirrors[0] : activeServerHost;
-            var altHost2053 = prioritizedMirrors.Count > 1 ? prioritizedMirrors[1] : activeServerHost;
-            AddCandidate(altHost8443, altHost8443, 8443);
-            AddCandidate(altHost2053, altHost2053, 2053);
+            //нестандартные порты 8443 и 2053 поддерживает только cloudflare, внешние cdn (gcore) работают строго на 443
+            var cloudflareMirrors = prioritizedMirrors.Where(static h => !IsExternalCdnHost(h)).ToList();
+            if (cloudflareMirrors.Count > 0)
+            {
+                var altHost8443 = cloudflareMirrors[0];
+                var altHost2053 = cloudflareMirrors.Count > 1 ? cloudflareMirrors[1] : cloudflareMirrors[0];
+                AddCandidate(altHost8443, altHost8443, 8443);
+                AddCandidate(altHost2053, altHost2053, 2053);
+            }
+            else if (!IsExternalCdnHost(activeServerHost))
+            {
+                AddCandidate(activeServerHost, activeServerHost, 8443);
+                AddCandidate(activeServerHost, activeServerHost, 2053);
+            }
 
             //аварийный прямой выход с zero-sni если заблокирована сама сеть cdn
             if (!string.IsNullOrWhiteSpace(AppConfig.DirectServerIp))

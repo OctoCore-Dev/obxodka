@@ -176,6 +176,12 @@ public sealed class ProtocolRotationAndXhttpTests
         Assert.NotEmpty(xhttpCandidates);
         Assert.EndsWith(".gcorecdn.com", xhttpCandidates[0].ServerHost, StringComparison.OrdinalIgnoreCase);
         Assert.Contains(xhttpCandidates, c => c.ServerHost.Contains("octocore.dev", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(xhttpCandidates, c => SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port is 8443 or 2053);
+        Assert.Contains(xhttpCandidates, c => !SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port == 8443);
+        Assert.Contains(xhttpCandidates, c => !SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port == 2053);
+
+        var wsCandidates = SniEngine.BuildWebSocketCandidates(AppConfig.PrimaryDomain, 443, null);
+        Assert.DoesNotContain(wsCandidates, c => SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port is 8443 or 2053);
     }
 
     [Fact]
