@@ -149,36 +149,6 @@ internal static partial class LinuxTunNative
         return false;
     }
 
-    //проверка прав root или capability cap_net_admin в текущем процессе
-    public static bool HasNetAdminPrivilege()
-    {
-        if (GetEuid() == 0)
-        {
-            return true;
-        }
-
-        try
-        {
-            const int capNetAdminBit = 12;
-            foreach (var line in File.ReadLines("/proc/self/status"))
-            {
-                if (!line.StartsWith("CapEff:", StringComparison.Ordinal))
-                {
-                    continue;
-                }
-
-                var hex = line["CapEff:".Length..].Trim();
-                if (ulong.TryParse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var capEff))
-                {
-                    return (capEff & (1UL << capNetAdminBit)) != 0;
-                }
-            }
-        }
-        catch
-        {
-            // ignored
-        }
-
-        return false;
-    }
+    //проверка прав root для создания tun, настройки ip-маршрутов и dns
+    public static bool HasNetAdminPrivilege() => GetEuid() == 0;
 }
