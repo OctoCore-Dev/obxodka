@@ -20,13 +20,56 @@ public static class CliStoragePaths
         else
         {
             var xdg = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
-            baseDir = !string.IsNullOrWhiteSpace(xdg)
-                ? Path.Join(xdg, "obxodka")
-                : Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config", "obxodka");
+            if (!string.IsNullOrWhiteSpace(xdg))
+            {
+                baseDir = Path.Join(xdg, "obxodka");
+            }
+            else
+            {
+                var home = ResolveLinuxUserHome();
+                baseDir = Path.Join(home, ".config", "obxodka");
+            }
         }
 
         _ = Directory.CreateDirectory(baseDir);
         return baseDir;
+    }
+
+    //сохранение пути к профилю пользователя при запуске через sudo
+    private static string ResolveLinuxUserHome()
+    {
+        var sudoUser = Environment.GetEnvironmentVariable("SUDO_USER");
+        if (!string.IsNullOrWhiteSpace(sudoUser) && !string.Equals(sudoUser, "root", StringComparison.Ordinal))
+        {
+            try
+            {
+                foreach (var line in File.ReadLines("/etc/passwd"))
+                {
+                    if (!line.StartsWith(sudoUser + ":", StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+
+                    var parts = line.Split(':');
+                    if (parts.Length >= 6 && !string.IsNullOrWhiteSpace(parts[5]) && Directory.Exists(parts[5]))
+                    {
+                        return parts[5];
+                    }
+                }
+            }
+            catch
+            {
+                // ignored
+            }
+
+            var fallbackHome = Path.Join("/home", sudoUser);
+            if (Directory.Exists(fallbackHome))
+            {
+                return fallbackHome;
+            }
+        }
+
+        return Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
     }
 
     public static string PreferencesPath => Path.Join(GetConfigDirectory(), "preferences.json");

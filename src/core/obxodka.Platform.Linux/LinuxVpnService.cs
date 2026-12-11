@@ -76,7 +76,7 @@ public sealed class LinuxVpnService : ITunnelPlatformAdapter, IDisposable
 
         if (!LinuxTunNative.HasNetAdminPrivilege())
         {
-            return "Недостаточно прав для создания TUN-интерфейса. Запустите через sudo или выдайте CAP_NET_ADMIN (sudo setcap cap_net_admin+ep ./obxodka).";
+            return "Недостаточно прав (требуется root / sudo) для поднятия TUN-интерфейса и маршрутов.";
         }
 
         var ok = await RefreshPhysicalGatewayAsync(CancellationToken.None).ConfigureAwait(false);
@@ -163,16 +163,16 @@ public sealed class LinuxVpnService : ITunnelPlatformAdapter, IDisposable
         var effectiveMtu = Math.Clamp(mtu > 0 ? mtu : SmartMtuEngine.CurrentMtu, SmartMtuEngine.MinMtu, 1500);
 
         await RunIpLoggedAsync(["addr", "flush", "dev", _tunName], ct).ConfigureAwait(false);
-        await RunIpLoggedAsync(["addr", "replace", $"{assignedIpv4}/10", "dev", _tunName], ct).ConfigureAwait(false);
+        await RunIpRequiredAsync(["addr", "replace", $"{assignedIpv4}/10", "dev", _tunName], ct).ConfigureAwait(false);
 
         var blockIpv6 = PlatformServices.Preferences.Get(AppPreferenceKeys.BlockIpv6, false);
         if (!blockIpv6 && !string.IsNullOrWhiteSpace(assignedIpv6) && IPAddress.TryParse(assignedIpv6, out var parsedV6) &&
             parsedV6.AddressFamily == AddressFamily.InterNetworkV6)
         {
-            await RunIpLoggedAsync(["-6", "addr", "replace", $"{parsedV6}/64", "dev", _tunName], ct).ConfigureAwait(false);
+            await RunIpRequiredAsync(["-6", "addr", "replace", $"{parsedV6}/64", "dev", _tunName], ct).ConfigureAwait(false);
         }
 
-        await RunIpLoggedAsync(["link", "set", "dev", _tunName, "mtu", effectiveMtu.ToString(CultureInfo.InvariantCulture), "up"], ct)
+        await RunIpRequiredAsync(["link", "set", "dev", _tunName, "mtu", effectiveMtu.ToString(CultureInfo.InvariantCulture), "up"], ct)
             .ConfigureAwait(false);
         AppLogger.Log($"[LINUX TUN] Интерфейс '{_tunName}' поднят: IPv4={assignedIpv4}/10, MTU={effectiveMtu}.");
     }
@@ -200,7 +200,7 @@ public sealed class LinuxVpnService : ITunnelPlatformAdapter, IDisposable
 
         foreach (var args in LinuxNetworkRoutingHelper.BuildTunnelRouteArgs("replace", _tunName, hasIpv6))
         {
-            await RunIpLoggedAsync(args, ct).ConfigureAwait(false);
+            await RunIpRequiredAsync(args, ct).ConfigureAwait(false);
         }
 
         await ApplyDnsLeakProtectionAsync(hasIpv6, ct).ConfigureAwait(false);
@@ -555,6 +555,17 @@ public sealed class LinuxVpnService : ITunnelPlatformAdapter, IDisposable
             {
                 _ = _appliedBypassIps.TryRemove(ip, out _);
             }
+        }
+    }
+
+    //выполнение обязательной команды ip с прерыванием подключения при ошибке
+    private static async Task RunIpRequiredAsync(IReadOnlyList<string> args, CancellationToken ct)
+    {
+        var (exitCode, _, stderr) = await LinuxNetworkRoutingHelper.RunProcessAsync("ip", args, ct).ConfigureAwait(false);
+        if (exitCode != 0)
+        {
+            var reason = string.IsNullOrWhiteSpace(stderr) ? $"код выхода {exitCode}" : stderr.Trim();
+            throw new InvalidOperationException($"Ошибка настройки сети (ip {string.Join(' ', args)}): {reason}");
         }
     }
 

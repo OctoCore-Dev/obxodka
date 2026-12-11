@@ -389,7 +389,7 @@ public sealed class CliApp : IDisposable
             {
                 var hint = OperatingSystem.IsWindows()
                     ? "Откройте PowerShell от имени администратора и выполните: obx start"
-                    : "Запустите через sudo obxodka start или выдайте: sudo setcap cap_net_admin+ep $(which obxodka)";
+                    : "Запустите через: sudo obxodka start (или sudo obx start)";
                 CliAnsiUi.RenderCard(
                     "ТРЕБУЮТСЯ ПРАВА АДМИНИСТРАТОРА",
                     [
@@ -1268,7 +1268,7 @@ public sealed class CliApp : IDisposable
         {
             var hasNetAdmin = LinuxTunNative.HasNetAdminPrivilege();
             var hasTun = File.Exists(LinuxTunNative.TunDevicePath);
-            return (hasNetAdmin && hasTun, hasNetAdmin && hasTun ? "root/CAP_NET_ADMIN + /dev/net/tun" : "Требуется sudo или CAP_NET_ADMIN и /dev/net/tun");
+            return (hasNetAdmin && hasTun, hasNetAdmin && hasTun ? "root + /dev/net/tun" : "Требуется sudo (root) и /dev/net/tun");
         }
 
         return (false, "ОС не поддерживается");

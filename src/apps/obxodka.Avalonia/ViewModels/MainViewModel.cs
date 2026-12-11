@@ -1006,8 +1006,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             var hasCap = LinuxTunNative.HasNetAdminPrivilege();
             var hasTun = File.Exists(LinuxTunNative.TunDevicePath);
             return hasCap && hasTun
-                ? (true, "root / CAP_NET_ADMIN + /dev/net/tun")
-                : (false, "Требуются права root или CAP_NET_ADMIN (sudo setcap cap_net_admin+ep ./obxodka.Avalonia).");
+                ? (true, "root + /dev/net/tun")
+                : (false, "Для настройки маршрутов Linux требуются права root (запустите через sudo или pkexec).");
         }
 
         if (OperatingSystem.IsWindows())
