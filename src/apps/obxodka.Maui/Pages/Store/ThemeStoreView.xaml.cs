@@ -461,7 +461,7 @@ public sealed partial class ThemeStoreView : IAdaptivePage
         {
             _cachedInstalledThemes = list;
             UpdateTabButtons();
-        }).ConfigureAwait(false);
+        });
     }
 
     private void HandleCatalogUpdated(ThemeCatalogResponse freshCatalog)
@@ -469,8 +469,18 @@ public sealed partial class ThemeStoreView : IAdaptivePage
         _currentCatalog = freshCatalog;
         _ = Task.Run(async () =>
         {
-            await RefreshInstalledThemesCacheAsync().ConfigureAwait(false);
-            MainThread.BeginInvokeOnMainThread(() => RenderThemes(false));
+            if (_themeManager is not { } manager)
+            {
+                return;
+            }
+
+            var list = await Task.Run(manager.GetInstalledThemes).ConfigureAwait(false);
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                _cachedInstalledThemes = list;
+                UpdateTabButtons();
+                RenderThemes(false);
+            });
         });
     }
 

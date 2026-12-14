@@ -175,10 +175,7 @@ public sealed partial class VpnView
 
             UpdateSelectedServerDisplay();
             PopulateServerList();
-            if (_cachedServers.Count > 0)
-            {
-                _ = Task.Run(PingCachedServersAsync);
-            }
+            StartBackgroundPingForCachedServers();
         }
         catch
         {
@@ -187,9 +184,9 @@ public sealed partial class VpnView
     }
 
     //фоновый опрос задержки доступных серверов
-    private async Task PingCachedServersAsync()
+    private async Task PingCachedServersAsync(IReadOnlyList<VpnServerDto> servers)
     {
-        var tasks = _cachedServers.Select<VpnServerDto, Task>(async s =>
+        var tasks = servers.Select<VpnServerDto, Task>(async s =>
         {
             var sw = Stopwatch.StartNew();
             try
@@ -554,6 +551,18 @@ public sealed partial class VpnView
 
             await _vpnService.StopVpnAsync();
 
+            var session = await AuthManager.LoadSessionAsync();
+            if (!AuthManager.HasValidVpnCredentials(session) || ApiService.IsUnauthorizedPending)
+            {
+                ResetDisconnectedVisualState();
+                if (!ApiService.IsUnauthorizedPending)
+                {
+                    ParentPage?.RequestForceLogout("Сертификат VPN отсутствует. Пожалуйста, войдите снова.");
+                }
+
+                return;
+            }
+
             List<VpnServerDto> orderedCandidates =
             [
                 newServer,
@@ -589,6 +598,18 @@ public sealed partial class VpnView
         }
     }
 
+    //запуск фонового замера пинга по безопасному снимку текущего списка серверов
+    private void StartBackgroundPingForCachedServers()
+    {
+        if (_cachedServers.Count == 0)
+        {
+            return;
+        }
+
+        List<VpnServerDto> serversSnapshot = [.. _cachedServers];
+        _ = Task.Run(() => PingCachedServersAsync(serversSnapshot));
+    }
+
     //открытие модального окна выбора локации
     private async Task OpenServerModalAsync()
     {
@@ -604,7 +625,7 @@ public sealed partial class VpnView
         else
         {
             PopulateServerList();
-            _ = Task.Run(PingCachedServersAsync);
+            StartBackgroundPingForCachedServers();
         }
 
         _ = ParentPage?.SetSidebarDimmedAsync(true);

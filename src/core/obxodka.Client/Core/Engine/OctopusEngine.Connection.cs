@@ -437,12 +437,14 @@ public sealed partial class OctopusEngine
         var session = await AuthManager.LoadSessionAsync().ConfigureAwait(false);
         if (string.IsNullOrEmpty(session.VpnConfig))
         {
-            throw new InvalidOperationException("Сертификат VPN отсутствует. Авторизуйтесь заново.");
+            AppLogger.LogWarning("[VPN] Сертификат VPN отсутствует в сохранённой сессии. Требуется повторная авторизация.");
+            OnCertificateRevoked?.Invoke("Сертификат VPN отсутствует. Пожалуйста, войдите снова.");
+            throw new UnauthorizedAccessException("Missing VPN certificate");
         }
 
-        var certBytes = Convert.FromBase64String(session.VpnConfig);
         try
         {
+            var certBytes = Convert.FromBase64String(session.VpnConfig);
             var loadedCert = X509CertificateLoader.LoadPkcs12(certBytes, AppSecrets.InternalPfxPassword,
                 X509KeyStorageFlags.EphemeralKeySet);
             Interlocked.Exchange(ref _clientCert, loadedCert)?.Dispose();
@@ -585,24 +587,7 @@ public sealed partial class OctopusEngine
             RegisterServerEndpoint(relayIp);
         }
 
-        var session = await AuthManager.LoadSessionAsync().ConfigureAwait(false);
-        if (string.IsNullOrEmpty(session.VpnConfig))
-        {
-            throw new InvalidOperationException("Сертификат VPN отсутствует. Авторизуйтесь заново.");
-        }
-
-        var certBytes = Convert.FromBase64String(session.VpnConfig);
-        try
-        {
-            _clientCert = X509CertificateLoader.LoadPkcs12(certBytes, AppSecrets.InternalPfxPassword,
-                X509KeyStorageFlags.EphemeralKeySet);
-        }
-        catch (Exception ex) when (ex is CryptographicException or FormatException or PlatformNotSupportedException or ArgumentException)
-        {
-            AppLogger.LogWarning($"[VPN] Обнаружен устаревший сертификат: {ex.Message}. Требуется повторная авторизация.");
-            OnCertificateRevoked?.Invoke("Обнаружен устаревший сертификат. Пожалуйста, войдите снова.");
-            throw new UnauthorizedAccessException("Old certificate", ex);
-        }
+        await EnsureClientCertLoadedAsync().ConfigureAwait(false);
 
         var newEngineCts = new CancellationTokenSource();
         var prevEngineCts = Interlocked.Exchange(ref _cts, newEngineCts);

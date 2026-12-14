@@ -449,6 +449,8 @@ public sealed partial class MainPage : IDisposable
             }
         });
 
+    internal void RequestForceLogout(string message) => HandleForceLogout(message);
+
     private void HandleForceLogout(string message)
     {
         if (_activeTab == "auth")
@@ -545,7 +547,7 @@ public sealed partial class MainPage : IDisposable
 
                     _ = RunSeasonalLifecycleTasksAsync();
 
-                    if (session is { IsLoggedIn: true, JwtToken.Length: > 0 })
+                    if (AuthManager.HasValidVpnCredentials(session))
                     {
                         if (_activeTab == "vpn")
                         {
@@ -571,6 +573,13 @@ public sealed partial class MainPage : IDisposable
                     }
                     else
                     {
+                        if (session is { IsLoggedIn: true })
+                        {
+                            //очищаем неполную сессию без vpn-сертификата, чтобы не пускать пользователя на экран подключения
+                            AppLogger.LogWarning("[AUTH STARTUP] Сессия без VPN-сертификата — сброс на экран авторизации.");
+                            await AuthManager.ClearSessionAsync();
+                        }
+
                         if (_activeTab != "auth")
                         {
                             DesktopSidebar.HideSidebar();

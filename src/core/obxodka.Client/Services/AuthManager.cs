@@ -19,26 +19,16 @@ public sealed class AuthManager
         return s_cachedAuthHeader;
     }
 
+    //проверка наличия действующей сессии с токеном и клиентским сертификатом vpn
+    public static bool HasValidVpnCredentials(UserSession? session) =>
+        session is { IsLoggedIn: true, JwtToken.Length: > 0, VpnConfig.Length: > 0 };
+
     //сохранение сессии пользователя в защищенное хранилище
     public static async Task SaveSessionAsync(UserSession session)
     {
         await s_fileLock.WaitAsync().ConfigureAwait(false);
         try
         {
-            s_cachedSession = session;
-            s_cachedAuthHeader = string.IsNullOrEmpty(session.JwtToken)
-                ? null
-                : new AuthenticationHeaderValue("Bearer", session.JwtToken);
-            if (!string.IsNullOrEmpty(session.JwtToken))
-            {
-                ApiService.ResetUnauthorizedState();
-            }
-
-            PlatformServices.Preferences.Set(AppPreferenceKeys.UserEmail, session.Email ?? string.Empty);
-            PlatformServices.Preferences.Set(AppPreferenceKeys.UserIsLogged, session.IsLoggedIn);
-            PlatformServices.Preferences.Set(AppPreferenceKeys.UserSubUntil, session.SubscriptionUntil?.Ticks ?? 0);
-            PlatformServices.Preferences.Set(AppPreferenceKeys.UserBalanceSec, session.BalanceSeconds);
-
             if (!string.IsNullOrEmpty(session.Password))
             {
                 await PlatformServices.SecureStorage.SetAsync(AppPreferenceKeys.UserPassword, session.Password).ConfigureAwait(false);
@@ -53,6 +43,20 @@ public sealed class AuthManager
             {
                 await PlatformServices.SecureStorage.SetAsync(AppPreferenceKeys.UserVpnConfig, session.VpnConfig).ConfigureAwait(false);
             }
+
+            s_cachedSession = session;
+            s_cachedAuthHeader = string.IsNullOrEmpty(session.JwtToken)
+                ? null
+                : new AuthenticationHeaderValue("Bearer", session.JwtToken);
+            if (!string.IsNullOrEmpty(session.JwtToken))
+            {
+                ApiService.ResetUnauthorizedState();
+            }
+
+            PlatformServices.Preferences.Set(AppPreferenceKeys.UserEmail, session.Email ?? string.Empty);
+            PlatformServices.Preferences.Set(AppPreferenceKeys.UserIsLogged, session.IsLoggedIn);
+            PlatformServices.Preferences.Set(AppPreferenceKeys.UserSubUntil, session.SubscriptionUntil?.Ticks ?? 0);
+            PlatformServices.Preferences.Set(AppPreferenceKeys.UserBalanceSec, session.BalanceSeconds);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {

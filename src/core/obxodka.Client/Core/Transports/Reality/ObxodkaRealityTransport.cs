@@ -206,7 +206,7 @@ public sealed class ObxodkaRealityTransport(
             return false;
         }
 
-        var passedHydra = await RunBulkEchoProbeAsync(probeCount: 22, payloadSize: 1120, timeoutMs: 5000, ct).ConfigureAwait(false);
+        var passedHydra = await RunBulkEchoProbeAsync(probeCount: 22, payloadSize: 1120, timeoutMs: 7000, ct).ConfigureAwait(false);
         var ok = passedHydra >= 18;
         AppLogger.Log(
             $"[OBX-HYDRA] Post-activation 25KB verification: {passedHydra}/22 frames delivered across {HydraRotationsCount} rotated leg(s) (Result={(ok ? "PASS" : "FAIL")}).");
@@ -708,7 +708,7 @@ public sealed class ObxodkaRealityTransport(
             if (oldLeg is not null)
             {
                 oldLeg.MarkRetired();
-                _ = RetireLegGracefullyAsync(oldLeg);
+                _ = RetireLegGracefullyAsync(oldLeg, _cts?.Token ?? CancellationToken.None);
             }
         }
         finally
@@ -717,11 +717,21 @@ public sealed class ObxodkaRealityTransport(
         }
     }
 
-    private static async Task RetireLegGracefullyAsync(RealityLeg oldLeg)
+    private static async Task RetireLegGracefullyAsync(RealityLeg oldLeg, CancellationToken sessionCt)
     {
         try
         {
-            await Task.Delay(250).ConfigureAwait(false);
+            //ждем завершения чтения остаточных ответов старого плеча до 1.8 с, но выходим мгновенно при остановке сессии
+            await oldLeg.ReaderTask.WaitAsync(TimeSpan.FromMilliseconds(1800), sessionCt).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException
+                                       or OperationCanceledException or TimeoutException)
+        {
+            //старое плечо уже закрыто, отменено или истекло окно дочитывания
+        }
+
+        try
+        {
             await oldLeg.DisposeAsync().ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or OperationCanceledException)

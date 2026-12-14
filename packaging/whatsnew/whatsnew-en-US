@@ -1,4 +1,4 @@
-- Added Gcore CDN support, asymmetric XHTTP (up to 12 KB), and DoH for resilient censorship bypass.
-- Faster mirror failover, fixed CDN fallback ports, and tuned Reality Hydra timeouts for mobile networks.
-- Added unified winter and New Year seasonal theming.
-- Improved QR login hint when Google Play Services are unavailable and fixed Linux libicu packaging.
+- Added pre-connect VPN certificate validation and automatic re-auth redirect for incomplete sessions.
+- Increased Reality Hydra leg drain grace window and post-activation throughput check timeout for 16 KB ISP throttling.
+- Improved thread safety for background server pinging and theme catalog cache updates.
+- Preserved accurate post-handshake error reporting and Linux CLI fixes.

@@ -264,9 +264,9 @@ internal static class AndroidBackgroundVpnController
     private static async Task TryStartVpnInBackgroundAsync(Context appContext, Action<string> launchActivity)
     {
         var session = await AuthManager.LoadSessionAsync().ConfigureAwait(false);
-        if (!session.IsLoggedIn || string.IsNullOrWhiteSpace(session.JwtToken))
+        if (!AuthManager.HasValidVpnCredentials(session) || ApiService.IsUnauthorizedPending)
         {
-            AppLogger.Log("[ANDROID-BG] Пользователь не авторизован — открываем экран входа");
+            AppLogger.Log("[ANDROID-BG] Пользователь не авторизован или отсутствует сертификат VPN — открываем экран входа");
             StopPrewarmedServiceIfNotConnected();
             launchActivity(ActionValueRequireAuth);
             OctopusTileService.RequestTileUpdate(appContext);

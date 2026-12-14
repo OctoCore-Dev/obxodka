@@ -675,6 +675,19 @@ public sealed partial class VpnView
                     }
                 }
 
+                var session = await AuthManager.LoadSessionAsync();
+                if (!AuthManager.HasValidVpnCredentials(session) || ApiService.IsUnauthorizedPending)
+                {
+                    AppLogger.LogWarning("[VPN CONNECT] Отсутствуют учётные данные или сертификат VPN — перевод на авторизацию.");
+                    ResetDisconnectedVisualState();
+                    if (!ApiService.IsUnauthorizedPending)
+                    {
+                        ParentPage?.RequestForceLogout("Сертификат VPN отсутствует. Пожалуйста, войдите снова.");
+                    }
+
+                    return;
+                }
+
                 StartLoaderAnimation();
                 ConnectButtonCore.IsEnabled = true;
                 var accent = GetAppColor("Accent", s_cyanAccent);
@@ -692,10 +705,17 @@ public sealed partial class VpnView
 
                 var (success, servers, _) = await _apiService.GetServersAsync();
                 if ((!success || servers is null || servers.Count == 0) &&
+                    !ApiService.IsUnauthorizedPending &&
                     AppConfig.ApiBaseUrl != AppConfig.DefaultApiBaseUrl)
                 {
                     AppConfig.ApiBaseUrl = AppConfig.DefaultApiBaseUrl;
                     (success, servers, _) = await _apiService.GetServersAsync();
+                }
+
+                if (ApiService.IsUnauthorizedPending || !AuthManager.HasValidVpnCredentials(await AuthManager.LoadSessionAsync()))
+                {
+                    ResetDisconnectedVisualState();
+                    return;
                 }
 
                 if ((!success || servers is null || servers.Count == 0) && _cachedServers.Count > 0)
@@ -761,14 +781,7 @@ public sealed partial class VpnView
             catch (Exception ex)
             {
                 AppLogger.LogError($"[VPN CONNECT ERROR] {ex.Message}", ex);
-                StopLoaderAnimation();
-                ConnectButtonCore.IsEnabled = true;
-                var muted = GetAppColor("TextMuted", s_grayText);
-                UpdateIpStatusDisplay("Не назначен", muted, muted);
-                SetNeonState(
-                    GetStatusTextForState(AppVpnState.Disconnected, "Не в сети"),
-                    GetButtonTextForState(AppVpnState.Disconnected, "СТАРТ"),
-                    AppVpnState.Disconnected);
+                ResetDisconnectedVisualState();
                 var friendlyMsg = ex is SocketException or InvalidOperationException
                     ? ex.Message
                     : "Произошла ошибка при подключении/отключении";
@@ -786,5 +799,18 @@ public sealed partial class VpnView
         {
             // ignored
         }
+    }
+
+    //сброс визуального состояния кнопки и статусов в отключенный режим
+    private void ResetDisconnectedVisualState()
+    {
+        StopLoaderAnimation();
+        ConnectButtonCore.IsEnabled = true;
+        var muted = GetAppColor("TextMuted", s_grayText);
+        UpdateIpStatusDisplay("Не назначен", muted, muted);
+        SetNeonState(
+            GetStatusTextForState(AppVpnState.Disconnected, "Не в сети"),
+            GetButtonTextForState(AppVpnState.Disconnected, "СТАРТ"),
+            AppVpnState.Disconnected);
     }
 }
