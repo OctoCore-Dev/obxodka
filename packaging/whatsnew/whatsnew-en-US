@@ -1,4 +1,3 @@
-- Added pre-connect VPN certificate validation and automatic re-auth redirect for incomplete sessions.
-- Increased Reality Hydra leg drain grace window and post-activation throughput check timeout for 16 KB ISP throttling.
-- Improved thread safety for background server pinging and theme catalog cache updates.
-- Preserved accurate post-handshake error reporting and Linux CLI fixes.
+- Enforced always-on RU bypass (.ru domains, RU subnets via RuSubnetRegistry, and core local services) across Windows, Android, Avalonia, and CLI.
+- Improved OBX-V8 Reality, XHTTP, and WebSocket resilience against 16 KB ISP throttling and zero-RX edge drops.
+- Locked mandatory bypass toggles in UI to prevent accidental VPN exit IP leaks.
