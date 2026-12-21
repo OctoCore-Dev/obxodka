@@ -42,7 +42,7 @@ public class DnsAdBlockRuleManagerTests
             Assert.Equal(2, loadedCount);
             Assert.True(DnsAdBlocker.IsBlocked("custom-test-domain1.xyz"));
             Assert.True(DnsAdBlocker.IsBlocked("sub.custom-test-domain2.xyz"));
-            Assert.True(DnsAdBlocker.IsBlocked("doubleclick.net"));
+            Assert.True(DnsAdBlocker.IsBlocked("use-application-dns.net"));
         }
         finally
         {
@@ -83,7 +83,7 @@ public class DnsAdBlockRuleManagerTests
             Assert.True(File.Exists(tempCache));
             Assert.True(DnsAdBlocker.IsBlocked("remote-ad-network.com"));
             Assert.True(DnsAdBlocker.IsBlocked("sub.telemetry-server.xyz"));
-            Assert.True(DnsAdBlocker.IsBlocked("googleadservices.com"));
+            Assert.True(DnsAdBlocker.IsBlocked("use-application-dns.net"));
         }
         finally
         {
