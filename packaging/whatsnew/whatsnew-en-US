@@ -1,3 +1,3 @@
-- Enforced always-on RU bypass (.ru domains, RU subnets via RuSubnetRegistry, and core local services) across Windows, Android, Avalonia, and CLI.
-- Improved OBX-V8 Reality, XHTTP, and WebSocket resilience against 16 KB ISP throttling and zero-RX edge drops.
-- Locked mandatory bypass toggles in UI to prevent accidental VPN exit IP leaks.
+- Added full 18-language localization across MAUI (Windows/Android), Avalonia Desktop, and CLI with automatic OS language detection and instant live switching.
+- Localized VPN server locations across all 18 languages and added 18-language theme catalog and status localization support.
+- Fixed Theme Store horizontal card clipping, live XAML label refreshes, and mobile/desktop preview scrolling.
