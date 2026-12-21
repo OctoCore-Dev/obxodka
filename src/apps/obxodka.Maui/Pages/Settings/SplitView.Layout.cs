@@ -197,11 +197,7 @@ public sealed partial class SplitView
                 230,
                 HeaderContainer,
                 SitesInfoBanner,
-                PresetGovCard,
-                PresetBanksCard,
-                PresetMediaCard,
-                PresetMarketCard,
-                PresetRuTldsCard,
+                SitesRuAutoCard,
                 CustomRulesCard,
                 ActiveRoutesCard);
         }

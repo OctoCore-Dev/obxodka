@@ -73,6 +73,7 @@ public class SplitTunnelPolicyTests
         Assert.True(policy.IsDomainBypassed("kinopoisk.ru"));
         Assert.True(policy.IsDomainBypassed("any-random-site.ru"));
         Assert.True(policy.IsDomainBypassed("portal.xn--p1ai"));
+        Assert.True(policy.IsDomainBypassed("cloud.yandex"));
         Assert.False(policy.IsDomainBypassed("youtube.com"));
         Assert.False(policy.IsDomainBypassed("discord.com"));
     }
@@ -131,39 +132,37 @@ public class SplitTunnelPolicyTests
     }
 
     [Fact]
-    public void SplitTunnelPolicy_MatchesExpandedRussianPresets()
+    public void SplitTunnelRuleManager_ParsesCategoryRuAndSyncedDomainsBypassNonRuAliases()
     {
-        var policy = new SplitTunnelPolicy
-        {
-            BypassRuGov = true,
-            BypassRuBanks = true,
-            BypassRuMedia = true,
-            BypassRuMarketplaces = true,
-            BypassAllRuTlds = false
-        };
+        var parsed = SplitTunnelRuleManager.ParseCategoryRuLines(
+        [
+            "# MetaCubeX category-ru sample",
+            "+.vk.com",
+            "full:emias.info",
+            "domain:habr.com",
+            "sub.gosuslugi.ru",
+            "+.yandex",
+            "mvideo.edna.io"
+        ]);
 
-        // Гос-сервисы
+        Assert.Contains("vk.com", parsed);
+        Assert.Contains("emias.info", parsed);
+        Assert.Contains("habr.com", parsed);
+        Assert.Contains("mvideo.edna.io", parsed);
+        //зоны .ru и .yandex обрабатываются напрямую на уровне tld без дублирования в списке
+        Assert.DoesNotContain("sub.gosuslugi.ru", parsed);
+        Assert.DoesNotContain("yandex", parsed);
+
+        var policy = new SplitTunnelPolicy();
+        policy.SetSyncedRuDomains(parsed);
+
+        Assert.True(policy.IsDomainBypassed("vk.com"));
+        Assert.True(policy.IsDomainBypassed("id.vk.com"));
         Assert.True(policy.IsDomainBypassed("emias.info"));
-        Assert.True(policy.IsDomainBypassed("nalog.gov.ru"));
-        Assert.True(policy.IsDomainBypassed("crpt.ru"));
-        Assert.True(policy.IsDomainBypassed("cbr.ru"));
-
-        // Банки
-        Assert.True(policy.IsDomainBypassed("pochtabank.ru"));
-        Assert.True(policy.IsDomainBypassed("mkb.ru"));
-        Assert.True(policy.IsDomainBypassed("uralsib.ru"));
-        Assert.True(policy.IsDomainBypassed("sbp.nspk.ru"));
-
-        // Медиа
         Assert.True(policy.IsDomainBypassed("habr.com"));
+        Assert.True(policy.IsDomainBypassed("nalog.gov.ru"));
         Assert.True(policy.IsDomainBypassed("2gis.ru"));
-        Assert.True(policy.IsDomainBypassed("vkvideo.ru"));
-        Assert.True(policy.IsDomainBypassed("rutube.ru"));
-
-        // Маркетплейсы
-        Assert.True(policy.IsDomainBypassed("market.yandex.ru"));
-        Assert.True(policy.IsDomainBypassed("megamarket.ru"));
-        Assert.True(policy.IsDomainBypassed("dns-shop.ru"));
+        Assert.False(policy.IsDomainBypassed("youtube.com"));
     }
 
     [Fact]
@@ -217,6 +216,7 @@ public class SplitTunnelPolicyTests
         Assert.False(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("com.octocore.obxodka"));
 
         Assert.True(SplitTunnelPolicy.IsMandatoryRuWindowsApp("YandexMusic.exe"));
+        Assert.True(SplitTunnelPolicy.IsMandatoryRuWindowsApp("Яндекс Музыка.exe", @"C:\Users\User\AppData\Local\Programs\YandexMusic\Яндекс Музыка.exe", "Яндекс Музыка"));
         Assert.True(SplitTunnelPolicy.IsMandatoryRuWindowsApp("VKMessenger.exe"));
         Assert.False(SplitTunnelPolicy.IsMandatoryRuWindowsApp("browser.exe"));
         Assert.False(SplitTunnelPolicy.IsMandatoryRuWindowsApp("chrome.exe"));
@@ -224,6 +224,7 @@ public class SplitTunnelPolicyTests
         var policy = new SplitTunnelPolicy();
         policy.SetBypassedExecutables([]);
         Assert.True(policy.IsProcessBypassed("YandexMusic.exe", null));
+        Assert.True(policy.IsProcessBypassed("Яндекс Музыка.exe", @"C:\Users\User\AppData\Local\Programs\YandexMusic\Яндекс Музыка.exe"));
         Assert.False(policy.IsProcessBypassed("chrome.exe", null));
     }
 

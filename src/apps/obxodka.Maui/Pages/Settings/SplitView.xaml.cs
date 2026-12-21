@@ -245,11 +245,7 @@ public sealed partial class SplitView : IAdaptivePage
             25,
             210,
             SitesInfoBanner,
-            PresetGovCard,
-            PresetBanksCard,
-            PresetMediaCard,
-            PresetMarketCard,
-            PresetRuTldsCard,
+            SitesRuAutoCard,
             CustomRulesCard,
             ActiveRoutesCard);
     }
@@ -354,22 +350,6 @@ public sealed partial class SplitView : IAdaptivePage
 
 #if WINDOWS
         var siteOpacity = editable ? 1.0 : 0.58;
-        PresetGovSwitch.IsToggled = true;
-        PresetBanksSwitch.IsToggled = true;
-        PresetMediaSwitch.IsToggled = true;
-        PresetMarketSwitch.IsToggled = true;
-        PresetRuTldsSwitch.IsToggled = true;
-        PresetGovSwitch.IsEnabled = false;
-        PresetBanksSwitch.IsEnabled = false;
-        PresetMediaSwitch.IsEnabled = false;
-        PresetMarketSwitch.IsEnabled = false;
-        PresetRuTldsSwitch.IsEnabled = false;
-        PresetGovCard.Opacity = 0.58;
-        PresetBanksCard.Opacity = 0.58;
-        PresetMediaCard.Opacity = 0.58;
-        PresetMarketCard.Opacity = 0.58;
-        PresetRuTldsCard.Opacity = 0.58;
-
         CustomRuleEntry.IsEnabled = editable;
         CustomRulesCard.Opacity = siteOpacity;
         SetElementTooltip(CustomRulesCard, lockTip);

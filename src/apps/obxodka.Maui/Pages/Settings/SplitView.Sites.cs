@@ -88,42 +88,26 @@ public sealed partial class SplitView
 
     private void LoadWindowsSitesAndPresetsState()
     {
-        Preferences.Set(AppManager.PresetGovKey, true);
-        Preferences.Set(AppManager.PresetBanksKey, true);
-        Preferences.Set(AppManager.PresetMediaKey, true);
-        Preferences.Set(AppManager.PresetMarketKey, true);
-        Preferences.Set(AppManager.PresetRuTldsKey, true);
-
-        PresetGovSwitch.IsToggled = true;
-        PresetBanksSwitch.IsToggled = true;
-        PresetMediaSwitch.IsToggled = true;
-        PresetMarketSwitch.IsToggled = true;
-        PresetRuTldsSwitch.IsToggled = true;
-        PresetGovSwitch.IsEnabled = false;
-        PresetBanksSwitch.IsEnabled = false;
-        PresetMediaSwitch.IsEnabled = false;
-        PresetMarketSwitch.IsEnabled = false;
-        PresetRuTldsSwitch.IsEnabled = false;
-
         RenderCustomRulesChips();
         UpdateWindowsDynamicRouteCounter();
     }
 
     private void UpdateWindowsDynamicRouteCounter()
     {
-        var count = OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041)
-            ? WindowsSplitTunnelEngine.ActiveRouteCount
-            : 0;
+        var isWin = OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041);
+        var count = isWin ? WindowsSplitTunnelEngine.ActiveRouteCount : 0;
+        var syncedCount = isWin
+            ? WindowsSplitTunnelEngine.Policy.SyncedRuDomainsCount
+            : SplitTunnelRuleManager.CachedDomainsSnapshot.Count;
         var rulesCount = AppManager.GetCustomRules().Count;
-        var activePresetsCount =
-            (PresetGovSwitch.IsToggled ? 1 : 0) +
-            (PresetBanksSwitch.IsToggled ? 1 : 0) +
-            (PresetMediaSwitch.IsToggled ? 1 : 0) +
-            (PresetMarketSwitch.IsToggled ? 1 : 0) +
-            (PresetRuTldsSwitch.IsToggled ? 1 : 0);
-        var totalConfigured = rulesCount + activePresetsCount;
+        var totalConfigured = rulesCount + (syncedCount > 0 ? 1 : 0);
+
         TabModeSitesLabel.Text = totalConfigured > 0 ? $"Сайты и Сервисы РФ ({totalConfigured})" : "Сайты и Сервисы РФ";
         ActiveDynamicRoutesLabel.Text = count > 0 ? $"{count} маршр." : "Готово";
+        RuAutoBypassSummaryLabel?.Text = syncedCount > 0
+            ? $"ru_subnets.bin (7 416 подсетей РФ) • .RU/.РФ/.SU • +{syncedCount} доменов category-ru"
+            : "ru_subnets.bin (7 416 подсетей РФ) • все домены .RU, .РФ, .SU и .YANDEX";
+
         RenderActiveBypassRoutesChips();
     }
 

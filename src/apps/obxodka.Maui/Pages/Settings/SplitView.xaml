@@ -175,13 +175,14 @@
                                             VerticalOptions="Center"
                                             WidthRequest="44">
                                             <Border.Triggers>
-                                                <DataTrigger
-                                                    Binding="{Binding IsBypassed}"
-                                                    TargetType="Border"
-                                                    Value="True">
+                                                <MultiTrigger TargetType="Border">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsBypassed}" Value="True" />
+                                                        <BindingCondition Binding="{Binding IsLocked}" Value="False" />
+                                                    </MultiTrigger.Conditions>
                                                     <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
                                                     <Setter Property="Stroke" Value="{DynamicResource PrimaryBright}" />
-                                                </DataTrigger>
+                                                </MultiTrigger>
                                                 <DataTrigger
                                                     Binding="{Binding IsLocked}"
                                                     TargetType="Border"
@@ -201,13 +202,14 @@
                                                 VerticalOptions="Center"
                                                 WidthRequest="18">
                                                 <Border.Triggers>
-                                                    <DataTrigger
-                                                        Binding="{Binding IsBypassed}"
-                                                        TargetType="Border"
-                                                        Value="True">
+                                                    <MultiTrigger TargetType="Border">
+                                                        <MultiTrigger.Conditions>
+                                                            <BindingCondition Binding="{Binding IsBypassed}" Value="True" />
+                                                            <BindingCondition Binding="{Binding IsLocked}" Value="False" />
+                                                        </MultiTrigger.Conditions>
                                                         <Setter Property="TranslationX" Value="18" />
                                                         <Setter Property="BackgroundColor" Value="#FFFFFF" />
-                                                    </DataTrigger>
+                                                    </MultiTrigger>
                                                     <DataTrigger
                                                         Binding="{Binding IsLocked}"
                                                         TargetType="Border"
@@ -300,182 +302,10 @@
                             TextColor="{DynamicResource Primary}" />
 
                         <Border
-                            x:Name="PresetGovCard"
-                            Padding="14,10"
+                            x:Name="SitesRuAutoCard"
+                            Padding="14,12"
                             BackgroundColor="{DynamicResource BgSurface}"
-                            Opacity="0.58"
-                            Stroke="{DynamicResource BorderSubtle}"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1"
-                            ToolTipProperties.Text="Обязательный обход РФ включён всегда">
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
-                                <mi:MauiIcon
-                                    Grid.Column="0"
-                                    Icon="{mi:Fluent Icon=BuildingGovernment24}"
-                                    IconColor="{DynamicResource TextMuted}"
-                                    IconSize="22"
-                                    InputTransparent="True"
-                                    VerticalOptions="Center" />
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    InputTransparent="True"
-                                    Spacing="2"
-                                    VerticalOptions="Center">
-                                    <Label
-                                        FontFamily="{DynamicResource AppFontBold}"
-                                        FontSize="14"
-                                        InputTransparent="True"
-                                        Text="Госуслуги и Гос сервисы РФ"
-                                        TextColor="{DynamicResource TextSecondary}" />
-                                    <Label
-                                        FontSize="11"
-                                        InputTransparent="True"
-                                        Style="{StaticResource LabelMuted}"
-                                        Text="gosuslugi.ru, mos.ru, nalog.ru, pochta.ru, rzd.ru, ЕМИАС" />
-                                </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetGovSwitch"
-                                    Grid.Column="2"
-                                    IsEnabled="False"
-                                    IsToggled="True"
-                                    VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-
-                        <Border
-                            x:Name="PresetBanksCard"
-                            Padding="14,10"
-                            BackgroundColor="{DynamicResource BgSurface}"
-                            Opacity="0.58"
-                            Stroke="{DynamicResource BorderSubtle}"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1"
-                            ToolTipProperties.Text="Обязательный обход РФ включён всегда">
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
-                                <mi:MauiIcon
-                                    Grid.Column="0"
-                                    Icon="{mi:Fluent Icon=Payment24}"
-                                    IconColor="{DynamicResource TextMuted}"
-                                    IconSize="22"
-                                    InputTransparent="True"
-                                    VerticalOptions="Center" />
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    InputTransparent="True"
-                                    Spacing="2"
-                                    VerticalOptions="Center">
-                                    <Label
-                                        FontFamily="{DynamicResource AppFontBold}"
-                                        FontSize="14"
-                                        InputTransparent="True"
-                                        Text="Банки и Оплата РФ"
-                                        TextColor="{DynamicResource TextSecondary}" />
-                                    <Label
-                                        FontSize="11"
-                                        InputTransparent="True"
-                                        Style="{StaticResource LabelMuted}"
-                                        Text="СберБанк, Т-Банк, ВТБ, Альфа-Банк, СБП, Мир Pay, ЮMoney" />
-                                </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetBanksSwitch"
-                                    Grid.Column="2"
-                                    IsEnabled="False"
-                                    IsToggled="True"
-                                    VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-
-                        <Border
-                            x:Name="PresetMediaCard"
-                            Padding="14,10"
-                            BackgroundColor="{DynamicResource BgSurface}"
-                            Opacity="0.58"
-                            Stroke="{DynamicResource BorderSubtle}"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1"
-                            ToolTipProperties.Text="Обязательный обход РФ включён всегда">
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
-                                <mi:MauiIcon
-                                    Grid.Column="0"
-                                    Icon="{mi:Fluent Icon=VideoClip24}"
-                                    IconColor="{DynamicResource TextMuted}"
-                                    IconSize="22"
-                                    InputTransparent="True"
-                                    VerticalOptions="Center" />
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    InputTransparent="True"
-                                    Spacing="2"
-                                    VerticalOptions="Center">
-                                    <Label
-                                        FontFamily="{DynamicResource AppFontBold}"
-                                        FontSize="14"
-                                        InputTransparent="True"
-                                        Text="Яндекс, VK и Кинотеатры РФ"
-                                        TextColor="{DynamicResource TextSecondary}" />
-                                    <Label
-                                        FontSize="11"
-                                        InputTransparent="True"
-                                        Style="{StaticResource LabelMuted}"
-                                        Text="Яндекс, Кинопоиск, VK, Дзен, Rutube, Okko, Иви, Mail.ru, 2ГИС" />
-                                </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetMediaSwitch"
-                                    Grid.Column="2"
-                                    IsEnabled="False"
-                                    IsToggled="True"
-                                    VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-
-                        <Border
-                            x:Name="PresetMarketCard"
-                            Padding="14,10"
-                            BackgroundColor="{DynamicResource BgSurface}"
-                            Opacity="0.58"
-                            Stroke="{DynamicResource BorderSubtle}"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1"
-                            ToolTipProperties.Text="Обязательный обход РФ включён всегда">
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
-                                <mi:MauiIcon
-                                    Grid.Column="0"
-                                    Icon="{mi:Fluent Icon=ShoppingBag24}"
-                                    IconColor="{DynamicResource TextMuted}"
-                                    IconSize="22"
-                                    InputTransparent="True"
-                                    VerticalOptions="Center" />
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    InputTransparent="True"
-                                    Spacing="2"
-                                    VerticalOptions="Center">
-                                    <Label
-                                        FontFamily="{DynamicResource AppFontBold}"
-                                        FontSize="14"
-                                        InputTransparent="True"
-                                        Text="Маркетплейсы и Доставка РФ"
-                                        TextColor="{DynamicResource TextSecondary}" />
-                                    <Label
-                                        FontSize="11"
-                                        InputTransparent="True"
-                                        Style="{StaticResource LabelMuted}"
-                                        Text="Ozon, Wildberries, Авито, DNS, Ситилинк, Купер, Самокат, СДЭК" />
-                                </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetMarketSwitch"
-                                    Grid.Column="2"
-                                    IsEnabled="False"
-                                    IsToggled="True"
-                                    VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-
-                        <Border
-                            x:Name="PresetRuTldsCard"
-                            Padding="14,10"
-                            BackgroundColor="{DynamicResource BgSurface}"
-                            Opacity="0.58"
+                            Opacity="0.68"
                             Stroke="{DynamicResource BorderSubtle}"
                             StrokeShape="RoundRectangle 12"
                             StrokeThickness="1"
@@ -497,20 +327,31 @@
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="14"
                                         InputTransparent="True"
-                                        Text="Все сайты в зонах .RU, .РФ и .SU"
+                                        Text="Полный обход РФ (включён всегда)"
                                         TextColor="{DynamicResource TextSecondary}" />
                                     <Label
+                                        x:Name="RuAutoBypassSummaryLabel"
                                         FontSize="11"
                                         InputTransparent="True"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Автоматически направлять любые российские домены напрямую мимо VPN" />
+                                        Text="ru_subnets.bin (7 416 подсетей РФ) • все домены .RU, .РФ, .SU и .YANDEX" />
                                 </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetRuTldsSwitch"
+                                <HorizontalStackLayout
                                     Grid.Column="2"
-                                    IsEnabled="False"
-                                    IsToggled="True"
-                                    VerticalOptions="Center" />
+                                    InputTransparent="True"
+                                    Spacing="6"
+                                    VerticalOptions="Center">
+                                    <mi:MauiIcon
+                                        Icon="{mi:Fluent Icon=LockClosed16}"
+                                        IconColor="{DynamicResource TextMuted}"
+                                        IconSize="14"
+                                        InputTransparent="True"
+                                        VerticalOptions="Center" />
+                                    <Switch
+                                        IsEnabled="False"
+                                        IsToggled="True"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
                             </Grid>
                         </Border>
 

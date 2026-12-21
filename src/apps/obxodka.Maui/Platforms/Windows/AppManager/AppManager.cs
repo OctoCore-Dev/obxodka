@@ -7,12 +7,8 @@ public sealed partial class AppManager : IAppManager
 {
     private const string BypassedAppsKey = "obxodka_win_bypassed_apps";
     private const string CustomExesKey = "obxodka_win_custom_exes";
-    public const string PresetGovKey = "obxodka_win_preset_gov";
-    public const string PresetBanksKey = "obxodka_win_preset_banks";
-    public const string PresetMediaKey = "obxodka_win_preset_media";
-    public const string PresetMarketKey = "obxodka_win_preset_market";
-    public const string PresetRuTldsKey = AppPreferenceKeys.BypassRuSites;
     public const string CustomRulesKey = "obxodka_win_custom_rules";
+    private static readonly ConcurrentDictionary<string, string> s_discoveredMandatoryExes = new(StringComparer.OrdinalIgnoreCase);
 
     private static readonly HashSet<string> s_ignoredExeNames =
     [
@@ -108,17 +104,7 @@ public sealed partial class AppManager : IAppManager
 
         var policy = WindowsSplitTunnelEngine.Policy;
         policy.Enabled = true;
-        policy.BypassRuGov = true;
-        policy.BypassRuBanks = true;
-        policy.BypassRuMedia = true;
-        policy.BypassRuMarketplaces = true;
-        policy.BypassAllRuTlds = true;
-
-        Preferences.Set(PresetGovKey, true);
-        Preferences.Set(PresetBanksKey, true);
-        Preferences.Set(PresetMediaKey, true);
-        Preferences.Set(PresetMarketKey, true);
-        Preferences.Set(PresetRuTldsKey, true);
+        policy.SetSyncedRuDomains(SplitTunnelRuleManager.CachedDomainsSnapshot);
 
         var bypassedPackages = LoadBypassedPackagesList();
         policy.SetBypassedExecutables(bypassedPackages);
@@ -155,13 +141,13 @@ public sealed partial class AppManager : IAppManager
         SyncPolicyFromPreferences();
     }
 
-    //загрузка списка исключений из хранилища настроек с гарантированным включением обязательных рф-сервисов
+    //загрузка списка исключений из хранилища настроек с гарантированным включением обнаруженных обязательных рф-приложений
     private static List<string> LoadBypassedPackagesList()
     {
         HashSet<string> result = [with(StringComparer.OrdinalIgnoreCase)];
-        foreach (var mandatory in SplitTunnelPolicy.MandatoryRuWindowsExecutables)
+        foreach (var (exeName, exePath) in s_discoveredMandatoryExes)
         {
-            _ = result.Add(mandatory);
+            _ = result.Add(string.IsNullOrWhiteSpace(exePath) ? exeName : exePath);
         }
 
         if (!Preferences.ContainsKey(BypassedAppsKey))

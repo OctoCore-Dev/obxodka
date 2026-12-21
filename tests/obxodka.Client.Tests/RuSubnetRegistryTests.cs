@@ -54,4 +54,29 @@ public sealed class RuSubnetRegistryTests
             Assert.Equal(net, net & mask);
         }
     }
+
+    [Fact]
+    public void RuSubnetRegistry_GetNonRuIpv4Routes_CoversForeignAndExcludesTier1RuSupernets()
+    {
+        var nonRuRoutes = RuSubnetRegistry.GetNonRuIpv4Routes(18);
+        Assert.NotEmpty(nonRuRoutes);
+        Assert.InRange(nonRuRoutes.Count, 10, 4096);
+
+        static bool MatchesAnyRoute(List<(uint Network, uint Mask)> routes, string ipStr)
+        {
+            var ip = IPAddress.Parse(ipStr);
+            Span<byte> bytes = stackalloc byte[4];
+            Assert.True(ip.TryWriteBytes(bytes, out _));
+            var ipHost = BinaryPrimitives.ReadUInt32BigEndian(bytes);
+            return routes.Any(r => (ipHost & r.Mask) == r.Network);
+        }
+
+        Assert.True(MatchesAnyRoute(nonRuRoutes, "8.8.8.8"));
+        Assert.True(MatchesAnyRoute(nonRuRoutes, "1.1.1.1"));
+        Assert.True(MatchesAnyRoute(nonRuRoutes, "70.34.201.253"));
+
+        Assert.False(MatchesAnyRoute(nonRuRoutes, "77.88.8.8"));
+        Assert.False(MatchesAnyRoute(nonRuRoutes, "178.64.1.1"));
+        Assert.False(MatchesAnyRoute(nonRuRoutes, "95.213.128.1"));
+    }
 }

@@ -112,7 +112,7 @@ public static class RuSubnetRegistry
         return address.TryWriteBytes(bytes, out _) && IsRuIpv4(bytes);
     }
 
-    //получение списка крупных агрегированных суперсетей (маска /11 - /18) для предзагрузки в fib ос
+    //получение списка крупных агрегированных суперсетей (маска /11 - /18) для предзагрузки в fib ос и excludeRoute
     public static List<(uint Network, uint Mask)> GetTier1Supernets(int maxPrefixLength = 18)
     {
         EnsureLoaded();
@@ -127,28 +127,75 @@ public static class RuSubnetRegistry
                     continue;
                 }
 
-                //точное выровненное разбиение диапазона на cidr блоки без захвата чужих адресов
-                var cur = (ulong)start;
-                var endEx = (ulong)end + 1;
-                while (cur < endEx)
-                {
-                    var tz = cur == 0 ? 32 : BitOperations.TrailingZeroCount(cur);
-                    var rem = endEx - cur;
-                    var maxFit = 63 - BitOperations.LeadingZeroCount(rem);
-                    var stepBits = Math.Min(32, Math.Min(tz, maxFit));
-                    var prefixLen = 32 - stepBits;
-
-                    if (prefixLen <= maxPrefixLength)
-                    {
-                        var mask = prefixLen == 0 ? 0u : uint.MaxValue << stepBits;
-                        result.Add(((uint)cur, mask));
-                    }
-
-                    cur += 1UL << stepBits;
-                }
+                DecomposeRangeToCidrs(start, (ulong)end + 1, maxPrefixLength, result);
             }
         }
 
         return result;
+    }
+
+    //получение инверсных ipv4-маршрутов (весь 0.0.0.0/0 за вычетом tier-1 суперсетей рф) для android 11-12
+    public static List<(uint Network, uint Mask)> GetNonRuIpv4Routes(int maxExcludedPrefixLength = 18)
+    {
+        var excluded = GetTier1Supernets(maxExcludedPrefixLength);
+        if (excluded.Count == 0)
+        {
+            return [];
+        }
+
+        List<(ulong Start, ulong EndEx)> intervals = new(excluded.Count);
+        foreach (var (netHost, maskHost) in excluded)
+        {
+            var start = (ulong)netHost;
+            var endEx = start + ((~maskHost) & 0xFFFFFFFFUL) + 1UL;
+            intervals.Add((start, endEx));
+        }
+
+        intervals.Sort(static (a, b) => a.Start.CompareTo(b.Start));
+
+        List<(uint Network, uint Mask)> result = new(intervals.Count * 2);
+        var cursor = 0UL;
+        const ulong maxIpv4Ex = 0x100000000UL;
+
+        foreach (var (start, endEx) in intervals)
+        {
+            if (start > cursor)
+            {
+                DecomposeRangeToCidrs(cursor, start, 32, result);
+            }
+
+            if (endEx > cursor)
+            {
+                cursor = endEx;
+            }
+        }
+
+        if (cursor < maxIpv4Ex)
+        {
+            DecomposeRangeToCidrs(cursor, maxIpv4Ex, 32, result);
+        }
+
+        return result;
+    }
+
+    //точное выровненное разбиение диапазона ipv4 [cur, endEx) на выровненные cidr-блоки
+    private static void DecomposeRangeToCidrs(ulong cur, ulong endEx, int maxPrefixLength, List<(uint Network, uint Mask)> dest)
+    {
+        while (cur < endEx)
+        {
+            var tz = cur == 0 ? 32 : BitOperations.TrailingZeroCount(cur);
+            var rem = endEx - cur;
+            var maxFit = 63 - BitOperations.LeadingZeroCount(rem);
+            var stepBits = Math.Min(32, Math.Min(tz, maxFit));
+            var prefixLen = 32 - stepBits;
+
+            if (prefixLen <= maxPrefixLength)
+            {
+                var mask = prefixLen == 0 ? 0u : uint.MaxValue << stepBits;
+                dest.Add(((uint)cur, mask));
+            }
+
+            cur += 1UL << stepBits;
+        }
     }
 }

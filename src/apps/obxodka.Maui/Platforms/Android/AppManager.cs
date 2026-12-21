@@ -13,8 +13,11 @@ public sealed class AppManager : IAppManager
     private const string BypassedAppsKey = "obxodka_bypassed_apps";
 
     private const string SplitInitializedKey = "obxodka_split_initialized";
+    private const long MandatoryCacheTtlMs = 30_000;
     private static readonly Lock s_cacheLock = new();
     private static List<AppInfoItem>? s_cachedApps;
+    private static List<string>? s_cachedMandatoryPackages;
+    private static long s_mandatoryCacheTicks;
 
     private static string PersistentFilePath => Path.Join(FileSystem.AppDataDirectory, "split_tunnel_apps.json");
 
@@ -30,7 +33,13 @@ public sealed class AppManager : IAppManager
                 return apps;
             }
 
-            var bypassed = GetBypassedPackages().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            bool hasCachedApps;
+            lock (s_cacheLock)
+            {
+                hasCachedApps = s_cachedApps is { Count: > 0 };
+            }
+
+            var bypassed = GetBypassedPackagesCore(forceRefreshMandatory: !hasCachedApps).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
             lock (s_cacheLock)
             {
@@ -235,9 +244,20 @@ public sealed class AppManager : IAppManager
             return sortedSnapshot;
         });
 
-    //сбор установленных на устройстве обязательных российских пакетов для защиты ip
-    private static List<string> GetInstalledMandatoryRuPackages()
+    //сбор установленных на устройстве обязательных российских пакетов с коротким ttl-кэшем без лишнего ipc
+    private static List<string> GetInstalledMandatoryRuPackages(bool forceRefresh = false)
     {
+        var now = Environment.TickCount64;
+        lock (s_cacheLock)
+        {
+            if (!forceRefresh &&
+                s_cachedMandatoryPackages is not null &&
+                now - s_mandatoryCacheTicks < MandatoryCacheTtlMs)
+            {
+                return [.. s_cachedMandatoryPackages];
+            }
+        }
+
         List<string> mandatory = [];
         try
         {
@@ -256,6 +276,12 @@ public sealed class AppManager : IAppManager
                     mandatory.Add(pkg);
                 }
             }
+
+            lock (s_cacheLock)
+            {
+                s_cachedMandatoryPackages = [.. mandatory];
+                s_mandatoryCacheTicks = Environment.TickCount64;
+            }
         }
         catch
         {
@@ -266,7 +292,7 @@ public sealed class AppManager : IAppManager
     }
 
     //нормализация и обогащение списка пакетов обязательными российскими приложениями
-    private static List<string> MergeWithMandatoryRuPackages(IEnumerable<string>? packages)
+    private static List<string> MergeWithMandatoryRuPackages(IEnumerable<string>? packages, bool forceRefreshMandatory = false)
     {
         HashSet<string> result = [with(StringComparer.OrdinalIgnoreCase)];
 
@@ -291,7 +317,7 @@ public sealed class AppManager : IAppManager
             }
         }
 
-        foreach (var pkg in GetInstalledMandatoryRuPackages())
+        foreach (var pkg in GetInstalledMandatoryRuPackages(forceRefreshMandatory))
         {
             _ = result.Add(pkg);
         }
@@ -300,7 +326,9 @@ public sealed class AppManager : IAppManager
     }
 
     //получение списка пакетов приложений исключенных из маршрутизации vpn
-    public List<string> GetBypassedPackages()
+    public List<string> GetBypassedPackages() => GetBypassedPackagesCore(forceRefreshMandatory: false);
+
+    private List<string> GetBypassedPackagesCore(bool forceRefreshMandatory)
     {
         //проверяем постоянный json файл во внутренней памяти устройства
         try
@@ -313,7 +341,7 @@ public sealed class AppManager : IAppManager
                     var list = JsonSerializer.Deserialize<List<string>>(json);
                     if (list is not null)
                     {
-                        return MergeWithMandatoryRuPackages(list);
+                        return MergeWithMandatoryRuPackages(list, forceRefreshMandatory);
                     }
                 }
             }
@@ -331,7 +359,7 @@ public sealed class AppManager : IAppManager
                 ? []
                 : saved.Split(',', StringSplitOptions.RemoveEmptyEntries);
 
-            var merged = MergeWithMandatoryRuPackages(list);
+            var merged = MergeWithMandatoryRuPackages(list, forceRefreshMandatory);
             try
             {
                 File.WriteAllText(PersistentFilePath, JsonSerializer.Serialize(merged));
@@ -345,9 +373,8 @@ public sealed class AppManager : IAppManager
             return merged;
         }
 
-        //если приложение запущено впервые или сплит уже инициализирован — обязательные рф-сервисы добавляются всегда
-        var mandatoryList = MergeWithMandatoryRuPackages(
-            Preferences.Get(SplitInitializedKey, false) ? [] : SplitTunnelPolicy.MandatoryRuAndroidPackages);
+        //обязательные рф-сервисы определяются динамически по установленным пакетам на устройстве
+        var mandatoryList = MergeWithMandatoryRuPackages([], forceRefreshMandatory: true);
         SaveBypassedPackages(mandatoryList);
         return mandatoryList;
     }

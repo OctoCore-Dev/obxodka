@@ -483,13 +483,9 @@ public sealed partial class OctopusVpnService : VpnService
                     .SetSession("Obxodka")
                     .AddAddress(ip, 32)
                     .SetMtu(targetMtu)
-                    .SetBlocking(true)
-                    .AddRoute("0.0.0.0", 0);
+                    .SetBlocking(true);
 
-                if (OperatingSystem.IsAndroidVersionAtLeast(33))
-                {
-                    AddRussianSubnetExclusions(builder);
-                }
+                ConfigureIpv4Routes(builder);
 
                 try
                 {
@@ -1002,49 +998,77 @@ public sealed partial class OctopusVpnService : VpnService
         }
     }
 
-    //исключение российских подсетей из маршрутов android 13+ для прямого обхода .ru даже внутри браузеров
-    [SupportedOSPlatform("android33.0")]
-    private static void AddRussianSubnetExclusions(Builder builder)
+    //настройка маршрутов ipv4 в обход российских подсетей на android 13+ и через инверсные cidr на android 11-12
+    private static void ConfigureIpv4Routes(Builder builder)
     {
-        try
+        if (OperatingSystem.IsAndroidVersionAtLeast(33))
         {
-            var supernets = RuSubnetRegistry.GetTier1Supernets(16);
-            var addrBytes = new byte[4];
-            var excluded = 0;
+            _ = builder.AddRoute("0.0.0.0", 0);
+            var excluded = ApplyIpv4SubnetRoutes(builder, RuSubnetRegistry.GetTier1Supernets(18), exclude: true);
+            AppLogger.LogDebug($"[ANDROID SPLIT] Исключено RU суперсетей через ExcludeRoute: {excluded}");
+            return;
+        }
 
-            foreach (var (netHost, maskHost) in supernets)
+        var nonRuRoutes = RuSubnetRegistry.GetNonRuIpv4Routes(18);
+        var added = nonRuRoutes.Count > 0
+            ? ApplyIpv4SubnetRoutes(builder, nonRuRoutes, exclude: false)
+            : 0;
+
+        if (added == 0)
+        {
+            _ = builder.AddRoute("0.0.0.0", 0);
+            AppLogger.LogWarning("[ANDROID SPLIT] Не удалось построить инверсные маршруты, включен fallback 0.0.0.0/0");
+        }
+        else
+        {
+            AppLogger.LogDebug($"[ANDROID SPLIT] Применено инверсных non-RU маршрутов (API < 33): {added}");
+        }
+    }
+
+    //единая регистрация ipv4 подсетей в vpn builder (исключение на api 33+ или явные маршруты на api 30-32)
+    private static int ApplyIpv4SubnetRoutes(Builder builder, List<(uint Network, uint Mask)> routes, bool exclude)
+    {
+        var applied = 0;
+        var addrBytes = new byte[4];
+        var minPrefixLen = exclude ? 8 : 0;
+        var maxPrefixLen = exclude ? 24 : 32;
+
+        foreach (var (netHost, maskHost) in routes)
+        {
+            var prefixLen = BitOperations.PopCount(maskHost);
+            if (prefixLen < minPrefixLen || prefixLen > maxPrefixLen)
             {
-                var prefixLen = BitOperations.PopCount(maskHost);
-                if (prefixLen is < 8 or > 24)
+                continue;
+            }
+
+            BinaryPrimitives.WriteUInt32BigEndian(addrBytes, netHost);
+            try
+            {
+                using var inet = Java.Net.InetAddress.GetByAddress(addrBytes);
+                if (inet is null)
                 {
                     continue;
                 }
 
-                BinaryPrimitives.WriteUInt32BigEndian(addrBytes, netHost);
-                try
+                if (exclude && OperatingSystem.IsAndroidVersionAtLeast(33))
                 {
-                    using var inet = Java.Net.InetAddress.GetByAddress(addrBytes);
-                    if (inet is null)
-                    {
-                        continue;
-                    }
-
                     using var prefix = new Android.Net.IpPrefix(inet, prefixLen);
                     _ = builder.ExcludeRoute(prefix);
-                    excluded++;
                 }
-                catch
+                else
                 {
-                    // ignored
+                    _ = builder.AddRoute(inet, prefixLen);
                 }
-            }
 
-            AppLogger.LogDebug($"[ANDROID SPLIT] Исключено RU суперсетей из VPN маршрута: {excluded}");
+                applied++;
+            }
+            catch
+            {
+                // ignored
+            }
         }
-        catch (Exception ex)
-        {
-            AppLogger.LogWarning($"[ANDROID SPLIT] Ошибка исключения RU подсетей: {ex.Message}");
-        }
+
+        return applied;
     }
 
 #pragma warning disable CA2213
