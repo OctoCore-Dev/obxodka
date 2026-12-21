@@ -1,18 +1,19 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:obxodka.Avalonia.ViewModels"
+             xmlns:loc="using:obxodka.Avalonia.Helpers"
              x:Class="obxodka.Avalonia.Views.SplitView"
              x:DataType="vm:MainViewModel">
   <ScrollViewer Padding="28,24" HorizontalScrollBarVisibility="Disabled">
     <StackPanel Spacing="16" MaxWidth="780" HorizontalAlignment="Left">
-      <TextBlock Text="Split Tunnel" FontFamily="{StaticResource AppFontTitle}" FontSize="26" Foreground="{StaticResource TextPrimaryBrush}"/>
-      <TextBlock Text="Домены, IP или исполняемые файлы, трафик которых пойдёт напрямую в обход VPN."
+      <TextBlock Text="{loc:Translate UiSplit_Title}" FontFamily="{StaticResource AppFontTitle}" FontSize="26" Foreground="{StaticResource TextPrimaryBrush}"/>
+      <TextBlock Text="{loc:Translate UiAv_SplitDesc}"
                  FontSize="13" Foreground="{StaticResource TextMutedBrush}"/>
 
       <Border Classes="neo-card" Padding="18">
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-          <TextBox Classes="fluent-input" Text="{Binding NewSplitRuleInput}" PlaceholderText="Например: gosuslugi.ru или discord.exe"/>
-          <Button Grid.Column="1" Classes="primary-btn" Content="Добавить" Command="{Binding AddSplitRuleCommand}"/>
+          <TextBox Classes="fluent-input" Text="{Binding NewSplitRuleInput}" PlaceholderText="{loc:Translate UiAv_SplitPlaceholder}"/>
+          <Button Grid.Column="1" Classes="primary-btn" Content="{loc:Translate UiAv_AddBtn}" Command="{Binding AddSplitRuleCommand}"/>
         </Grid>
       </Border>
 
@@ -22,7 +23,7 @@
             <Border Classes="neo-card" Margin="0,0,0,8" Padding="14,10">
               <Grid ColumnDefinitions="*,Auto">
                 <TextBlock Text="{Binding}" VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}"/>
-                <Button Grid.Column="1" Classes="danger-btn" Content="Удалить" Padding="10,4"
+                <Button Grid.Column="1" Classes="danger-btn" Content="{loc:Translate UiDlg_Delete}" Padding="10,4"
                         Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveSplitRuleCommand}"
                         CommandParameter="{Binding}"/>
               </Grid>

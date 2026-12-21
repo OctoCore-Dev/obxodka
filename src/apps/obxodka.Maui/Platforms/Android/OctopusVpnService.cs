@@ -308,7 +308,7 @@ public sealed partial class OctopusVpnService : VpnService
     private void CreateNotificationChannel()
     {
         using var channel = new NotificationChannel(ChannelId, "Obxodka VPN Status", NotificationImportance.Low);
-        channel.Description = "Показывает статус подключения";
+        channel.Description = LocalizationService.Get("UiPlat_NotifChannelDesc", "Shows connection status");
         var notificationManager = (NotificationManager?)GetSystemService(NotificationService);
         notificationManager?.CreateNotificationChannel(channel);
     }
@@ -603,14 +603,14 @@ public sealed partial class OctopusVpnService : VpnService
                 var prepareNeeded = Prepare(this) != null;
                 AppLogger.LogError($"[VPN ESTABLISH ERROR] builder.Establish() returned null! Prepare needed: {prepareNeeded}");
                 LastEstablishError = prepareNeeded
-                    ? "VPN разрешение отозвано системой или занято другим приложением."
-                    : "Система Android не смогла выделить дескриптор TUN интерфейса.";
+                    ? LocalizationService.Get("UiPlat_TunRevoked", "VPN permission was revoked by system or occupied by another app.")
+                    : LocalizationService.Get("UiPlat_TunAllocFailed", "Android system failed to allocate TUN interface descriptor.");
                 return false;
             }
             catch (Exception ex)
             {
                 AppLogger.LogError($"[VPN ESTABLISH ERROR] {ex.Message}");
-                LastEstablishError = $"Ошибка инициализации TUN: {ex.Message}";
+                LastEstablishError = LocalizationService.Format("UiPlat_TunInitError", "TUN initialization error: {0}", ex.Message);
                 return false;
             }
         }

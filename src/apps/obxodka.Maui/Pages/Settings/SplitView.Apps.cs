@@ -150,7 +150,7 @@ public sealed partial class SplitView
 
             if (AppManager.IsSelfOrProtectedApp(pickedPath))
             {
-                await ShowSplitErrorAsync("Нельзя добавить приложение obxodka в список исключений.");
+                await ShowSplitErrorAsync(LocalizationService.Get("UiSplit_CannotExcludeApp", "Cannot add the Obxodka app to the bypass list."));
                 return;
             }
 
@@ -290,8 +290,8 @@ public sealed partial class SplitView
             bypassedCount = _allApps.Count(t => t.IsBypassed);
         }
 
-        FilterAllLabel.Text = $"Все ({totalCount})";
-        FilterBypassedLabel.Text = $"В обходе ({bypassedCount})";
+        FilterAllLabel.Text = LocalizationService.Format("UiSplit_FilterAllCount", "All ({0})", totalCount);
+        FilterBypassedLabel.Text = LocalizationService.Format("UiSplit_FilterBypassedCount", "Bypassed ({0})", bypassedCount);
 
         if (bypassedCount == 0)
         {
@@ -300,7 +300,7 @@ public sealed partial class SplitView
         else
         {
             ActiveBypassedSection.IsVisible = true;
-            ActiveBypassedCountLabel.Text = $"{bypassedCount} прил.";
+            ActiveBypassedCountLabel.Text = LocalizationService.Format("UiSplit_ActiveAppsCount", "{0} apps", bypassedCount);
         }
     }
 

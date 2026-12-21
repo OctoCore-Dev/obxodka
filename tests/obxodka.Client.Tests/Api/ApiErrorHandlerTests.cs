@@ -1,5 +1,6 @@
 namespace obxodka.Client.Tests;
 
+[Collection("GlobalStaticState")]
 [Trait("Category", "Unit")]
 public class ApiErrorHandlerTests
 {
@@ -14,6 +15,7 @@ public class ApiErrorHandlerTests
     [InlineData("500 Internal Server Error", "Произошла сбойная ошибка сервера (500). Попробуйте позже.")]
     public void ParseCommonSystemErrorsReturnsClearGuidance(string rawError, string expectedSnippet)
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         var result = ApiErrorHandler.ParseLoginError(rawError);
         Assert.Equal(expectedSnippet, result);
     }
@@ -21,6 +23,7 @@ public class ApiErrorHandlerTests
     [Fact]
     public void ParseRegistrationErrorExistingEmail()
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         var result = ApiErrorHandler.ParseRegistrationError("Этот email уже занят в системе");
         Assert.Equal("Этот Email уже занят.", result);
     }
@@ -28,6 +31,7 @@ public class ApiErrorHandlerTests
     [Fact]
     public void ParseRegistrationErrorDuplicateHwid()
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         var result = ApiErrorHandler.ParseRegistrationError("duplicate key value violates unique constraint on Hwid (23505)");
         Assert.Equal("На этом устройстве уже зарегистрирован аккаунт. Войдите в него.", result);
     }
@@ -35,6 +39,7 @@ public class ApiErrorHandlerTests
     [Fact]
     public void ParseLoginErrorDeviceLimit()
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         var result = ApiErrorHandler.ParseLoginError("device limit exceeded");
         Assert.Equal("Лимит устройств исчерпан (макс. 3)", result);
     }
@@ -42,6 +47,7 @@ public class ApiErrorHandlerTests
     [Fact]
     public void ParseLoginErrorBanned()
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         var result = ApiErrorHandler.ParseLoginError("account is banned");
         Assert.Equal("Ваш аккаунт заблокирован", result);
     }

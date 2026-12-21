@@ -585,7 +585,9 @@ public sealed partial class ThemeManager
 
     public async Task ResetToDefaultAsync()
     {
-        await NotifyTransitionStartingAsync("Сброс темы...", "Возвращение к системному оформлению").ConfigureAwait(false);
+        await NotifyTransitionStartingAsync(
+            LocalizationService.Get("UiMain_ResettingTheme", "Resetting theme..."),
+            LocalizationService.Get("UiMain_RestoringSystemLook", "Restoring system appearance")).ConfigureAwait(false);
         await MainThread.InvokeOnMainThreadAsync(ResetToDefault).ConfigureAwait(false);
     }
 }

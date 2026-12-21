@@ -38,12 +38,22 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
         //карточка голосового помощника временно скрыта в ui до открытия сторонних appfunctions в google gemini
         VoiceAssistantCard.IsVisible = false;
 
+        LocalizationService.LanguageChanged += OnLanguageChanged;
         UpdateSelectionUi();
     }
+
+    private void OnLanguageChanged() =>
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            UpdateSelectionUi();
+            OnAppearing();
+        });
 
     //привязка к оркестратору vpn для живой синхронизации протоколов и блокировки сетевых настроек
     public void Initialize(IVpnService vpnService)
     {
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
+        LocalizationService.LanguageChanged += OnLanguageChanged;
         _vpnService?.OnStateChanged -= OnVpnStateChanged;
 
         _vpnService = vpnService;
@@ -74,6 +84,7 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
     //освобождение ресурсов
     public void Dispose()
     {
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
         _vpnService?.OnStateChanged -= OnVpnStateChanged;
         _vpnService = null;
 
@@ -108,7 +119,7 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
         var sidePad = viewport.ComputeHorizontalPadding(baseSidePad, 960.0);
         var topPad = DeviceInfo.Platform == DevicePlatform.Android || DeviceInfo.Platform == DevicePlatform.iOS
             ? Math.Max(viewport.SafeTop + 14.0, isCompact ? 42.0 : 24.0)
-            : isCompact ? 12.0 : 16.0;
+            : isCompact ? 16.0 : 24.0;
         var bottomPad = !viewport.UseSidebar
             ? Math.Max(116.0, viewport.SafeBottom + 98.0)
             : Math.Max(32.0, viewport.SafeBottom + 20.0);
@@ -344,7 +355,7 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
         var isLocked = state is AppVpnState.Connected or AppVpnState.Connecting or AppVpnState.Reconnecting or AppVpnState.Disconnecting;
         _isProtocolSelectionLocked = isLocked;
         VpnActiveLockBanner.IsVisible = isLocked;
-        var lockTip = isLocked ? "Отключите VPN для изменения" : null;
+        var lockTip = isLocked ? LocalizationService.Get("UiCfg_LockTooltipShort", "Disconnect VPN to change") : null;
 
         RegisteredProtocolsLayout?.Opacity = isLocked ? 0.62 : 1.0;
 
@@ -443,14 +454,14 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
                 VoiceAssistantBadgeBorder.BackgroundColor = accentColor.WithAlpha(0.14f);
                 VoiceAssistantBadgeLabel.TextColor = accentColor;
                 VoiceAssistantStatusLabel.Text = isVoiceEnabled
-                    ? "Голосовое управление активно через Google Gemini."
-                    : "Голосовое управление выключено в настройках Обходки.";
-                VoiceAssistantHintLabel.Text =
-                    "Вы можете управлять VPN голосом через Gemini. Скажите «Окей, Гугл» или «Хей, Гугл» и одну из команд:";
-                VoiceAssistantCommandsLabel.Text =
-                    "• «Включи VPN в Обходке» / «Подключи Обходку»\n" +
-                    "• «Выключи VPN в Обходке» / «Отключи Обходку»\n" +
-                    "• «Проверь статус Обходки»";
+                    ? LocalizationService.Get("UiCfg_VoiceGeminiActive", "Voice control is active via Google Gemini.")
+                    : LocalizationService.Get("UiCfg_VoiceSettingsOff", "Voice control is disabled in Obxodka settings.");
+                VoiceAssistantHintLabel.Text = LocalizationService.Get(
+                    "UiCfg_VoiceGeminiHint",
+                    "Control VPN with Gemini. Say \"Hey Google\" and one of these commands:");
+                VoiceAssistantCommandsLabel.Text = LocalizationService.Get(
+                    "UiCfg_VoiceGeminiCmds",
+                    "• \"Turn on VPN in Obxodka\" / \"Connect Obxodka\"\n• \"Turn off VPN in Obxodka\" / \"Disconnect Obxodka\"\n• \"Check Obxodka status\"");
                 VoiceAssistantCommandsPanel.IsVisible = true;
                 OpenAssistantSettingsButton.IsVisible = false;
                 break;
@@ -460,16 +471,14 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
                 VoiceAssistantBadgeBorder.BackgroundColor = successColor.WithAlpha(0.14f);
                 VoiceAssistantBadgeLabel.TextColor = successColor;
                 VoiceAssistantStatusLabel.Text = isVoiceEnabled
-                    ? "Голосовое управление активно через Samsung Bixby."
-                    : "Голосовое управление выключено в настройках Обходки.";
+                    ? LocalizationService.Get("UiCfg_VoiceBixbyActive", "Voice control is active via Samsung Bixby.")
+                    : LocalizationService.Get("UiCfg_VoiceSettingsOff", "Voice control is disabled in Obxodka settings.");
                 VoiceAssistantHintLabel.Text = detection.HasBixbyRoutines
-                    ? "Скажите «Hi, Bixby» или добавьте действие Обходки в Bixby Routines:"
-                    : "Скажите «Hi, Bixby» и одну из команд:";
-                VoiceAssistantCommandsLabel.Text =
-                    "• «Включи VPN в Обходке» / «Подключи Обходку»\n" +
-                    "• «Выключи VPN в Обходке» / «Отключи Обходку»\n" +
-                    "• «Проверь статус Обходки»\n" +
-                    "• Bixby Routines: быстрый запуск ярлыков «Включить VPN» / «Выключить VPN»";
+                    ? LocalizationService.Get("UiCfg_VoiceBixbyHintActive", "Say \"Hi, Bixby\" or add Obxodka action in Bixby Routines:")
+                    : LocalizationService.Get("UiCfg_VoiceBixbyHintOff", "Say \"Hi, Bixby\" and one of these commands:");
+                VoiceAssistantCommandsLabel.Text = LocalizationService.Get(
+                    "UiCfg_VoiceBixbyCmds",
+                    "• \"Turn on VPN in Obxodka\"\n• \"Turn off VPN in Obxodka\"\n• \"Check Obxodka status\"\n• Bixby Routines: quick shortcuts \"Enable VPN\" / \"Disable VPN\"");
                 VoiceAssistantCommandsPanel.IsVisible = true;
                 OpenAssistantSettingsButton.IsVisible = false;
                 break;
@@ -478,7 +487,9 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
                 VoiceAssistantBadgeBorder.Stroke = warningColor;
                 VoiceAssistantBadgeBorder.BackgroundColor = warningColor.WithAlpha(0.14f);
                 VoiceAssistantBadgeLabel.TextColor = warningColor;
-                VoiceAssistantStatusLabel.Text = "На вашем устройстве не настроен голосовой помощник.";
+                VoiceAssistantStatusLabel.Text = LocalizationService.Get(
+                    "UiCfg_VoiceNotConfigured",
+                    "No voice assistant is configured on your device.");
                 VoiceAssistantCommandsPanel.IsVisible = false;
                 OpenAssistantSettingsButton.IsVisible = true;
                 break;
@@ -526,7 +537,7 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
         var liveBadge = isConnected
             ? ProtocolPipelineRegistry.FormatLiveStatusBadge(engine.ActiveProtocol)
             : isAutoMode
-                ? "Авто • Умный подбор"
+                ? LocalizationService.Get("UiCfg_ProtoAutoModeTitle", "Auto • Smart selection")
                 : highlightedFactory is not null
                     ? $"{highlightedFactory.FriendlyName} • {highlightedFactory.TransportSummary}"
                     : "Obxodka Reality • TLS 1.3";
@@ -535,13 +546,21 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
 
         var chainNames = string.Join(" → ", factories.Select(f => f.ShortTag));
         ProtocolSubtitleLabel.Text = isAutoMode
-            ? $"Автоматический подбор (рекомендуется): {chainNames}. Нажмите на протокол ниже для ручного выбора."
-            : $"Зафиксирован протокол {highlightedFactory?.FriendlyName ?? preferredProtocol}. Нажмите «Авто», чтобы вернуть умную ротацию.";
+            ? LocalizationService.Format(
+                "UiCfg_ProtoHintAuto",
+                "Auto selection (recommended): {0}. Tap a protocol below for manual selection.",
+                chainNames)
+            : LocalizationService.Format(
+                "UiCfg_ProtoHintLocked",
+                "Locked protocol: {0}. Tap Auto to restore smart rotation.",
+                highlightedFactory?.FriendlyName ?? preferredProtocol);
 
         if (!isConnected && !isNegotiating && isAutoMode)
         {
-            ActiveProtocolTitleLabel.Text = "Автоматический выбор (Рекомендуется)";
-            ActiveProtocolDescLabel.Text = "Умный конвейер автоматически подбирает лучший рабочий транспорт и мгновенно переключается при блокировках.";
+            ActiveProtocolTitleLabel.Text = LocalizationService.Get("UiCfg_ProtoAutoTitle", "Auto selection (Recommended)");
+            ActiveProtocolDescLabel.Text = LocalizationService.Get(
+                "UiCfg_ProtoAutoDesc",
+                "Smart pipeline selects the best working transport and switches immediately on blocks.");
         }
         else if (highlightedFactory is not null)
         {
@@ -560,21 +579,23 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
 
         if (isConnected)
         {
-            ActiveProtocolBadgeLabel.Text = "АКТИВЕН";
+            ActiveProtocolBadgeLabel.Text = LocalizationService.Get("UiCfg_BadgeActive", "ACTIVE");
             ActiveProtocolBadgeLabel.TextColor = successColor;
             ActiveProtocolBadgeBorder.BackgroundColor = successDim;
             ActiveProtocolBadgeBorder.Stroke = successColor;
         }
         else if (isNegotiating)
         {
-            ActiveProtocolBadgeLabel.Text = "ПОДБОР";
+            ActiveProtocolBadgeLabel.Text = LocalizationService.Get("UiCfg_BadgeProbing", "PROBING");
             ActiveProtocolBadgeLabel.TextColor = accentColor;
             ActiveProtocolBadgeBorder.BackgroundColor = accentDim;
             ActiveProtocolBadgeBorder.Stroke = accentColor;
         }
         else
         {
-            ActiveProtocolBadgeLabel.Text = isAutoMode ? "АВТО" : "ВЫБРАН";
+            ActiveProtocolBadgeLabel.Text = isAutoMode
+                ? LocalizationService.Get("UiCfg_AutoUpper", "AUTO")
+                : LocalizationService.Get("UiCfg_BadgeSelected", "SELECTED");
             ActiveProtocolBadgeLabel.TextColor = accentColor;
             ActiveProtocolBadgeBorder.BackgroundColor = accentDim;
             ActiveProtocolBadgeBorder.Stroke = accentColor;
@@ -631,12 +652,12 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
         var accentBg = accent.WithAlpha(0.16f);
 
         AddProtocolPill(
-            "Авто ★",
+            LocalizationService.Get("UiCfg_ProtoAutoStar", "Auto ★"),
             ProtocolPipelineRegistry.AutoProtocolId,
             isAutoMode && !isConnected,
             isAutoMode && isConnected ? CyanColor : accent,
             isAutoMode && isConnected ? CyanColor.WithAlpha(0.14f) : accentBg,
-            "Автоматический подбор (рекомендуется) — умная ротация всех транспортов при блокировках.",
+            LocalizationService.Get("UiCfg_ProtoAutoTooltip", "Auto selection (recommended) — smart rotation across all transports on blocks."),
             bgElevated,
             borderSubtle,
             textMuted);
@@ -699,7 +720,11 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
         tap.Tapped += (_, _) => SelectPreferredProtocol(protocolId);
         pill.GestureRecognizers.Add(tap);
 
-        ToolTipProperties.SetText(pill, _isProtocolSelectionLocked ? "Отключите VPN для изменения протокола" : tooltip);
+        ToolTipProperties.SetText(
+            pill,
+            _isProtocolSelectionLocked
+                ? LocalizationService.Get("UiCfg_LockProtoTooltip", "Disconnect VPN to change protocol")
+                : tooltip);
         RegisteredProtocolsLayout.Children.Add(pill);
     }
 

@@ -16,8 +16,10 @@ public sealed partial class ThemeStoreView
         var borderSubtleColor = GetAppColor("BorderSubtle", Color.FromArgb("#282838"));
 
         var installedCount = _cachedInstalledThemes.Count;
-        LabelTabInstalled.Text = installedCount > 0 ? $"Установленные ({installedCount})" : "Установленные";
-        LabelTabCommunity.Text = "Сообщество";
+        LabelTabInstalled.Text = installedCount > 0
+            ? LocalizationService.Format("UiTheme_InstalledCount", "Installed ({0})", installedCount)
+            : LocalizationService.Get("UiTheme_Installed", "Installed");
+        LabelTabCommunity.Text = LocalizationService.Get("UiTheme_Community", "Community");
 
         if (_currentTab == "community")
         {

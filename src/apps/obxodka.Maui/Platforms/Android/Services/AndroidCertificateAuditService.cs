@@ -58,8 +58,8 @@ public sealed class AndroidCertificateAuditService(Context context) : ICertifica
                     var name = ExtractCommonName(subject) ?? "Russian Trusted Root CA";
                     var isUser = alias.StartsWith("user:", StringComparison.OrdinalIgnoreCase);
                     var details = isUser
-                        ? "Установлен в раздел 'Пользовательские сертификаты'"
-                        : "Обнаружен в системном хранилище Android";
+                        ? LocalizationService.Get("UiPlat_CertUserStoreAndroid", "Installed in 'User certificates'")
+                        : LocalizationService.Get("UiPlat_CertSystemStoreAndroid", "Found in Android system store");
 
                     return Task.FromResult(new CertificateAuditResult(true, name, alias, details));
                 }
@@ -95,7 +95,11 @@ public sealed class AndroidCertificateAuditService(Context context) : ICertifica
                         }
 
                         var name = ExtractCommonName(subject) ?? "Russian Trusted Root CA";
-                        return Task.FromResult(new CertificateAuditResult(true, name, null, "Обнаружен в доверенных центрах"));
+                        return Task.FromResult(new CertificateAuditResult(
+                            true,
+                            name,
+                            null,
+                            LocalizationService.Get("UiPlat_CertTrustedStore", "Found in trusted stores")));
                     }
                 }
             }

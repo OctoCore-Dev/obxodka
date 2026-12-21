@@ -2,17 +2,27 @@ namespace obxodka.Controls.Dialogs;
 
 public partial class NeoDialog
 {
-    private static readonly SearchValues<string> s_updateKeywords =
-        SearchValues.Create(["обновлен", "update"], StringComparison.OrdinalIgnoreCase);
+    private static readonly SearchValues<string> s_updateKeywords = SearchValues.Create(
+        ["обновлен", "абнаўлен", "оновлен", "жаңарту", "update", "aktualiz", "yangilan", "actualiz", "güncel", "تحديث", "به‌روزرسانی", "更新", "pembaruan", "aggiorna"],
+        StringComparison.OrdinalIgnoreCase);
 
-    private static readonly SearchValues<string> s_errorKeywords =
-        SearchValues.Create(["ошибк", "сбой", "нет интернета", "нет подключения", "нет доступа"], StringComparison.OrdinalIgnoreCase);
+    private static readonly SearchValues<string> s_deleteKeywords = SearchValues.Create(
+        ["удал", "выдал", "видал", "өшір", "sil", "delete", "remove", "usuń", "oʻchir", "elimin", "lösch", "supprim", "excluir", "حذف", "删除", "hapus"],
+        StringComparison.OrdinalIgnoreCase);
 
-    private static readonly SearchValues<string> s_warningKeywords =
-        SearchValues.Create(["внимани", "лимит"], StringComparison.OrdinalIgnoreCase);
+    private static readonly SearchValues<string> s_errorKeywords = SearchValues.Create(
+        ["ошибк", "сбой", "памылк", "помилк", "қате", "xəta", "нет интернета", "нет подключения", "нет доступа",
+         "error", "fail", "offline", "błąd", "awaria", "xato", "fehler", "erreur", "erro", "hata", "خطأ", "خطا", "错误", "失败", "gagal", "errore"],
+        StringComparison.OrdinalIgnoreCase);
 
-    private static readonly SearchValues<string> s_successKeywords =
-        SearchValues.Create(["успех", "наград", "поздравля", "скопирован", "отлично"], StringComparison.OrdinalIgnoreCase);
+    private static readonly SearchValues<string> s_warningKeywords = SearchValues.Create(
+        ["внимани", "лимит", "увага", "ўвага", "назар", "diqqat", "warning", "attention", "limit", "uwaga", "cheklov", "achtung", "uyarı", "تحذير", "هشدار", "警告", "peringatan", "attenzione"],
+        StringComparison.OrdinalIgnoreCase);
+
+    private static readonly SearchValues<string> s_successKeywords = SearchValues.Create(
+        ["успех", "наград", "поздравля", "скопирован", "отлично", "паспяхов", "успіх", "сәтті", "uğur",
+         "success", "copied", "congrat", "sukces", "skopiowano", "muvaffaq", "erfolg", "succès", "sucesso", "başarı", "نجاح", "موفقیت", "成功", "berhasil", "successo"],
+        StringComparison.OrdinalIgnoreCase);
 
     private TaskCompletionSource<bool>? _dialogTcs;
     private DialogTone _lastTone = DialogTone.Info;
@@ -20,14 +30,19 @@ public partial class NeoDialog
 
     public NeoDialog() => InitializeComponent();
 
-    public Task<bool> ShowErrorAsync(string title, string message, string buttonText = "OK") =>
-        ShowAsync(title, message, null, buttonText, DialogTone.Error);
+    public Task<bool> ShowErrorAsync(string title, string message, string? buttonText = null) =>
+        ShowAsync(title, message, null, buttonText ?? AccountMessages.ButtonOk, DialogTone.Error);
 
-    public Task<bool> ShowUpdateAsync(string title, string message, string acceptText = "Обновить", string cancelText = "Позже") =>
-        ShowAsync(title, message, acceptText, cancelText, DialogTone.Update);
+    public Task<bool> ShowUpdateAsync(string title, string message, string? acceptText = null, string? cancelText = null) =>
+        ShowAsync(
+            title,
+            message,
+            acceptText ?? LocalizationService.Get("UiDlg_Update", "Update"),
+            cancelText ?? LocalizationService.Get("UiDlg_Later", "Later"),
+            DialogTone.Update);
 
-    public Task<bool> ShowSuccessAsync(string title, string message, string buttonText = "OK") =>
-        ShowAsync(title, message, null, buttonText, DialogTone.Success);
+    public Task<bool> ShowSuccessAsync(string title, string message, string? buttonText = null) =>
+        ShowAsync(title, message, null, buttonText ?? AccountMessages.ButtonOk, DialogTone.Success);
 
     private void OnAcceptClicked(object? sender, EventArgs e) => _ = CloseAsync(true);
 
@@ -106,7 +121,7 @@ public partial class NeoDialog
         var span = title.AsSpan();
         return span.ContainsAny(s_updateKeywords)
             ? DialogTone.Update
-            : span.Contains("удал", StringComparison.OrdinalIgnoreCase)
+            : span.ContainsAny(s_deleteKeywords)
                 ? DialogTone.Delete
                 : span.ContainsAny(s_errorKeywords)
                     ? DialogTone.Error

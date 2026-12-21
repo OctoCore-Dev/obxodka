@@ -1,0 +1,2726 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Acct_ActiveNow" xml:space="preserve">
+    <value>اکنون فعال است</value>
+  </data>
+  <data name="Acct_AdBlockDisabled" xml:space="preserve">
+    <value>فیلتر تبلیغات و ردیاب‌ها غیرفعال است</value>
+  </data>
+  <data name="Acct_AttentionTitle" xml:space="preserve">
+    <value>توجه</value>
+  </data>
+  <data name="Acct_ButtonCancel" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="Acct_ButtonConfirmDelete" xml:space="preserve">
+    <value>بله، حذف شود</value>
+  </data>
+  <data name="Acct_ButtonConfirmYes" xml:space="preserve">
+    <value>بله</value>
+  </data>
+  <data name="Acct_ButtonOk" xml:space="preserve">
+    <value>تایید</value>
+  </data>
+  <data name="Acct_CannotDeleteCurrentDevice" xml:space="preserve">
+    <value>امکان حذف دستگاه فعلی وجود ندارد.</value>
+  </data>
+  <data name="Acct_ConnectionProblem" xml:space="preserve">
+    <value>مشکل در اتصال.</value>
+  </data>
+  <data name="Acct_DeleteAccountButton" xml:space="preserve">
+    <value>حذف حساب</value>
+  </data>
+  <data name="Acct_DeleteAccountConfirm" xml:space="preserve">
+    <value>حساب برای همیشه حذف شود؟ این عمل غیرقابل بازگشت است.</value>
+  </data>
+  <data name="Acct_DeleteAccountFailed" xml:space="preserve">
+    <value>حذف حساب ناموفق بود.</value>
+  </data>
+  <data name="Acct_DeleteAccountSuccess" xml:space="preserve">
+    <value>حساب با موفقیت حذف شد.</value>
+  </data>
+  <data name="Acct_DeleteDeviceConfirm" xml:space="preserve">
+    <value>این دستگاه حذف شود؟</value>
+  </data>
+  <data name="Acct_DeleteDeviceTitle" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Acct_DeletingProgress" xml:space="preserve">
+    <value>در حال حذف...</value>
+  </data>
+  <data name="Acct_ErrorTitle" xml:space="preserve">
+    <value>خطا</value>
+  </data>
+  <data name="Acct_LoadDevicesFailed" xml:space="preserve">
+    <value>بارگذاری فهرست دستگاه‌ها ناموفق بود.</value>
+  </data>
+  <data name="Acct_LoginRequired" xml:space="preserve">
+    <value>ابتدا وارد شوید.</value>
+  </data>
+  <data name="Acct_NoServerConnection" xml:space="preserve">
+    <value>اتصال به سرور برقرار نیست.</value>
+  </data>
+  <data name="Acct_PromoActivateFailed" xml:space="preserve">
+    <value>فعال‌سازی کد ناموفق بود.</value>
+  </data>
+  <data name="Acct_PromoActivatedSuccess" xml:space="preserve">
+    <value>کد با موفقیت فعال شد!</value>
+  </data>
+  <data name="Acct_ReferralCodePrompt" xml:space="preserve">
+    <value>کد تخفیف یا کد معرف دوست را وارد کنید.</value>
+  </data>
+  <data name="Acct_ReferralCopiedMessage" xml:space="preserve">
+    <value>کد معرف شما {0} در کلیپ‌بورد کپی شد.</value>
+  </data>
+  <data name="Acct_ReferralCopiedTitle" xml:space="preserve">
+    <value>کپی شد</value>
+  </data>
+  <data name="Acct_RemoveDeviceFailed" xml:space="preserve">
+    <value>حذف دستگاه ناموفق بود.</value>
+  </data>
+  <data name="Acct_SuccessTitle" xml:space="preserve">
+    <value>موفقیت</value>
+  </data>
+  <data name="Api_HttpErrorFmt" xml:space="preserve">
+    <value>خطای سرور {0}: {1}</value>
+  </data>
+  <data name="Api_NoInternet" xml:space="preserve">
+    <value>اتصال به اینترنت وجود ندارد. شبکه را بررسی کرده و دوباره تلاش کنید.</value>
+  </data>
+  <data name="Api_ProfileLoadFailed" xml:space="preserve">
+    <value>دریافت نمایه ناموفق بود</value>
+  </data>
+  <data name="Api_ReachFailed" xml:space="preserve">
+    <value>ارتباط با سرور برقرار نشد</value>
+  </data>
+  <data name="Api_SessionExpiredRemoved" xml:space="preserve">
+    <value>نشست منقضی شد یا دستگاه حذف گردید.</value>
+  </data>
+  <data name="Auth_ClipboardEmpty" xml:space="preserve">
+    <value>کلیپ‌بورد خالی است.</value>
+  </data>
+  <data name="Auth_ClipboardNoCode" xml:space="preserve">
+    <value>کد ۶ رقمی در کلیپ‌بورد یافت نشد.</value>
+  </data>
+  <data name="Auth_ClipboardReadFailed" xml:space="preserve">
+    <value>خواندن کلیپ‌بورد ناموفق بود.</value>
+  </data>
+  <data name="Auth_CodeVerificationFailed" xml:space="preserve">
+    <value>تایید کد ناموفق بود.</value>
+  </data>
+  <data name="Auth_ConnectionError" xml:space="preserve">
+    <value>خطای اتصال به سرور.</value>
+  </data>
+  <data name="Auth_EmailRequired" xml:space="preserve">
+    <value>ایمیل مشخص نشده است. برگردید.</value>
+  </data>
+  <data name="Auth_EnterSixDigitCode" xml:space="preserve">
+    <value>لطفاً کد ۶ رقمی را وارد کنید.</value>
+  </data>
+  <data name="Auth_EnterValidEmail" xml:space="preserve">
+    <value>لطفاً یک ایمیل معتبر وارد کنید.</value>
+  </data>
+  <data name="Auth_GetCodeButton" xml:space="preserve">
+    <value>دریافت کد</value>
+  </data>
+  <data name="Auth_QrDesktopHint" xml:space="preserve">
+    <value>اسکن QR با دوربین در اندروید پشتیبانی می‌شود. در رایانه از کد ۶ رقمی استفاده کنید یا پیوند را جای‌گذاری نمایید.</value>
+  </data>
+  <data name="Auth_QrInvalidPayload" xml:space="preserve">
+    <value>کد QR شامل اطلاعات ورود Obxodka VPN نیست.</value>
+  </data>
+  <data name="Auth_QrNoGoogleServicesHint" xml:space="preserve">
+    <value>سرویس‌های Google Play روی دستگاه وجود ندارد و اسکن QR با دوربین در دسترس نیست.
+
+لطفاً با کد ۶ رقمی ایمیل وارد شوید.</value>
+  </data>
+  <data name="Auth_QrScanFailed" xml:space="preserve">
+    <value>اسکن کد QR ناموفق بود.</value>
+  </data>
+  <data name="Auth_QrScannerUnavailableTitle" xml:space="preserve">
+    <value>اسکنر QR در دسترس نیست</value>
+  </data>
+  <data name="Auth_VerifyCodeButton" xml:space="preserve">
+    <value>ورود</value>
+  </data>
+  <data name="Cli_AdminRequiredTitle" xml:space="preserve">
+    <value>دسترسی مدیر لازم است</value>
+  </data>
+  <data name="Cli_AliasCardTitle" xml:space="preserve">
+    <value>نام مستعار دائمی OBX (POWERSHELL)</value>
+  </data>
+  <data name="Cli_AliasInstalled" xml:space="preserve">
+    <value>نام‌های مستعار 'obx' و 'obxodka' به نمایه PowerShell اضافه شد.</value>
+  </data>
+  <data name="Cli_AuthFailedFmt" xml:space="preserve">
+    <value>احراز هویت ناموفق بود: {0}</value>
+  </data>
+  <data name="Cli_AutoInstallLabel" xml:space="preserve">
+    <value>نصب خودکار</value>
+  </data>
+  <data name="Cli_BalanceLabel" xml:space="preserve">
+    <value>موجودی</value>
+  </data>
+  <data name="Cli_BoolOff" xml:space="preserve">
+    <value>○ خاموش (false)</value>
+  </data>
+  <data name="Cli_BoolOn" xml:space="preserve">
+    <value>● روشن (true)</value>
+  </data>
+  <data name="Cli_BypassRuEnabled" xml:space="preserve">
+    <value>bypass-ru = true (دور زدن اجباری RU)</value>
+  </data>
+  <data name="Cli_BypassRuLockedWarn" xml:space="preserve">
+    <value>گزینه 'bypass-ru' برای محافظت از آدرس‌های IP همیشه فعال قفل شده است.</value>
+  </data>
+  <data name="Cli_BytesUnitFmt" xml:space="preserve">
+    <value>{0} بایت</value>
+  </data>
+  <data name="Cli_CodeSentToFmt" xml:space="preserve">
+    <value>کد تأیید به {0} ارسال شد.</value>
+  </data>
+  <data name="Cli_ColAddress" xml:space="preserve">
+    <value>آدرس</value>
+  </data>
+  <data name="Cli_ColAlias" xml:space="preserve">
+    <value>نام مستعار</value>
+  </data>
+  <data name="Cli_ColCommand" xml:space="preserve">
+    <value>دستور</value>
+  </data>
+  <data name="Cli_ColDescription" xml:space="preserve">
+    <value>توضیحات</value>
+  </data>
+  <data name="Cli_ColLocation" xml:space="preserve">
+    <value>موقعیت</value>
+  </data>
+  <data name="Cli_ColParam" xml:space="preserve">
+    <value>پارامتر</value>
+  </data>
+  <data name="Cli_ColPing" xml:space="preserve">
+    <value>پینگ</value>
+  </data>
+  <data name="Cli_ColRule" xml:space="preserve">
+    <value>قانون</value>
+  </data>
+  <data name="Cli_ColStatus" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="Cli_ColType" xml:space="preserve">
+    <value>نوع</value>
+  </data>
+  <data name="Cli_ColValue" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="Cli_CompletionUsage" xml:space="preserve">
+    <value>شل را مشخص کنید: obx completion powershell | bash | zsh</value>
+  </data>
+  <data name="Cli_ConfigUsage" xml:space="preserve">
+    <value>استفاده: obx config get [key] | obx config set &lt;key&gt; &lt;value&gt;</value>
+  </data>
+  <data name="Cli_ConnectFailedStateFmt" xml:space="preserve">
+    <value>برقراری اتصال ناموفق بود (وضعیت: {0}).</value>
+  </data>
+  <data name="Cli_ConnectFlagsLabelFmt" xml:space="preserve">
+    <value>پرچم‌های connect: {0}</value>
+  </data>
+  <data name="Cli_ConnectHintFmt" xml:space="preserve">
+    <value>اتصال: {0}</value>
+  </data>
+  <data name="Cli_ConnectingToFmt" xml:space="preserve">
+    <value>در حال اتصال به {0} ({1}:{2})...</value>
+  </data>
+  <data name="Cli_ConnectionErrorTitle" xml:space="preserve">
+    <value>خطای اتصال</value>
+  </data>
+  <data name="Cli_DetailsLabel" xml:space="preserve">
+    <value>جزئیات</value>
+  </data>
+  <data name="Cli_DiagCardTitle" xml:space="preserve">
+    <value>عیب‌یابی OBXODKA</value>
+  </data>
+  <data name="Cli_DiagNoneDetectedCheck" xml:space="preserve">
+    <value>✔ یافت نشد</value>
+  </data>
+  <data name="Cli_DiagSpinner" xml:space="preserve">
+    <value>در حال عیب‌یابی شبکه، DNS Anti-Poison و دسترسی‌های تونل...</value>
+  </data>
+  <data name="Cli_DisconnectAndRestoreHint" xml:space="preserve">
+    <value>قطع اتصال و بازنشانی مسیرها</value>
+  </data>
+  <data name="Cli_DisconnectedRestored" xml:space="preserve">
+    <value>تونل قطع شد و مسیرها و DNS بازیابی شدند.</value>
+  </data>
+  <data name="Cli_DisconnectingTunnel" xml:space="preserve">
+    <value>در حال قطع تونل و بازگرداندن مسیرهای سیستم...</value>
+  </data>
+  <data name="Cli_EnterCodePrompt" xml:space="preserve">
+    <value>کد ایمیل را وارد کنید: </value>
+  </data>
+  <data name="Cli_EnterEmailHint" xml:space="preserve">
+    <value>ایمیل را مشخص کنید (مثلاً: obx auth --email user@example.com).</value>
+  </data>
+  <data name="Cli_ExpectedBoolFmt" xml:space="preserve">
+    <value>مقدار true/false (یا on/off, 1/0) انتظار می‌رفت، دریافت شد: '{0}'.</value>
+  </data>
+  <data name="Cli_FetchingServers" xml:space="preserve">
+    <value>در حال دریافت فهرست سرورها...</value>
+  </data>
+  <data name="Cli_FindingBestServer" xml:space="preserve">
+    <value>در حال یافتن بهترین سرور...</value>
+  </data>
+  <data name="Cli_HelpAlias" xml:space="preserve">
+    <value>نصب نام مستعار دائمی 'obx'</value>
+  </data>
+  <data name="Cli_HelpCompletion" xml:space="preserve">
+    <value>اسکریپت تکمیل خودکار شل</value>
+  </data>
+  <data name="Cli_HelpConfig" xml:space="preserve">
+    <value>تنظیمات (lang, kill-switch, adblock...)</value>
+  </data>
+  <data name="Cli_HelpConnect" xml:space="preserve">
+    <value>اتصال به VPN + رابط زنده TUI</value>
+  </data>
+  <data name="Cli_HelpDiag" xml:space="preserve">
+    <value>عیب‌یابی دسترسی‌ها، DNS و API</value>
+  </data>
+  <data name="Cli_HelpDisconnect" xml:space="preserve">
+    <value>قطع تونل فعال</value>
+  </data>
+  <data name="Cli_HelpLogin" xml:space="preserve">
+    <value>ورود با ایمیل</value>
+  </data>
+  <data name="Cli_HelpLogout" xml:space="preserve">
+    <value>خروج و پاک‌سازی توکن‌ها</value>
+  </data>
+  <data name="Cli_HelpServers" xml:space="preserve">
+    <value>فهرست سرورها و تست پینگ</value>
+  </data>
+  <data name="Cli_HelpSplit" xml:space="preserve">
+    <value>قوانین تونل تقسیم‌شده</value>
+  </data>
+  <data name="Cli_HelpStatus" xml:space="preserve">
+    <value>وضعیت تونل و نمودارها</value>
+  </data>
+  <data name="Cli_HelpWhoami" xml:space="preserve">
+    <value>نمایش حساب و موجودی</value>
+  </data>
+  <data name="Cli_HideLogs" xml:space="preserve">
+    <value>پنهان کردن گزارش‌ها</value>
+  </data>
+  <data name="Cli_HintLinuxSudo" xml:space="preserve">
+    <value>با این دستور اجرا کنید: sudo obxodka start (یا sudo obx start)</value>
+  </data>
+  <data name="Cli_HintWinAdmin" xml:space="preserve">
+    <value>PowerShell را به عنوان مدیر باز کرده و اجرا کنید: obx start</value>
+  </data>
+  <data name="Cli_InvalidCodeShort" xml:space="preserve">
+    <value>کد نامعتبر</value>
+  </data>
+  <data name="Cli_LoadingProfile" xml:space="preserve">
+    <value>در حال بارگذاری نمایه...</value>
+  </data>
+  <data name="Cli_LogErrorFmt" xml:space="preserve">
+    <value>خطا: {0}</value>
+  </data>
+  <data name="Cli_LogStateFmt" xml:space="preserve">
+    <value>وضعیت: {0}</value>
+  </data>
+  <data name="Cli_LoginSuccessFmt" xml:space="preserve">
+    <value>ورود انجام شد: {0}</value>
+  </data>
+  <data name="Cli_LogoutSuccess" xml:space="preserve">
+    <value>نشست پاک شد و توکن‌های محلی حذف شدند.</value>
+  </data>
+  <data name="Cli_ManualLabel" xml:space="preserve">
+    <value>یا به صورت دستی</value>
+  </data>
+  <data name="Cli_NoActiveTunnelInfo" xml:space="preserve">
+    <value>تونل VPN فعال در CLI یافت نشد.</value>
+  </data>
+  <data name="Cli_NoActiveTunnelJsonMsg" xml:space="preserve">
+    <value>تونل فعالی یافت نشد</value>
+  </data>
+  <data name="Cli_NoAvailableServers" xml:space="preserve">
+    <value>سرور در دسترسی نیست</value>
+  </data>
+  <data name="Cli_NoCodeEntered" xml:space="preserve">
+    <value>کد تأیید وارد نشد.</value>
+  </data>
+  <data name="Cli_NotAuthorizedConnectError" xml:space="preserve">
+    <value>وارد نشده‌اید. ابتدا اجرا کنید: obx auth</value>
+  </data>
+  <data name="Cli_NotAuthorizedWarn" xml:space="preserve">
+    <value>وارد نشده‌اید. اجرا کنید: obx auth</value>
+  </data>
+  <data name="Cli_PingingServersFmt" xml:space="preserve">
+    <value>در حال سنجش پینگ {0} سرور...</value>
+  </data>
+  <data name="Cli_PreflightFailedFmt" xml:space="preserve">
+    <value>بررسی شبکه ناموفق بود: {0}</value>
+  </data>
+  <data name="Cli_PrivNeedAdmin" xml:space="preserve">
+    <value>نیاز به اجرا با دسترسی مدیر دارد</value>
+  </data>
+  <data name="Cli_PrivNeedSudoTun" xml:space="preserve">
+    <value>نیاز به sudo (root) و /dev/net/tun دارد</value>
+  </data>
+  <data name="Cli_ProfileCardTitle" xml:space="preserve">
+    <value>نمایه OBXODKA</value>
+  </data>
+  <data name="Cli_Protection" xml:space="preserve">
+    <value>حفاظت</value>
+  </data>
+  <data name="Cli_Protocol" xml:space="preserve">
+    <value>پروتکل</value>
+  </data>
+  <data name="Cli_ReasonLabel" xml:space="preserve">
+    <value>دلیل</value>
+  </data>
+  <data name="Cli_ReloadShellHint" xml:space="preserve">
+    <value>ترمینال را دوباره باز کنید یا اجرا کنید: . $PROFILE</value>
+  </data>
+  <data name="Cli_ReloginRequiredFmt" xml:space="preserve">
+    <value>نیاز به ورود مجدد: {0}</value>
+  </data>
+  <data name="Cli_Rx" xml:space="preserve">
+    <value>دریافت</value>
+  </data>
+  <data name="Cli_SendCodeFailedFmt" xml:space="preserve">
+    <value>ارسال کد ناموفق بود: {0}</value>
+  </data>
+  <data name="Cli_SendingCodeFmt" xml:space="preserve">
+    <value>در حال ارسال کد تأیید به {0}...</value>
+  </data>
+  <data name="Cli_Server" xml:space="preserve">
+    <value>سرور</value>
+  </data>
+  <data name="Cli_ServerNotFoundFmt" xml:space="preserve">
+    <value>سرور '{0}' یافت نشد. فهرست را بررسی کنید: obx servers</value>
+  </data>
+  <data name="Cli_ShowLogs" xml:space="preserve">
+    <value>نمایش گزارش‌ها</value>
+  </data>
+  <data name="Cli_SolutionLabel" xml:space="preserve">
+    <value>راه‌حل</value>
+  </data>
+  <data name="Cli_SplitAddedFmt" xml:space="preserve">
+    <value>به استثناها اضافه شد: {0}</value>
+  </data>
+  <data name="Cli_SplitEmptyInfo" xml:space="preserve">
+    <value>فهرست استثناهای تونل تقسیم‌شده خالی است. بیفزایید: obx split add discord.exe</value>
+  </data>
+  <data name="Cli_SplitRemovedFmt" xml:space="preserve">
+    <value>از استثناها حذف شد: {0}</value>
+  </data>
+  <data name="Cli_SplitRuleNotFoundFmt" xml:space="preserve">
+    <value>قانون '{0}' یافت نشد.</value>
+  </data>
+  <data name="Cli_SplitTypeApp" xml:space="preserve">
+    <value>برنامه</value>
+  </data>
+  <data name="Cli_SplitTypeDomain" xml:space="preserve">
+    <value>دامنه / IP</value>
+  </data>
+  <data name="Cli_SplitUsage" xml:space="preserve">
+    <value>استفاده: obx split list | add &lt;domain-or-exe&gt; | remove &lt;domain-or-exe&gt;</value>
+  </data>
+  <data name="Cli_StartCmdLabel" xml:space="preserve">
+    <value>شروع</value>
+  </data>
+  <data name="Cli_StateLabel" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="Cli_StatusCardTitle" xml:space="preserve">
+    <value>وضعیت OBXODKA</value>
+  </data>
+  <data name="Cli_StopSignalFailedFmt" xml:space="preserve">
+    <value>توقف PID {0} ناموفق بود: {1}</value>
+  </data>
+  <data name="Cli_StopSignalSentFmt" xml:space="preserve">
+    <value>سیگنال توقف به PID {0} ارسال شد.</value>
+  </data>
+  <data name="Cli_SystemLabel" xml:space="preserve">
+    <value>سیستم</value>
+  </data>
+  <data name="Cli_ThirdPartyVpnFmt" xml:space="preserve">
+    <value>VPN دیگر شناسایی شد: {0}</value>
+  </data>
+  <data name="Cli_TunnelPrivLabel" xml:space="preserve">
+    <value>دسترسی تونل</value>
+  </data>
+  <data name="Cli_Tx" xml:space="preserve">
+    <value>ارسال</value>
+  </data>
+  <data name="Cli_UnknownCmdFmt" xml:space="preserve">
+    <value>دستور ناشناخته: '{0}'. برای راهنمایی 'obx --help' را اجرا کنید.</value>
+  </data>
+  <data name="Cli_UnknownKeyFmt" xml:space="preserve">
+    <value>کلید ناشناخته '{0}'. موارد: protocol, lang, {1}</value>
+  </data>
+  <data name="Cli_UnknownLangFmt" xml:space="preserve">
+    <value>زبان ناشناخته '{0}'. گزینه‌ها: auto, {1}</value>
+  </data>
+  <data name="Cli_UnknownProtoFmt" xml:space="preserve">
+    <value>پروتکل ناشناخته '{0}'. گزینه‌ها: auto, stream, ws, xhttp, reality</value>
+  </data>
+  <data name="Cli_Uptime" xml:space="preserve">
+    <value>زمان کارکرد</value>
+  </data>
+  <data name="Cli_VerifyingSession" xml:space="preserve">
+    <value>در حال تأیید کد و صدور نشست...</value>
+  </data>
+  <data name="Cli_VpnConflictsLabel" xml:space="preserve">
+    <value>تداخل VPN</value>
+  </data>
+  <data name="Cli_ZeroBalanceTopUp" xml:space="preserve">
+    <value>0 ساعت (موجودی را شارژ کنید)</value>
+  </data>
+  <data name="Err_AccountBanned" xml:space="preserve">
+    <value>حساب شما مسدود شده است</value>
+  </data>
+  <data name="Err_AuthFailedPrefix" xml:space="preserve">
+    <value>خطای احراز هویت: {0}</value>
+  </data>
+  <data name="Err_BadGateway" xml:space="preserve">
+    <value>سرور موقتاً در دسترس نیست (502/504). لطفاً بعداً دوباره تلاش کنید.</value>
+  </data>
+  <data name="Err_DeviceLimit" xml:space="preserve">
+    <value>سقف دستگاه‌ها پر شده است (حداکثر ۳)</value>
+  </data>
+  <data name="Err_DuplicateDevice" xml:space="preserve">
+    <value>قبلاً یک حساب در این دستگاه ثبت شده است. لطفاً وارد آن شوید.</value>
+  </data>
+  <data name="Err_EmailTaken" xml:space="preserve">
+    <value>این ایمیل قبلاً ثبت شده است.</value>
+  </data>
+  <data name="Err_InternalServer" xml:space="preserve">
+    <value>خطای داخلی سرور (500). لطفاً بعداً تلاش کنید.</value>
+  </data>
+  <data name="Err_InvalidCredentials" xml:space="preserve">
+    <value>ایمیل یا رمز عبور نامعتبر است</value>
+  </data>
+  <data name="Err_NetworkUnreachable" xml:space="preserve">
+    <value>ارتباط با سرور وجود ندارد. اینترنت خود را بررسی کنید یا VPN/AdGuard محلی را خاموش کنید.</value>
+  </data>
+  <data name="Err_ServerTryLater" xml:space="preserve">
+    <value>خطای سرور. بعداً تلاش کنید.</value>
+  </data>
+  <data name="Err_SslBlocked" xml:space="preserve">
+    <value>خطای اتصال امن. لطفاً هر VPN دیگر، AdGuard یا آنتی‌ویروس مسدودکننده ترافیک را غیرفعال کنید.</value>
+  </data>
+  <data name="Err_Unauthorized" xml:space="preserve">
+    <value>حساب پیدا نشد یا رمز عبور اشتباه است</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>خطای غیرمنتظره‌ای رخ داد</value>
+  </data>
+  <data name="Err_UnknownRegistration" xml:space="preserve">
+    <value>خطای ناشناخته ثبت‌نام</value>
+  </data>
+  <data name="Fmt_DurationHms" xml:space="preserve">
+    <value>{0}س {1:D2}د {2:D2}ث</value>
+  </data>
+  <data name="Fmt_DurationMs" xml:space="preserve">
+    <value>{0:D2}د {1:D2}ث</value>
+  </data>
+  <data name="Fmt_DurationZero" xml:space="preserve">
+    <value>0س 00د 00ث</value>
+  </data>
+  <data name="Lang_SystemAuto" xml:space="preserve">
+    <value>سیستم (خودکار)</value>
+  </data>
+  <data name="Loc_City_Almaty" xml:space="preserve">
+    <value>آلماتی</value>
+  </data>
+  <data name="Loc_City_Amsterdam" xml:space="preserve">
+    <value>آمستردام</value>
+  </data>
+  <data name="Loc_City_Ashburn" xml:space="preserve">
+    <value>اشبرن</value>
+  </data>
+  <data name="Loc_City_Atlanta" xml:space="preserve">
+    <value>آتلانتا</value>
+  </data>
+  <data name="Loc_City_Berlin" xml:space="preserve">
+    <value>برلین</value>
+  </data>
+  <data name="Loc_City_Chicago" xml:space="preserve">
+    <value>شیکاگو</value>
+  </data>
+  <data name="Loc_City_Copenhagen" xml:space="preserve">
+    <value>کپنهاگ</value>
+  </data>
+  <data name="Loc_City_Dallas" xml:space="preserve">
+    <value>دالاس</value>
+  </data>
+  <data name="Loc_City_Dubai" xml:space="preserve">
+    <value>دبی</value>
+  </data>
+  <data name="Loc_City_Falkenstein" xml:space="preserve">
+    <value>فالکنشتاین</value>
+  </data>
+  <data name="Loc_City_Frankfurt" xml:space="preserve">
+    <value>فرانکفورت</value>
+  </data>
+  <data name="Loc_City_Helsinki" xml:space="preserve">
+    <value>هلسینکی</value>
+  </data>
+  <data name="Loc_City_HongKong" xml:space="preserve">
+    <value>هنگ‌کنگ</value>
+  </data>
+  <data name="Loc_City_Istanbul" xml:space="preserve">
+    <value>استانبول</value>
+  </data>
+  <data name="Loc_City_London" xml:space="preserve">
+    <value>لندن</value>
+  </data>
+  <data name="Loc_City_LosAngeles" xml:space="preserve">
+    <value>لس‌آنجلس</value>
+  </data>
+  <data name="Loc_City_Madrid" xml:space="preserve">
+    <value>مادرید</value>
+  </data>
+  <data name="Loc_City_Miami" xml:space="preserve">
+    <value>میامی</value>
+  </data>
+  <data name="Loc_City_Milan" xml:space="preserve">
+    <value>میلان</value>
+  </data>
+  <data name="Loc_City_Montreal" xml:space="preserve">
+    <value>مونترآل</value>
+  </data>
+  <data name="Loc_City_Munich" xml:space="preserve">
+    <value>مونیخ</value>
+  </data>
+  <data name="Loc_City_NewJersey" xml:space="preserve">
+    <value>نیوجرسی</value>
+  </data>
+  <data name="Loc_City_NewYork" xml:space="preserve">
+    <value>نیویورک</value>
+  </data>
+  <data name="Loc_City_Nuremberg" xml:space="preserve">
+    <value>نورنبرگ</value>
+  </data>
+  <data name="Loc_City_Osaka" xml:space="preserve">
+    <value>اوساکا</value>
+  </data>
+  <data name="Loc_City_Oslo" xml:space="preserve">
+    <value>اسلو</value>
+  </data>
+  <data name="Loc_City_Paris" xml:space="preserve">
+    <value>پاریس</value>
+  </data>
+  <data name="Loc_City_Prague" xml:space="preserve">
+    <value>پراگ</value>
+  </data>
+  <data name="Loc_City_Riga" xml:space="preserve">
+    <value>ریگا</value>
+  </data>
+  <data name="Loc_City_Rome" xml:space="preserve">
+    <value>رم</value>
+  </data>
+  <data name="Loc_City_SanJose" xml:space="preserve">
+    <value>سن خوزه</value>
+  </data>
+  <data name="Loc_City_Seattle" xml:space="preserve">
+    <value>سیاتل</value>
+  </data>
+  <data name="Loc_City_Singapore" xml:space="preserve">
+    <value>سنگاپور</value>
+  </data>
+  <data name="Loc_City_Stockholm" xml:space="preserve">
+    <value>استکهلم</value>
+  </data>
+  <data name="Loc_City_Tallinn" xml:space="preserve">
+    <value>تالین</value>
+  </data>
+  <data name="Loc_City_Tashkent" xml:space="preserve">
+    <value>تاشکند</value>
+  </data>
+  <data name="Loc_City_Tokyo" xml:space="preserve">
+    <value>توکیو</value>
+  </data>
+  <data name="Loc_City_Toronto" xml:space="preserve">
+    <value>تورنتو</value>
+  </data>
+  <data name="Loc_City_Vienna" xml:space="preserve">
+    <value>وین</value>
+  </data>
+  <data name="Loc_City_Vilnius" xml:space="preserve">
+    <value>ویلنیوس</value>
+  </data>
+  <data name="Loc_City_Warsaw" xml:space="preserve">
+    <value>ورشو</value>
+  </data>
+  <data name="Loc_City_Zurich" xml:space="preserve">
+    <value>زوریخ</value>
+  </data>
+  <data name="Loc_Country_AE" xml:space="preserve">
+    <value>امارات</value>
+  </data>
+  <data name="Loc_Country_AT" xml:space="preserve">
+    <value>اتریش</value>
+  </data>
+  <data name="Loc_Country_CA" xml:space="preserve">
+    <value>کانادا</value>
+  </data>
+  <data name="Loc_Country_CH" xml:space="preserve">
+    <value>سوئیس</value>
+  </data>
+  <data name="Loc_Country_CZ" xml:space="preserve">
+    <value>جمهوری چک</value>
+  </data>
+  <data name="Loc_Country_DE" xml:space="preserve">
+    <value>آلمان</value>
+  </data>
+  <data name="Loc_Country_DK" xml:space="preserve">
+    <value>دانمارک</value>
+  </data>
+  <data name="Loc_Country_EE" xml:space="preserve">
+    <value>استونی</value>
+  </data>
+  <data name="Loc_Country_ES" xml:space="preserve">
+    <value>اسپانیا</value>
+  </data>
+  <data name="Loc_Country_FI" xml:space="preserve">
+    <value>فنلاند</value>
+  </data>
+  <data name="Loc_Country_FR" xml:space="preserve">
+    <value>فرانسه</value>
+  </data>
+  <data name="Loc_Country_GB" xml:space="preserve">
+    <value>بریتانیا</value>
+  </data>
+  <data name="Loc_Country_HK" xml:space="preserve">
+    <value>هنگ‌کنگ</value>
+  </data>
+  <data name="Loc_Country_IT" xml:space="preserve">
+    <value>ایتالیا</value>
+  </data>
+  <data name="Loc_Country_JP" xml:space="preserve">
+    <value>ژاپن</value>
+  </data>
+  <data name="Loc_Country_KZ" xml:space="preserve">
+    <value>قزاقستان</value>
+  </data>
+  <data name="Loc_Country_LT" xml:space="preserve">
+    <value>لیتوانی</value>
+  </data>
+  <data name="Loc_Country_LV" xml:space="preserve">
+    <value>لتونی</value>
+  </data>
+  <data name="Loc_Country_NL" xml:space="preserve">
+    <value>هلند</value>
+  </data>
+  <data name="Loc_Country_NO" xml:space="preserve">
+    <value>نروژ</value>
+  </data>
+  <data name="Loc_Country_PL" xml:space="preserve">
+    <value>لهستان</value>
+  </data>
+  <data name="Loc_Country_SE" xml:space="preserve">
+    <value>سوئد</value>
+  </data>
+  <data name="Loc_Country_SG" xml:space="preserve">
+    <value>سنگاپور</value>
+  </data>
+  <data name="Loc_Country_TR" xml:space="preserve">
+    <value>ترکیه</value>
+  </data>
+  <data name="Loc_Country_US" xml:space="preserve">
+    <value>ایالات متحده</value>
+  </data>
+  <data name="Loc_Country_UZ" xml:space="preserve">
+    <value>ازبکستان</value>
+  </data>
+  <data name="Loc_MirrorsTag" xml:space="preserve">
+    <value>آینه‌ها</value>
+  </data>
+  <data name="Proto_BadgeAuto" xml:space="preserve">
+    <value>در حال انتخاب...</value>
+  </data>
+  <data name="Proto_DescReality" xml:space="preserve">
+    <value>پروتکل مخفی مستقیم با احراز هویت SessionID پیش از TLS و استتار وب‌سایت.</value>
+  </data>
+  <data name="Proto_DescWs" xml:space="preserve">
+    <value>سپر ابری محافظت‌شده با WebSocket روی CDN برای عبور از فیلترینگ شدید.</value>
+  </data>
+  <data name="Proto_DescXhttp" xml:space="preserve">
+    <value>انتقال HTTP تفکیک‌شده (GET/POST) مقاوم در برابر فیلترینگ شدید.</value>
+  </data>
+  <data name="Proto_ShortAuto" xml:space="preserve">
+    <value>خودکار</value>
+  </data>
+  <data name="Set_AddExeFailed" xml:space="preserve">
+    <value>افزودن فایل .exe ناموفق بود.</value>
+  </data>
+  <data name="Set_ButtonReset" xml:space="preserve">
+    <value>بازنشانی</value>
+  </data>
+  <data name="Set_DeleteRuleConfirm" xml:space="preserve">
+    <value>قانون حذف شود؟</value>
+  </data>
+  <data name="Set_DeleteRuleTitle" xml:space="preserve">
+    <value>حذف قانون</value>
+  </data>
+  <data name="Set_InvalidDomainOrIp" xml:space="preserve">
+    <value>لطفاً یک دامنه یا آدرس IP معتبر وارد کنید.</value>
+  </data>
+  <data name="Set_LoadAppsFailed" xml:space="preserve">
+    <value>خطا در بارگذاری برنامه‌ها.</value>
+  </data>
+  <data name="Set_ResetRulesConfirm" xml:space="preserve">
+    <value>همه قوانین استثنای VPN برای برنامه‌ها بازنشانی شوند؟</value>
+  </data>
+  <data name="Set_ResetRulesTitle" xml:space="preserve">
+    <value>بازنشانی</value>
+  </data>
+  <data name="Set_RuleAlreadyExists" xml:space="preserve">
+    <value>این قانون از قبل وجود دارد.</value>
+  </data>
+  <data name="Set_SpeedTestBtnStart" xml:space="preserve">
+    <value>تست</value>
+  </data>
+  <data name="Set_SpeedTestBtnStop" xml:space="preserve">
+    <value>توقف</value>
+  </data>
+  <data name="Set_SpeedTestConnecting" xml:space="preserve">
+    <value>در حال اتصال و سنجش پینگ...</value>
+  </data>
+  <data name="Set_SpeedTestFailed" xml:space="preserve">
+    <value>تست ناموفق (شبکه را بررسی کنید)</value>
+  </data>
+  <data name="Set_SpeedTestStarting" xml:space="preserve">
+    <value>شروع تست سرعت...</value>
+  </data>
+  <data name="Set_VpnDisconnectRequired" xml:space="preserve">
+    <value>برای تغییر فهرست برنامه‌ها VPN را قطع کنید.</value>
+  </data>
+  <data name="Store_PaymentPendingBody" xml:space="preserve">
+    <value>پرداخت در حال پردازش توسط Google Play است.</value>
+  </data>
+  <data name="Store_PaymentPendingTitle" xml:space="preserve">
+    <value>در انتظار</value>
+  </data>
+  <data name="Store_PaymentSuccessBody" xml:space="preserve">
+    <value>پرداخت موفق بود! موجودی شما شارژ شد.</value>
+  </data>
+  <data name="Store_PaymentSuccessHours" xml:space="preserve">
+    <value>پرداخت موفق بود! ساعت‌ها به موجودی شما اضافه شد.</value>
+  </data>
+  <data name="Store_PaymentSuccessTitle" xml:space="preserve">
+    <value>موفقیت</value>
+  </data>
+  <data name="Store_PaymentVerifyError" xml:space="preserve">
+    <value>خطای ارتباط با سرور هنگام واریز ساعت‌ها. از اتصال اینترنت مطمئن شوید و دوباره تلاش کنید.</value>
+  </data>
+  <data name="Store_ThemeAppliedSuccess" xml:space="preserve">
+    <value>تم با موفقیت اعمال شد!</value>
+  </data>
+  <data name="Store_ThemeApplyFailed" xml:space="preserve">
+    <value>اعمال تم ناموفق بود.</value>
+  </data>
+  <data name="Store_ThemeDeletedSuccess" xml:space="preserve">
+    <value>تم حذف شد.</value>
+  </data>
+  <data name="Store_ThemeResetConfirm" xml:space="preserve">
+    <value>تم به حالت پیش‌فرض بازنشانی شود؟</value>
+  </data>
+  <data name="UiAuth_BrandTitle" xml:space="preserve">
+    <value>OBXODKA</value>
+  </data>
+  <data name="UiAuth_ChangeEmail" xml:space="preserve">
+    <value>تغییر ایمیل</value>
+  </data>
+  <data name="UiAuth_CodeHintAndroid" xml:space="preserve">
+    <value>کد ۶ رقمی ایمیل یا پنجره QR سایت را وارد کنید.</value>
+  </data>
+  <data name="UiAuth_CodeHintDefault" xml:space="preserve">
+    <value>کد ۶ رقمی ارسال‌شده به ایمیل خود را وارد کنید.</value>
+  </data>
+  <data name="UiAuth_CodePlaceholder" xml:space="preserve">
+    <value>کد ۶ رقمی</value>
+  </data>
+  <data name="UiAuth_CodeSentTarget" xml:space="preserve">
+    <value>کد به {0} ارسال شد.
+کد ۶ رقمی ایمیل را وارد کنید:</value>
+  </data>
+  <data name="UiAuth_ConnFailTitle" xml:space="preserve">
+    <value>خطای اتصال</value>
+  </data>
+  <data name="UiAuth_EmailPlaceholder" xml:space="preserve">
+    <value>ایمیل شما</value>
+  </data>
+  <data name="UiAuth_InvalidEmailTitle" xml:space="preserve">
+    <value>ایمیل نامعتبر</value>
+  </data>
+  <data name="UiAuth_PasteCodeBtn" xml:space="preserve">
+    <value>چسباندن کد از حافظه</value>
+  </data>
+  <data name="UiAuth_ScanQrBtn" xml:space="preserve">
+    <value>اسکن کد QR از وب‌سایت</value>
+  </data>
+  <data name="UiAuth_SendErrorTitle" xml:space="preserve">
+    <value>خطای ارسال</value>
+  </data>
+  <data name="UiAuth_SpamHint" xml:space="preserve">
+    <value>کد به ایمیل شما ارسال شد؛ پوشه هرزنامه (Spam) را بررسی کنید.
+فرستنده رسمی: no-reply.obxodkavpn@gmail.com</value>
+  </data>
+  <data name="UiAuth_Subtitle" xml:space="preserve">
+    <value>ورود و ثبت‌نام سریع بدون رمز عبور. یک کلیک و شما در امان هستید.</value>
+  </data>
+  <data name="UiAuth_TypoBody" xml:space="preserve">
+    <value>خطایی در آدرس یافت شد:
+{0}
+
+آیا منظورتان این بود:
+{1}؟
+
+آدرس اصلاح شود؟</value>
+  </data>
+  <data name="UiAuth_TypoTitle" xml:space="preserve">
+    <value>خطای تایپی احتمالی</value>
+  </data>
+  <data name="UiAv_AccountLabel" xml:space="preserve">
+    <value>حساب کاربری</value>
+  </data>
+  <data name="UiAv_AdBlockDesc" xml:space="preserve">
+    <value>فیلتر کردن تبلیغات و ردیاب‌ها در سطح بسته‌های DNS</value>
+  </data>
+  <data name="UiAv_AddBtn" xml:space="preserve">
+    <value>افزودن</value>
+  </data>
+  <data name="UiAv_AuthCodeSentFmt" xml:space="preserve">
+    <value>کد به {0} ارسال شد. ایمیل خود را بررسی کنید.</value>
+  </data>
+  <data name="UiAv_AuthEnterCode" xml:space="preserve">
+    <value>کد موجود در ایمیل را وارد کنید.</value>
+  </data>
+  <data name="UiAv_AuthEnterEmail" xml:space="preserve">
+    <value>لطفاً یک آدرس ایمیل معتبر وارد کنید.</value>
+  </data>
+  <data name="UiAv_AuthInvalidCode" xml:space="preserve">
+    <value>کد تأیید نامعتبر است.</value>
+  </data>
+  <data name="UiAv_AuthSendFailed" xml:space="preserve">
+    <value>ارسال کد ناموفق بود.</value>
+  </data>
+  <data name="UiAv_AuthSendingCode" xml:space="preserve">
+    <value>در حال ارسال کد تأیید...</value>
+  </data>
+  <data name="UiAv_AuthVerifyingCode" xml:space="preserve">
+    <value>در حال بررسی کد...</value>
+  </data>
+  <data name="UiAv_AutoRecommended" xml:space="preserve">
+    <value>خودکار (توصیه می‌شود)</value>
+  </data>
+  <data name="UiAv_AutoRecommendedDesc" xml:space="preserve">
+    <value>انتخاب هوشمند و چرخش فوری انتقال هنگام مسدودسازی</value>
+  </data>
+  <data name="UiAv_AutoReconnectDesc" xml:space="preserve">
+    <value>بازیابی خودکار نشست هنگام تغییر شبکه</value>
+  </data>
+  <data name="UiAv_BalanceDaysFmt" xml:space="preserve">
+    <value>{0} روز {1} س</value>
+  </data>
+  <data name="UiAv_BalanceHoursFmt" xml:space="preserve">
+    <value>{0:F1} س</value>
+  </data>
+  <data name="UiAv_BalanceTimeLabel" xml:space="preserve">
+    <value>موجودی زمان</value>
+  </data>
+  <data name="UiAv_BlockIpv6Desc" xml:space="preserve">
+    <value>غیرفعال کردن ترافیک IPv6 در صورت نبود مسیریابی IPv6 در گره</value>
+  </data>
+  <data name="UiAv_BlockIpv6Title" xml:space="preserve">
+    <value>مسدودسازی نشت IPv6</value>
+  </data>
+  <data name="UiAv_ClientVersionLabel" xml:space="preserve">
+    <value>نسخه کلاینت</value>
+  </data>
+  <data name="UiAv_ConnectionProtocol" xml:space="preserve">
+    <value>پروتکل اتصال</value>
+  </data>
+  <data name="UiAv_DeleteDeviceFailed" xml:space="preserve">
+    <value>حذف دستگاه ناموفق بود: {0}</value>
+  </data>
+  <data name="UiAv_DeviceRemoved" xml:space="preserve">
+    <value>دستگاه از حساب حذف شد.</value>
+  </data>
+  <data name="UiAv_DiagApiFail" xml:space="preserve">
+    <value>✖ غیر قابل دسترس</value>
+  </data>
+  <data name="UiAv_DiagApiOk" xml:space="preserve">
+    <value>✔ در دسترس ({0} ms)</value>
+  </data>
+  <data name="UiAv_DiagConflictLine" xml:space="preserve">
+    <value>تداخل‌های VPN: {0}</value>
+  </data>
+  <data name="UiAv_DiagConflictNone" xml:space="preserve">
+    <value>موردی یافت نشد</value>
+  </data>
+  <data name="UiAv_DiagDnsUnresolved" xml:space="preserve">
+    <value>تفکیک ناموفق بود</value>
+  </data>
+  <data name="UiAv_DiagHeader" xml:space="preserve">
+    <value>عیب‌یابی شبکه و دسترسی‌های TUN</value>
+  </data>
+  <data name="UiAv_DiagInitialHint" xml:space="preserve">
+    <value>برای بررسی دسترسی‌ها، DNS و API روی «اجرای عیب‌یابی» کلیک کنید.</value>
+  </data>
+  <data name="UiAv_DiagMtuLine" xml:space="preserve">
+    <value>Smart MTU: {0} بایت</value>
+  </data>
+  <data name="UiAv_DiagOsLine" xml:space="preserve">
+    <value>سیستم‌عامل: {0}</value>
+  </data>
+  <data name="UiAv_DiagPrivFail" xml:space="preserve">
+    <value>✖ بدون دسترسی</value>
+  </data>
+  <data name="UiAv_DiagRunning" xml:space="preserve">
+    <value>در حال بررسی دسترسی‌ها، DNS Anti-Poison و دسترس‌پذیری API...</value>
+  </data>
+  <data name="UiAv_DiagTunLine" xml:space="preserve">
+    <value>دسترسی‌های تونل: {0} ({1})</value>
+  </data>
+  <data name="UiAv_ErrorShort" xml:space="preserve">
+    <value>خطا</value>
+  </data>
+  <data name="UiAv_ForceWsDesc" xml:space="preserve">
+    <value>استفاده از انتقال WSS در شبکه‌هایی با فیلتر شدید H2</value>
+  </data>
+  <data name="UiAv_ForceWsTitle" xml:space="preserve">
+    <value>اجبار WebSocket</value>
+  </data>
+  <data name="UiAv_KillSwitchDesc" xml:space="preserve">
+    <value>مسدود کردن ترافیک خارج از تونل هنگام قطع اتصال</value>
+  </data>
+  <data name="UiAv_ListEmpty" xml:space="preserve">
+    <value>فهرست خالی است</value>
+  </data>
+  <data name="UiAv_LoadDevicesFailed" xml:space="preserve">
+    <value>بارگذاری دستگاه‌ها ناموفق بود: {0}</value>
+  </data>
+  <data name="UiAv_LoadServersFailed" xml:space="preserve">
+    <value>بارگذاری سرورها ناموفق بود: {0}</value>
+  </data>
+  <data name="UiAv_NetErrorShort" xml:space="preserve">
+    <value>خطای شبکه</value>
+  </data>
+  <data name="UiAv_NoServers" xml:space="preserve">
+    <value>سروری در دسترس نیست. اتصال اینترنت خود را بررسی کنید.</value>
+  </data>
+  <data name="UiAv_PrivLinuxRoot" xml:space="preserve">
+    <value>برای پیکربندی مسیرهای لینوکس دسترسی root لازم است (با sudo یا pkexec اجرا کنید).</value>
+  </data>
+  <data name="UiAv_PrivOsUnsupported" xml:space="preserve">
+    <value>سیستم‌عامل پشتیبانی نمی‌شود.</value>
+  </data>
+  <data name="UiAv_PrivWinAdmin" xml:space="preserve">
+    <value>مدیر سیستم (Wintun)</value>
+  </data>
+  <data name="UiAv_PrivWinNeedAdmin" xml:space="preserve">
+    <value>برای اجرای Wintun در ویندوز، برنامه را به عنوان مدیر اجرا کنید.</value>
+  </data>
+  <data name="UiAv_ReferralCodeLabel" xml:space="preserve">
+    <value>کد معرفی</value>
+  </data>
+  <data name="UiAv_RunDiagBtn" xml:space="preserve">
+    <value>اجرای عیب‌یابی</value>
+  </data>
+  <data name="UiAv_SelectServerEllipsis" xml:space="preserve">
+    <value>انتخاب سرور...</value>
+  </data>
+  <data name="UiAv_SessionEndedFmt" xml:space="preserve">
+    <value>نشست پایان یافت: {0}</value>
+  </data>
+  <data name="UiAv_SplitDesc" xml:space="preserve">
+    <value>دامنه‌ها، آی‌پی‌ها یا فایل‌های اجرایی که ترافیک آن‌ها مستقیماً از VPN عبور نمی‌کند.</value>
+  </data>
+  <data name="UiAv_SplitPlaceholder" xml:space="preserve">
+    <value>مثلاً: gosuslugi.ru یا discord.exe</value>
+  </data>
+  <data name="UiAv_TelemetryDesc" xml:space="preserve">
+    <value>ارسال تنها خطاهای بحرانی اتصال برای بهبود پایداری</value>
+  </data>
+  <data name="UiAv_TelemetryTitle" xml:space="preserve">
+    <value>تله‌متری ناشناس خطا</value>
+  </data>
+  <data name="UiAv_ThirdPartyVpnWarn" xml:space="preserve">
+    <value>هشدار: یک VPN دیگر شناسایی شد ({0}).</value>
+  </data>
+  <data name="UiAv_ToggleOff" xml:space="preserve">
+    <value>خاموش</value>
+  </data>
+  <data name="UiAv_ToggleOn" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="UiAv_TunNotSupported" xml:space="preserve">
+    <value>سیستم‌عامل فعلی از اتصال TUN پشتیبانی نمی‌کند.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectDesc" xml:space="preserve">
+    <value>هنگام تغییر شبکه اتصال را بازیابی می‌کند.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectTitle" xml:space="preserve">
+    <value>اتصال مجدد خودکار</value>
+  </data>
+  <data name="UiCfg_AutoUpper" xml:space="preserve">
+    <value>خودکار</value>
+  </data>
+  <data name="UiCfg_BadgeActive" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="UiCfg_BadgeProbing" xml:space="preserve">
+    <value>انتخاب</value>
+  </data>
+  <data name="UiCfg_BadgeSelected" xml:space="preserve">
+    <value>انتخاب‌شده</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyDesc" xml:space="preserve">
+    <value>اجبار به حالت WebSocket CDN.</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyTitle" xml:space="preserve">
+    <value>فقط از طریق Cloudflare</value>
+  </data>
+  <data name="UiCfg_DefaultCardDesc" xml:space="preserve">
+    <value>جریان دوطرفه محافظت‌شده با کمترین تأخیر و عبور از DPI.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyDesc" xml:space="preserve">
+    <value>IPv6 و نشت‌های Teredo را مسدود می‌کند.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyTitle" xml:space="preserve">
+    <value>حالت فقط IPv4</value>
+  </data>
+  <data name="UiCfg_KillSwitchDesc" xml:space="preserve">
+    <value>هنگام قطع اتصال، ترافیک را مسدود می‌کند.</value>
+  </data>
+  <data name="UiCfg_KillSwitchTitle" xml:space="preserve">
+    <value>Kill Switch (محافظت)</value>
+  </data>
+  <data name="UiCfg_LanguageDesc" xml:space="preserve">
+    <value>به‌صورت خودکار مطابق با زبان سیستم یا انتخاب دستی.</value>
+  </data>
+  <data name="UiCfg_LanguageTitle" xml:space="preserve">
+    <value>زبان رابط کاربری</value>
+  </data>
+  <data name="UiCfg_LockBanner" xml:space="preserve">
+    <value>VPN فعال است — برای تغییر تنظیمات شبکه آن را قطع کنید.</value>
+  </data>
+  <data name="UiCfg_LockProtoTooltip" xml:space="preserve">
+    <value>برای تغییر پروتکل، VPN را قطع کنید</value>
+  </data>
+  <data name="UiCfg_LockTooltipShort" xml:space="preserve">
+    <value>برای تغییر، VPN را قطع کنید</value>
+  </data>
+  <data name="UiCfg_ProtoAutoDesc" xml:space="preserve">
+    <value>سیستم هوشمند بهترین روش انتقال را برگزیده و هنگام مسدودسازی فوراً تغییر می‌دهد.</value>
+  </data>
+  <data name="UiCfg_ProtoAutoModeTitle" xml:space="preserve">
+    <value>خودکار • انتخاب هوشمند</value>
+  </data>
+  <data name="UiCfg_ProtoAutoStar" xml:space="preserve">
+    <value>خودکار ★</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTitle" xml:space="preserve">
+    <value>انتخاب خودکار (پیشنهادی)</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTooltip" xml:space="preserve">
+    <value>انتخاب خودکار (پیشنهادی) — چرخش هوشمند بین تمام پروتکل‌ها هنگام مسدودسازی.</value>
+  </data>
+  <data name="UiCfg_ProtoHeader" xml:space="preserve">
+    <value>پروتکل و انتقال</value>
+  </data>
+  <data name="UiCfg_ProtoHintAuto" xml:space="preserve">
+    <value>انتخاب خودکار (پیشنهادی): {0}. برای انتخاب دستی روی پروتکل زیر بزنید.</value>
+  </data>
+  <data name="UiCfg_ProtoHintLocked" xml:space="preserve">
+    <value>پروتکل {0} قفل شد. برای چرخش هوشمند روی خودکار بزنید.</value>
+  </data>
+  <data name="UiCfg_ReliabilityHeader" xml:space="preserve">
+    <value>پایداری و امنیت</value>
+  </data>
+  <data name="UiCfg_RuBypassDesc" xml:space="preserve">
+    <value>دامنه‌های .ru و سرویس‌های RU برای محافظت از IP همیشه از VPN عبور نمی‌کنند.</value>
+  </data>
+  <data name="UiCfg_RuBypassTitle" xml:space="preserve">
+    <value>عبور کامل RU</value>
+  </data>
+  <data name="UiCfg_RuBypassTooltip" xml:space="preserve">
+    <value>عبور اجباری RU همیشه فعال است</value>
+  </data>
+  <data name="UiCfg_SpeedFinal" xml:space="preserve">
+    <value>{0:F1} مگابیت/ث ({1:F1} م.ب/ث){2} (اوج: {3:F1})</value>
+  </data>
+  <data name="UiCfg_SpeedLive" xml:space="preserve">
+    <value>{0:F1} مگابیت/ث ({1:F1} مگابایت/ث) [{2}ث]</value>
+  </data>
+  <data name="UiCfg_SpeedTestDesc" xml:space="preserve">
+    <value>اندازه‌گیری سرعت و پینگ.</value>
+  </data>
+  <data name="UiCfg_SpeedTestTitle" xml:space="preserve">
+    <value>آزمایش سرعت شبکه</value>
+  </data>
+  <data name="UiCfg_StartupDesc" xml:space="preserve">
+    <value>اجرای خودکار هنگام ورود به سیستم.</value>
+  </data>
+  <data name="UiCfg_StartupTitle" xml:space="preserve">
+    <value>اجرا هنگام شروع ویندوز</value>
+  </data>
+  <data name="UiCfg_Subtitle" xml:space="preserve">
+    <value>خط لوله خودکار چرخشی انتقال با مبهم‌سازی و محافظت ضد فیلترینگ.</value>
+  </data>
+  <data name="UiCfg_ThemesDesc" xml:space="preserve">
+    <value>فهرست پوسته‌ها و سبک‌ها.</value>
+  </data>
+  <data name="UiCfg_ThemesTitle" xml:space="preserve">
+    <value>پوسته‌های ظاهری</value>
+  </data>
+  <data name="UiCfg_TimezoneDesc" xml:space="preserve">
+    <value>منطقه زمانی ویندوز را با کشور VPN هماهنگ کرده و پس از قطع بازمی‌گرداند.</value>
+  </data>
+  <data name="UiCfg_TimezoneTitle" xml:space="preserve">
+    <value>منطقه زمانی سرور</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyActive" xml:space="preserve">
+    <value>کنترل صوتی از طریق Samsung Bixby فعال است.</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyCmds" xml:space="preserve">
+    <value>• «روشن کردن VPN در Obxodka»
+• «خاموش کردن VPN در Obxodka»
+• «بررسی وضعیت Obxodka»
+• Bixby Routines: میانبرهای «فعال کردن VPN» / «غیرفعال کردن VPN»</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintActive" xml:space="preserve">
+    <value>بگویید «Hi, Bixby» یا در Bixby Routines اضافه کنید:</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintOff" xml:space="preserve">
+    <value>بگویید «Hi, Bixby» و یکی از دستورات:</value>
+  </data>
+  <data name="UiCfg_VoiceDesc" xml:space="preserve">
+    <value>کنترل VPN با صدا بدون باز کردن برنامه.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiActive" xml:space="preserve">
+    <value>کنترل صوتی از طریق Google Gemini فعال است.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiCmds" xml:space="preserve">
+    <value>• «روشن کردن VPN در Obxodka»
+• «خاموش کردن VPN در Obxodka»
+• «بررسی وضعیت Obxodka»</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiHint" xml:space="preserve">
+    <value>VPN را با Gemini کنترل کنید. بگویید «Ok Google» و یکی از دستورات:</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfigured" xml:space="preserve">
+    <value>هیچ دستیار صوتی روی دستگاه تنظیم نشده است.</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfiguredShort" xml:space="preserve">
+    <value>تنظیم نشده</value>
+  </data>
+  <data name="UiCfg_VoiceOpenAndroidBtn" xml:space="preserve">
+    <value>باز کردن تنظیمات دستیار اندروید</value>
+  </data>
+  <data name="UiCfg_VoiceSayPrompt" xml:space="preserve">
+    <value>بگویید «Ok Google» و یکی از این دستورها:</value>
+  </data>
+  <data name="UiCfg_VoiceSettingsOff" xml:space="preserve">
+    <value>کنترل صوتی در تنظیمات غیرفعال است.</value>
+  </data>
+  <data name="UiCfg_VoiceTitle" xml:space="preserve">
+    <value>دستیار صوتی</value>
+  </data>
+  <data name="UiDel_ItemDevices" xml:space="preserve">
+    <value>تمام دستگاه‌های متصل (HWID)</value>
+  </data>
+  <data name="UiDel_ItemKeys" xml:space="preserve">
+    <value>کلیدهای رمزگذاری شخصی و توکن‌ها</value>
+  </data>
+  <data name="UiDel_ItemSubs" xml:space="preserve">
+    <value>تمام اشتراک‌های فعال و اعتبار باقی‌مانده</value>
+  </data>
+  <data name="UiDel_Title" xml:space="preserve">
+    <value>حذف حساب کاربری</value>
+  </data>
+  <data name="UiDel_Warning" xml:space="preserve">
+    <value>این عمل غیرقابل بازگشت است. تمام داده‌های پروفایل شما برای همیشه پاک می‌شود:</value>
+  </data>
+  <data name="UiDev_ActiveAt" xml:space="preserve">
+    <value>فعال: {0}</value>
+  </data>
+  <data name="UiDev_CurrentDevice" xml:space="preserve">
+    <value>دستگاه فعلی</value>
+  </data>
+  <data name="UiDlg_Accept" xml:space="preserve">
+    <value>پذیرش</value>
+  </data>
+  <data name="UiDlg_Allow" xml:space="preserve">
+    <value>اجازه دادن</value>
+  </data>
+  <data name="UiDlg_Back" xml:space="preserve">
+    <value>بازگشت</value>
+  </data>
+  <data name="UiDlg_CancelUpper" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="UiDlg_Continue" xml:space="preserve">
+    <value>ادامه</value>
+  </data>
+  <data name="UiDlg_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="UiDlg_DeleteUpper" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="UiDlg_DoneReady" xml:space="preserve">
+    <value>آماده</value>
+  </data>
+  <data name="UiDlg_Fix" xml:space="preserve">
+    <value>اصلاح</value>
+  </data>
+  <data name="UiDlg_GotIt" xml:space="preserve">
+    <value>متوجه شدم</value>
+  </data>
+  <data name="UiDlg_Later" xml:space="preserve">
+    <value>بعداً</value>
+  </data>
+  <data name="UiDlg_NoConnection" xml:space="preserve">
+    <value>عدم اتصال</value>
+  </data>
+  <data name="UiDlg_OpenSettings" xml:space="preserve">
+    <value>باز کردن تنظیمات</value>
+  </data>
+  <data name="UiDlg_Refresh" xml:space="preserve">
+    <value>نوسازی</value>
+  </data>
+  <data name="UiDlg_Update" xml:space="preserve">
+    <value>به‌روزرسانی</value>
+  </data>
+  <data name="UiMain_ApplyingTheme" xml:space="preserve">
+    <value>در حال اعمال پوسته...</value>
+  </data>
+  <data name="UiMain_ConfiguringVisuals" xml:space="preserve">
+    <value>تنظیم ظاهر بصری</value>
+  </data>
+  <data name="UiMain_ResettingTheme" xml:space="preserve">
+    <value>بازنشانی پوسته...</value>
+  </data>
+  <data name="UiMain_RestoringSystemLook" xml:space="preserve">
+    <value>بازگشت به ظاهر سیستم</value>
+  </data>
+  <data name="UiNav_Config" xml:space="preserve">
+    <value>پیکربندی</value>
+  </data>
+  <data name="UiNav_Devices" xml:space="preserve">
+    <value>دستگاه‌ها</value>
+  </data>
+  <data name="UiNav_DevicesShort" xml:space="preserve">
+    <value>دستگاه‌ها</value>
+  </data>
+  <data name="UiNav_Logout" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="UiNav_LogoutConfirm" xml:space="preserve">
+    <value>آیا از حساب خود خارج می‌شوید؟</value>
+  </data>
+  <data name="UiNav_LogoutTitle" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="UiNav_OptionsShort" xml:space="preserve">
+    <value>گزینه‌ها</value>
+  </data>
+  <data name="UiNav_Profile" xml:space="preserve">
+    <value>پروفایل</value>
+  </data>
+  <data name="UiNav_ReportBug" xml:space="preserve">
+    <value>گزارش خطا</value>
+  </data>
+  <data name="UiNav_Reviews" xml:space="preserve">
+    <value>نظرات</value>
+  </data>
+  <data name="UiNav_Settings" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="UiNav_Split" xml:space="preserve">
+    <value>جداسازی</value>
+  </data>
+  <data name="UiNav_StatusOffline" xml:space="preserve">
+    <value>قطع</value>
+  </data>
+  <data name="UiNav_TunnelShort" xml:space="preserve">
+    <value>تونل</value>
+  </data>
+  <data name="UiPay_AmountRangeFx" xml:space="preserve">
+    <value>مبلغ شارژ باید بین {0}{1} تا {0}{2} باشد.</value>
+  </data>
+  <data name="UiPay_AmountRangeRub" xml:space="preserve">
+    <value>مبلغ شارژ باید بین {0} ₽ تا {1:N0} ₽ باشد.</value>
+  </data>
+  <data name="UiPay_BadgeHoursBonus" xml:space="preserve">
+    <value>+{0} س هدیه</value>
+  </data>
+  <data name="UiPay_BadgeNoBonus" xml:space="preserve">
+    <value>بدون هدیه</value>
+  </data>
+  <data name="UiPay_BadgePctBonus" xml:space="preserve">
+    <value>+{0}٪ هدیه</value>
+  </data>
+  <data name="UiPay_BadgeZeroBonus" xml:space="preserve">
+    <value>۰٪ هدیه</value>
+  </data>
+  <data name="UiPay_BuyGooglePlayTemplate" xml:space="preserve">
+    <value>خرید به مبلغ {0} (Google Play)</value>
+  </data>
+  <data name="UiPay_BuySimpleTemplate" xml:space="preserve">
+    <value>خرید به مبلغ {0}</value>
+  </data>
+  <data name="UiPay_BuyTemplate" xml:space="preserve">
+    <value>خرید به مبلغ {0} ({1})</value>
+  </data>
+  <data name="UiPay_CheckBtn" xml:space="preserve">
+    <value>بررسی</value>
+  </data>
+  <data name="UiPay_CheckTitle" xml:space="preserve">
+    <value>بررسی پرداخت</value>
+  </data>
+  <data name="UiPay_CheckingBtn" xml:space="preserve">
+    <value>در حال بررسی...</value>
+  </data>
+  <data name="UiPay_ConstructorSubEur" xml:space="preserve">
+    <value>از ۵ € تا ۱۰۰ €. پشتیبانی از کارت‌های اروپا و CIS و PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorSubRu" xml:space="preserve">
+    <value>از ۵۰ ₽ تا ۱۰٬۰۰۰ ₽. تا +۱۴۰٪ ساعت هدیه از ۳۰۰ ₽</value>
+  </data>
+  <data name="UiPay_ConstructorSubUsd" xml:space="preserve">
+    <value>از ۵$ تا ۱۰۰$. پشتیبانی از کارت‌های بین‌المللی (Visa، MC) و PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorTitle" xml:space="preserve">
+    <value>سازنده تعرفه — مبلغ دلخواه</value>
+  </data>
+  <data name="UiPay_CreditFxBase" xml:space="preserve">
+    <value>اعتبار: {0} ساعت (۱ واحد = ۱۰۰ س)</value>
+  </data>
+  <data name="UiPay_CreditRubBase" xml:space="preserve">
+    <value>اعتبار: {0} ساعت (۱ ₽ = ۱ ساعت)</value>
+  </data>
+  <data name="UiPay_CreditWithBonus" xml:space="preserve">
+    <value>افزایش اعتبار: {0} ساعت ({1} س پایه + {2} س هدیه)</value>
+  </data>
+  <data name="UiPay_DefaultSubtitle" xml:space="preserve">
+    <value>بسته ساعتی مناسب با سرعت نامحدود را انتخاب کنید</value>
+  </data>
+  <data name="UiPay_DescMaxGlobal" xml:space="preserve">
+    <value>بسته کامل برای خانواده و تمام دستگاه‌ها (تا ۵ دستگاه همزمان).</value>
+  </data>
+  <data name="UiPay_DescMaxRu" xml:space="preserve">
+    <value>حداکثر ارزش برای تمام دستگاه‌های شما (تا ۵ دستگاه همزمان).</value>
+  </data>
+  <data name="UiPay_DescOptimalGlobal" xml:space="preserve">
+    <value>محبوب‌ترین طرح برای استریم، یوتیوب 4K و بازی.</value>
+  </data>
+  <data name="UiPay_DescOptimalRu" xml:space="preserve">
+    <value>ایده‌آل برای چند ماه استریم و بازی فعال.</value>
+  </data>
+  <data name="UiPay_DescStarter" xml:space="preserve">
+    <value>انتخابی عالی برای شروع و استفاده روزمره.</value>
+  </data>
+  <data name="UiPay_DescStarterEur" xml:space="preserve">
+    <value>کارت اروپایی / بین‌المللی یا PayPal. بدون محدودیت.</value>
+  </data>
+  <data name="UiPay_DescStarterGlobal" xml:space="preserve">
+    <value>کارت‌های بانکی بین‌المللی یا PayPal. بدون محدودیت.</value>
+  </data>
+  <data name="UiPay_GpBasicSub" xml:space="preserve">
+    <value>۲۵۰ س پایه + ۱۰ س هدیه</value>
+  </data>
+  <data name="UiPay_GpBasicTitle" xml:space="preserve">
+    <value>پایه — ۲۶۰ ساعت (+۴٪)</value>
+  </data>
+  <data name="UiPay_GpConnectError" xml:space="preserve">
+    <value>اتصال به Google Play Billing برقرار نشد. از فعال بودن سرویس‌های گوگل‌پلی و ورود به حساب مطمئن شوید.</value>
+  </data>
+  <data name="UiPay_GpMiniSub" xml:space="preserve">
+    <value>شروع آسان بدون هزینه اضافی</value>
+  </data>
+  <data name="UiPay_GpMiniTitle" xml:space="preserve">
+    <value>مینی — ۱۰۰ ساعت</value>
+  </data>
+  <data name="UiPay_GpProSub" xml:space="preserve">
+    <value>۲۰۰۰ س پایه + ۲۷۰۰ س هدیه</value>
+  </data>
+  <data name="UiPay_GpProTitle" xml:space="preserve">
+    <value>حرفه‌ای — ۴۷۰۰ ساعت (+۱۳۵٪)</value>
+  </data>
+  <data name="UiPay_GpUltraSub" xml:space="preserve">
+    <value>۵۰۰۰ س پایه + ۷۰۰۰ س هدیه</value>
+  </data>
+  <data name="UiPay_GpUltraTitle" xml:space="preserve">
+    <value>اولترا — ۱۲٬۰۰۰ ساعت (+۱۴۰٪)</value>
+  </data>
+  <data name="UiPay_Hit120" xml:space="preserve">
+    <value>پرفروش +۱۲۰٪</value>
+  </data>
+  <data name="UiPay_Hit50" xml:space="preserve">
+    <value>پرفروش +۵۰٪</value>
+  </data>
+  <data name="UiPay_HoursWithBonus" xml:space="preserve">
+    <value>{0} ساعت (+{1} س هدیه)</value>
+  </data>
+  <data name="UiPay_InfoEur" xml:space="preserve">
+    <value>از PayPal و کارت‌های Visa/Mastercard اروپا، قزاقستان، ازبکستان، ارمنستان و گرجستان پشتیبانی می‌شود (پرداخت بین‌المللی EUR باید فعال باشد).</value>
+  </data>
+  <data name="UiPay_InfoRu" xml:space="preserve">
+    <value>با SBP لینک مستقیم بانک باز می‌شود. بررسی کارت ۲ تا ۱۵ دقیقه طول می‌کشد و زمان خودکار اضافه می‌شود.</value>
+  </data>
+  <data name="UiPay_InfoTitle" xml:space="preserve">
+    <value>اطلاعات تسویه پرداخت‌ها</value>
+  </data>
+  <data name="UiPay_InfoUsd" xml:space="preserve">
+    <value>از PayPal و کارت‌های Visa/Mastercard اروپا، قزاقستان، ازبکستان، ارمنستان و گرجستان پشتیبانی می‌شود (پرداخت بین‌المللی USD باید فعال باشد).</value>
+  </data>
+  <data name="UiPay_InvoiceOpenedFmt" xml:space="preserve">
+    <value>صورت‌حساب {0} ({1}) در مرورگر باز شد. پس از پرداخت، موجودی خودکار به‌روزرسانی می‌شود.</value>
+  </data>
+  <data name="UiPay_LinkGenFailed" xml:space="preserve">
+    <value>ایجاد لینک پرداخت Lava.top ناموفق بود.</value>
+  </data>
+  <data name="UiPay_MaxVip22" xml:space="preserve">
+    <value>حداکثر (VIP x2.2)</value>
+  </data>
+  <data name="UiPay_MaxVip235" xml:space="preserve">
+    <value>حداکثر (VIP x2.35)</value>
+  </data>
+  <data name="UiPay_MethodCardShort" xml:space="preserve">
+    <value>کارت</value>
+  </data>
+  <data name="UiPay_MethodGlobalCardBtn" xml:space="preserve">
+    <value>💳 کارت بین‌المللی</value>
+  </data>
+  <data name="UiPay_MethodRuCardBtn" xml:space="preserve">
+    <value>💳 کارت RF</value>
+  </data>
+  <data name="UiPay_MethodRuCardShort" xml:space="preserve">
+    <value>کارت RF</value>
+  </data>
+  <data name="UiPay_MethodSbpBtn" xml:space="preserve">
+    <value>⚡ SBP (QR / بانک)</value>
+  </data>
+  <data name="UiPay_MethodSbpShort" xml:space="preserve">
+    <value>SBP</value>
+  </data>
+  <data name="UiPay_MethodsHintEur" xml:space="preserve">
+    <value>روش‌های پرداخت: کارت اروپا و CIS (Visa، Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintGlobal" xml:space="preserve">
+    <value>روش‌های پرداخت: کارت بین‌المللی (Visa، Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintRu" xml:space="preserve">
+    <value>روش‌های پرداخت: SBP (QR / بانک) • کارت‌های بانکی</value>
+  </data>
+  <data name="UiPay_MoreGooglePlaySub" xml:space="preserve">
+    <value>از ۱۰۰ تا ۱۲٬۰۰۰ ساعت — قیمت خودکار با ارز شما</value>
+  </data>
+  <data name="UiPay_MoreGooglePlayTitle" xml:space="preserve">
+    <value>گزینه‌های بیشتر (GOOGLE PLAY)</value>
+  </data>
+  <data name="UiPay_OpenPayError" xml:space="preserve">
+    <value>خطای غیرمنتظره هنگام باز کردن صفحه پرداخت.</value>
+  </data>
+  <data name="UiPay_Optimal" xml:space="preserve">
+    <value>بهینه</value>
+  </data>
+  <data name="UiPay_PayBtnTemplate" xml:space="preserve">
+    <value>پرداخت {0} ({1})</value>
+  </data>
+  <data name="UiPay_PendingDesc" xml:space="preserve">
+    <value>پرداخت به بانک ارسال شد. در صورت نمایش وضعیت «در حال پردازش»، ساعات پس از تسویه به‌طور خودکار اضافه می‌شوند (۲–۱۵ دقیقه).</value>
+  </data>
+  <data name="UiPay_PendingTitle" xml:space="preserve">
+    <value>در انتظار تأیید پرداخت...</value>
+  </data>
+  <data name="UiPay_PresetChipTemplate" xml:space="preserve">
+    <value>{0} ({1} س)</value>
+  </data>
+  <data name="UiPay_PurchaseErrorFmt" xml:space="preserve">
+    <value>خطای خرید: {0}</value>
+  </data>
+  <data name="UiPay_Starter" xml:space="preserve">
+    <value>شروع</value>
+  </data>
+  <data name="UiPay_StarterBonus50" xml:space="preserve">
+    <value>شروع (+۵۰٪)</value>
+  </data>
+  <data name="UiPay_StillProcessing" xml:space="preserve">
+    <value>پرداخت همچنان در درگاه در حال پردازش است. به محض تأیید، ساعات به موجودی شما اضافه می‌شوند.</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalEur" xml:space="preserve">
+    <value>پرداخت بین‌المللی (اروپا و جهان): Visa/MC و PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalUsd" xml:space="preserve">
+    <value>پرداخت بین‌المللی: کارت‌های Visa/Mastercard و PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGooglePlay" xml:space="preserve">
+    <value>پرداخت از طریق Google Play — هنگام خاموش بودن VPN ساعت‌ها نمی‌سوزند</value>
+  </data>
+  <data name="UiPay_SubtitleRu" xml:space="preserve">
+    <value>پرداخت با SBP و کارت‌ها — هنگام خاموش بودن VPN ساعت‌ها مصرف نمی‌شوند</value>
+  </data>
+  <data name="UiPay_Title" xml:space="preserve">
+    <value>طرح‌های تعرفه</value>
+  </data>
+  <data name="UiPay_UnexpectedPayError" xml:space="preserve">
+    <value>خطای غیرمنتظره‌ای هنگام پرداخت رخ داد.</value>
+  </data>
+  <data name="UiPlat_AllFilesFilter" xml:space="preserve">
+    <value>همه فایل‌ها (*.*)</value>
+  </data>
+  <data name="UiPlat_BatteryBody" xml:space="preserve">
+    <value>برای پایداری VPN هنگام خاموش بودن صفحه، اجازه فعالیت بدون محدودیت باتری را بدهید.
+
+اکنون اجازه داده شود؟</value>
+  </data>
+  <data name="UiPlat_BatteryTitle" xml:space="preserve">
+    <value>پس‌زمینه و باتری</value>
+  </data>
+  <data name="UiPlat_CertFoundDetails" xml:space="preserve">
+    <value>یافت‌شده در '{0}'. اثر انگشت: {1}</value>
+  </data>
+  <data name="UiPlat_CertStoreMachine" xml:space="preserve">
+    <value>مخزن سیستم</value>
+  </data>
+  <data name="UiPlat_CertStoreUser" xml:space="preserve">
+    <value>مخزن کاربر</value>
+  </data>
+  <data name="UiPlat_CertSystemStoreAndroid" xml:space="preserve">
+    <value>در مخزن سیستم اندروید یافت شد</value>
+  </data>
+  <data name="UiPlat_CertTrustedStore" xml:space="preserve">
+    <value>در مراجع مورد اعتماد یافت شد</value>
+  </data>
+  <data name="UiPlat_CertUserStoreAndroid" xml:space="preserve">
+    <value>نصب‌شده در بخش «گواهی‌های کاربر»</value>
+  </data>
+  <data name="UiPlat_EnableBtn" xml:space="preserve">
+    <value>فعال کردن</value>
+  </data>
+  <data name="UiPlat_ExeFilter" xml:space="preserve">
+    <value>فایل‌های اجرایی (*.exe)</value>
+  </data>
+  <data name="UiPlat_HolidayMessage" xml:space="preserve">
+    <value>سال نو مبارک! پوسته جشن فعال شود؟</value>
+  </data>
+  <data name="UiPlat_HolidayTitle" xml:space="preserve">
+    <value>سال نو مبارک!</value>
+  </data>
+  <data name="UiPlat_NotifChannelDesc" xml:space="preserve">
+    <value>وضعیت اتصال را نمایش می‌دهد</value>
+  </data>
+  <data name="UiPlat_PickExeTitle" xml:space="preserve">
+    <value>یک فایل اجرایی (.exe) برای عبور از VPN انتخاب کنید</value>
+  </data>
+  <data name="UiPlat_QrNoActivity" xml:space="preserve">
+    <value>پنجره برنامه برای اجرای اسکنر در دسترس نیست.</value>
+  </data>
+  <data name="UiPlat_QrPlayDownloading" xml:space="preserve">
+    <value>ماژول اسکنر در حال دانلود از گوگل‌پلی است. یک دقیقه دیگر تلاش کنید.</value>
+  </data>
+  <data name="UiPlat_QrStartError" xml:space="preserve">
+    <value>خطا در اجرای اسکنر کد QR.</value>
+  </data>
+  <data name="UiPlat_SecBadSha" xml:space="preserve">
+    <value>چک‌سام فایل دانلودشده با نسخه رسمی مطابقت ندارد. اجرا برای امنیت مسدود شد.</value>
+  </data>
+  <data name="UiPlat_SecBadSig" xml:space="preserve">
+    <value>امضای دیجیتال نصب‌کننده وجود ندارد یا خراب است. به‌روزرسانی مسدود شد.</value>
+  </data>
+  <data name="UiPlat_SecMissingSha" xml:space="preserve">
+    <value>متادیتای انتشار فاقد چک‌سام SHA-256 الزامی است. به‌روزرسانی مسدود شد.</value>
+  </data>
+  <data name="UiPlat_SecurityErrorTitle" xml:space="preserve">
+    <value>خطای امنیتی</value>
+  </data>
+  <data name="UiPlat_SystemVpnFailed" xml:space="preserve">
+    <value>راه‌اندازی سرویس VPN سیستم ناموفق بود.</value>
+  </data>
+  <data name="UiPlat_TileConnected" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="UiPlat_TileDisconnected" xml:space="preserve">
+    <value>قطع</value>
+  </data>
+  <data name="UiPlat_TunAllocFailed" xml:space="preserve">
+    <value>اندروید نتوانست توصیف‌گر رابط TUN را اختصاص دهد.</value>
+  </data>
+  <data name="UiPlat_TunInitError" xml:space="preserve">
+    <value>خطای راه‌اندازی TUN: {0}</value>
+  </data>
+  <data name="UiPlat_TunRevoked" xml:space="preserve">
+    <value>مجوز VPN لغو شده یا توسط برنامه دیگری اشغال است.</value>
+  </data>
+  <data name="UiPlat_UpToDate" xml:space="preserve">
+    <value>شما هم‌اکنون جدیدترین نسخه (v{0}) را دارید.</value>
+  </data>
+  <data name="UiPlat_UpToDateSource" xml:space="preserve">
+    <value>شما هم‌اکنون جدیدترین نسخه v{0} ({1}) را دارید.</value>
+  </data>
+  <data name="UiPlat_UpdateAvailableTitle" xml:space="preserve">
+    <value>به‌روزرسانی در دسترس است</value>
+  </data>
+  <data name="UiPlat_UpdateDirectBody" xml:space="preserve">
+    <value>نسخه جدید Obxodka v{0} موجود است (نسخه شما v{1}).{2}
+
+اکنون دانلود و نصب شود؟</value>
+  </data>
+  <data name="UiPlat_UpdateDirectTitle" xml:space="preserve">
+    <value>به‌روزرسانی Obxodka</value>
+  </data>
+  <data name="UiPlat_UpdateGpBody" xml:space="preserve">
+    <value>نسخه جدید v{0} در گوگل‌پلی موجود است (نسخه شما v{1}).{2}
+
+اکنون به‌روزرسانی شود؟</value>
+  </data>
+  <data name="UiPlat_UpdateMsStoreBody" xml:space="preserve">
+    <value>نسخه جدید v{0} در Microsoft Store موجود است (نسخه شما v{1}).{2}
+
+صفحه فروشگاه باز شود؟</value>
+  </data>
+  <data name="UiPlat_UpdatesTitle" xml:space="preserve">
+    <value>به‌روزرسانی‌ها</value>
+  </data>
+  <data name="UiPlat_UserDeclinedVpn" xml:space="preserve">
+    <value>کاربر درخواست اتصال را رد کرد</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyConnecting" xml:space="preserve">
+    <value>Obxodka VPN در حال اتصال است</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyOff" xml:space="preserve">
+    <value>Obxodka VPN از قبل خاموش است</value>
+  </data>
+  <data name="UiPlat_VoiceConnectingNow" xml:space="preserve">
+    <value>Obxodka VPN اکنون در حال اتصال است</value>
+  </data>
+  <data name="UiPlat_VoiceDisconnectingNow" xml:space="preserve">
+    <value>Obxodka VPN در حال قطع شدن است</value>
+  </data>
+  <data name="UiPlat_VoiceOff" xml:space="preserve">
+    <value>کنترل صوتی در تنظیمات Obxodka غیرفعال است</value>
+  </data>
+  <data name="UiPlat_VoiceTurnedOff" xml:space="preserve">
+    <value>Obxodka VPN خاموش شد</value>
+  </data>
+  <data name="UiPlat_VoiceTurningOnBg" xml:space="preserve">
+    <value>در حال روشن کردن Obxodka VPN در پس‌زمینه</value>
+  </data>
+  <data name="UiPlat_VoiceUnknownCmd" xml:space="preserve">
+    <value>دستور ناشناخته برای Obxodka</value>
+  </data>
+  <data name="UiPlat_VoiceWorking" xml:space="preserve">
+    <value>Obxodka VPN فعال است</value>
+  </data>
+  <data name="UiPlat_VoiceWorkingLocation" xml:space="preserve">
+    <value>Obxodka VPN فعال است ({0})</value>
+  </data>
+  <data name="UiPlat_WhatNew" xml:space="preserve">
+    <value>
+
+تغییرات جدید:
+{0}</value>
+  </data>
+  <data name="UiPlat_WinNotifLostBody" xml:space="preserve">
+    <value>ارتباط با سرور قطع شد. مایلید دوباره متصل شوید؟</value>
+  </data>
+  <data name="UiPlat_WinNotifLostTitle" xml:space="preserve">
+    <value>قطع ناگهانی</value>
+  </data>
+  <data name="UiPlat_WinNotifReconnect" xml:space="preserve">
+    <value>اتصال مجدد</value>
+  </data>
+  <data name="UiProf_AccountMgmt" xml:space="preserve">
+    <value>مدیریت حساب</value>
+  </data>
+  <data name="UiProf_ActivateBtn" xml:space="preserve">
+    <value>فعال‌سازی</value>
+  </data>
+  <data name="UiProf_AdBlockActiveRules" xml:space="preserve">
+    <value>فیلتر L3 فعال است (قوانین فعال: {0:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockActiveStats" xml:space="preserve">
+    <value>فیلتر L3 فعال است ({0:N0} قانون، مسدودشده: {1:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockDesc" xml:space="preserve">
+    <value>فیلتر L3 تبلیغات و ردیاب‌ها</value>
+  </data>
+  <data name="UiProf_AdBlockTitle" xml:space="preserve">
+    <value>مسدودسازی تبلیغات</value>
+  </data>
+  <data name="UiProf_BalanceHeader" xml:space="preserve">
+    <value>موجودی</value>
+  </data>
+  <data name="UiProf_BankProcessingHint" xml:space="preserve">
+    <value>پردازش بانکی پس از پرداخت ۲ تا ۱۵ دقیقه طول می‌کشد. ساعات به‌صورت خودکار اضافه می‌شوند.</value>
+  </data>
+  <data name="UiProf_DeleteAccount" xml:space="preserve">
+    <value>حذف حساب کاربری</value>
+  </data>
+  <data name="UiProf_GoogleAccount" xml:space="preserve">
+    <value>حساب گوگل</value>
+  </data>
+  <data name="UiProf_LockVpnHint" xml:space="preserve">
+    <value>این تنظیم تنها هنگام خاموش بودن VPN قابل تغییر است.</value>
+  </data>
+  <data name="UiProf_PrivacyHeader" xml:space="preserve">
+    <value>حریم خصوصی و فیلتر</value>
+  </data>
+  <data name="UiProf_PromoDesc" xml:space="preserve">
+    <value>کد را فعال کنید یا دوستی را دعوت کنید (+۲۴ ساعت هدیه)</value>
+  </data>
+  <data name="UiProf_PromoPlaceholder" xml:space="preserve">
+    <value>کد تخفیف یا کد دوست خود را وارد کنید...</value>
+  </data>
+  <data name="UiProf_PromoTitle" xml:space="preserve">
+    <value>کد تخفیف و برنامه معرفی</value>
+  </data>
+  <data name="UiProf_ProviderAccount" xml:space="preserve">
+    <value>حساب {0}</value>
+  </data>
+  <data name="UiProf_SignOutAccount" xml:space="preserve">
+    <value>خروج از حساب کاربری</value>
+  </data>
+  <data name="UiProf_SubHeader" xml:space="preserve">
+    <value>اشتراک</value>
+  </data>
+  <data name="UiProf_TelemetryDesc" xml:space="preserve">
+    <value>ارسال آمار ناشناس خطاها</value>
+  </data>
+  <data name="UiProf_TelemetryTitle" xml:space="preserve">
+    <value>تله‌متری</value>
+  </data>
+  <data name="UiProf_TopUpBtn" xml:space="preserve">
+    <value>افزایش موجودی</value>
+  </data>
+  <data name="UiProf_UntilDate" xml:space="preserve">
+    <value>تا {0}</value>
+  </data>
+  <data name="UiProf_ZeroBalance" xml:space="preserve">
+    <value>0 س 00 د</value>
+  </data>
+  <data name="UiProf_ZeroBalanceSec" xml:space="preserve">
+    <value>0 س 00 د 00 ث</value>
+  </data>
+  <data name="UiSplit_ActiveAppsCount" xml:space="preserve">
+    <value>{0} برنامه</value>
+  </data>
+  <data name="UiSplit_ActiveBadge" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="UiSplit_ActiveBypassHeader" xml:space="preserve">
+    <value>برنامه‌های مستثنی‌شده (غیرفعال‌سازی سریع)</value>
+  </data>
+  <data name="UiSplit_ActiveRoutesHeader" xml:space="preserve">
+    <value>مسیرهای فعال خارج از VPN</value>
+  </data>
+  <data name="UiSplit_AddUpper" xml:space="preserve">
+    <value>افزودن</value>
+  </data>
+  <data name="UiSplit_CannotExcludeApp" xml:space="preserve">
+    <value>امکان افزودن برنامه Obxodka به فهرست استثنا وجود ندارد.</value>
+  </data>
+  <data name="UiSplit_CannotExcludeDomain" xml:space="preserve">
+    <value>امکان افزودن دامنه‌ها یا منابع Obxodka به فهرست استثنا وجود ندارد.</value>
+  </data>
+  <data name="UiSplit_CustomDomainsHeader" xml:space="preserve">
+    <value>دامنه‌ها و IPهای سفارشی خارج از VPN</value>
+  </data>
+  <data name="UiSplit_DomainPlaceholder" xml:space="preserve">
+    <value>دامنه (mybank.ru) یا IP (1.2.3.4) را وارد کنید...</value>
+  </data>
+  <data name="UiSplit_EmptyCustomDomains" xml:space="preserve">
+    <value>هنوز دامنه یا آدرس IP سفارشی وجود ندارد.</value>
+  </data>
+  <data name="UiSplit_FilterAll" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="UiSplit_FilterAllCount" xml:space="preserve">
+    <value>همه ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedCount" xml:space="preserve">
+    <value>مستثنی‌شده ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedEmpty" xml:space="preserve">
+    <value>مستثنی‌شده (0)</value>
+  </data>
+  <data name="UiSplit_InvalidDomainHint" xml:space="preserve">
+    <value>یک دامنه معتبر (مثلاً mybank.ru) یا IPv4 وارد کنید.</value>
+  </data>
+  <data name="UiSplit_LockBanner" xml:space="preserve">
+    <value>VPN فعال است — برای تغییر قوانین آن را قطع کنید.</value>
+  </data>
+  <data name="UiSplit_MoreChips" xml:space="preserve">
+    <value>+{0} بیشتر</value>
+  </data>
+  <data name="UiSplit_RefreshUpper" xml:space="preserve">
+    <value>نوسازی</value>
+  </data>
+  <data name="UiSplit_RoutesCount" xml:space="preserve">
+    <value>{0} مسیر</value>
+  </data>
+  <data name="UiSplit_RoutesHint" xml:space="preserve">
+    <value>مسیرها پس از اتصال VPN و باز کردن سایت‌ها یا برنامه‌های انتخاب‌شده به‌صورت خودکار ظاهر می‌شوند.</value>
+  </data>
+  <data name="UiSplit_RoutesWaiting" xml:space="preserve">
+    <value>در انتظار ترافیک: مسیرها هنگام باز کردن سایت‌ها یا برنامه‌های انتخابی فوراً اضافه می‌شوند.</value>
+  </data>
+  <data name="UiSplit_RuCatsHeader" xml:space="preserve">
+    <value>دسته‌بندی سرویس‌های RU (عبور از VPN)</value>
+  </data>
+  <data name="UiSplit_RuFullAlwaysOn" xml:space="preserve">
+    <value>عبور کامل RU (همیشه فعال)</value>
+  </data>
+  <data name="UiSplit_RuSubnetsDefault" xml:space="preserve">
+    <value>ru_subnets.bin (۷٬۴۱۶ زیرشبکه RU) • تمام دامنه‌های .RU، .РФ، .SU و .YANDEX</value>
+  </data>
+  <data name="UiSplit_RuSubnetsSynced" xml:space="preserve">
+    <value>ru_subnets.bin (۷٬۴۱۶ زیرشبکه RU) • .RU/.РФ/.SU • +{0} دامنه category-ru</value>
+  </data>
+  <data name="UiSplit_SearchPlaceholder" xml:space="preserve">
+    <value>جستجو بر اساس نام یا فایل .exe...</value>
+  </data>
+  <data name="UiSplit_SmartBrowserDesc" xml:space="preserve">
+    <value>سرویس‌ها و دامنه‌های انتخاب‌شده بدون قطع VPN مستقیماً باز می‌شوند.</value>
+  </data>
+  <data name="UiSplit_SmartBrowserTitle" xml:space="preserve">
+    <value>مسیریابی هوشمند داخل مرورگر</value>
+  </data>
+  <data name="UiSplit_TabApps" xml:space="preserve">
+    <value>برنامه‌ها (.exe)</value>
+  </data>
+  <data name="UiSplit_TabSites" xml:space="preserve">
+    <value>سایت‌ها و سرویس‌های RU</value>
+  </data>
+  <data name="UiSplit_TabSitesCount" xml:space="preserve">
+    <value>سایت‌ها و سرویس‌های RU ({0})</value>
+  </data>
+  <data name="UiSplit_Title" xml:space="preserve">
+    <value>جداسازی ترافیک</value>
+  </data>
+  <data name="UiTheme_ActiveBadge" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="UiTheme_AlreadyActive" xml:space="preserve">
+    <value>پوسته از قبل فعال است</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveDesc" xml:space="preserve">
+    <value>توقف نکردن ویدیو و جلوه‌ها هنگام کوچک‌کردن پنجره یا از دست دادن فوکوس</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveTitle" xml:space="preserve">
+    <value>فعال ماندن همیشگی جلوه‌ها و ویدیو</value>
+  </data>
+  <data name="UiTheme_AmbientDesc" xml:space="preserve">
+    <value>فضای صوتی مداوم هنگام باز بودن پنجره</value>
+  </data>
+  <data name="UiTheme_AmbientTitle" xml:space="preserve">
+    <value>صدای پس‌زمینه پوسته</value>
+  </data>
+  <data name="UiTheme_ApplyShort" xml:space="preserve">
+    <value>اعمال</value>
+  </data>
+  <data name="UiTheme_ApplyTheme" xml:space="preserve">
+    <value>اعمال پوسته</value>
+  </data>
+  <data name="UiTheme_AuthorFmt" xml:space="preserve">
+    <value>سازنده: {0}</value>
+  </data>
+  <data name="UiTheme_BadgeFrame" xml:space="preserve">
+    <value>قاب</value>
+  </data>
+  <data name="UiTheme_BadgeParticles" xml:space="preserve">
+    <value>ذرات</value>
+  </data>
+  <data name="UiTheme_BadgeShaders" xml:space="preserve">
+    <value>شیدرها</value>
+  </data>
+  <data name="UiTheme_BadgeSounds" xml:space="preserve">
+    <value>صداها</value>
+  </data>
+  <data name="UiTheme_CardOpacityDesc" xml:space="preserve">
+    <value>تنظیم شفافیت رابط کاربری برای نمایش پس‌زمینه پوسته</value>
+  </data>
+  <data name="UiTheme_CardOpacityTitle" xml:space="preserve">
+    <value>شفافیت کارت‌ها</value>
+  </data>
+  <data name="UiTheme_CatalogErrFmt" xml:space="preserve">
+    <value>خطا در بارگذاری فهرست پوسته‌ها: {0}</value>
+  </data>
+  <data name="UiTheme_CatalogUnavailable" xml:space="preserve">
+    <value>فهرست پوسته‌ها موقتاً در دسترس نیست یا خالی است.</value>
+  </data>
+  <data name="UiTheme_ClickDesc" xml:space="preserve">
+    <value>صدای فشردن دکمه‌ها و کلیدها</value>
+  </data>
+  <data name="UiTheme_ClickTitle" xml:space="preserve">
+    <value>صدای کلیک‌ها</value>
+  </data>
+  <data name="UiTheme_Community" xml:space="preserve">
+    <value>انجمن</value>
+  </data>
+  <data name="UiTheme_CustomDescFallback" xml:space="preserve">
+    <value>پوسته سفارشی Obxodka.</value>
+  </data>
+  <data name="UiTheme_DeleteConfirm" xml:space="preserve">
+    <value>آیا مطمئن هستید که می‌خواهید پوسته '{0}' را از دستگاه حذف کنید؟</value>
+  </data>
+  <data name="UiTheme_DeleteFailed" xml:space="preserve">
+    <value>حذف پوسته ناموفق بود.</value>
+  </data>
+  <data name="UiTheme_DeleteTip" xml:space="preserve">
+    <value>حذف پوسته</value>
+  </data>
+  <data name="UiTheme_DeleteTitle" xml:space="preserve">
+    <value>حذف پوسته</value>
+  </data>
+  <data name="UiTheme_Download" xml:space="preserve">
+    <value>دانلود</value>
+  </data>
+  <data name="UiTheme_DownloadAndApply" xml:space="preserve">
+    <value>دانلود و اعمال</value>
+  </data>
+  <data name="UiTheme_DownloadErrStatus" xml:space="preserve">
+    <value>خطای دانلود پوسته: {0}</value>
+  </data>
+  <data name="UiTheme_DownloadErrTitle" xml:space="preserve">
+    <value>خطای دانلود پوسته</value>
+  </data>
+  <data name="UiTheme_DownloadErrorStatus" xml:space="preserve">
+    <value>خطای دانلود</value>
+  </data>
+  <data name="UiTheme_DownloadFailedFallback" xml:space="preserve">
+    <value>دانلود پوسته ناموفق بود.</value>
+  </data>
+  <data name="UiTheme_Downloading" xml:space="preserve">
+    <value>در حال دانلود...</value>
+  </data>
+  <data name="UiTheme_DownloadingPct" xml:space="preserve">
+    <value>در حال دانلود {0}٪</value>
+  </data>
+  <data name="UiTheme_EmptyFilters" xml:space="preserve">
+    <value>موردی مطابق فیلترهای انتخابی پیدا نشد.</value>
+  </data>
+  <data name="UiTheme_EmptyInstalled" xml:space="preserve">
+    <value>هنوز هیچ پوسته‌ای نصب نکرده‌اید.
+برای انتخاب و دانلود به بخش «انجمن» بروید!</value>
+  </data>
+  <data name="UiTheme_ExceptionFmt" xml:space="preserve">
+    <value>خطا: {0}</value>
+  </data>
+  <data name="UiTheme_FilterAnim" xml:space="preserve">
+    <value>انیمیشن</value>
+  </data>
+  <data name="UiTheme_FilterSound" xml:space="preserve">
+    <value>صدا</value>
+  </data>
+  <data name="UiTheme_FilterVideo" xml:space="preserve">
+    <value>ویدیو</value>
+  </data>
+  <data name="UiTheme_FramesDesc" xml:space="preserve">
+    <value>قاب صفحه، گوشه‌ها و حاشیه کارت‌ها</value>
+  </data>
+  <data name="UiTheme_FramesTitle" xml:space="preserve">
+    <value>قاب‌های تزئینی</value>
+  </data>
+  <data name="UiTheme_GlowDesc" xml:space="preserve">
+    <value>تنظیم روشنایی هاله نئونی و کریستال کوانتومی</value>
+  </data>
+  <data name="UiTheme_GlowTitle" xml:space="preserve">
+    <value>شدت درخشش نئونی</value>
+  </data>
+  <data name="UiTheme_Installed" xml:space="preserve">
+    <value>نصب‌شده</value>
+  </data>
+  <data name="UiTheme_InstalledCount" xml:space="preserve">
+    <value>نصب‌شده ({0})</value>
+  </data>
+  <data name="UiTheme_Official" xml:space="preserve">
+    <value>رسمی</value>
+  </data>
+  <data name="UiTheme_OfficialTip" xml:space="preserve">
+    <value>پوسته رسمی تأییدشده توسط تیم توسعه OctoCore</value>
+  </data>
+  <data name="UiTheme_ParallaxDesc" xml:space="preserve">
+    <value>جابجایی ظریف تصویر پس‌زمینه همگام با حرکت ماوس</value>
+  </data>
+  <data name="UiTheme_ParallaxTitle" xml:space="preserve">
+    <value>پارالاکس و حرکت تصویر زمینه</value>
+  </data>
+  <data name="UiTheme_ParticlesDesc" xml:space="preserve">
+    <value>ذرات متحرک (گلبرگ ساکورا، دانه‌های برف، ستاره‌ها)</value>
+  </data>
+  <data name="UiTheme_ParticlesTitle" xml:space="preserve">
+    <value>انیمیشن زنده و ذرات</value>
+  </data>
+  <data name="UiTheme_PreviewAnimBtn" xml:space="preserve">
+    <value>دکمه متحرک</value>
+  </data>
+  <data name="UiTheme_PreviewShaders" xml:space="preserve">
+    <value>شیدرهای صفحه</value>
+  </data>
+  <data name="UiTheme_PreviewSoundPack" xml:space="preserve">
+    <value>بسته صوتی</value>
+  </data>
+  <data name="UiTheme_PreviewTip" xml:space="preserve">
+    <value>پیش‌نمایش پوسته</value>
+  </data>
+  <data name="UiTheme_PreviewVideoBg" xml:space="preserve">
+    <value>پس‌زمینه ویدیویی</value>
+  </data>
+  <data name="UiTheme_ReportSent" xml:space="preserve">
+    <value>گزارش پوسته '{0}' برای بررسی ارسال شد. از کمک شما برای حفظ سلامت جامعه سپاسگزاریم!</value>
+  </data>
+  <data name="UiTheme_ReportTip" xml:space="preserve">
+    <value>گزارش پوسته</value>
+  </data>
+  <data name="UiTheme_ReportTitle" xml:space="preserve">
+    <value>گزارش پوسته</value>
+  </data>
+  <data name="UiTheme_Reset" xml:space="preserve">
+    <value>بازنشانی پوسته</value>
+  </data>
+  <data name="UiTheme_SearchPlaceholder" xml:space="preserve">
+    <value>جستجوی پوسته (sakura، neon، cyberpunk، dark)...</value>
+  </data>
+  <data name="UiTheme_SeasonalDesc" xml:space="preserve">
+    <value>برف زمستانی، آیکون‌های جشن و پوسته فصلی بر اساس تاریخ</value>
+  </data>
+  <data name="UiTheme_SeasonalTitle" xml:space="preserve">
+    <value>جلوه‌ها و آیکون‌های فصلی</value>
+  </data>
+  <data name="UiTheme_SfxDesc" xml:space="preserve">
+    <value>پخش صداهای کلیک و اتصال تونل</value>
+  </data>
+  <data name="UiTheme_SfxTitle" xml:space="preserve">
+    <value>افکت‌های صوتی پوسته</value>
+  </data>
+  <data name="UiTheme_SfxVolTitle" xml:space="preserve">
+    <value>میزان صدای افکت‌ها</value>
+  </data>
+  <data name="UiTheme_Subtitle" xml:space="preserve">
+    <value>شخصی‌سازی برنامه و پوسته‌های زنده</value>
+  </data>
+  <data name="UiTheme_SyncGitHubTip" xml:space="preserve">
+    <value>همگام‌سازی با GitHub</value>
+  </data>
+  <data name="UiTheme_UnknownDownloadErr" xml:space="preserve">
+    <value>خطای ناشناخته دانلود</value>
+  </data>
+  <data name="UiTheme_UnknownUpdateErr" xml:space="preserve">
+    <value>خطای ناشناخته هنگام به‌روزرسانی</value>
+  </data>
+  <data name="UiTheme_UpdateAvailTip" xml:space="preserve">
+    <value>به‌روزرسانی به نسخه v{0} موجود است</value>
+  </data>
+  <data name="UiTheme_UpdateBtnFmt" xml:space="preserve">
+    <value>به‌روزرسانی (v{0})</value>
+  </data>
+  <data name="UiTheme_UpdateErrStatus" xml:space="preserve">
+    <value>خطای به‌روزرسانی پوسته: {0}</value>
+  </data>
+  <data name="UiTheme_UpdateErrTitle" xml:space="preserve">
+    <value>خطای به‌روزرسانی پوسته</value>
+  </data>
+  <data name="UiTheme_UpdateTitle" xml:space="preserve">
+    <value>به‌روزرسانی پوسته</value>
+  </data>
+  <data name="UiTheme_Updated" xml:space="preserve">
+    <value>پوسته '{0}' با موفقیت به نسخه v{1} به‌روزرسانی شد!</value>
+  </data>
+  <data name="UiTheme_UpdatedApplied" xml:space="preserve">
+    <value>پوسته '{0}' به نسخه v{1} به‌روزرسانی و اعمال شد!</value>
+  </data>
+  <data name="UiTheme_Updating" xml:space="preserve">
+    <value>در حال به‌روزرسانی...</value>
+  </data>
+  <data name="UiTheme_UpdatingPct" xml:space="preserve">
+    <value>در حال به‌روزرسانی {0}٪</value>
+  </data>
+  <data name="UiTheme_VideoDesc" xml:space="preserve">
+    <value>پخش کلیپ ویدیویی زنده در پس‌زمینه به جای تصویر ثابت</value>
+  </data>
+  <data name="UiTheme_VideoTitle" xml:space="preserve">
+    <value>پس‌زمینه ویدیویی پوسته</value>
+  </data>
+  <data name="UiVpn_AssistantDisabledConfirm" xml:space="preserve">
+    <value>کنترل صوتی از طریق Google Gemini و Samsung Bixby هم‌اکنون در تنظیمات برنامه غیرفعال است.
+
+تنظیمات Obxodka باز شود؟</value>
+  </data>
+  <data name="UiVpn_CannotConnect" xml:space="preserve">
+    <value>برقراری ارتباط با سرور ممکن نشد.</value>
+  </data>
+  <data name="UiVpn_CertHowToAndroid" xml:space="preserve">
+    <value>نحوه حذف:
+۱. در تنظیمات بخش «گواهی‌های معتبر» را باز کنید.
+۲. به زبانه «کاربر» بروید.
+۳. روی گواهی بزنید و «حذف» را انتخاب کنید.</value>
+  </data>
+  <data name="UiVpn_CertHowToWindows" xml:space="preserve">
+    <value>نحوه حذف:
+۱. در پنجره «certmgr» بخش «Trusted Root Certification Authorities» -&gt; «Certificates» را باز کنید.
+۲. روی گواهی راست‌کلیک کرده و «Delete» را بزنید.</value>
+  </data>
+  <data name="UiVpn_CertMissingRelogin" xml:space="preserve">
+    <value>گواهی VPN وجود ندارد. لطفاً دوباره وارد شوید.</value>
+  </data>
+  <data name="UiVpn_CertVerifyFailed" xml:space="preserve">
+    <value>بررسی گواهی امنیتی سرور ناموفق بود. فهرست سرورها را به‌روزرسانی کنید.</value>
+  </data>
+  <data name="UiVpn_ConnTimeout" xml:space="preserve">
+    <value>اتصال به سرور برقرار نشد (پایان مهلت پاسخ).
+
+دلایل احتمالی:
+• مسدودسازی TLS/پروتکل توسط اپراتور
+• اینترنت ناپایدار
+
+لطفاً دوباره تلاش کنید.</value>
+  </data>
+  <data name="UiVpn_CopiedBadge" xml:space="preserve">
+    <value>{0} کپی شد!</value>
+  </data>
+  <data name="UiVpn_Counting" xml:space="preserve">
+    <value>در حال شمارش...</value>
+  </data>
+  <data name="UiVpn_DisclosureBody" xml:space="preserve">
+    <value>اپلیکیشن Obxodka برای ایجاد تونل رمزگذاری‌شده امن و محافظت از ترافیک شما از Android VpnService استفاده می‌کند.
+
+• سابقه مرور، گزارش‌های شبکه و داده‌های شخصی ذخیره نمی‌شود.
+• تمام داده‌ها به صورت رمزگذاری‌شده ارسال می‌شوند.
+
+آیا استفاده از اتصال VPN را می‌پذیرید؟</value>
+  </data>
+  <data name="UiVpn_DisclosureTitle" xml:space="preserve">
+    <value>حریم خصوصی و استفاده از VPN</value>
+  </data>
+  <data name="UiVpn_Download" xml:space="preserve">
+    <value>دریافت‌شده</value>
+  </data>
+  <data name="UiVpn_Duration" xml:space="preserve">
+    <value>زمان</value>
+  </data>
+  <data name="UiVpn_GenericToggleError" xml:space="preserve">
+    <value>هنگام اتصال یا قطع اتصال خطایی رخ داد</value>
+  </data>
+  <data name="UiVpn_KeyExpired" xml:space="preserve">
+    <value>کلید منقضی شده یا دستگاه مجاز نیست. لطفاً دوباره وارد شوید.</value>
+  </data>
+  <data name="UiVpn_LimitTitle" xml:space="preserve">
+    <value>محدودیت</value>
+  </data>
+  <data name="UiVpn_LogSavedHint" xml:space="preserve">
+    <value>
+
+گزارش دقیق ذخیره شد در:
+{0}</value>
+  </data>
+  <data name="UiVpn_LoginRequiredAssistantBody" xml:space="preserve">
+    <value>برای روشن کردن VPN از تنظیمات سریع یا دستور صوتی، وارد حساب Obxodka شوید.</value>
+  </data>
+  <data name="UiVpn_LoginRequiredTitle" xml:space="preserve">
+    <value>نیاز به ورود</value>
+  </data>
+  <data name="UiVpn_MitmBody" xml:space="preserve">
+    <value>یک گواهی ریشه شخص ثالث روی دستگاه نصب است:
+«{0}»
+
+هشدار: خارج از VPN این گواهی امکان رمزگشایی ترافیک HTTPS و سرقت رمزها را می‌دهد.
+
+{1}
+
+تنظیمات برای حذف باز شود؟</value>
+  </data>
+  <data name="UiVpn_MitmTitle" xml:space="preserve">
+    <value>گواهی شنود ترافیک شناسایی شد!</value>
+  </data>
+  <data name="UiVpn_NetFailureTitle" xml:space="preserve">
+    <value>اختلال شبکه</value>
+  </data>
+  <data name="UiVpn_NoAvailableTime" xml:space="preserve">
+    <value>زمان موجودی به پایان رسیده است.</value>
+  </data>
+  <data name="UiVpn_NoInternetBody" xml:space="preserve">
+    <value>دستگاه به شبکه متصل است اما دسترسی اینترنت وجود ندارد.
+
+ممکن است بسته اینترنت تمام شده باشد، نیاز به ورود Wi-Fi باشد یا اختلالی در اپراتور وجود داشته باشد.
+
+اتصال را بررسی کرده و دوباره تلاش کنید.</value>
+  </data>
+  <data name="UiVpn_NoInternetTitle" xml:space="preserve">
+    <value>عدم دسترسی به اینترنت</value>
+  </data>
+  <data name="UiVpn_NoNetworkBody" xml:space="preserve">
+    <value>دستگاه به اینترنت دسترسی ندارد (Wi-Fi یا کابل شبکه قطع است).
+
+اتصال شبکه را بررسی کرده و دوباره تلاش کنید.</value>
+  </data>
+  <data name="UiVpn_NoNetworkBodyMobile" xml:space="preserve">
+    <value>اتصال به شبکه وجود ندارد (Wi-Fi یا داده موبایل خاموش است).
+
+دسترسی اینترنت را بررسی کرده و دوباره تلاش کنید.</value>
+  </data>
+  <data name="UiVpn_NoNetworkTitle" xml:space="preserve">
+    <value>عدم اتصال به شبکه</value>
+  </data>
+  <data name="UiVpn_RefreshServers" xml:space="preserve">
+    <value>به‌روزرسانی فهرست</value>
+  </data>
+  <data name="UiVpn_SelectServerFallback" xml:space="preserve">
+    <value>یک سرور انتخاب کنید</value>
+  </data>
+  <data name="UiVpn_ServerListEmpty" xml:space="preserve">
+    <value>فهرست سرورها خالی است</value>
+  </data>
+  <data name="UiVpn_ServerListFailedRetry" xml:space="preserve">
+    <value>دریافت فهرست سرورها ناموفق بود. اینترنت را بررسی و شروع را بزنید.</value>
+  </data>
+  <data name="UiVpn_ServerNotFound" xml:space="preserve">
+    <value>سرور پیدا نشد. اتصال اینترنت دستگاه را بررسی کنید.</value>
+  </data>
+  <data name="UiVpn_ServerOnline" xml:space="preserve">
+    <value>آنلاین</value>
+  </data>
+  <data name="UiVpn_ServerSelect" xml:space="preserve">
+    <value>انتخاب سرور</value>
+  </data>
+  <data name="UiVpn_ServerSelectPrompt" xml:space="preserve">
+    <value>بهترین موقعیت را برای اتصال انتخاب کنید:</value>
+  </data>
+  <data name="UiVpn_SessionExpiredRelogin" xml:space="preserve">
+    <value>نشست منقضی شد. لطفاً دوباره وارد شوید.</value>
+  </data>
+  <data name="UiVpn_SwitchServerFailed" xml:space="preserve">
+    <value>تغییر سرور ناموفق بود: {0}</value>
+  </data>
+  <data name="UiVpn_SwitchServerTitle" xml:space="preserve">
+    <value>تغییر سرور</value>
+  </data>
+  <data name="UiVpn_Switching" xml:space="preserve">
+    <value>در حال تغییر...</value>
+  </data>
+  <data name="UiVpn_SwitchingServer" xml:space="preserve">
+    <value>در حال تغییر سرور...</value>
+  </data>
+  <data name="UiVpn_TapToRefresh" xml:space="preserve">
+    <value>برای به‌روزرسانی ضربه بزنید</value>
+  </data>
+  <data name="UiVpn_TempUnavailable" xml:space="preserve">
+    <value>سرور موقتاً در دسترس نیست یا اتصال قطع شد.
+
+اتصال اینترنت را بررسی کرده و دوباره تلاش کنید.</value>
+  </data>
+  <data name="UiVpn_ThirdPartyPrompt" xml:space="preserve">
+    <value>یک VPN دیگر شناسایی شد ({0}).
+
+اگر آن را خاموش کرده‌اید، Obxodka آداپتور باقی‌مانده را پاکسازی و متصل می‌شود.
+
+ادامه؟</value>
+  </data>
+  <data name="UiVpn_ThirdPartyTitle" xml:space="preserve">
+    <value>VPN شخص ثالث</value>
+  </data>
+  <data name="UiVpn_TimeExpiredBody" xml:space="preserve">
+    <value>زمان موجودی حساب شما به پایان رسیده است.
+
+برای فعال‌سازی مجدد VPN موجودی خود را شارژ کنید.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredShort" xml:space="preserve">
+    <value>زمان تعرفه شما به پایان رسید. موجودی را افزایش دهید.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredTitle" xml:space="preserve">
+    <value>زمان تمام شد</value>
+  </data>
+  <data name="UiVpn_TopUpBalanceBtn" xml:space="preserve">
+    <value>افزایش موجودی</value>
+  </data>
+  <data name="UiVpn_Traffic" xml:space="preserve">
+    <value>ترافیک</value>
+  </data>
+  <data name="UiVpn_Upload" xml:space="preserve">
+    <value>ارسال‌شده</value>
+  </data>
+  <data name="Vpn_AllProtos0Rx" xml:space="preserve">
+    <value>برقراری ارتباط دوطرفه (0 RX) از طریق هیچ پروتکلی انجام نشد.</value>
+  </data>
+  <data name="Vpn_ApplyingNetworkSettings" xml:space="preserve">
+    <value>در حال اعمال تنظیمات شبکه...</value>
+  </data>
+  <data name="Vpn_BuildingRoute" xml:space="preserve">
+    <value>در حال ساخت مسیر از طریق {0}...</value>
+  </data>
+  <data name="Vpn_CertMissingRelogin" xml:space="preserve">
+    <value>گواهی VPN وجود ندارد. لطفاً دوباره وارد شوید.</value>
+  </data>
+  <data name="Vpn_CertOldRelogin" xml:space="preserve">
+    <value>گواهی قدیمی شناسایی شد. لطفاً دوباره وارد شوید.</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedDuplex" xml:space="preserve">
+    <value>اتصال تأیید شد (ارسال {0} بایت، دریافت {1} بایت)! در حال فعال‌سازی...</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedSecureDuplex" xml:space="preserve">
+    <value>اتصال تأیید شد (ارسال {0} بایت، دریافت {1} بایت)! اتصال امن برقرار شد.</value>
+  </data>
+  <data name="Vpn_CheckingChannelDuplex" xml:space="preserve">
+    <value>در حال بررسی کانال (ارسال و دریافت)...</value>
+  </data>
+  <data name="Vpn_CheckingInternetAndDns" xml:space="preserve">
+    <value>در حال بررسی دسترسی اینترنت و DNS...</value>
+  </data>
+  <data name="Vpn_CheckingTunnelReadiness" xml:space="preserve">
+    <value>در حال بررسی آمادگی تونل (TX/RX)...</value>
+  </data>
+  <data name="Vpn_CleaningOldSettings" xml:space="preserve">
+    <value>در حال پاک‌سازی تنظیمات شبکه قدیمی...</value>
+  </data>
+  <data name="Vpn_ConnectAction" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="Vpn_ConnectErrorFmt" xml:space="preserve">
+    <value>خطای اتصال: {0}</value>
+  </data>
+  <data name="Vpn_Connected" xml:space="preserve">
+    <value>آنلاین</value>
+  </data>
+  <data name="Vpn_Connecting" xml:space="preserve">
+    <value>در حال اتصال...</value>
+  </data>
+  <data name="Vpn_ConnectingToNode" xml:space="preserve">
+    <value>در حال اتصال به {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingToServer" xml:space="preserve">
+    <value>در حال اتصال به سرور {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingViaCloudflareShield" xml:space="preserve">
+    <value>در حال اتصال از طریق Cloudflare Shield (استتار ابری)...</value>
+  </data>
+  <data name="Vpn_ConnectingViaVoileStream" xml:space="preserve">
+    <value>در حال اتصال از طریق Voile Stream (کانال مستقیم)...</value>
+  </data>
+  <data name="Vpn_ConnectingWithProtocol" xml:space="preserve">
+    <value>در حال اتصال به {0}:{1} ({2})...</value>
+  </data>
+  <data name="Vpn_ConnectionFailed" xml:space="preserve">
+    <value>خطا: {0}</value>
+  </data>
+  <data name="Vpn_ConnectionRestored" xml:space="preserve">
+    <value>[SMART CONNECT] اتصال بازیابی شد!</value>
+  </data>
+  <data name="Vpn_ConnectionRestoredTls" xml:space="preserve">
+    <value>[SMART CONNECT] اتصال از طریق TCP/TLS بازیابی شد!</value>
+  </data>
+  <data name="Vpn_DefaultConnectionError" xml:space="preserve">
+    <value>خطای اتصال</value>
+  </data>
+  <data name="Vpn_DisconnectAction" xml:space="preserve">
+    <value>قطع اتصال</value>
+  </data>
+  <data name="Vpn_Disconnected" xml:space="preserve">
+    <value>آفلاین</value>
+  </data>
+  <data name="Vpn_Disconnecting" xml:space="preserve">
+    <value>در حال قطع اتصال...</value>
+  </data>
+  <data name="Vpn_DisconnectingVpn" xml:space="preserve">
+    <value>در حال قطع VPN...</value>
+  </data>
+  <data name="Vpn_DnsFailureDetected" xml:space="preserve">
+    <value>خطای DNS سیستم شناسایی شد. بازیابی خودکار سرورها...</value>
+  </data>
+  <data name="Vpn_DnsRestoredSuccessfully" xml:space="preserve">
+    <value>DNS سیستم با موفقیت بازیابی شد (Yandex / Cloudflare).</value>
+  </data>
+  <data name="Vpn_DomainRoute" xml:space="preserve">
+    <value>[DOMAINS] مسیریابی از طریق: {0}</value>
+  </data>
+  <data name="Vpn_DownlinkChecking" xml:space="preserve">
+    <value>در حال بررسی اتصال سرور (دریافت {0} بایت)...</value>
+  </data>
+  <data name="Vpn_DownlinkCheckingDuplex" xml:space="preserve">
+    <value>بررسی کانال (ارسال {0} بایت، دریافت {1} بایت)...</value>
+  </data>
+  <data name="Vpn_DownlinkVerified" xml:space="preserve">
+    <value>اتصال تأیید شد (دریافت {0} بایت)! در حال فعال‌سازی...</value>
+  </data>
+  <data name="Vpn_DownlinkVerifiedSecure" xml:space="preserve">
+    <value>اتصال تأیید شد (دریافت {0} بایت)! اتصال امن برقرار شد.</value>
+  </data>
+  <data name="Vpn_EnablingDnsProtection" xml:space="preserve">
+    <value>در حال فعال‌سازی محافظت نشت DNS...</value>
+  </data>
+  <data name="Vpn_HandshakeTimeout" xml:space="preserve">
+    <value>اتمام زمان اتصال: سرور {0}:{1} به دست‌تکانی TLS پاسخ نداد.</value>
+  </data>
+  <data name="Vpn_InitializingAdapter" xml:space="preserve">
+    <value>در حال راه‌اندازی آداپتور ({0})...</value>
+  </data>
+  <data name="Vpn_InitializingWintunAdapter" xml:space="preserve">
+    <value>در حال راه‌اندازی آداپتور مجازی Wintun...</value>
+  </data>
+  <data name="Vpn_InternetAndDnsHealthy" xml:space="preserve">
+    <value>اینترنت و DNS سیستم در وضعیت عادی هستند.</value>
+  </data>
+  <data name="Vpn_InvalidServerIp" xml:space="preserve">
+    <value>آدرس IP نامعتبر از سرور دریافت شد.</value>
+  </data>
+  <data name="Vpn_IpAcquiring" xml:space="preserve">
+    <value>در حال دریافت...</value>
+  </data>
+  <data name="Vpn_IpAssigned" xml:space="preserve">
+    <value>آی‌پی دریافت‌شده: {0}</value>
+  </data>
+  <data name="Vpn_IpNotAssigned" xml:space="preserve">
+    <value>تخصیص نیافته</value>
+  </data>
+  <data name="Vpn_KillSwitchBlockingReconnectFailed" xml:space="preserve">
+    <value>بازیابی اتصال ناموفق بود. Kill Switch از نشت IP جلوگیری می‌کند. برای قطع کردن روی توقف بزنید.</value>
+  </data>
+  <data name="Vpn_MainNodeUnavailableDirectly" xml:space="preserve">
+    <value>گره اصلی مستقیماً در دسترس نیست، در حال آزمایش مسیرهای پشتیبان...</value>
+  </data>
+  <data name="Vpn_MtuHoleFound" xml:space="preserve">
+    <value>پنجره MTU پیدا شد: {0} بایت</value>
+  </data>
+  <data name="Vpn_MtuHoleFoundWithPing" xml:space="preserve">
+    <value>پنجره MTU پیدا شد: {0} بایت (پینگ {1} میلی‌ثانیه)</value>
+  </data>
+  <data name="Vpn_MtuLocked" xml:space="preserve">
+    <value>MTU قفل شد: {0} بایت</value>
+  </data>
+  <data name="Vpn_MtuSyncingWithServer" xml:space="preserve">
+    <value>در حال همگام‌سازی MTU با سرور ({0} بایت)...</value>
+  </data>
+  <data name="Vpn_NoIncomingTraffic" xml:space="preserve">
+    <value>ترافیک ورودی از سرور وجود ندارد (0 RX). اتصال مجدد ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_NoRoutesAvailable" xml:space="preserve">
+    <value>هیچ مسیر یا پروتکل در دسترسی برای اتصال وجود ندارد.</value>
+  </data>
+  <data name="Vpn_NodeUnavailableTryingBackup" xml:space="preserve">
+    <value>سرور {0} در دسترس نیست یا ترافیکی ندارد. آزمایش گره پشتیبان...</value>
+  </data>
+  <data name="Vpn_PacketBlockDetected" xml:space="preserve">
+    <value>[SMART CONNECT] مسدودسازی ارسال بسته شناسایی شد. جابجایی خودکار...</value>
+  </data>
+  <data name="Vpn_PacketLossDetected" xml:space="preserve">
+    <value>[SMART CONNECT] افت بسته شناسایی شد. در حال بازیابی مسیر...</value>
+  </data>
+  <data name="Vpn_PermissionDenied" xml:space="preserve">
+    <value>مجوز VPN داده نشد</value>
+  </data>
+  <data name="Vpn_PhysNetDownRoutesReset" xml:space="preserve">
+    <value>شبکه فیزیکی قطع شد. مسیرها بازنشانی شدند.</value>
+  </data>
+  <data name="Vpn_PhysNetDownWaiting" xml:space="preserve">
+    <value>شبکه فیزیکی قطع شد. در انتظار اتصال...</value>
+  </data>
+  <data name="Vpn_PhysNetRestoredConnecting" xml:space="preserve">
+    <value>شبکه بازیابی شد. در حال اتصال به گره...</value>
+  </data>
+  <data name="Vpn_PhysNetworkLost" xml:space="preserve">
+    <value>اتصال شبکه فیزیکی قطع شد.</value>
+  </data>
+  <data name="Vpn_PhysNetworkUnavailable" xml:space="preserve">
+    <value>اتصال شبکه وجود ندارد (وای‌فای یا کابل شبکه قطع است).</value>
+  </data>
+  <data name="Vpn_PingReceived" xml:space="preserve">
+    <value>پینگ دریافت شد (RTT={0} میلی‌ثانیه)</value>
+  </data>
+  <data name="Vpn_PleaseWait" xml:space="preserve">
+    <value>لطفاً صبر کنید</value>
+  </data>
+  <data name="Vpn_ProbingDuplex" xml:space="preserve">
+    <value>آزمایش MTU (#{2}، {0}-&gt;{1} بایت): ارسال {3} بایت، دریافت {4} بایت...</value>
+  </data>
+  <data name="Vpn_ProbingMtuHole" xml:space="preserve">
+    <value>در حال بررسی MTU (دور #{2}: {0} -&gt; {1} بایت)...</value>
+  </data>
+  <data name="Vpn_Protected" xml:space="preserve">
+    <value>محافظت‌شده</value>
+  </data>
+  <data name="Vpn_ProtectedConnectionActive" xml:space="preserve">
+    <value>اتصال محافظت‌شده فعال است.</value>
+  </data>
+  <data name="Vpn_ProtoNoResponse0Rx" xml:space="preserve">
+    <value>پروتکل {0} ({1}:{2}) بسته‌های پاسخ دریافت نکرد (0 RX).</value>
+  </data>
+  <data name="Vpn_ProtoNotRegistered" xml:space="preserve">
+    <value>پروتکل انتقال '{0}' در خط لوله ثبت نشده است.</value>
+  </data>
+  <data name="Vpn_ProtoProviderThrottled16k" xml:space="preserve">
+    <value>پروتکل {0} ({1}:{2}) توسط ارائه‌دهنده محدود شده است (توقف پس از 16 KB).</value>
+  </data>
+  <data name="Vpn_ProtocolSwitched" xml:space="preserve">
+    <value>به پروتکل {0} تغییر یافت.</value>
+  </data>
+  <data name="Vpn_ProtocolUnavailableSwitching" xml:space="preserve">
+    <value>پاسخی از {0} دریافت نشد (0 RX). انتقال به {1}...</value>
+  </data>
+  <data name="Vpn_ReconnectAfterRoamFailed" xml:space="preserve">
+    <value>بازیابی اتصال پس از تغییر شبکه ناموفق بود.</value>
+  </data>
+  <data name="Vpn_ReconnectRequiresPrev" xml:space="preserve">
+    <value>بدون اتصال برقرار شده قبلی امکان اتصال مجدد وجود ندارد.</value>
+  </data>
+  <data name="Vpn_ReconnectingAttempt" xml:space="preserve">
+    <value>تلاش مجدد برای اتصال ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_RedirectingTraffic" xml:space="preserve">
+    <value>در حال هدایت ترافیک به داخل تونل...</value>
+  </data>
+  <data name="Vpn_ResolvingFastestNode" xml:space="preserve">
+    <value>در حال یافتن سریع‌ترین گره (Happy Eyeballs)...</value>
+  </data>
+  <data name="Vpn_RestoringNetworkSettings" xml:space="preserve">
+    <value>در حال بازگردانی تنظیمات شبکه و DNS...</value>
+  </data>
+  <data name="Vpn_Retry" xml:space="preserve">
+    <value>تلاش مجدد</value>
+  </data>
+  <data name="Vpn_RingEmpty" xml:space="preserve">
+    <value>فهرست پروتکل‌ها و سرورها خالی است.</value>
+  </data>
+  <data name="Vpn_RotatingProtocol" xml:space="preserve">
+    <value>در حال تغییر پروتکل به {0}...</value>
+  </data>
+  <data name="Vpn_RxResponseTimeout" xml:space="preserve">
+    <value>سرور به درخواست‌ها پاسخ نمی‌دهد (ارسال {0} بایت، دریافت ۰ بایت).</value>
+  </data>
+  <data name="Vpn_ScanningMtuHole" xml:space="preserve">
+    <value>در حال اسکن حفره MTU ({0} -&gt; {1} بایت، گام {2})...</value>
+  </data>
+  <data name="Vpn_ServerLinkLost" xml:space="preserve">
+    <value>ارتباط با سرور قطع شد.</value>
+  </data>
+  <data name="Vpn_ServerLinkLostReconnectFailed" xml:space="preserve">
+    <value>ارتباط با سرور قطع شد. بازیابی اتصال ناموفق بود.</value>
+  </data>
+  <data name="Vpn_ServerUnavailableTryingBackup" xml:space="preserve">
+    <value>سرور {0} در دسترس نیست یا ترافیکی ندارد. آزمایش سرور پشتیبان...</value>
+  </data>
+  <data name="Vpn_SessionCancelled" xml:space="preserve">
+    <value>نشست لغو شد.</value>
+  </data>
+  <data name="Vpn_StartAction" xml:space="preserve">
+    <value>شروع</value>
+  </data>
+  <data name="Vpn_StartingAdapter" xml:space="preserve">
+    <value>در حال شروع آداپتور ({0})...</value>
+  </data>
+  <data name="Vpn_StopAction" xml:space="preserve">
+    <value>توقف</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupNodeSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] اتصال با موفقیت به گره جدید منتقل شد!</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupServerSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] اتصال با موفقیت به سرور جدید منتقل شد!</value>
+  </data>
+  <data name="Vpn_SwitchingToAutonomousDns" xml:space="preserve">
+    <value>Obxodka در حال تغییر به DNS محافظت‌شده مستقل است.</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupNode" xml:space="preserve">
+    <value>[SMART CONNECT] انتقال به گره پشتیبان: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupServer" xml:space="preserve">
+    <value>[SMART CONNECT] انتقال به سرور پشتیبان: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToCloudflareShield" xml:space="preserve">
+    <value>[FAILOVER] کانال مستقیم در دسترس نیست. انتقال به Cloudflare Shield...</value>
+  </data>
+  <data name="Vpn_SwitchingToDirectStream" xml:space="preserve">
+    <value>[FAILOVER] سپر ابری در دسترس نیست. انتقال به Voile Stream مستقیم...</value>
+  </data>
+  <data name="Vpn_TestingMtuCandidate" xml:space="preserve">
+    <value>در حال آزمایش MTU: {0} بایت...</value>
+  </data>
+  <data name="Vpn_ThirdPartyVpnWarning" xml:space="preserve">
+    <value>[هشدار] یک VPN دیگر فعال است: '{0}'. لطفاً آن را خاموش کنید!</value>
+  </data>
+  <data name="Vpn_TryingProtocol" xml:space="preserve">
+    <value>در حال اتصال با {0} ({1}/{2})...</value>
+  </data>
+  <data name="Vpn_TxTransmissionFailed" xml:space="preserve">
+    <value>خطای ارسال خروجی (TX=0). سوکت یا فایروال محلی را بررسی کنید.</value>
+  </data>
+  <data name="Vpn_VpnDisconnectedSystem" xml:space="preserve">
+    <value>[SYSTEM] VPN قطع شد.</value>
+  </data>
+  <data name="WinPre_NoInternetAccess" xml:space="preserve">
+    <value>دسترسی به اینترنت وجود ندارد: رایانه نمی‌تواند به هیچ گره شبکه‌ای متصل شود.
+
+دلایل رایج:
+• Kill Switch یک VPN دیگر که قبلاً استفاده شده ترافیک خروجی را مسدود کرده است.
+• کابل شبکه یا وای‌فای قطع است.
+
+اتصال شبکه را بررسی کرده و دوباره تلاش کنید.</value>
+  </data>
+  <data name="WinPre_NoPhysicalNet" xml:space="preserve">
+    <value>اتصال شبکه وجود ندارد (وای‌فای یا کابل شبکه قطع است).
+
+اتصال فیزیکی شبکه را بررسی کرده و دوباره تلاش کنید.</value>
+  </data>
+</root>

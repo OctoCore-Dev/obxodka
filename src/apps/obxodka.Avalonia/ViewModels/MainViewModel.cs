@@ -9,7 +9,7 @@ public sealed partial class ServerListItem : ObservableObject
     public ServerListItem(VpnServerDto dto)
     {
         Dto = dto;
-        Location = dto.Location;
+        _location = ServerLocationFormatter.Format(dto);
         Provider = string.IsNullOrWhiteSpace(dto.Provider) ? "Octopus" : dto.Provider;
         Endpoint = $"{dto.Ip}:{dto.Port}";
         IsOnline = dto.IsOnline;
@@ -17,10 +17,12 @@ public sealed partial class ServerListItem : ObservableObject
     }
 
     public VpnServerDto Dto { get; }
-    public string Location { get; }
     public string Provider { get; }
     public string Endpoint { get; }
     public bool IsOnline { get; }
+
+    [ObservableProperty]
+    private string _location;
 
     [ObservableProperty]
     private int? _pingMs;
@@ -30,6 +32,10 @@ public sealed partial class ServerListItem : ObservableObject
 
     [ObservableProperty]
     private bool _isSelected;
+
+    //обновляет локализованное отображение локации сервера при смене языка интерфейса
+    public void RefreshLocalization() =>
+        Location = ServerLocationFormatter.Format(Dto);
 }
 
 //единая viewmodel десктопного клиента avalonia на реальном ядре obxodka.Client
@@ -43,8 +49,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly VpnSessionOrchestrator? _orchestrator;
 
     private DateTimeOffset? _connectedAtUtc;
+    private long _lastBalanceSeconds;
     private List<VpnServerDto> _rawServers = [];
+    private List<DeviceItem> _rawDevices = [];
     private bool _isLoadingSettings;
+    private bool _hasRunDiagnostics;
     private bool _disposed;
 
     //событие нового замера скорости для векторного графика без таймеров
@@ -87,9 +96,14 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         AppVersionText = $"v{typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "6.2.6"}";
         PlatformBadgeText = OperatingSystem.IsLinux() ? "Linux TUN (/dev/net/tun)" : "Windows Wintun";
-        ProtocolOptions = BuildProtocolOptions();
+        LanguageOptions = LocalizationService.SupportedLanguages;
+        _selectedLanguageOption = FindLanguageOption(LocalizationService.CurrentLanguageCode);
+        ProtocolOptions = [];
+        RebuildProtocolOptions();
         LoadSettingsFromPreferences();
         LoadSplitRulesFromDisk();
+        LocalizationService.LanguageChanged += OnLanguageChanged;
+        RefreshDynamicLocalization();
     }
 
     //навигация и состояние сайдбара
@@ -139,10 +153,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private string _userEmail = "—";
 
     [ObservableProperty]
-    private string _balanceHoursText = "0.0 ч";
+    private string _balanceHoursText = LocalizationService.Format("UiAv_BalanceHoursFmt", "{0:F1} h", 0.0);
 
     [ObservableProperty]
-    private string _balanceDaysText = "0 дн. 0 ч";
+    private string _balanceDaysText = LocalizationService.Format("UiAv_BalanceDaysFmt", "{0} d {1} h", 0, 0);
 
     [ObservableProperty]
     private string _referralCode = "—";
@@ -161,20 +175,25 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     public bool CanChangeNetworkSettings => !IsConnected && !IsConnecting;
 
-    public IReadOnlyList<ProtocolOptionItem> ProtocolOptions { get; }
+    public IReadOnlyList<LanguageOption> LanguageOptions { get; }
+
+    [ObservableProperty]
+    private LanguageOption _selectedLanguageOption;
+
+    public ObservableCollection<ProtocolOptionItem> ProtocolOptions { get; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SelectedProtocolDescription))]
     private ProtocolOptionItem? _selectedProtocolOption;
 
     public string SelectedProtocolDescription =>
-        SelectedProtocolOption?.Description ?? "Умный подбор и мгновенная ротация транспортов при блокировках";
+        SelectedProtocolOption?.Description ?? LocalizationService.Get("UiAv_AutoRecommendedDesc", "Smart selection and instant transport rotation during blocks");
 
     [ObservableProperty]
-    private string _vpnStatusText = "Не в сети";
+    private string _vpnStatusText = VpnStatusMessages.Disconnected;
 
     [ObservableProperty]
-    private string _connectButtonText = "СТАРТ";
+    private string _connectButtonText = VpnStatusMessages.StartAction;
 
     [ObservableProperty]
     private IBrush _statusAccentBrush = new SolidColorBrush(Color.Parse("#60CDFF"));
@@ -189,7 +208,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private IBrush _connectMiddleRingBrush = new SolidColorBrush(Color.Parse("#2660CDFF"));
 
     [ObservableProperty]
-    private string _assignedIpText = "Не назначен";
+    private string _assignedIpText = VpnStatusMessages.IpNotAssigned;
 
     [ObservableProperty]
     private string _activeProtocolText = "AUTO";
@@ -198,13 +217,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private string _activeMtuText = "1420 B";
 
     [ObservableProperty]
-    private string _nodeHostText = "Нет подключения";
+    private string _nodeHostText = LocalizationService.Get("UiDlg_NoConnection", "Not connected");
 
     [ObservableProperty]
-    private string _nodeEndpointShortText = "Нет подключения";
+    private string _nodeEndpointShortText = LocalizationService.Get("UiDlg_NoConnection", "Not connected");
 
     [ObservableProperty]
-    private string _selectedServerLocationText = "Выбор сервера...";
+    private string _selectedServerLocationText = LocalizationService.Get("UiAv_SelectServerEllipsis", "Select server...");
 
     [ObservableProperty]
     private string _selectedServerProviderText = "Octopus";
@@ -234,7 +253,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private ServerListItem? _selectedServer;
 
     public ObservableCollection<ServerListItem> Servers { get; } = [];
-    public ObservableCollection<DeviceItem> Devices { get; } = [];
+    public ObservableCollection<DeviceListItem> Devices { get; } = [];
     public ObservableCollection<string> SplitRules { get; } = [];
     public ObservableCollection<string> SessionLogs { get; } = [];
 
@@ -271,7 +290,17 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private bool _telemetryEnabled;
 
     [ObservableProperty]
-    private string _diagSummary = "Нажмите «Запустить диагностику» для проверки прав, DNS и API.";
+    private string _diagSummary = LocalizationService.Get("UiAv_DiagInitialHint", "Click \"Run diagnostics\" to check privileges, DNS, and API.");
+
+    partial void OnSelectedLanguageOptionChanged(LanguageOption value)
+    {
+        if (_isLoadingSettings || value is null)
+        {
+            return;
+        }
+
+        _ = LocalizationService.SetLanguage(value.Code);
+    }
 
     [ObservableProperty]
     private bool _isDiagBusy;
@@ -414,12 +443,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var email = AuthEmail.Trim();
         if (string.IsNullOrWhiteSpace(email) || !email.Contains('@'))
         {
-            AuthStatusMessage = "Введите корректный адрес электронной почты.";
+            AuthStatusMessage = LocalizationService.Get("UiAv_AuthEnterEmail", "Please enter a valid email address.");
             return;
         }
 
         IsAuthBusy = true;
-        AuthStatusMessage = "Отправка кода подтверждения...";
+        AuthStatusMessage = LocalizationService.Get("UiAv_AuthSendingCode", "Sending verification code...");
         try
         {
             var (ok, err) = await _apiService.RequestCodeAsync(new EmailAuthRequest(email)).ConfigureAwait(false);
@@ -428,11 +457,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 if (ok)
                 {
                     IsAuthCodeSent = true;
-                    AuthStatusMessage = $"Код отправлен на {email}. Проверьте почту.";
+                    AuthStatusMessage = LocalizationService.Format("UiAv_AuthCodeSentFmt", "Code sent to {0}. Check your email.", email);
                 }
                 else
                 {
-                    AuthStatusMessage = err ?? "Не удалось отправить код.";
+                    AuthStatusMessage = err ?? LocalizationService.Get("UiAv_AuthSendFailed", "Failed to send code.");
                 }
             });
         }
@@ -450,19 +479,20 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var code = AuthCode.Trim();
         if (string.IsNullOrWhiteSpace(code))
         {
-            AuthStatusMessage = "Введите код из письма.";
+            AuthStatusMessage = LocalizationService.Get("UiAv_AuthEnterCode", "Enter the code from the email.");
             return;
         }
 
         IsAuthBusy = true;
-        AuthStatusMessage = "Проверка кода...";
+        AuthStatusMessage = LocalizationService.Get("UiAv_AuthVerifyingCode", "Verifying code...");
         try
         {
             var req = new EmailVerifyRequest(email, code, PlatformServices.DeviceInfo.DeviceId, PlatformServices.DeviceInfo.Name);
             var (ok, data, err) = await _apiService.VerifyCodeAsync(req).ConfigureAwait(false);
             if (!ok || data is null)
             {
-                _ = await Dispatcher.UIThread.InvokeAsync(() => AuthStatusMessage = err ?? "Неверный код подтверждения.");
+                _ = await Dispatcher.UIThread.InvokeAsync(() =>
+                    AuthStatusMessage = err ?? LocalizationService.Get("UiAv_AuthInvalidCode", "Invalid verification code."));
                 return;
             }
 
@@ -509,7 +539,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         if (_orchestrator is null || _platformAdapter is null)
         {
-            ShowBanner("Текущая ОС не поддерживает TUN-подключение.", isError: true);
+            ShowBanner(LocalizationService.Get("UiAv_TunNotSupported", "Current OS does not support TUN connection."), isError: true);
             return;
         }
 
@@ -531,7 +561,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             await RefreshServersAsync().ConfigureAwait(false);
             if (SelectedServer is null)
             {
-                ShowBanner("Нет доступных серверов. Проверьте подключение к интернету.", isError: true);
+                ShowBanner(LocalizationService.Get("UiAv_NoServers", "No servers available. Check your internet connection."), isError: true);
                 return;
             }
         }
@@ -546,7 +576,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var conflict = _platformAdapter.DetectConflictingVpn();
         if (!string.IsNullOrWhiteSpace(conflict))
         {
-            ShowBanner($"Предупреждение: обнаружен сторонний VPN ({conflict}).", isError: false);
+            ShowBanner(LocalizationService.Format("UiAv_ThirdPartyVpnWarn", "Warning: third-party VPN detected ({0}).", conflict), isError: false);
         }
 
         var target = SelectedServer.Dto;
@@ -561,7 +591,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var (ok, servers, err) = await _apiService.GetServersAsync().ConfigureAwait(false);
         if (!ok || servers is null || servers.Count == 0)
         {
-            ShowBanner($"Не удалось загрузить серверы: {err ?? "список пуст"}", isError: true);
+            ShowBanner(
+                LocalizationService.Format("UiAv_LoadServersFailed", "Failed to load servers: {0}",
+                    err ?? LocalizationService.Get("UiAv_ListEmpty", "list is empty")),
+                isError: true);
             return;
         }
 
@@ -605,39 +638,38 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var (ok, list, err) = await _apiService.GetDevicesAsync().ConfigureAwait(false);
         if (!ok || list is null)
         {
-            ShowBanner($"Не удалось загрузить устройства: {err ?? "ошибка сети"}", isError: true);
+            ShowBanner(
+                LocalizationService.Format("UiAv_LoadDevicesFailed", "Failed to load devices: {0}",
+                    err ?? LocalizationService.Get("UiAv_NetErrorShort", "network error")),
+                isError: true);
             return;
         }
 
-        var myHwid = PlatformServices.DeviceInfo.DeviceId;
-        await Dispatcher.UIThread.InvokeAsync(() =>
-        {
-            Devices.Clear();
-            foreach (var d in list)
-            {
-                d.IsCurrentDevice = string.Equals(d.Hwid, myHwid, StringComparison.OrdinalIgnoreCase);
-                Devices.Add(d);
-            }
-        });
+        _rawDevices = list;
+        await Dispatcher.UIThread.InvokeAsync(RebuildDevicesList);
     }
 
     [RelayCommand]
-    private async Task RemoveDeviceAsync(DeviceItem device)
+    private async Task RemoveDeviceAsync(DeviceListItem device)
     {
-        if (string.IsNullOrWhiteSpace(device.Hwid))
+        if (string.IsNullOrWhiteSpace(device.Model.Hwid))
         {
             return;
         }
 
-        var (ok, err) = await _apiService.RemoveDeviceAsync(device.Hwid).ConfigureAwait(false);
+        var (ok, err) = await _apiService.RemoveDeviceAsync(device.Model.Hwid).ConfigureAwait(false);
         if (!ok)
         {
-            ShowBanner($"Не удалось удалить устройство: {err ?? "ошибка"}", isError: true);
+            ShowBanner(
+                LocalizationService.Format("UiAv_DeleteDeviceFailed", "Failed to remove device: {0}",
+                    err ?? LocalizationService.Get("UiAv_ErrorShort", "error")),
+                isError: true);
             return;
         }
 
+        _rawDevices.RemoveAll(d => string.Equals(d.Hwid, device.Model.Hwid, StringComparison.OrdinalIgnoreCase));
         _ = await Dispatcher.UIThread.InvokeAsync(() => Devices.Remove(device));
-        ShowBanner("Устройство удалено из аккаунта.", isError: false);
+        ShowBanner(LocalizationService.Get("UiAv_DeviceRemoved", "Device removed from account."), isError: false);
     }
 
     [RelayCommand]
@@ -671,8 +703,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task RunDiagnosticsAsync()
     {
+        _hasRunDiagnostics = true;
         IsDiagBusy = true;
-        DiagSummary = "Выполняется проверка прав, DNS Anti-Poison и доступности API...";
+        DiagSummary = LocalizationService.Get("UiAv_DiagRunning", "Checking privileges, DNS Anti-Poison, and API availability...");
         try
         {
             var (hasPriv, privNote) = CheckTunnelPrivileges();
@@ -694,12 +727,22 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             sw.Stop();
 
             var report = new StringBuilder();
-            _ = report.AppendLine(CultureInfo.InvariantCulture, $"ОС: {RuntimeInformation.OSDescription}");
-            _ = report.AppendLine(CultureInfo.InvariantCulture, $"Права туннеля: {(hasPriv ? "✔ OK" : "✖ Нет прав")} ({privNote})");
-            _ = report.AppendLine(CultureInfo.InvariantCulture, $"API Obxodka: {(apiOk ? $"✔ Доступен ({sw.ElapsedMilliseconds} ms)" : "✖ Недоступен")}");
-            _ = report.AppendLine(CultureInfo.InvariantCulture, $"DNS Anti-Poison: {(resolved.Length > 0 ? string.Join(", ", resolved) : "не удалось разрешить")}");
-            _ = report.AppendLine(CultureInfo.InvariantCulture, $"Smart MTU: {SmartMtuEngine.CurrentMtu} байт");
-            _ = report.Append(CultureInfo.InvariantCulture, $"Конфликты VPN: {conflict ?? "не обнаружены"}");
+            _ = report.AppendLine(LocalizationService.Format("UiAv_DiagOsLine", "OS: {0}", RuntimeInformation.OSDescription));
+            var privStatus = hasPriv ? "✔ OK" : LocalizationService.Get("UiAv_DiagPrivFail", "✖ No privileges");
+            _ = report.AppendLine(LocalizationService.Format("UiAv_DiagTunLine", "Tunnel privileges: {0} ({1})", privStatus, privNote));
+            var apiStatus = apiOk
+                ? LocalizationService.Format("UiAv_DiagApiOk", "✔ Reachable ({0} ms)", sw.ElapsedMilliseconds)
+                : LocalizationService.Get("UiAv_DiagApiFail", "✖ Unreachable");
+            _ = report.AppendLine(CultureInfo.InvariantCulture, $"API Obxodka: {apiStatus}");
+            var dnsStr = resolved.Length > 0
+                ? string.Join(", ", resolved)
+                : LocalizationService.Get("UiAv_DiagDnsUnresolved", "failed to resolve");
+            _ = report.AppendLine(CultureInfo.InvariantCulture, $"DNS Anti-Poison: {dnsStr}");
+            _ = report.AppendLine(LocalizationService.Format("UiAv_DiagMtuLine", "Smart MTU: {0} bytes", SmartMtuEngine.CurrentMtu));
+            _ = report.Append(LocalizationService.Format(
+                "UiAv_DiagConflictLine",
+                "VPN conflicts: {0}",
+                conflict ?? LocalizationService.Get("UiAv_DiagConflictNone", "none detected")));
 
             _ = await Dispatcher.UIThread.InvokeAsync(() => DiagSummary = report.ToString());
         }
@@ -725,6 +768,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             UserEmail = "—";
             UpdateBalanceDisplay(0);
             Servers.Clear();
+            _rawDevices = [];
             Devices.Clear();
             SelectedServer = null;
             ActiveTab = "vpn";
@@ -757,6 +801,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
 
         _disposed = true;
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
         if (_orchestrator is not null)
         {
             _orchestrator.OnStateChanged -= HandleOrchestratorStateChanged;
@@ -807,36 +852,36 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             (VpnStatusText, ConnectButtonText, StatusAccentBrush, ConnectRingBrush, ConnectOuterRingBrush, ConnectMiddleRingBrush) = state switch
             {
                 AppVpnState.Connected => (
-                    "Защищено",
-                    "СТОП",
+                    VpnStatusMessages.Protected,
+                    VpnStatusMessages.StopAction,
                     new SolidColorBrush(Color.Parse("#10B981")),
                     new SolidColorBrush(Color.Parse("#60CDFF")),
                     new SolidColorBrush(Color.Parse("#5010B981")),
                     new SolidColorBrush(Color.Parse("#3660CDFF"))),
                 AppVpnState.Connecting or AppVpnState.Reconnecting => (
-                    "Подключение...",
-                    "ОТМЕНА",
+                    VpnStatusMessages.Connecting,
+                    LocalizationService.Get("UiDlg_CancelUpper", "CANCEL"),
                     new SolidColorBrush(Color.Parse("#F59E0B")),
                     new SolidColorBrush(Color.Parse("#F59E0B")),
                     new SolidColorBrush(Color.Parse("#48F59E0B")),
                     new SolidColorBrush(Color.Parse("#2CF59E0B"))),
                 AppVpnState.Disconnecting => (
-                    "Отключение...",
-                    "СТОП",
+                    VpnStatusMessages.Disconnecting,
+                    VpnStatusMessages.StopAction,
                     new SolidColorBrush(Color.Parse("#F59E0B")),
                     new SolidColorBrush(Color.Parse("#F59E0B")),
                     new SolidColorBrush(Color.Parse("#48F59E0B")),
                     new SolidColorBrush(Color.Parse("#2CF59E0B"))),
                 AppVpnState.Error => (
-                    "Ошибка подключения",
-                    "СТАРТ",
+                    VpnStatusMessages.DefaultConnectionError,
+                    VpnStatusMessages.StartAction,
                     new SolidColorBrush(Color.Parse("#EF4444")),
                     new SolidColorBrush(Color.Parse("#EF4444")),
                     new SolidColorBrush(Color.Parse("#48EF4444")),
                     new SolidColorBrush(Color.Parse("#2CEF4444"))),
                 _ => (
-                    "Не в сети",
-                    "СТАРТ",
+                    VpnStatusMessages.Disconnected,
+                    VpnStatusMessages.StartAction,
                     new SolidColorBrush(Color.Parse("#60CDFF")),
                     new SolidColorBrush(Color.Parse("#0078D4")),
                     new SolidColorBrush(Color.Parse("#4060CDFF")),
@@ -854,7 +899,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             else if (state is AppVpnState.Disconnected or AppVpnState.Error)
             {
                 _connectedAtUtc = null;
-                AssignedIpText = "Не назначен";
+                AssignedIpText = VpnStatusMessages.IpNotAssigned;
                 DownloadSpeedText = "0 B/s";
                 UploadSpeedText = "0 B/s";
                 UptimeText = "00:00:00";
@@ -895,7 +940,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void OnVpnForceLogout(string reason)
     {
-        ShowBanner($"Сессия завершена: {reason}", isError: true);
+        ShowBanner(LocalizationService.Format("UiAv_SessionEndedFmt", "Session ended: {0}", reason), isError: true);
         _ = LogoutAsync();
     }
 
@@ -909,9 +954,75 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void UpdateBalanceDisplay(long balanceSeconds)
     {
+        _lastBalanceSeconds = balanceSeconds;
         var span = TimeSpan.FromSeconds(Math.Max(0, balanceSeconds));
-        BalanceHoursText = $"{span.TotalHours:F1} ч";
-        BalanceDaysText = $"{(int)span.TotalDays} дн. {span.Hours} ч";
+        BalanceHoursText = LocalizationService.Format("UiAv_BalanceHoursFmt", "{0:F1} h", span.TotalHours);
+        BalanceDaysText = LocalizationService.Format("UiAv_BalanceDaysFmt", "{0} d {1} h", (int)span.TotalDays, span.Hours);
+    }
+
+    private void OnLanguageChanged() =>
+        Dispatcher.UIThread.Post(RefreshDynamicLocalization);
+
+    private void RefreshDynamicLocalization()
+    {
+        _isLoadingSettings = true;
+        try
+        {
+            SelectedLanguageOption = FindLanguageOption(LocalizationService.CurrentLanguageCode);
+            RebuildProtocolOptions();
+        }
+        finally
+        {
+            _isLoadingSettings = false;
+        }
+
+        HandleOrchestratorStateChanged(VpnState);
+        UpdateBalanceDisplay(_lastBalanceSeconds);
+        RebuildDevicesList();
+
+        foreach (var server in Servers)
+        {
+            server.RefreshLocalization();
+        }
+
+        if (SelectedServer is null)
+        {
+            var disconnectedText = LocalizationService.Get("UiDlg_NoConnection", "Not connected");
+            NodeHostText = disconnectedText;
+            NodeEndpointShortText = disconnectedText;
+            SelectedServerLocationText = LocalizationService.Get("UiAv_SelectServerEllipsis", "Select server...");
+        }
+        else
+        {
+            SelectedServerLocationText = SelectedServer.Location;
+            NodeHostText = $"{SelectedServer.Location} ({SelectedServer.Endpoint})";
+        }
+
+        if (!_hasRunDiagnostics)
+        {
+            DiagSummary = LocalizationService.Get("UiAv_DiagInitialHint", "Click \"Run diagnostics\" to check privileges, DNS, and API.");
+        }
+    }
+
+    private static LanguageOption FindLanguageOption(string? code) =>
+        LocalizationService.SupportedLanguages.FirstOrDefault(
+            o => string.Equals(o.Code, code, StringComparison.OrdinalIgnoreCase))
+        ?? LocalizationService.SupportedLanguages[0];
+
+    private void RebuildDevicesList()
+    {
+        var myHwid = PlatformServices.DeviceInfo.DeviceId;
+        var activeNow = LocalizationService.Get("Acct_ActiveNow", "Active now");
+        Devices.Clear();
+        foreach (var d in _rawDevices)
+        {
+            var isCurrent = string.Equals(d.Hwid, myHwid, StringComparison.OrdinalIgnoreCase);
+            d.IsCurrentDevice = isCurrent;
+            var lastActiveText = isCurrent
+                ? activeNow
+                : LocalizationService.Format("UiDev_ActiveAt", "Active: {0}", d.LastActive.ToLocalTime().ToString("dd.MM.yyyy HH:mm"));
+            Devices.Add(new DeviceListItem(d, d.Name ?? d.Hwid ?? "Device", lastActiveText, isCurrent));
+        }
     }
 
     private void LoadSettingsFromPreferences()
@@ -940,25 +1051,25 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         ProtocolOptions.FirstOrDefault(o => string.Equals(o.Id, protocolId, StringComparison.OrdinalIgnoreCase))
         ?? ProtocolOptions[0];
 
-    private static ProtocolOptionItem[] BuildProtocolOptions()
+    private void RebuildProtocolOptions()
     {
-        List<ProtocolOptionItem> list =
-        [
-            new(
-                ProtocolPipelineRegistry.AutoProtocolId,
-                "Авто (Рекомендуется)",
-                "Умный подбор и мгновенная ротация транспортов при блокировках")
-        ];
+        var selectedId = SelectedProtocolOption?.Id ?? ProtocolPipelineRegistry.GetPreferredProtocol();
+        ProtocolOptions.Clear();
+        ProtocolOptions.Add(new(
+            ProtocolPipelineRegistry.AutoProtocolId,
+            LocalizationService.Get("UiAv_AutoRecommended", "Auto (Recommended)"),
+            LocalizationService.Get("UiAv_AutoRecommendedDesc", "Smart selection and instant transport rotation during blocks")));
 
         foreach (var factory in ProtocolPipelineRegistry.GetRegisteredFactories())
         {
             var title = factory.Kind == TransportProtocolKind.ObxodkaReality
                 ? $"{factory.FriendlyName} (OBX-V8)"
                 : $"{factory.FriendlyName} ({factory.TransportSummary})";
-            list.Add(new ProtocolOptionItem(factory.DisplayName, title, factory.Description));
+            ProtocolOptions.Add(new ProtocolOptionItem(factory.DisplayName, title, factory.Description));
         }
 
-        return [.. list];
+        SelectedProtocolOption = FindProtocolOption(selectedId);
+        OnPropertyChanged(nameof(SelectedProtocolDescription));
     }
 
     private void LoadSplitRulesFromDisk()
@@ -1014,7 +1125,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             var hasTun = File.Exists(LinuxTunNative.TunDevicePath);
             return hasCap && hasTun
                 ? (true, "root + /dev/net/tun")
-                : (false, "Для настройки маршрутов Linux требуются права root (запустите через sudo или pkexec).");
+                : (false, LocalizationService.Get("UiAv_PrivLinuxRoot", "Root privileges are required to configure Linux routes (run via sudo or pkexec)."));
         }
 
         if (OperatingSystem.IsWindows())
@@ -1022,11 +1133,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             using var identity = WindowsIdentity.GetCurrent();
             var isAdmin = new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
             return isAdmin
-                ? (true, "Администратор (Wintun)")
-                : (false, "Для поднятия Wintun на Windows запустите приложение от имени администратора.");
+                ? (true, LocalizationService.Get("UiAv_PrivWinAdmin", "Administrator (Wintun)"))
+                : (false, LocalizationService.Get("UiAv_PrivWinNeedAdmin", "To start Wintun on Windows, run the app as administrator."));
         }
 
-        return (false, "ОС не поддерживается.");
+        return (false, LocalizationService.Get("UiAv_PrivOsUnsupported", "OS is not supported."));
     }
 
     private static async Task<int?> MeasureTcpPingMsAsync(string ip, int port)
@@ -1064,3 +1175,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
 //пункт выпадающего списка выбора протокола подключения
 public sealed record ProtocolOptionItem(string Id, string Title, string Description);
+
+//элемент списка устройств с локализованным временем последней активности
+public sealed record DeviceListItem(DeviceItem Model, string Name, string LastActiveText, bool IsCurrentDevice);

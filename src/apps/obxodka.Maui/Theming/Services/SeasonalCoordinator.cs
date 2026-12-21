@@ -258,10 +258,10 @@ public sealed class SeasonalCoordinator : IDisposable
             }
 
             var accepted = await confirmAsync(
-                profile.ThemeOfferTitle ?? "С Новым годом!",
-                profile.ThemeOfferMessage ?? "С Новым годом! Включить новогоднюю тему?",
-                "Включить",
-                "Позже").ConfigureAwait(false);
+                LocalizationService.Get("UiPlat_HolidayTitle", "Happy Holidays!"),
+                LocalizationService.Get("UiPlat_HolidayMessage", "Happy Holidays! Enable the festive theme?"),
+                LocalizationService.Get("UiPlat_EnableBtn", "Enable"),
+                LocalizationService.Get("UiDlg_Later", "Later")).ConfigureAwait(false);
 
             Preferences.Default.Set(AppPreferenceKeys.SeasonalPromptHandledKey, profile.SeasonKey);
             if (!accepted)

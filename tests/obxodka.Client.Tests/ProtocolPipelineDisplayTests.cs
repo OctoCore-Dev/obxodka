@@ -31,6 +31,7 @@ public sealed class ProtocolPipelineDisplayTests
     [InlineData("OBXODKA-XHTTP", "XHTTP")]
     public void FormatLiveStatusBadge_FormatsExpectedProtocolTags(string? protocolName, string expected)
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         var badge = ProtocolPipelineRegistry.FormatLiveStatusBadge(protocolName);
         Assert.Equal(expected, badge);
     }

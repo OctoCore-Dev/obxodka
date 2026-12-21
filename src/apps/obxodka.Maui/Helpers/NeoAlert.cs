@@ -5,13 +5,15 @@ public static class NeoAlert
     private static Page? GetFallbackPage() =>
         Application.Current?.Windows is { Count: > 0 } windows ? windows[0].Page : null;
 
-    public static async Task<bool> ShowConfirmAsync(string title, string message, string accept = "OK", string cancel = "Отмена")
+    public static async Task<bool> ShowConfirmAsync(string title, string message, string? accept = null, string? cancel = null)
     {
+        var acceptText = accept ?? AccountMessages.ButtonOk;
+        var cancelText = cancel ?? AccountMessages.ButtonCancel;
         return MainPage.Current is not null
-            ? await MainPage.Current.ShowCustomDialogAsync(title, message, accept, cancel)
+            ? await MainPage.Current.ShowCustomDialogAsync(title, message, acceptText, cancelText)
             : MainThread.IsMainThread
-                ? await ShowFallbackConfirmAsync(title, message, accept, cancel)
-                : await MainThread.InvokeOnMainThreadAsync(() => ShowFallbackConfirmAsync(title, message, accept, cancel));
+                ? await ShowFallbackConfirmAsync(title, message, acceptText, cancelText)
+                : await MainThread.InvokeOnMainThreadAsync(() => ShowFallbackConfirmAsync(title, message, acceptText, cancelText));
     }
 
     public static async Task ShowAsync(string title, string message, string cancel = "OK")

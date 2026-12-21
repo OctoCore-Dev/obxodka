@@ -246,7 +246,9 @@ public sealed partial class ThemeManager
             return false;
         }
 
-        await NotifyTransitionStartingAsync("Применение темы...", null).ConfigureAwait(false);
+        await NotifyTransitionStartingAsync(
+            LocalizationService.Get("UiMain_ApplyingTheme", "Applying theme..."),
+            null).ConfigureAwait(false);
 
         try
         {
@@ -267,7 +269,9 @@ public sealed partial class ThemeManager
             return false;
         }
 
-        await NotifyTransitionStartingAsync("Применение темы...", manifest.Name).ConfigureAwait(false);
+        await NotifyTransitionStartingAsync(
+            LocalizationService.Get("UiMain_ApplyingTheme", "Applying theme..."),
+            ThemeLocalizationHelper.ResolveName(manifest)).ConfigureAwait(false);
         var prepared = await Task.Run(() => PrepareThemeAppliedArgs(manifest)).ConfigureAwait(false);
 
         await MainThread.InvokeOnMainThreadAsync(() => CommitPreparedThemeOnMainThread(prepared)).ConfigureAwait(false);

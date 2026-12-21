@@ -111,9 +111,18 @@ public sealed partial class PaymentView
             if (amount < minAmount || amount > maxAmount)
             {
                 var msg = _selectedCurrency is "USD" or "EUR"
-                    ? $"Сумма пополнения должна быть от {symbol}{minAmount} до {symbol}{maxAmount}."
-                    : $"Сумма пополнения должна быть от {minAmount} ₽ до {maxAmount:N0} ₽.";
-                await _parent.DisplayAlertAsync("Внимание", msg, "OK");
+                    ? LocalizationService.Format(
+                        "UiPay_AmountRangeFx",
+                        "Top-up amount must be between {0}{1} and {0}{2}.",
+                        symbol,
+                        minAmount,
+                        maxAmount)
+                    : LocalizationService.Format(
+                        "UiPay_AmountRangeRub",
+                        "Top-up amount must be between {0} ₽ and {1:N0} ₽.",
+                        minAmount,
+                        maxAmount);
+                await _parent.DisplayAlertAsync(AccountMessages.AttentionTitle, msg, AccountMessages.ButtonOk);
                 return;
             }
 
@@ -156,9 +165,12 @@ public sealed partial class PaymentView
                 var connected = await billing.ConnectAsync();
                 if (!connected)
                 {
-                    await _parent.DisplayAlertAsync("Ошибка",
-                        "Не удалось подключиться к Google Play Billing. Убедитесь, что сервисы Google Play доступны и выполнен вход в аккаунт.",
-                        "OK");
+                    await _parent.DisplayAlertAsync(
+                        AccountMessages.ErrorTitle,
+                        LocalizationService.Get(
+                            "UiPay_GpConnectError",
+                            "Could not connect to Google Play Billing. Ensure Google Play Services are available and signed in."),
+                        AccountMessages.ButtonOk);
                     return;
                 }
 
@@ -216,7 +228,10 @@ public sealed partial class PaymentView
                 {
                     if (pEx.PurchaseError != PurchaseError.UserCancelled)
                     {
-                        await _parent.DisplayAlertAsync("Ошибка", $"Ошибка покупки: {pEx.PurchaseError}", "OK");
+                        await _parent.DisplayAlertAsync(
+                            AccountMessages.ErrorTitle,
+                            LocalizationService.Format("UiPay_PurchaseErrorFmt", "Purchase error: {0}", pEx.PurchaseError),
+                            AccountMessages.ButtonOk);
                     }
                     else
                     {
@@ -235,8 +250,12 @@ public sealed partial class PaymentView
         }
         catch (Exception ex)
         {
-            await _parent.DisplayAlertAsync("Ошибка",
-                ApiErrorHandler.ParseGeneralError(ex.Message, "Произошла непредвиденная ошибка при оплате."), "OK");
+            await _parent.DisplayAlertAsync(
+                AccountMessages.ErrorTitle,
+                ApiErrorHandler.ParseGeneralError(
+                    ex.Message,
+                    LocalizationService.Get("UiPay_UnexpectedPayError", "An unexpected error occurred during payment.")),
+                AccountMessages.ButtonOk);
         }
         finally
         {
@@ -269,25 +288,38 @@ public sealed partial class PaymentView
                 _baselineBalanceSeconds = baseline;
                 PendingPaymentBanner.IsVisible = true;
                 var methodLabel = GetSelectedMethodDisplayName();
-                PendingPaymentStatusLabel.Text = _selectedCurrency switch
+                var formattedAmount = _selectedCurrency switch
                 {
-                    "USD" => $"Счет на ${amount:0} ({methodLabel}) открыт в браузере. После оплаты баланс обновится автоматически.",
-                    "EUR" => $"Счет на {amount:0} € ({methodLabel}) открыт в браузере. После оплаты баланс обновится автоматически.",
-                    _ => $"Счет на {amount:0} ₽ ({methodLabel}) открыт в браузере. После оплаты баланс обновится автоматически."
+                    "USD" => $"${amount:0}",
+                    "EUR" => $"{amount:0} €",
+                    _ => $"{amount:0} ₽"
                 };
+                PendingPaymentStatusLabel.Text = LocalizationService.Format(
+                    "UiPay_InvoiceOpenedFmt",
+                    "Invoice for {0} ({1}) opened in browser. Your balance will update automatically after payment.",
+                    formattedAmount,
+                    methodLabel);
                 StartPaymentPolling(baseline);
                 _ = await Launcher.OpenAsync(payUri);
             }
             else
             {
-                await _parent.DisplayAlertAsync("Ошибка",
-                    ApiErrorHandler.ParseGeneralError(error, "Не удалось сгенерировать ссылку для оплаты Lava.top."), "OK");
+                await _parent.DisplayAlertAsync(
+                    AccountMessages.ErrorTitle,
+                    ApiErrorHandler.ParseGeneralError(
+                        error,
+                        LocalizationService.Get("UiPay_LinkGenFailed", "Failed to generate Lava.top payment link.")),
+                    AccountMessages.ButtonOk);
             }
         }
         catch (Exception ex)
         {
-            await _parent.DisplayAlertAsync("Ошибка",
-                ApiErrorHandler.ParseGeneralError(ex.Message, "Произошла непредвиденная ошибка при открытии страницы оплаты."), "OK");
+            await _parent.DisplayAlertAsync(
+                AccountMessages.ErrorTitle,
+                ApiErrorHandler.ParseGeneralError(
+                    ex.Message,
+                    LocalizationService.Get("UiPay_OpenPayError", "Unexpected error opening payment page.")),
+                AccountMessages.ButtonOk);
         }
         finally
         {
@@ -323,21 +355,24 @@ public sealed partial class PaymentView
         try
         {
             BtnCheckPayment.IsEnabled = false;
-            BtnCheckPayment.Text = "Проверка...";
+            BtnCheckPayment.Text = LocalizationService.Get("UiPay_CheckingBtn", "Checking...");
             try
             {
                 var credited = await CheckIfBalanceIncreasedAsync(_baselineBalanceSeconds);
                 if (!credited)
                 {
-                    await _parent.DisplayAlertAsync("Проверка платежа",
-                        "Оплата еще обрабатывается платежным шлюзом. Как только платеж подтвердится, часы сразу появятся на балансе.",
-                        "OK");
+                    await _parent.DisplayAlertAsync(
+                        LocalizationService.Get("UiPay_CheckTitle", "Payment check"),
+                        LocalizationService.Get(
+                            "UiPay_StillProcessing",
+                            "Payment is still being processed by the gateway. Hours will appear on your balance as soon as confirmed."),
+                        AccountMessages.ButtonOk);
                 }
             }
             finally
             {
                 BtnCheckPayment.IsEnabled = true;
-                BtnCheckPayment.Text = "Проверить";
+                BtnCheckPayment.Text = LocalizationService.Get("UiPay_CheckBtn", "Check");
             }
         }
         catch (Exception ex)
@@ -476,7 +511,7 @@ public sealed partial class PaymentView
                 !string.IsNullOrWhiteSpace(product.LocalizedPrice))
             {
                 slot.Button.Text = slot.IsBaseCard
-                    ? $"Купить за {product.LocalizedPrice} (Google Play)"
+                    ? LocalizationService.Format("UiPay_BuyGooglePlayTemplate", "Buy for {0} (Google Play)", product.LocalizedPrice)
                     : product.LocalizedPrice;
 
                 slot.CardPriceLabel?.Text = product.LocalizedPrice;

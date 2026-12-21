@@ -21,7 +21,8 @@ public sealed class AndroidQrScannerService : IQrScannerService
         Justification = "listeners are retained by Google Play Services Task")]
     public async Task<string?> ScanQrCodeAsync()
     {
-        var activity = Platform.CurrentActivity ?? throw new InvalidOperationException("Окно приложения недоступно для запуска сканера.");
+        var activity = Platform.CurrentActivity
+                       ?? throw new InvalidOperationException(LocalizationService.Get("UiPlat_QrNoActivity", "App window is unavailable to start scanner."));
         var tcs = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
 
         try
@@ -46,7 +47,9 @@ public sealed class AndroidQrScannerService : IQrScannerService
             if (msg.Contains("Waiting for the Barcode UI module", StringComparison.OrdinalIgnoreCase) ||
                 msg.Contains("CODE_SCANNER_UNAVAILABLE", StringComparison.OrdinalIgnoreCase))
             {
-                throw new InvalidOperationException("Модуль сканера загружается из Google Play. Повторите попытку через минуту.", ex);
+                throw new InvalidOperationException(
+                    LocalizationService.Get("UiPlat_QrPlayDownloading", "Scanner module is downloading from Google Play. Try again in a minute."),
+                    ex);
             }
 
             if (msg.Contains("API_NOT_AVAILABLE", StringComparison.OrdinalIgnoreCase) ||
@@ -80,12 +83,12 @@ public sealed class AndroidQrScannerService : IQrScannerService
             var msg = e?.Message ?? string.Empty;
             var error = msg.Contains("Waiting for the Barcode UI module", StringComparison.OrdinalIgnoreCase) ||
                         msg.Contains("CODE_SCANNER_UNAVAILABLE", StringComparison.OrdinalIgnoreCase)
-                ? "Модуль сканера загружается из Google Play. Повторите попытку через минуту."
+                ? LocalizationService.Get("UiPlat_QrPlayDownloading", "Scanner module is downloading from Google Play. Try again in a minute.")
                 : msg.Contains("API_NOT_AVAILABLE", StringComparison.OrdinalIgnoreCase) ||
                   msg.Contains("Google Play Services", StringComparison.OrdinalIgnoreCase)
                     ? AuthMessages.QrNoGoogleServicesHint
                     : string.IsNullOrWhiteSpace(msg)
-                        ? "Ошибка запуска сканера QR-кода."
+                        ? LocalizationService.Get("UiPlat_QrStartError", "Failed to start QR code scanner.")
                         : msg;
 
             _ = tcs.TrySetException(new InvalidOperationException(error));

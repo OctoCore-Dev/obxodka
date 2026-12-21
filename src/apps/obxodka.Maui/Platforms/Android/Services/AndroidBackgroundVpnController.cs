@@ -138,7 +138,7 @@ internal static class AndroidBackgroundVpnController
         if (!isEnabled)
         {
             launchActivity(ActionValueAssistantDisabled);
-            return "Голосовое управление отключено в настройках Обходки";
+            return LocalizationService.Get("UiPlat_VoiceOff", "Voice control is disabled in Obxodka settings");
         }
 
         var state = AndroidVpnService.Orchestrator.CurrentState;
@@ -155,23 +155,23 @@ internal static class AndroidBackgroundVpnController
 
                 if (state is AppVpnState.Connecting or AppVpnState.Reconnecting)
                 {
-                    return "VPN Обходка уже подключается";
+                    return LocalizationService.Get("UiPlat_VoiceAlreadyConnecting", "Obxodka VPN is already connecting");
                 }
 
                 _ = Task.Run(async () => await ExecuteAssistantConnectAsync(appContext, launchActivity).ConfigureAwait(false));
-                return "Включаю VPN Обходка в фоне";
+                return LocalizationService.Get("UiPlat_VoiceTurningOnBg", "Turning on Obxodka VPN in the background");
 
             case VoiceAssistantCommand.Disconnect:
                 if (state is AppVpnState.Disconnected or AppVpnState.Error)
                 {
-                    return "VPN Обходка уже выключен";
+                    return LocalizationService.Get("UiPlat_VoiceAlreadyOff", "Obxodka VPN is already off");
                 }
 
                 _ = Task.Run(async () => await ExecuteAssistantDisconnectAsync(appContext).ConfigureAwait(false));
-                return "VPN Обходка выключен";
+                return LocalizationService.Get("UiPlat_VoiceTurnedOff", "Obxodka VPN turned off");
 
             default:
-                return "Неизвестная команда для Обходки";
+                return LocalizationService.Get("UiPlat_VoiceUnknownCmd", "Unknown command for Obxodka");
         }
     }
 
@@ -180,11 +180,14 @@ internal static class AndroidBackgroundVpnController
         state switch
         {
             AppVpnState.Connected => string.IsNullOrWhiteSpace(OctopusEngine.Current.ActiveServerLocation)
-                ? "VPN Обходка уже работает"
-                : $"VPN Обходка уже работает ({OctopusEngine.Current.ActiveServerLocation})",
-            AppVpnState.Connecting or AppVpnState.Reconnecting => "VPN Обходка сейчас подключается",
-            AppVpnState.Disconnecting => "VPN Обходка отключается",
-            _ => "VPN Обходка выключен"
+                ? LocalizationService.Get("UiPlat_VoiceWorking", "Obxodka VPN is already active")
+                : LocalizationService.Format(
+                    "UiPlat_VoiceWorkingLocation",
+                    "Obxodka VPN is already active ({0})",
+                    ServerLocationFormatter.Format(OctopusEngine.Current.ActiveServerLocation, OctopusEngine.Current.ActiveServerFlag)),
+            AppVpnState.Connecting or AppVpnState.Reconnecting => LocalizationService.Get("UiPlat_VoiceConnectingNow", "Obxodka VPN is connecting now"),
+            AppVpnState.Disconnecting => LocalizationService.Get("UiPlat_VoiceDisconnectingNow", "Obxodka VPN is disconnecting"),
+            _ => LocalizationService.Get("UiPlat_VoiceAlreadyOff", "Obxodka VPN is already off")
         };
 
     //преобразование строкового маркера из intent в тип действия приложения

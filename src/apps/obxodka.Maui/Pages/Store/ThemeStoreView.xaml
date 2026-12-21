@@ -5,6 +5,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:helpers="clr-namespace:obxodka.Helpers"
+    xmlns:loc="clr-namespace:obxodka.Helpers"
     xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons">
 
     <Grid
@@ -42,7 +43,7 @@
                         x:Name="BtnBackText"
                         FontFamily="{DynamicResource AppFontMedium}"
                         FontSize="13"
-                        Text="Назад"
+                        Text="{loc:Translate UiDlg_Back}"
                         TextColor="{DynamicResource TextPrimary}"
                         VerticalOptions="Center" />
                 </HorizontalStackLayout>
@@ -79,14 +80,14 @@
                                            Tablet=20,
                                            Default=18}"
                         LineBreakMode="TailTruncation"
-                        Text="Темы оформления"
+                        Text="{loc:Translate UiCfg_ThemesTitle}"
                         VerticalOptions="Center" />
                     <Label
                         x:Name="LabelHeaderSubtitle"
                         FontSize="11"
                         LineBreakMode="TailTruncation"
                         Style="{StaticResource LabelMuted}"
-                        Text="Кастомизация приложения и живые темы" />
+                        Text="{loc:Translate UiTheme_Subtitle}" />
                 </VerticalStackLayout>
             </Grid>
 
@@ -113,7 +114,7 @@
                         x:Name="BtnResetText"
                         FontFamily="{DynamicResource AppFontMedium}"
                         FontSize="12"
-                        Text="Сброс темы"
+                        Text="{loc:Translate UiTheme_Reset}"
                         TextColor="{DynamicResource TextMuted}"
                         VerticalOptions="Center" />
                 </HorizontalStackLayout>
@@ -126,14 +127,17 @@
             HorizontalOptions="Fill"
             HorizontalScrollBarVisibility="Never"
             VerticalScrollBarVisibility="Never">
-            <VerticalStackLayout
+            <Grid
                 x:Name="ThemeCardsStack"
                 Padding="0,0,0,28"
+                ColumnDefinitions="*"
                 HorizontalOptions="Fill"
-                Spacing="16">
+                RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto"
+                RowSpacing="16">
 
                 <Border
                     x:Name="CardSearch"
+                    Grid.Row="0"
                     Padding="14,6"
                     Style="{StaticResource NeoCard}">
                     <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="10">
@@ -148,7 +152,7 @@
                             Grid.Column="1"
                             BackgroundColor="Transparent"
                             FontSize="13"
-                            Placeholder="Поиск тем (сакура, neon, cyberpunk, dark)..."
+                            Placeholder="{loc:Translate UiTheme_SearchPlaceholder}"
                             PlaceholderColor="{DynamicResource TextMuted}"
                             TextChanged="OnSearchTextChanged"
                             TextColor="{DynamicResource TextPrimary}" />
@@ -175,6 +179,7 @@
 
                 <Grid
                     x:Name="TabsGrid"
+                    Grid.Row="1"
                     ColumnDefinitions="*, *, Auto"
                     ColumnSpacing="10">
                     <Border
@@ -201,7 +206,7 @@
                                 x:Name="LabelTabCommunity"
                                 FontFamily="{DynamicResource AppFontBold}"
                                 FontSize="13"
-                                Text="Сообщество"
+                                Text="{loc:Translate UiTheme_Community}"
                                 TextColor="{DynamicResource TextOnPrimary}"
                                 VerticalOptions="Center" />
                         </HorizontalStackLayout>
@@ -230,7 +235,7 @@
                                 x:Name="LabelTabInstalled"
                                 FontFamily="{DynamicResource AppFontBold}"
                                 FontSize="13"
-                                Text="Установленные"
+                                Text="{loc:Translate UiTheme_Installed}"
                                 TextColor="{DynamicResource TextMuted}"
                                 VerticalOptions="Center" />
                         </HorizontalStackLayout>
@@ -242,7 +247,7 @@
                         HeightRequest="42"
                         StrokeShape="RoundRectangle 12"
                         Style="{StaticResource NeoCard}"
-                        ToolTipProperties.Text="Синхронизировать с GitHub"
+                        ToolTipProperties.Text="{loc:Translate UiTheme_SyncGitHubTip}"
                         WidthRequest="42">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnSyncClickedAsync" />
@@ -259,6 +264,7 @@
 
                 <ScrollView
                     x:Name="FilterChipsScrollView"
+                    Grid.Row="2"
                     HorizontalScrollBarVisibility="Never"
                     Orientation="Horizontal">
                     <HorizontalStackLayout Spacing="8">
@@ -277,7 +283,7 @@
                                 x:Name="LabelFilterAll"
                                 FontFamily="{DynamicResource AppFontBold}"
                                 FontSize="12"
-                                Text="Все"
+                                Text="{loc:Translate UiSplit_FilterAll}"
                                 TextColor="{DynamicResource TextOnPrimary}"
                                 VerticalOptions="Center" />
                         </Border>
@@ -297,7 +303,7 @@
                                 x:Name="LabelFilterVideo"
                                 FontFamily="{DynamicResource AppFontMedium}"
                                 FontSize="12"
-                                Text="Видео"
+                                Text="{loc:Translate UiTheme_FilterVideo}"
                                 TextColor="{DynamicResource TextMuted}"
                                 VerticalOptions="Center" />
                         </Border>
@@ -317,7 +323,7 @@
                                 x:Name="LabelFilterAnim"
                                 FontFamily="{DynamicResource AppFontMedium}"
                                 FontSize="12"
-                                Text="Анимация"
+                                Text="{loc:Translate UiTheme_FilterAnim}"
                                 TextColor="{DynamicResource TextMuted}"
                                 VerticalOptions="Center" />
                         </Border>
@@ -337,7 +343,7 @@
                                 x:Name="LabelFilterSound"
                                 FontFamily="{DynamicResource AppFontMedium}"
                                 FontSize="12"
-                                Text="Звук"
+                                Text="{loc:Translate UiTheme_FilterSound}"
                                 TextColor="{DynamicResource TextMuted}"
                                 VerticalOptions="Center" />
                         </Border>
@@ -357,7 +363,7 @@
                                 x:Name="LabelFilterShaders"
                                 FontFamily="{DynamicResource AppFontMedium}"
                                 FontSize="12"
-                                Text="Шейдеры"
+                                Text="{loc:Translate UiTheme_BadgeShaders}"
                                 TextColor="{DynamicResource TextMuted}"
                                 VerticalOptions="Center" />
                         </Border>
@@ -366,6 +372,7 @@
 
                 <Border
                     x:Name="CardVfxSettings"
+                    Grid.Row="3"
                     Padding="18,14"
                     Style="{StaticResource NeoCard}">
                     <VerticalStackLayout Spacing="12">
@@ -391,12 +398,13 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="14"
-                                    Text="Звуковые эффекты темы"
+                                    Text="{loc:Translate UiTheme_SfxTitle}"
                                     TextColor="{DynamicResource TextPrimary}" />
                                 <Label
                                     FontSize="11"
+                                    LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Воспроизведение звуков клика и подключения к туннелю" />
+                                    Text="{loc:Translate UiTheme_SfxDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SwitchSounds"
@@ -413,7 +421,7 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontMedium}"
                                     FontSize="12"
-                                    Text="Громкость звуковых эффектов"
+                                    Text="{loc:Translate UiTheme_SfxVolTitle}"
                                     TextColor="{DynamicResource TextSecondary}"
                                     VerticalOptions="Center" />
                                 <Label
@@ -446,12 +454,12 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontMedium}"
                                     FontSize="13"
-                                    Text="Фоновый эмбиент темы"
+                                    Text="{loc:Translate UiTheme_AmbientTitle}"
                                     TextColor="{DynamicResource TextPrimary}" />
                                 <Label
                                     FontSize="11"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Зацикленная атмосфера темы при открытом окне" />
+                                    Text="{loc:Translate UiTheme_AmbientDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SwitchAmbientSound"
@@ -468,12 +476,13 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontMedium}"
                                     FontSize="13"
-                                    Text="Звуки кликов мыши"
+                                    Text="{loc:Translate UiTheme_ClickTitle}"
                                     TextColor="{DynamicResource TextPrimary}" />
                                 <Label
                                     FontSize="11"
+                                    LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Озвучивание нажатий на кнопки и переключатели" />
+                                    Text="{loc:Translate UiTheme_ClickDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SwitchClickSounds"
@@ -509,12 +518,13 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="14"
-                                    Text="Живая анимация и частицы"
+                                    Text="{loc:Translate UiTheme_ParticlesTitle}"
                                     TextColor="{DynamicResource TextPrimary}" />
                                 <Label
                                     FontSize="11"
+                                    LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Анимированные частицы (лепестки сакуры, снежинки, звёзды)" />
+                                    Text="{loc:Translate UiTheme_ParticlesDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SwitchParticles"
@@ -547,12 +557,13 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="14"
-                                    Text="Сезонные эффекты и иконки"
+                                    Text="{loc:Translate UiTheme_SeasonalTitle}"
                                     TextColor="{DynamicResource TextPrimary}" />
                                 <Label
                                     FontSize="11"
+                                    LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Зимний снег, праздничные иконки и новогодняя тема по вашей дате" />
+                                    Text="{loc:Translate UiTheme_SeasonalDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SwitchSeasonal"
@@ -588,12 +599,13 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="14"
-                                    Text="Декоративные рамки"
+                                    Text="{loc:Translate UiTheme_FramesTitle}"
                                     TextColor="{DynamicResource TextPrimary}" />
                                 <Label
                                     FontSize="11"
+                                    LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Рамка экрана, угловые элементы и обрамление карточек темы" />
+                                    Text="{loc:Translate UiTheme_FramesDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SwitchFrames"
@@ -629,12 +641,13 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="14"
-                                    Text="Видео-фон темы"
+                                    Text="{loc:Translate UiTheme_VideoTitle}"
                                     TextColor="{DynamicResource TextPrimary}" />
                                 <Label
                                     FontSize="11"
+                                    LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Воспроизводить живой видео-ролик на фоне (вместо картинки)" />
+                                    Text="{loc:Translate UiTheme_VideoDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SwitchVideoBackground"
@@ -670,12 +683,13 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="14"
-                                    Text="Всегда активные эффекты и видео"
+                                    Text="{loc:Translate UiTheme_AlwaysActiveTitle}"
                                     TextColor="{DynamicResource TextPrimary}" />
                                 <Label
                                     FontSize="11"
+                                    LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Не ставить видео и эффекты на паузу при потере фокуса или сворачивании окна" />
+                                    Text="{loc:Translate UiTheme_AlwaysActiveDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SwitchAlwaysPlayVideo"
@@ -708,12 +722,13 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="14"
-                                    Text="Параллакс и движение обоев"
+                                    Text="{loc:Translate UiTheme_ParallaxTitle}"
                                     TextColor="{DynamicResource TextPrimary}" />
                                 <Label
                                     FontSize="11"
+                                    LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Тонкое смещение фоновой картинки за курсором мыши" />
+                                    Text="{loc:Translate UiTheme_ParallaxDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SwitchParallax"
@@ -750,12 +765,13 @@
                                     <Label
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="14"
-                                        Text="Прозрачность карточек"
+                                        Text="{loc:Translate UiTheme_CardOpacityTitle}"
                                         TextColor="{DynamicResource TextPrimary}" />
                                     <Label
                                         FontSize="11"
+                                        LineBreakMode="WordWrap"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Регулировка прозрачности интерфейса, чтобы видеть фон темы" />
+                                        Text="{loc:Translate UiTheme_CardOpacityDesc}" />
                                 </VerticalStackLayout>
                                 <Label
                                     x:Name="LabelCardOpacityValue"
@@ -806,12 +822,13 @@
                                     <Label
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="14"
-                                        Text="Интенсивность неонового свечения"
+                                        Text="{loc:Translate UiTheme_GlowTitle}"
                                         TextColor="{DynamicResource TextPrimary}" />
                                     <Label
                                         FontSize="11"
+                                        LineBreakMode="WordWrap"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Регулировка яркости неоновой ауры и квантового кристалла" />
+                                        Text="{loc:Translate UiTheme_GlowDesc}" />
                                 </VerticalStackLayout>
                                 <Label
                                     x:Name="LabelGlowIntensityValue"
@@ -838,6 +855,7 @@
 
                 <ActivityIndicator
                     x:Name="CatalogLoadingIndicator"
+                    Grid.Row="4"
                     HorizontalOptions="Center"
                     IsRunning="True"
                     IsVisible="True"
@@ -845,6 +863,7 @@
 
                 <Label
                     x:Name="LabelStatus"
+                    Grid.Row="5"
                     Margin="0,8"
                     FontSize="13"
                     HorizontalOptions="Center"
@@ -854,10 +873,11 @@
 
                 <VerticalStackLayout
                     x:Name="ThemesContainer"
+                    Grid.Row="6"
                     HorizontalOptions="Fill"
                     Spacing="14" />
 
-            </VerticalStackLayout>
+            </Grid>
         </ScrollView>
 
         <Grid
@@ -891,6 +911,9 @@
                     <TapGestureRecognizer />
                 </Border.GestureRecognizers>
 
+                <ScrollView
+                    HorizontalScrollBarVisibility="Never"
+                    VerticalScrollBarVisibility="Never">
                 <VerticalStackLayout Spacing="14">
                     <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
                         <VerticalStackLayout Grid.Column="0" Spacing="2">
@@ -980,11 +1003,12 @@
                             FontFamily="{DynamicResource AppFontBold}"
                             FontSize="14"
                             HorizontalOptions="Center"
-                            Text="Применить тему"
+                            Text="{loc:Translate UiTheme_ApplyTheme}"
                             TextColor="{DynamicResource TextOnPrimary}"
                             VerticalOptions="Center" />
                     </Border>
                 </VerticalStackLayout>
+                </ScrollView>
             </Border>
         </Grid>
     </Grid>

@@ -33,21 +33,21 @@ public sealed partial class SplitView
 
         if (SplitTunnelPolicy.IsProtectedObxodkaEntry(raw))
         {
-            _ = ShowSplitErrorAsync("Нельзя добавить домены или ресурсы obxodka в список исключений.");
+            _ = ShowSplitErrorAsync(LocalizationService.Get("UiSplit_CannotExcludeDomain", "Cannot add Obxodka domains or resources to the bypass list."));
             return;
         }
 
         var normalized = SplitTunnelPolicy.NormalizeRuleEntry(raw);
         if (SplitTunnelPolicy.IsProtectedObxodkaEntry(normalized))
         {
-            _ = ShowSplitErrorAsync("Нельзя добавить домены или ресурсы obxodka в список исключений.");
+            _ = ShowSplitErrorAsync(LocalizationService.Get("UiSplit_CannotExcludeDomain", "Cannot add Obxodka domains or resources to the bypass list."));
             return;
         }
 
         if (string.IsNullOrWhiteSpace(normalized) || normalized.Length < 3 ||
             !normalized.Contains('.') && !IPAddress.TryParse(normalized, out _))
         {
-            _ = ShowSplitErrorAsync("Введите корректный домен (например, mybank.ru) или IPv4.");
+            _ = ShowSplitErrorAsync(LocalizationService.Get("UiSplit_InvalidDomainHint", "Enter a valid domain (e.g., mybank.ru) or IPv4."));
             return;
         }
 
@@ -102,11 +102,15 @@ public sealed partial class SplitView
         var rulesCount = AppManager.GetCustomRules().Count;
         var totalConfigured = rulesCount + (syncedCount > 0 ? 1 : 0);
 
-        TabModeSitesLabel.Text = totalConfigured > 0 ? $"Сайты и Сервисы РФ ({totalConfigured})" : "Сайты и Сервисы РФ";
-        ActiveDynamicRoutesLabel.Text = count > 0 ? $"{count} маршр." : "Готово";
+        TabModeSitesLabel.Text = totalConfigured > 0
+            ? LocalizationService.Format("UiSplit_TabSitesCount", "Sites & RU Services ({0})", totalConfigured)
+            : LocalizationService.Get("UiSplit_TabSites", "Sites & RU Services");
+        ActiveDynamicRoutesLabel.Text = count > 0
+            ? LocalizationService.Format("UiSplit_RoutesCount", "{0} routes", count)
+            : LocalizationService.Get("UiDlg_DoneReady", "Ready");
         RuAutoBypassSummaryLabel?.Text = syncedCount > 0
-            ? $"ru_subnets.bin (7 416 подсетей РФ) • .RU/.РФ/.SU • +{syncedCount} доменов category-ru"
-            : "ru_subnets.bin (7 416 подсетей РФ) • все домены .RU, .РФ, .SU и .YANDEX";
+            ? LocalizationService.Format("UiSplit_RuSubnetsSynced", "ru_subnets.bin (7,416 RU subnets) • .RU/.РФ/.SU • +{0} category-ru domains", syncedCount)
+            : LocalizationService.Get("UiSplit_RuSubnetsDefault", "ru_subnets.bin (7,416 RU subnets) • all .RU, .РФ, .SU & .YANDEX");
 
         RenderActiveBypassRoutesChips();
     }
@@ -131,8 +135,12 @@ public sealed partial class SplitView
         {
             var isConnected = _parent.VpnService.CurrentState == AppVpnState.Connected;
             ActiveRoutesEmptyLabel.Text = isConnected
-                ? "Ожидание трафика: маршруты добавляются мгновенно при обращении к выбранным сайтам или приложениям."
-                : "Маршруты появятся автоматически при подключении VPN и открытии выбранных сайтов или приложений.";
+                ? LocalizationService.Get(
+                    "UiSplit_RoutesWaiting",
+                    "Waiting for traffic: routes are added instantly when accessing selected sites or apps.")
+                : LocalizationService.Get(
+                    "UiSplit_RoutesHint",
+                    "Routes appear automatically when VPN is connected and selected sites or apps are opened.");
             ActiveRoutesEmptyLabel.IsVisible = true;
             ActiveRoutesFlexLayout.IsVisible = false;
             return;
@@ -212,7 +220,7 @@ public sealed partial class SplitView
 
         var moreLbl = new Label
         {
-            Text = $"+{routes.Count - maxVisibleChips} ещё",
+            Text = LocalizationService.Format("UiSplit_MoreChips", "+{0} more", routes.Count - maxVisibleChips),
             FontSize = 11,
             TextColor = ActiveChipBright,
             VerticalOptions = LayoutOptions.Center

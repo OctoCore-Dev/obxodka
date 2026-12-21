@@ -3,8 +3,28 @@ namespace obxodka.Pages.Account;
 //карточка активного устройства в списке профиля
 public sealed partial class DeviceCardView
 {
-    public DeviceCardView() => InitializeComponent();
+    private bool _isCurrentDevice;
+
+    public DeviceCardView()
+    {
+        InitializeComponent();
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+    }
+
     public event EventHandler? RemoveClicked;
+
+    private void OnLoaded(object? sender, EventArgs e)
+    {
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
+        LocalizationService.LanguageChanged += OnLanguageChanged;
+    }
+
+    private void OnUnloaded(object? sender, EventArgs e) =>
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
+
+    private void OnLanguageChanged() =>
+        MainThread.BeginInvokeOnMainThread(() => SetIsCurrentDevice(_isCurrentDevice));
 
     //обновление фона карточки под цвет темы
     public void UpdateCardOpacity(Color bgSurface) =>
@@ -13,6 +33,7 @@ public sealed partial class DeviceCardView
     //подсветка текущего устройства и скрытие кнопки удаления
     public void SetIsCurrentDevice(bool isCurrent)
     {
+        _isCurrentDevice = isCurrent;
         DeleteBtn.IsVisible = !isCurrent;
         CurrentDeviceBadge.IsVisible = isCurrent;
 
@@ -20,7 +41,10 @@ public sealed partial class DeviceCardView
         {
             LastActiveLabel.Text = isCurrent
                 ? AccountMessages.ActiveNow
-                : $"Активен: {device.LastActive.ToLocalTime():dd.MM.yyyy HH:mm}";
+                : LocalizationService.Format(
+                    "UiDev_ActiveAt",
+                    "Active: {0}",
+                    device.LastActive.ToLocalTime().ToString("dd.MM.yyyy HH:mm", LocalizationService.CurrentCulture));
         }
 
         CardBorder.ClearValue(Border.StrokeProperty);

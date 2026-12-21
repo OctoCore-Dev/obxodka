@@ -22,39 +22,34 @@ public sealed partial class VpnView
         string.Equals(server.Role, "shield", StringComparison.OrdinalIgnoreCase) ? "Shield" :
         string.Equals(server.Role, "main", StringComparison.OrdinalIgnoreCase) ? "Main" : "Worker";
 
-    //получение текста статуса подключения с учетом темы
+    //получение текста статуса подключения с учетом темы и локализации
     private static string GetStatusTextForState(AppVpnState state, string fallback)
     {
-        var st = ThemeManager.Instance?.ActiveTheme?.Vfx?.StatusText;
-        return st is null
-            ? fallback
-            : state switch
-            {
-                AppVpnState.Disconnected => !string.IsNullOrWhiteSpace(st.Disconnected) ? st.Disconnected : fallback,
-                AppVpnState.Connecting or AppVpnState.Reconnecting or AppVpnState.Disconnecting => !string.IsNullOrWhiteSpace(st.Connecting)
-                    ? st.Connecting
-                    : fallback,
-                AppVpnState.Connected => !string.IsNullOrWhiteSpace(st.Connected) ? st.Connected : fallback,
-                AppVpnState.Error => !string.IsNullOrWhiteSpace(st.Error) ? st.Error : fallback,
-                _ => fallback
-            };
+        var manifest = ThemeManager.Instance?.ActiveTheme;
+        return state switch
+        {
+            AppVpnState.Disconnected => ThemeLocalizationHelper.ResolveStatusField(manifest, st => st.Disconnected, fallback),
+            AppVpnState.Connecting or AppVpnState.Reconnecting or AppVpnState.Disconnecting =>
+                ThemeLocalizationHelper.ResolveStatusField(manifest, st => st.Connecting, fallback),
+            AppVpnState.Connected => ThemeLocalizationHelper.ResolveStatusField(manifest, st => st.Connected, fallback),
+            AppVpnState.Error => ThemeLocalizationHelper.ResolveStatusField(manifest, st => st.Error, fallback),
+            _ => fallback
+        };
     }
 
-    //получение текста кнопки с учетом темы
+    //получение текста кнопки с учетом темы и локализации
     private static string GetButtonTextForState(AppVpnState state, string fallback)
     {
-        var st = ThemeManager.Instance?.ActiveTheme?.Vfx?.StatusText;
-        return st is null
-            ? fallback
-            : state switch
-            {
-                AppVpnState.Disconnected => !string.IsNullOrWhiteSpace(st.ButtonIdle) ? st.ButtonIdle : fallback,
-                AppVpnState.Connecting or AppVpnState.Reconnecting or AppVpnState.Disconnecting =>
-                    !string.IsNullOrWhiteSpace(st.ButtonConnecting) ? st.ButtonConnecting : fallback,
-                AppVpnState.Connected => !string.IsNullOrWhiteSpace(st.ButtonConnected) ? st.ButtonConnected : fallback,
-                AppVpnState.Error => !string.IsNullOrWhiteSpace(st.ButtonIdle) ? st.ButtonIdle : fallback,
-                _ => fallback
-            };
+        var manifest = ThemeManager.Instance?.ActiveTheme;
+        return state switch
+        {
+            AppVpnState.Disconnected => ThemeLocalizationHelper.ResolveStatusField(manifest, st => st.ButtonIdle, fallback),
+            AppVpnState.Connecting or AppVpnState.Reconnecting or AppVpnState.Disconnecting =>
+                ThemeLocalizationHelper.ResolveStatusField(manifest, st => st.ButtonConnecting, fallback),
+            AppVpnState.Connected => ThemeLocalizationHelper.ResolveStatusField(manifest, st => st.ButtonConnected, fallback),
+            AppVpnState.Error => ThemeLocalizationHelper.ResolveStatusField(manifest, st => st.ButtonIdle, fallback),
+            _ => fallback
+        };
     }
 
     //загрузка сохраненного выбора локации из настроек
@@ -130,17 +125,17 @@ public sealed partial class VpnView
 
             if (_selectedServer is null)
             {
-                SelectedServerLocationLabel.Text = "Выберите сервер";
-                SelectedServerProviderLabel.Text = "Нажмите для обновления";
+                SelectedServerLocationLabel.Text = LocalizationService.Get("UiVpn_SelectServerFallback", "Choose a server");
+                SelectedServerProviderLabel.Text = LocalizationService.Get("UiVpn_TapToRefresh", "Tap to refresh");
                 SelectedServerLatencyLabel.Text = "--";
                 return;
             }
 
-            SelectedServerLocationLabel.Text = _selectedServer.Location;
+            SelectedServerLocationLabel.Text = ServerLocationFormatter.Format(_selectedServer);
             SelectedServerProviderLabel.Text = $"{GetServerProvider(_selectedServer)} • {GetServerRole(_selectedServer)}";
             SelectedServerLatencyLabel.Text = _serverPings.TryGetValue(_selectedServer.Ip, out var pingMs)
                 ? $"{pingMs} ms"
-                : "Online";
+                : LocalizationService.Get("UiVpn_ServerOnline", "Online");
         });
     }
 
@@ -252,7 +247,7 @@ public sealed partial class VpnView
 
                 var retryLabel = new Label
                 {
-                    Text = "Список серверов пуст",
+                    Text = LocalizationService.Get("UiVpn_ServerListEmpty", "Server list is empty"),
                     FontSize = 13,
                     TextColor = textPrimary,
                     HorizontalTextAlignment = TextAlignment.Center
@@ -262,7 +257,7 @@ public sealed partial class VpnView
 
                 var retrySubLabel = new Label
                 {
-                    Text = "Нажмите, чтобы обновить",
+                    Text = LocalizationService.Get("UiVpn_TapToRefresh", "Tap to refresh"),
                     FontSize = 11,
                     TextColor = accentColor,
                     HorizontalTextAlignment = TextAlignment.Center
@@ -389,7 +384,7 @@ public sealed partial class VpnView
 
                 var nameLabel = new Label
                 {
-                    Text = server.Location,
+                    Text = ServerLocationFormatter.Format(server),
                     FontSize = 13,
                     LineBreakMode = LineBreakMode.TailTruncation,
                     MaxLines = 1,
@@ -461,7 +456,9 @@ public sealed partial class VpnView
                 };
                 badgeStack.Children.Add(pingDot);
 
-                var pingText = _serverPings.TryGetValue(server.Ip, out var pingMs) ? $"{pingMs} ms" : "Онлайн";
+                var pingText = _serverPings.TryGetValue(server.Ip, out var pingMs)
+                    ? $"{pingMs} ms"
+                    : LocalizationService.Get("UiVpn_ServerOnline", "Online");
                 var pingLabel = new Label
                 {
                     Text = pingText,
@@ -543,10 +540,10 @@ public sealed partial class VpnView
             StartLoaderAnimation();
             ConnectButtonCore.IsEnabled = false;
             var accent = GetAppColor("Accent", s_cyanAccent);
-            UpdateIpStatusDisplay("Переключение...", accent, accent);
+            UpdateIpStatusDisplay(LocalizationService.Get("UiVpn_Switching", "Switching..."), accent, accent);
             SetNeonState(
-                GetStatusTextForState(AppVpnState.Connecting, "Смена сервера..."),
-                GetButtonTextForState(AppVpnState.Connecting, "ЖДИТЕ"),
+                GetStatusTextForState(AppVpnState.Connecting, LocalizationService.Get("UiVpn_SwitchingServer", "Switching server...")),
+                GetButtonTextForState(AppVpnState.Connecting, VpnStatusMessages.PleaseWait),
                 AppVpnState.Connecting);
 
             await _vpnService.StopVpnAsync();
@@ -557,7 +554,8 @@ public sealed partial class VpnView
                 ResetDisconnectedVisualState();
                 if (!ApiService.IsUnauthorizedPending)
                 {
-                    ParentPage?.RequestForceLogout("Сертификат VPN отсутствует. Пожалуйста, войдите снова.");
+                    ParentPage?.RequestForceLogout(
+                        LocalizationService.Get("UiVpn_CertMissingRelogin", "VPN certificate is missing. Please sign in again."));
                 }
 
                 return;
@@ -581,14 +579,17 @@ public sealed partial class VpnView
             StopLoaderAnimation();
             ConnectButtonCore.IsEnabled = true;
             var muted = GetAppColor("TextMuted", s_grayText);
-            UpdateIpStatusDisplay("Не назначен", muted, muted);
+            UpdateIpStatusDisplay(VpnStatusMessages.IpNotAssigned, muted, muted);
             SetNeonState(
-                GetStatusTextForState(AppVpnState.Disconnected, "Не в сети"),
-                GetButtonTextForState(AppVpnState.Disconnected, "СТАРТ"),
+                GetStatusTextForState(AppVpnState.Disconnected, VpnStatusMessages.Disconnected),
+                GetButtonTextForState(AppVpnState.Disconnected, VpnStatusMessages.StartAction),
                 AppVpnState.Disconnected);
             if (ParentPage is not null)
             {
-                await ParentPage.DisplayAlertAsync("Смена сервера", $"Не удалось переключить сервер: {ex.Message}", "OK");
+                await ParentPage.DisplayAlertAsync(
+                    LocalizationService.Get("UiVpn_SwitchServerTitle", "Switch server"),
+                    LocalizationService.Format("UiVpn_SwitchServerFailed", "Failed to switch server: {0}", ex.Message),
+                    AccountMessages.ButtonOk);
             }
         }
         finally

@@ -170,7 +170,7 @@ public sealed partial class MainPage
         try
         {
             ThemeTransitionTitle.Text = title;
-            ThemeTransitionSubtitle.Text = subtitle ?? "Настройка визуального оформления";
+            ThemeTransitionSubtitle.Text = subtitle ?? LocalizationService.Get("UiMain_ConfiguringVisuals", "Configuring visual appearance");
             ThemeTransitionSpinner.IsRunning = true;
             if (ThemeTransitionOverlay.IsVisible && ThemeTransitionOverlay.Opacity >= 0.9)
             {
@@ -214,7 +214,9 @@ public sealed partial class MainPage
         {
             try
             {
-                await ShowThemeTransitionAsync("Применение темы...", e.Manifest.Name);
+                await ShowThemeTransitionAsync(
+                    LocalizationService.Get("UiMain_ApplyingTheme", "Applying theme..."),
+                    ThemeLocalizationHelper.ResolveName(e.Manifest));
 
                 var bgBaseColor = Color.TryParse(e.Manifest.Core.Colors.BgBase, out var parsedBgBase)
                     ? parsedBgBase
@@ -424,7 +426,9 @@ public sealed partial class MainPage
         {
             try
             {
-                await ShowThemeTransitionAsync("Сброс темы...", "Возвращение к системному оформлению");
+                await ShowThemeTransitionAsync(
+                    LocalizationService.Get("UiMain_ResettingTheme", "Resetting theme..."),
+                    LocalizationService.Get("UiMain_RestoringSystemLook", "Restoring system appearance"));
 
                 var defaultBg = Application.Current?.Resources.TryGetValue("BgBase", out var bgObj) == true && bgObj is Color c
                     ? c

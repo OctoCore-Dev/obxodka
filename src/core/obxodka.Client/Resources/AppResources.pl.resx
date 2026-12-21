@@ -1,0 +1,2726 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Acct_ActiveNow" xml:space="preserve">
+    <value>Aktywne teraz</value>
+  </data>
+  <data name="Acct_AdBlockDisabled" xml:space="preserve">
+    <value>Filtrowanie reklam i trackerów wyłączone</value>
+  </data>
+  <data name="Acct_AttentionTitle" xml:space="preserve">
+    <value>Uwaga</value>
+  </data>
+  <data name="Acct_ButtonCancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="Acct_ButtonConfirmDelete" xml:space="preserve">
+    <value>Tak, usuń</value>
+  </data>
+  <data name="Acct_ButtonConfirmYes" xml:space="preserve">
+    <value>Tak</value>
+  </data>
+  <data name="Acct_ButtonOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Acct_CannotDeleteCurrentDevice" xml:space="preserve">
+    <value>Nie można usunąć bieżącego urządzenia.</value>
+  </data>
+  <data name="Acct_ConnectionProblem" xml:space="preserve">
+    <value>Problem z połączeniem.</value>
+  </data>
+  <data name="Acct_DeleteAccountButton" xml:space="preserve">
+    <value>USUŃ KONTO</value>
+  </data>
+  <data name="Acct_DeleteAccountConfirm" xml:space="preserve">
+    <value>Usunąć konto na stałe? Tej operacji nie można cofnąć.</value>
+  </data>
+  <data name="Acct_DeleteAccountFailed" xml:space="preserve">
+    <value>Nie udało się usunąć konta.</value>
+  </data>
+  <data name="Acct_DeleteAccountSuccess" xml:space="preserve">
+    <value>Konto zostało usunięte.</value>
+  </data>
+  <data name="Acct_DeleteDeviceConfirm" xml:space="preserve">
+    <value>Usunąć to urządzenie?</value>
+  </data>
+  <data name="Acct_DeleteDeviceTitle" xml:space="preserve">
+    <value>Usuwanie</value>
+  </data>
+  <data name="Acct_DeletingProgress" xml:space="preserve">
+    <value>USUWANIE...</value>
+  </data>
+  <data name="Acct_ErrorTitle" xml:space="preserve">
+    <value>Błąd</value>
+  </data>
+  <data name="Acct_LoadDevicesFailed" xml:space="preserve">
+    <value>Nie udało się załadować listy urządzeń.</value>
+  </data>
+  <data name="Acct_LoginRequired" xml:space="preserve">
+    <value>Najpierw się zaloguj.</value>
+  </data>
+  <data name="Acct_NoServerConnection" xml:space="preserve">
+    <value>Brak połączenia z serwerem.</value>
+  </data>
+  <data name="Acct_PromoActivateFailed" xml:space="preserve">
+    <value>Nie udało się aktywować kodu.</value>
+  </data>
+  <data name="Acct_PromoActivatedSuccess" xml:space="preserve">
+    <value>Kod został aktywowany!</value>
+  </data>
+  <data name="Acct_ReferralCodePrompt" xml:space="preserve">
+    <value>Wpisz kod promocyjny lub polecający znajomego.</value>
+  </data>
+  <data name="Acct_ReferralCopiedMessage" xml:space="preserve">
+    <value>Twój kod polecający {0} został skopiowany do schowka.</value>
+  </data>
+  <data name="Acct_ReferralCopiedTitle" xml:space="preserve">
+    <value>Skopiowano</value>
+  </data>
+  <data name="Acct_RemoveDeviceFailed" xml:space="preserve">
+    <value>Nie udało się usunąć urządzenia.</value>
+  </data>
+  <data name="Acct_SuccessTitle" xml:space="preserve">
+    <value>Sukces</value>
+  </data>
+  <data name="Api_HttpErrorFmt" xml:space="preserve">
+    <value>Błąd serwera {0}: {1}</value>
+  </data>
+  <data name="Api_NoInternet" xml:space="preserve">
+    <value>Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.</value>
+  </data>
+  <data name="Api_ProfileLoadFailed" xml:space="preserve">
+    <value>Nie udało się pobrać profilu</value>
+  </data>
+  <data name="Api_ReachFailed" xml:space="preserve">
+    <value>Nie udało się połączyć z serwerem</value>
+  </data>
+  <data name="Api_SessionExpiredRemoved" xml:space="preserve">
+    <value>Sesja wygasła lub urządzenie zostało usunięte.</value>
+  </data>
+  <data name="Auth_ClipboardEmpty" xml:space="preserve">
+    <value>Schowek jest pusty.</value>
+  </data>
+  <data name="Auth_ClipboardNoCode" xml:space="preserve">
+    <value>Nie znaleziono 6-cyfrowego kodu w schowku.</value>
+  </data>
+  <data name="Auth_ClipboardReadFailed" xml:space="preserve">
+    <value>Nie udało się odczytać schowka.</value>
+  </data>
+  <data name="Auth_CodeVerificationFailed" xml:space="preserve">
+    <value>Nie udało się zweryfikować kodu.</value>
+  </data>
+  <data name="Auth_ConnectionError" xml:space="preserve">
+    <value>Błąd połączenia z serwerem.</value>
+  </data>
+  <data name="Auth_EmailRequired" xml:space="preserve">
+    <value>Nie podano e-maila. Wróć.</value>
+  </data>
+  <data name="Auth_EnterSixDigitCode" xml:space="preserve">
+    <value>Wpisz 6-cyfrowy kod.</value>
+  </data>
+  <data name="Auth_EnterValidEmail" xml:space="preserve">
+    <value>Podaj prawidłowy adres e-mail.</value>
+  </data>
+  <data name="Auth_GetCodeButton" xml:space="preserve">
+    <value>Pobierz kod</value>
+  </data>
+  <data name="Auth_QrDesktopHint" xml:space="preserve">
+    <value>Skanowanie kodu QR kamerą działa na Androidzie. Na PC użyj 6-cyfrowego kodu lub wklej link ze schowka.</value>
+  </data>
+  <data name="Auth_QrInvalidPayload" xml:space="preserve">
+    <value>Kod QR nie zawiera danych logowania Obxodka VPN.</value>
+  </data>
+  <data name="Auth_QrNoGoogleServicesHint" xml:space="preserve">
+    <value>Brak Usług Google Play na urządzeniu — skanowanie QR kamerą jest niedostępne.
+
+Zaloguj się za pomocą 6-cyfrowego kodu z e-maila.</value>
+  </data>
+  <data name="Auth_QrScanFailed" xml:space="preserve">
+    <value>Nie udało się zeskanować kodu QR.</value>
+  </data>
+  <data name="Auth_QrScannerUnavailableTitle" xml:space="preserve">
+    <value>Skaner QR niedostępny</value>
+  </data>
+  <data name="Auth_VerifyCodeButton" xml:space="preserve">
+    <value>Zaloguj się</value>
+  </data>
+  <data name="Cli_AdminRequiredTitle" xml:space="preserve">
+    <value>WYMAGANE UPRAWNIENIA ADMINISTRATORA</value>
+  </data>
+  <data name="Cli_AliasCardTitle" xml:space="preserve">
+    <value>STAŁY ALIAS OBX (POWERSHELL)</value>
+  </data>
+  <data name="Cli_AliasInstalled" xml:space="preserve">
+    <value>Aliasy 'obx' i 'obxodka' dodane do profilu PowerShell.</value>
+  </data>
+  <data name="Cli_AuthFailedFmt" xml:space="preserve">
+    <value>Autoryzacja nie powiodła się: {0}</value>
+  </data>
+  <data name="Cli_AutoInstallLabel" xml:space="preserve">
+    <value>Auto-instalacja</value>
+  </data>
+  <data name="Cli_BalanceLabel" xml:space="preserve">
+    <value>Saldo</value>
+  </data>
+  <data name="Cli_BoolOff" xml:space="preserve">
+    <value>○ wył. (false)</value>
+  </data>
+  <data name="Cli_BoolOn" xml:space="preserve">
+    <value>● wł. (true)</value>
+  </data>
+  <data name="Cli_BypassRuEnabled" xml:space="preserve">
+    <value>bypass-ru = true (obowiązkowe obejście RU)</value>
+  </data>
+  <data name="Cli_BypassRuLockedWarn" xml:space="preserve">
+    <value>Parametr 'bypass-ru' jest zablokowany jako włączony dla ochrony adresów IP.</value>
+  </data>
+  <data name="Cli_BytesUnitFmt" xml:space="preserve">
+    <value>{0} bajtów</value>
+  </data>
+  <data name="Cli_CodeSentToFmt" xml:space="preserve">
+    <value>Kod weryfikacyjny wysłano na {0}.</value>
+  </data>
+  <data name="Cli_ColAddress" xml:space="preserve">
+    <value>ADRES</value>
+  </data>
+  <data name="Cli_ColAlias" xml:space="preserve">
+    <value>ALIAS</value>
+  </data>
+  <data name="Cli_ColCommand" xml:space="preserve">
+    <value>POLECENIE</value>
+  </data>
+  <data name="Cli_ColDescription" xml:space="preserve">
+    <value>OPIS</value>
+  </data>
+  <data name="Cli_ColLocation" xml:space="preserve">
+    <value>LOKALIZACJA</value>
+  </data>
+  <data name="Cli_ColParam" xml:space="preserve">
+    <value>PARAMETR</value>
+  </data>
+  <data name="Cli_ColPing" xml:space="preserve">
+    <value>PING</value>
+  </data>
+  <data name="Cli_ColRule" xml:space="preserve">
+    <value>REGUŁA</value>
+  </data>
+  <data name="Cli_ColStatus" xml:space="preserve">
+    <value>STATUS</value>
+  </data>
+  <data name="Cli_ColType" xml:space="preserve">
+    <value>TYP</value>
+  </data>
+  <data name="Cli_ColValue" xml:space="preserve">
+    <value>WARTOŚĆ</value>
+  </data>
+  <data name="Cli_CompletionUsage" xml:space="preserve">
+    <value>Podaj powłokę: obx completion powershell | bash | zsh</value>
+  </data>
+  <data name="Cli_ConfigUsage" xml:space="preserve">
+    <value>Użycie: obx config get [key] | obx config set &lt;key&gt; &lt;value&gt;</value>
+  </data>
+  <data name="Cli_ConnectFailedStateFmt" xml:space="preserve">
+    <value>Nie udało się nawiązać połączenia (stan: {0}).</value>
+  </data>
+  <data name="Cli_ConnectFlagsLabelFmt" xml:space="preserve">
+    <value>Flagi connect: {0}</value>
+  </data>
+  <data name="Cli_ConnectHintFmt" xml:space="preserve">
+    <value>Połączenie: {0}</value>
+  </data>
+  <data name="Cli_ConnectingToFmt" xml:space="preserve">
+    <value>Łączenie z {0} ({1}:{2})...</value>
+  </data>
+  <data name="Cli_ConnectionErrorTitle" xml:space="preserve">
+    <value>BŁĄD POŁĄCZENIA</value>
+  </data>
+  <data name="Cli_DetailsLabel" xml:space="preserve">
+    <value>Szczegóły</value>
+  </data>
+  <data name="Cli_DiagCardTitle" xml:space="preserve">
+    <value>DIAGNOSTYKA OBXODKA</value>
+  </data>
+  <data name="Cli_DiagNoneDetectedCheck" xml:space="preserve">
+    <value>✔ nie wykryto</value>
+  </data>
+  <data name="Cli_DiagSpinner" xml:space="preserve">
+    <value>Diagnostyka sieci, DNS Anti-Poison i uprawnień tunelu...</value>
+  </data>
+  <data name="Cli_DisconnectAndRestoreHint" xml:space="preserve">
+    <value>Rozłącz i przywróć trasy</value>
+  </data>
+  <data name="Cli_DisconnectedRestored" xml:space="preserve">
+    <value>Tunel rozłączony, trasy i DNS przywrócone.</value>
+  </data>
+  <data name="Cli_DisconnectingTunnel" xml:space="preserve">
+    <value>Rozłączanie tunelu i cofanie tras systemowych...</value>
+  </data>
+  <data name="Cli_EnterCodePrompt" xml:space="preserve">
+    <value>Wpisz kod z wiadomości: </value>
+  </data>
+  <data name="Cli_EnterEmailHint" xml:space="preserve">
+    <value>Podaj e-mail (np. obx auth --email user@example.com).</value>
+  </data>
+  <data name="Cli_ExpectedBoolFmt" xml:space="preserve">
+    <value>Oczekiwano true/false (lub on/off, 1/0), otrzymano: '{0}'.</value>
+  </data>
+  <data name="Cli_FetchingServers" xml:space="preserve">
+    <value>Pobieranie listy serwerów...</value>
+  </data>
+  <data name="Cli_FindingBestServer" xml:space="preserve">
+    <value>Szukanie optymalnego serwera...</value>
+  </data>
+  <data name="Cli_HelpAlias" xml:space="preserve">
+    <value>Zainstaluj stały alias 'obx'</value>
+  </data>
+  <data name="Cli_HelpCompletion" xml:space="preserve">
+    <value>Skrypt autouzupełniania powłoki</value>
+  </data>
+  <data name="Cli_HelpConfig" xml:space="preserve">
+    <value>Ustawienia (lang, kill-switch, adblock...)</value>
+  </data>
+  <data name="Cli_HelpConnect" xml:space="preserve">
+    <value>Połącz z VPN + TUI na żywo</value>
+  </data>
+  <data name="Cli_HelpDiag" xml:space="preserve">
+    <value>Diagnostyka uprawnień, DNS i API</value>
+  </data>
+  <data name="Cli_HelpDisconnect" xml:space="preserve">
+    <value>Rozłącz aktywny tunel</value>
+  </data>
+  <data name="Cli_HelpLogin" xml:space="preserve">
+    <value>Zaloguj się przez e-mail</value>
+  </data>
+  <data name="Cli_HelpLogout" xml:space="preserve">
+    <value>Wyloguj i usuń tokeny</value>
+  </data>
+  <data name="Cli_HelpServers" xml:space="preserve">
+    <value>Lista serwerów i pomiar pingu</value>
+  </data>
+  <data name="Cli_HelpSplit" xml:space="preserve">
+    <value>Reguły split-tunelowania</value>
+  </data>
+  <data name="Cli_HelpStatus" xml:space="preserve">
+    <value>Stan tunelu i wykresy</value>
+  </data>
+  <data name="Cli_HelpWhoami" xml:space="preserve">
+    <value>Pokaż konto i saldo czasu</value>
+  </data>
+  <data name="Cli_HideLogs" xml:space="preserve">
+    <value>Ukryj logi</value>
+  </data>
+  <data name="Cli_HintLinuxSudo" xml:space="preserve">
+    <value>Uruchom przez: sudo obxodka start (lub sudo obx start)</value>
+  </data>
+  <data name="Cli_HintWinAdmin" xml:space="preserve">
+    <value>Otwórz PowerShell jako administrator i uruchom: obx start</value>
+  </data>
+  <data name="Cli_InvalidCodeShort" xml:space="preserve">
+    <value>błędny kod</value>
+  </data>
+  <data name="Cli_LoadingProfile" xml:space="preserve">
+    <value>Ładowanie profilu...</value>
+  </data>
+  <data name="Cli_LogErrorFmt" xml:space="preserve">
+    <value>BŁĄD: {0}</value>
+  </data>
+  <data name="Cli_LogStateFmt" xml:space="preserve">
+    <value>Stan: {0}</value>
+  </data>
+  <data name="Cli_LoginSuccessFmt" xml:space="preserve">
+    <value>Zalogowano: {0}</value>
+  </data>
+  <data name="Cli_LogoutSuccess" xml:space="preserve">
+    <value>Sesja wyczyszczona, tokeny lokalne usunięte.</value>
+  </data>
+  <data name="Cli_ManualLabel" xml:space="preserve">
+    <value>Lub ręcznie</value>
+  </data>
+  <data name="Cli_NoActiveTunnelInfo" xml:space="preserve">
+    <value>Nie znaleziono aktywnego tunelu VPN CLI.</value>
+  </data>
+  <data name="Cli_NoActiveTunnelJsonMsg" xml:space="preserve">
+    <value>Nie znaleziono aktywnego tunelu</value>
+  </data>
+  <data name="Cli_NoAvailableServers" xml:space="preserve">
+    <value>brak dostępnych serwerów</value>
+  </data>
+  <data name="Cli_NoCodeEntered" xml:space="preserve">
+    <value>Nie podano kodu weryfikacyjnego.</value>
+  </data>
+  <data name="Cli_NotAuthorizedConnectError" xml:space="preserve">
+    <value>Nie zalogowano. Najpierw uruchom: obx auth</value>
+  </data>
+  <data name="Cli_NotAuthorizedWarn" xml:space="preserve">
+    <value>Nie zalogowano. Uruchom: obx auth</value>
+  </data>
+  <data name="Cli_PingingServersFmt" xml:space="preserve">
+    <value>Pomiar pingu do {0} serwerów...</value>
+  </data>
+  <data name="Cli_PreflightFailedFmt" xml:space="preserve">
+    <value>Test sieci nieudany: {0}</value>
+  </data>
+  <data name="Cli_PrivNeedAdmin" xml:space="preserve">
+    <value>Wymagane uruchomienie jako administrator</value>
+  </data>
+  <data name="Cli_PrivNeedSudoTun" xml:space="preserve">
+    <value>Wymaga sudo (root) i /dev/net/tun</value>
+  </data>
+  <data name="Cli_ProfileCardTitle" xml:space="preserve">
+    <value>PROFIL OBXODKA</value>
+  </data>
+  <data name="Cli_Protection" xml:space="preserve">
+    <value>Ochrona</value>
+  </data>
+  <data name="Cli_Protocol" xml:space="preserve">
+    <value>Protokół</value>
+  </data>
+  <data name="Cli_ReasonLabel" xml:space="preserve">
+    <value>Powód</value>
+  </data>
+  <data name="Cli_ReloadShellHint" xml:space="preserve">
+    <value>Uruchom ponownie terminal lub wpisz: . $PROFILE</value>
+  </data>
+  <data name="Cli_ReloginRequiredFmt" xml:space="preserve">
+    <value>Wymagane ponowne logowanie: {0}</value>
+  </data>
+  <data name="Cli_Rx" xml:space="preserve">
+    <value>Pobier.</value>
+  </data>
+  <data name="Cli_SendCodeFailedFmt" xml:space="preserve">
+    <value>Nie udało się wysłać kodu: {0}</value>
+  </data>
+  <data name="Cli_SendingCodeFmt" xml:space="preserve">
+    <value>Wysyłanie kodu weryfikacyjnego na {0}...</value>
+  </data>
+  <data name="Cli_Server" xml:space="preserve">
+    <value>Serwer</value>
+  </data>
+  <data name="Cli_ServerNotFoundFmt" xml:space="preserve">
+    <value>Nie znaleziono serwera '{0}'. Sprawdź listę: obx servers</value>
+  </data>
+  <data name="Cli_ShowLogs" xml:space="preserve">
+    <value>Pokaż logi</value>
+  </data>
+  <data name="Cli_SolutionLabel" xml:space="preserve">
+    <value>Rozwiązanie</value>
+  </data>
+  <data name="Cli_SplitAddedFmt" xml:space="preserve">
+    <value>Dodano do wykluczeń: {0}</value>
+  </data>
+  <data name="Cli_SplitEmptyInfo" xml:space="preserve">
+    <value>Lista wykluczeń split-tunelu jest pusta. Dodaj: obx split add discord.exe</value>
+  </data>
+  <data name="Cli_SplitRemovedFmt" xml:space="preserve">
+    <value>Usunięto z wykluczeń: {0}</value>
+  </data>
+  <data name="Cli_SplitRuleNotFoundFmt" xml:space="preserve">
+    <value>Nie znaleziono reguły '{0}'.</value>
+  </data>
+  <data name="Cli_SplitTypeApp" xml:space="preserve">
+    <value>Aplikacja</value>
+  </data>
+  <data name="Cli_SplitTypeDomain" xml:space="preserve">
+    <value>Domena / IP</value>
+  </data>
+  <data name="Cli_SplitUsage" xml:space="preserve">
+    <value>Użycie: obx split list | add &lt;domain-or-exe&gt; | remove &lt;domain-or-exe&gt;</value>
+  </data>
+  <data name="Cli_StartCmdLabel" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Cli_StateLabel" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="Cli_StatusCardTitle" xml:space="preserve">
+    <value>STATUS OBXODKA</value>
+  </data>
+  <data name="Cli_StopSignalFailedFmt" xml:space="preserve">
+    <value>Nie udało się zatrzymać PID {0}: {1}</value>
+  </data>
+  <data name="Cli_StopSignalSentFmt" xml:space="preserve">
+    <value>Wysłano sygnał zatrzymania do PID {0}.</value>
+  </data>
+  <data name="Cli_SystemLabel" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Cli_ThirdPartyVpnFmt" xml:space="preserve">
+    <value>Wykryto zewnętrzny VPN: {0}</value>
+  </data>
+  <data name="Cli_TunnelPrivLabel" xml:space="preserve">
+    <value>Uprawnienia tunelu</value>
+  </data>
+  <data name="Cli_Tx" xml:space="preserve">
+    <value>Wysył.</value>
+  </data>
+  <data name="Cli_UnknownCmdFmt" xml:space="preserve">
+    <value>Nieznane polecenie: '{0}'. Wpisz 'obx --help', aby uzyskać pomoc.</value>
+  </data>
+  <data name="Cli_UnknownKeyFmt" xml:space="preserve">
+    <value>Nieznany klucz '{0}'. Dostępne: protocol, lang, {1}</value>
+  </data>
+  <data name="Cli_UnknownLangFmt" xml:space="preserve">
+    <value>Nieznany język '{0}'. Dostępne: auto, {1}</value>
+  </data>
+  <data name="Cli_UnknownProtoFmt" xml:space="preserve">
+    <value>Nieznany protokół '{0}'. Dostępne: auto, stream, ws, xhttp, reality</value>
+  </data>
+  <data name="Cli_Uptime" xml:space="preserve">
+    <value>Czas pracy</value>
+  </data>
+  <data name="Cli_VerifyingSession" xml:space="preserve">
+    <value>Weryfikacja kodu i tworzenie sesji...</value>
+  </data>
+  <data name="Cli_VpnConflictsLabel" xml:space="preserve">
+    <value>Konflikty VPN</value>
+  </data>
+  <data name="Cli_ZeroBalanceTopUp" xml:space="preserve">
+    <value>0 g (doładuj saldo)</value>
+  </data>
+  <data name="Err_AccountBanned" xml:space="preserve">
+    <value>Twoje konto zostało zablokowane</value>
+  </data>
+  <data name="Err_AuthFailedPrefix" xml:space="preserve">
+    <value>Błąd logowania: {0}</value>
+  </data>
+  <data name="Err_BadGateway" xml:space="preserve">
+    <value>Serwer tymczasowo niedostępny (502/504). Spróbuj ponownie później.</value>
+  </data>
+  <data name="Err_DeviceLimit" xml:space="preserve">
+    <value>Osiągnięto limit urządzeń (maks. 3)</value>
+  </data>
+  <data name="Err_DuplicateDevice" xml:space="preserve">
+    <value>Na tym urządzeniu jest już zarejestrowane konto. Zaloguj się na nie.</value>
+  </data>
+  <data name="Err_EmailTaken" xml:space="preserve">
+    <value>Ten adres e-mail jest już zajęty.</value>
+  </data>
+  <data name="Err_InternalServer" xml:space="preserve">
+    <value>Wewnętrzny błąd serwera (500). Spróbuj później.</value>
+  </data>
+  <data name="Err_InvalidCredentials" xml:space="preserve">
+    <value>Nieprawidłowy e-mail lub hasło</value>
+  </data>
+  <data name="Err_NetworkUnreachable" xml:space="preserve">
+    <value>Brak połączenia z serwerem. Sprawdź internet lub wyłącz lokalny VPN/AdGuard.</value>
+  </data>
+  <data name="Err_ServerTryLater" xml:space="preserve">
+    <value>Błąd serwera. Spróbuj ponownie później.</value>
+  </data>
+  <data name="Err_SslBlocked" xml:space="preserve">
+    <value>Błąd bezpiecznego połączenia. Wyłącz inny VPN, AdGuard lub antywirus blokujący ruch.</value>
+  </data>
+  <data name="Err_Unauthorized" xml:space="preserve">
+    <value>Nie znaleziono konta lub błędne hasło</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>Wystąpił nieoczekiwany błąd</value>
+  </data>
+  <data name="Err_UnknownRegistration" xml:space="preserve">
+    <value>Nieznany błąd rejestracji</value>
+  </data>
+  <data name="Fmt_DurationHms" xml:space="preserve">
+    <value>{0}g {1:D2}m {2:D2}s</value>
+  </data>
+  <data name="Fmt_DurationMs" xml:space="preserve">
+    <value>{0:D2}m {1:D2}s</value>
+  </data>
+  <data name="Fmt_DurationZero" xml:space="preserve">
+    <value>0g 00m 00s</value>
+  </data>
+  <data name="Lang_SystemAuto" xml:space="preserve">
+    <value>Systemowy (Auto)</value>
+  </data>
+  <data name="Loc_City_Almaty" xml:space="preserve">
+    <value>Ałmaty</value>
+  </data>
+  <data name="Loc_City_Amsterdam" xml:space="preserve">
+    <value>Amsterdam</value>
+  </data>
+  <data name="Loc_City_Ashburn" xml:space="preserve">
+    <value>Ashburn</value>
+  </data>
+  <data name="Loc_City_Atlanta" xml:space="preserve">
+    <value>Atlanta</value>
+  </data>
+  <data name="Loc_City_Berlin" xml:space="preserve">
+    <value>Berlin</value>
+  </data>
+  <data name="Loc_City_Chicago" xml:space="preserve">
+    <value>Chicago</value>
+  </data>
+  <data name="Loc_City_Copenhagen" xml:space="preserve">
+    <value>Kopenhaga</value>
+  </data>
+  <data name="Loc_City_Dallas" xml:space="preserve">
+    <value>Dallas</value>
+  </data>
+  <data name="Loc_City_Dubai" xml:space="preserve">
+    <value>Dubaj</value>
+  </data>
+  <data name="Loc_City_Falkenstein" xml:space="preserve">
+    <value>Falkenstein</value>
+  </data>
+  <data name="Loc_City_Frankfurt" xml:space="preserve">
+    <value>Frankfurt</value>
+  </data>
+  <data name="Loc_City_Helsinki" xml:space="preserve">
+    <value>Helsinki</value>
+  </data>
+  <data name="Loc_City_HongKong" xml:space="preserve">
+    <value>Hongkong</value>
+  </data>
+  <data name="Loc_City_Istanbul" xml:space="preserve">
+    <value>Stambuł</value>
+  </data>
+  <data name="Loc_City_London" xml:space="preserve">
+    <value>Londyn</value>
+  </data>
+  <data name="Loc_City_LosAngeles" xml:space="preserve">
+    <value>Los Angeles</value>
+  </data>
+  <data name="Loc_City_Madrid" xml:space="preserve">
+    <value>Madryt</value>
+  </data>
+  <data name="Loc_City_Miami" xml:space="preserve">
+    <value>Miami</value>
+  </data>
+  <data name="Loc_City_Milan" xml:space="preserve">
+    <value>Mediolan</value>
+  </data>
+  <data name="Loc_City_Montreal" xml:space="preserve">
+    <value>Montreal</value>
+  </data>
+  <data name="Loc_City_Munich" xml:space="preserve">
+    <value>Monachium</value>
+  </data>
+  <data name="Loc_City_NewJersey" xml:space="preserve">
+    <value>New Jersey</value>
+  </data>
+  <data name="Loc_City_NewYork" xml:space="preserve">
+    <value>Nowy Jork</value>
+  </data>
+  <data name="Loc_City_Nuremberg" xml:space="preserve">
+    <value>Norymberga</value>
+  </data>
+  <data name="Loc_City_Osaka" xml:space="preserve">
+    <value>Osaka</value>
+  </data>
+  <data name="Loc_City_Oslo" xml:space="preserve">
+    <value>Oslo</value>
+  </data>
+  <data name="Loc_City_Paris" xml:space="preserve">
+    <value>Paryż</value>
+  </data>
+  <data name="Loc_City_Prague" xml:space="preserve">
+    <value>Praga</value>
+  </data>
+  <data name="Loc_City_Riga" xml:space="preserve">
+    <value>Ryga</value>
+  </data>
+  <data name="Loc_City_Rome" xml:space="preserve">
+    <value>Rzym</value>
+  </data>
+  <data name="Loc_City_SanJose" xml:space="preserve">
+    <value>San Jose</value>
+  </data>
+  <data name="Loc_City_Seattle" xml:space="preserve">
+    <value>Seattle</value>
+  </data>
+  <data name="Loc_City_Singapore" xml:space="preserve">
+    <value>Singapur</value>
+  </data>
+  <data name="Loc_City_Stockholm" xml:space="preserve">
+    <value>Sztokholm</value>
+  </data>
+  <data name="Loc_City_Tallinn" xml:space="preserve">
+    <value>Tallinn</value>
+  </data>
+  <data name="Loc_City_Tashkent" xml:space="preserve">
+    <value>Taszkent</value>
+  </data>
+  <data name="Loc_City_Tokyo" xml:space="preserve">
+    <value>Tokio</value>
+  </data>
+  <data name="Loc_City_Toronto" xml:space="preserve">
+    <value>Toronto</value>
+  </data>
+  <data name="Loc_City_Vienna" xml:space="preserve">
+    <value>Wiedeń</value>
+  </data>
+  <data name="Loc_City_Vilnius" xml:space="preserve">
+    <value>Wilno</value>
+  </data>
+  <data name="Loc_City_Warsaw" xml:space="preserve">
+    <value>Warszawa</value>
+  </data>
+  <data name="Loc_City_Zurich" xml:space="preserve">
+    <value>Zurych</value>
+  </data>
+  <data name="Loc_Country_AE" xml:space="preserve">
+    <value>ZEA</value>
+  </data>
+  <data name="Loc_Country_AT" xml:space="preserve">
+    <value>Austria</value>
+  </data>
+  <data name="Loc_Country_CA" xml:space="preserve">
+    <value>Kanada</value>
+  </data>
+  <data name="Loc_Country_CH" xml:space="preserve">
+    <value>Szwajcaria</value>
+  </data>
+  <data name="Loc_Country_CZ" xml:space="preserve">
+    <value>Czechy</value>
+  </data>
+  <data name="Loc_Country_DE" xml:space="preserve">
+    <value>Niemcy</value>
+  </data>
+  <data name="Loc_Country_DK" xml:space="preserve">
+    <value>Dania</value>
+  </data>
+  <data name="Loc_Country_EE" xml:space="preserve">
+    <value>Estonia</value>
+  </data>
+  <data name="Loc_Country_ES" xml:space="preserve">
+    <value>Hiszpania</value>
+  </data>
+  <data name="Loc_Country_FI" xml:space="preserve">
+    <value>Finlandia</value>
+  </data>
+  <data name="Loc_Country_FR" xml:space="preserve">
+    <value>Francja</value>
+  </data>
+  <data name="Loc_Country_GB" xml:space="preserve">
+    <value>Wielka Brytania</value>
+  </data>
+  <data name="Loc_Country_HK" xml:space="preserve">
+    <value>Hongkong</value>
+  </data>
+  <data name="Loc_Country_IT" xml:space="preserve">
+    <value>Włochy</value>
+  </data>
+  <data name="Loc_Country_JP" xml:space="preserve">
+    <value>Japonia</value>
+  </data>
+  <data name="Loc_Country_KZ" xml:space="preserve">
+    <value>Kazachstan</value>
+  </data>
+  <data name="Loc_Country_LT" xml:space="preserve">
+    <value>Litwa</value>
+  </data>
+  <data name="Loc_Country_LV" xml:space="preserve">
+    <value>Łotwa</value>
+  </data>
+  <data name="Loc_Country_NL" xml:space="preserve">
+    <value>Holandia</value>
+  </data>
+  <data name="Loc_Country_NO" xml:space="preserve">
+    <value>Norwegia</value>
+  </data>
+  <data name="Loc_Country_PL" xml:space="preserve">
+    <value>Polska</value>
+  </data>
+  <data name="Loc_Country_SE" xml:space="preserve">
+    <value>Szwecja</value>
+  </data>
+  <data name="Loc_Country_SG" xml:space="preserve">
+    <value>Singapur</value>
+  </data>
+  <data name="Loc_Country_TR" xml:space="preserve">
+    <value>Turcja</value>
+  </data>
+  <data name="Loc_Country_US" xml:space="preserve">
+    <value>Stany Zjednoczone</value>
+  </data>
+  <data name="Loc_Country_UZ" xml:space="preserve">
+    <value>Uzbekistan</value>
+  </data>
+  <data name="Loc_MirrorsTag" xml:space="preserve">
+    <value>Lustra</value>
+  </data>
+  <data name="Proto_BadgeAuto" xml:space="preserve">
+    <value>Dobór...</value>
+  </data>
+  <data name="Proto_DescReality" xml:space="preserve">
+    <value>Bezpośredni protokół stealth z weryfikacją SessionID przed TLS i maskowaniem strony.</value>
+  </data>
+  <data name="Proto_DescWs" xml:space="preserve">
+    <value>Chroniona osłona chmurowa przez WebSocket na CDN omijająca blokady.</value>
+  </data>
+  <data name="Proto_DescXhttp" xml:space="preserve">
+    <value>Dzielony transport HTTP (GET/POST) odporny na agresywną filtrację DPI.</value>
+  </data>
+  <data name="Proto_ShortAuto" xml:space="preserve">
+    <value>auto</value>
+  </data>
+  <data name="Set_AddExeFailed" xml:space="preserve">
+    <value>Nie udało się dodać pliku .exe.</value>
+  </data>
+  <data name="Set_ButtonReset" xml:space="preserve">
+    <value>Resetuj</value>
+  </data>
+  <data name="Set_DeleteRuleConfirm" xml:space="preserve">
+    <value>Usunąć regułę?</value>
+  </data>
+  <data name="Set_DeleteRuleTitle" xml:space="preserve">
+    <value>Usuwanie reguły</value>
+  </data>
+  <data name="Set_InvalidDomainOrIp" xml:space="preserve">
+    <value>Podaj prawidłową domenę lub adres IP.</value>
+  </data>
+  <data name="Set_LoadAppsFailed" xml:space="preserve">
+    <value>Błąd ładowania listy aplikacji.</value>
+  </data>
+  <data name="Set_ResetRulesConfirm" xml:space="preserve">
+    <value>Zresetować wszystkie reguły omijania VPN dla aplikacji?</value>
+  </data>
+  <data name="Set_ResetRulesTitle" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Set_RuleAlreadyExists" xml:space="preserve">
+    <value>Reguła już istnieje.</value>
+  </data>
+  <data name="Set_SpeedTestBtnStart" xml:space="preserve">
+    <value>TEST</value>
+  </data>
+  <data name="Set_SpeedTestBtnStop" xml:space="preserve">
+    <value>STOP</value>
+  </data>
+  <data name="Set_SpeedTestConnecting" xml:space="preserve">
+    <value>Łączenie i pomiar pingu...</value>
+  </data>
+  <data name="Set_SpeedTestFailed" xml:space="preserve">
+    <value>Błąd testu (sprawdź sieć)</value>
+  </data>
+  <data name="Set_SpeedTestStarting" xml:space="preserve">
+    <value>Rozpoczynanie testu prędkości...</value>
+  </data>
+  <data name="Set_VpnDisconnectRequired" xml:space="preserve">
+    <value>Rozłącz VPN, aby zmienić listę aplikacji.</value>
+  </data>
+  <data name="Store_PaymentPendingBody" xml:space="preserve">
+    <value>Płatność jest przetwarzana przez Google Play.</value>
+  </data>
+  <data name="Store_PaymentPendingTitle" xml:space="preserve">
+    <value>Oczekiwanie</value>
+  </data>
+  <data name="Store_PaymentSuccessBody" xml:space="preserve">
+    <value>Płatność zakończona sukcesem! Twoje saldo zostało doładowane.</value>
+  </data>
+  <data name="Store_PaymentSuccessHours" xml:space="preserve">
+    <value>Płatność udana! Godziny zostały dodane do salda.</value>
+  </data>
+  <data name="Store_PaymentSuccessTitle" xml:space="preserve">
+    <value>Sukces</value>
+  </data>
+  <data name="Store_PaymentVerifyError" xml:space="preserve">
+    <value>Błąd połączenia z serwerem przy dodawaniu godzin. Sprawdź internet i spróbuj ponownie.</value>
+  </data>
+  <data name="Store_ThemeAppliedSuccess" xml:space="preserve">
+    <value>Motyw został zastosowany!</value>
+  </data>
+  <data name="Store_ThemeApplyFailed" xml:space="preserve">
+    <value>Nie udało się zastosować motywu.</value>
+  </data>
+  <data name="Store_ThemeDeletedSuccess" xml:space="preserve">
+    <value>Motyw został usunięty.</value>
+  </data>
+  <data name="Store_ThemeResetConfirm" xml:space="preserve">
+    <value>Przywrócić domyślny motyw?</value>
+  </data>
+  <data name="UiAuth_BrandTitle" xml:space="preserve">
+    <value>OBXODKA</value>
+  </data>
+  <data name="UiAuth_ChangeEmail" xml:space="preserve">
+    <value>Zmień Email</value>
+  </data>
+  <data name="UiAuth_CodeHintAndroid" xml:space="preserve">
+    <value>Wpisz 6-cyfrowy kod z e-maila lub okna QR na stronie.</value>
+  </data>
+  <data name="UiAuth_CodeHintDefault" xml:space="preserve">
+    <value>Wpisz 6-cyfrowy kod wysłany na Twój Email.</value>
+  </data>
+  <data name="UiAuth_CodePlaceholder" xml:space="preserve">
+    <value>6-cyfrowy kod</value>
+  </data>
+  <data name="UiAuth_CodeSentTarget" xml:space="preserve">
+    <value>Kod wysłano na {0}.
+Wpisz 6-cyfrowy kod z wiadomości:</value>
+  </data>
+  <data name="UiAuth_ConnFailTitle" xml:space="preserve">
+    <value>Błąd połączenia</value>
+  </data>
+  <data name="UiAuth_EmailPlaceholder" xml:space="preserve">
+    <value>Twój Email</value>
+  </data>
+  <data name="UiAuth_InvalidEmailTitle" xml:space="preserve">
+    <value>Nieprawidłowy Email</value>
+  </data>
+  <data name="UiAuth_PasteCodeBtn" xml:space="preserve">
+    <value>Wklej kod ze schowka</value>
+  </data>
+  <data name="UiAuth_ScanQrBtn" xml:space="preserve">
+    <value>Zeskanuj kod QR ze strony</value>
+  </data>
+  <data name="UiAuth_SendErrorTitle" xml:space="preserve">
+    <value>Błąd wysyłania</value>
+  </data>
+  <data name="UiAuth_SpamHint" xml:space="preserve">
+    <value>Kod wysłano na e-mail; sprawdź folder Spam.
+Oficjalny nadawca: no-reply.obxodkavpn@gmail.com</value>
+  </data>
+  <data name="UiAuth_Subtitle" xml:space="preserve">
+    <value>Szybkie logowanie i rejestracja bez haseł. Jedno kliknięcie — i jesteś chroniony.</value>
+  </data>
+  <data name="UiAuth_TypoBody" xml:space="preserve">
+    <value>Wykryto błąd w adresie:
+{0}
+
+Czy chodziło o:
+{1}?
+
+Poprawić adres?</value>
+  </data>
+  <data name="UiAuth_TypoTitle" xml:space="preserve">
+    <value>Możliwa literówka</value>
+  </data>
+  <data name="UiAv_AccountLabel" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="UiAv_AdBlockDesc" xml:space="preserve">
+    <value>Filtrowanie reklam i trackerów na poziomie pakietów DNS</value>
+  </data>
+  <data name="UiAv_AddBtn" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="UiAv_AuthCodeSentFmt" xml:space="preserve">
+    <value>Kod wysłano na {0}. Sprawdź pocztę.</value>
+  </data>
+  <data name="UiAv_AuthEnterCode" xml:space="preserve">
+    <value>Wpisz kod z wiadomości e-mail.</value>
+  </data>
+  <data name="UiAv_AuthEnterEmail" xml:space="preserve">
+    <value>Wpisz poprawny adres e-mail.</value>
+  </data>
+  <data name="UiAv_AuthInvalidCode" xml:space="preserve">
+    <value>Nieprawidłowy kod weryfikacyjny.</value>
+  </data>
+  <data name="UiAv_AuthSendFailed" xml:space="preserve">
+    <value>Nie udało się wysłać kodu.</value>
+  </data>
+  <data name="UiAv_AuthSendingCode" xml:space="preserve">
+    <value>Wysyłanie kodu weryfikacyjnego...</value>
+  </data>
+  <data name="UiAv_AuthVerifyingCode" xml:space="preserve">
+    <value>Weryfikacja kodu...</value>
+  </data>
+  <data name="UiAv_AutoRecommended" xml:space="preserve">
+    <value>Auto (Zalecane)</value>
+  </data>
+  <data name="UiAv_AutoRecommendedDesc" xml:space="preserve">
+    <value>Inteligentny dobór i natychmiastowa rotacja transportów przy blokadach</value>
+  </data>
+  <data name="UiAv_AutoReconnectDesc" xml:space="preserve">
+    <value>Automatycznie przywracaj sesję po zmianie sieci</value>
+  </data>
+  <data name="UiAv_BalanceDaysFmt" xml:space="preserve">
+    <value>{0} dn. {1} g</value>
+  </data>
+  <data name="UiAv_BalanceHoursFmt" xml:space="preserve">
+    <value>{0:F1} g</value>
+  </data>
+  <data name="UiAv_BalanceTimeLabel" xml:space="preserve">
+    <value>Saldo czasu</value>
+  </data>
+  <data name="UiAv_BlockIpv6Desc" xml:space="preserve">
+    <value>Wyłącz ruch IPv6, gdy węzeł nie obsługuje routingu IPv6</value>
+  </data>
+  <data name="UiAv_BlockIpv6Title" xml:space="preserve">
+    <value>Blokowanie wycieków IPv6</value>
+  </data>
+  <data name="UiAv_ClientVersionLabel" xml:space="preserve">
+    <value>Wersja klienta</value>
+  </data>
+  <data name="UiAv_ConnectionProtocol" xml:space="preserve">
+    <value>Protokół połączenia</value>
+  </data>
+  <data name="UiAv_DeleteDeviceFailed" xml:space="preserve">
+    <value>Nie udało się usunąć urządzenia: {0}</value>
+  </data>
+  <data name="UiAv_DeviceRemoved" xml:space="preserve">
+    <value>Urządzenie usunięto z konta.</value>
+  </data>
+  <data name="UiAv_DiagApiFail" xml:space="preserve">
+    <value>✖ Niedostępny</value>
+  </data>
+  <data name="UiAv_DiagApiOk" xml:space="preserve">
+    <value>✔ Dostępny ({0} ms)</value>
+  </data>
+  <data name="UiAv_DiagConflictLine" xml:space="preserve">
+    <value>Konflikty VPN: {0}</value>
+  </data>
+  <data name="UiAv_DiagConflictNone" xml:space="preserve">
+    <value>nie wykryto</value>
+  </data>
+  <data name="UiAv_DiagDnsUnresolved" xml:space="preserve">
+    <value>nie udało się rozpoznać</value>
+  </data>
+  <data name="UiAv_DiagHeader" xml:space="preserve">
+    <value>Diagnostyka sieci i uprawnień TUN</value>
+  </data>
+  <data name="UiAv_DiagInitialHint" xml:space="preserve">
+    <value>Kliknij „Uruchom diagnostykę”, aby sprawdzić uprawnienia, DNS i API.</value>
+  </data>
+  <data name="UiAv_DiagMtuLine" xml:space="preserve">
+    <value>Smart MTU: {0} bajtów</value>
+  </data>
+  <data name="UiAv_DiagOsLine" xml:space="preserve">
+    <value>System: {0}</value>
+  </data>
+  <data name="UiAv_DiagPrivFail" xml:space="preserve">
+    <value>✖ Brak uprawnień</value>
+  </data>
+  <data name="UiAv_DiagRunning" xml:space="preserve">
+    <value>Sprawdzanie uprawnień, DNS Anti-Poison i dostępności API...</value>
+  </data>
+  <data name="UiAv_DiagTunLine" xml:space="preserve">
+    <value>Uprawnienia tunelu: {0} ({1})</value>
+  </data>
+  <data name="UiAv_ErrorShort" xml:space="preserve">
+    <value>błąd</value>
+  </data>
+  <data name="UiAv_ForceWsDesc" xml:space="preserve">
+    <value>Używaj transportu WSS w sieciach z silnym filtrowaniem H2</value>
+  </data>
+  <data name="UiAv_ForceWsTitle" xml:space="preserve">
+    <value>Wymuś WebSocket</value>
+  </data>
+  <data name="UiAv_KillSwitchDesc" xml:space="preserve">
+    <value>Blokuj ruch poza tunelem w razie zerwania połączenia</value>
+  </data>
+  <data name="UiAv_ListEmpty" xml:space="preserve">
+    <value>lista jest pusta</value>
+  </data>
+  <data name="UiAv_LoadDevicesFailed" xml:space="preserve">
+    <value>Nie udało się pobrać urządzeń: {0}</value>
+  </data>
+  <data name="UiAv_LoadServersFailed" xml:space="preserve">
+    <value>Nie udało się pobrać serwerów: {0}</value>
+  </data>
+  <data name="UiAv_NetErrorShort" xml:space="preserve">
+    <value>błąd sieci</value>
+  </data>
+  <data name="UiAv_NoServers" xml:space="preserve">
+    <value>Brak dostępnych serwerów. Sprawdź połączenie z internetem.</value>
+  </data>
+  <data name="UiAv_PrivLinuxRoot" xml:space="preserve">
+    <value>Konfiguracja tras w systemie Linux wymaga uprawnień root (uruchom przez sudo lub pkexec).</value>
+  </data>
+  <data name="UiAv_PrivOsUnsupported" xml:space="preserve">
+    <value>System operacyjny nie jest obsługiwany.</value>
+  </data>
+  <data name="UiAv_PrivWinAdmin" xml:space="preserve">
+    <value>Administrator (Wintun)</value>
+  </data>
+  <data name="UiAv_PrivWinNeedAdmin" xml:space="preserve">
+    <value>Aby uruchomić Wintun w systemie Windows, uruchom aplikację jako administrator.</value>
+  </data>
+  <data name="UiAv_ReferralCodeLabel" xml:space="preserve">
+    <value>Kod polecający</value>
+  </data>
+  <data name="UiAv_RunDiagBtn" xml:space="preserve">
+    <value>Uruchom diagnostykę</value>
+  </data>
+  <data name="UiAv_SelectServerEllipsis" xml:space="preserve">
+    <value>Wybierz serwer...</value>
+  </data>
+  <data name="UiAv_SessionEndedFmt" xml:space="preserve">
+    <value>Sesja zakończona: {0}</value>
+  </data>
+  <data name="UiAv_SplitDesc" xml:space="preserve">
+    <value>Domeny, adresy IP lub pliki wykonywalne omijające VPN bezpośrednio.</value>
+  </data>
+  <data name="UiAv_SplitPlaceholder" xml:space="preserve">
+    <value>Np.: gosuslugi.ru lub discord.exe</value>
+  </data>
+  <data name="UiAv_TelemetryDesc" xml:space="preserve">
+    <value>Wysyłaj tylko krytyczne błędy połączenia w celu poprawy stabilności</value>
+  </data>
+  <data name="UiAv_TelemetryTitle" xml:space="preserve">
+    <value>Anonimowa telemetria błędów</value>
+  </data>
+  <data name="UiAv_ThirdPartyVpnWarn" xml:space="preserve">
+    <value>Ostrzeżenie: wykryto zewnętrzny VPN ({0}).</value>
+  </data>
+  <data name="UiAv_ToggleOff" xml:space="preserve">
+    <value>Wył.</value>
+  </data>
+  <data name="UiAv_ToggleOn" xml:space="preserve">
+    <value>Wł.</value>
+  </data>
+  <data name="UiAv_TunNotSupported" xml:space="preserve">
+    <value>Obecny system nie obsługuje połączenia TUN.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectDesc" xml:space="preserve">
+    <value>Przywraca połączenie po zmianie sieci.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectTitle" xml:space="preserve">
+    <value>Automatyczne ponowne łączenie</value>
+  </data>
+  <data name="UiCfg_AutoUpper" xml:space="preserve">
+    <value>AUTO</value>
+  </data>
+  <data name="UiCfg_BadgeActive" xml:space="preserve">
+    <value>AKTYWNY</value>
+  </data>
+  <data name="UiCfg_BadgeProbing" xml:space="preserve">
+    <value>DOBÓR</value>
+  </data>
+  <data name="UiCfg_BadgeSelected" xml:space="preserve">
+    <value>WYBRANY</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyDesc" xml:space="preserve">
+    <value>Wymuś WebSocket przez CDN.</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyTitle" xml:space="preserve">
+    <value>Tylko przez Cloudflare</value>
+  </data>
+  <data name="UiCfg_DefaultCardDesc" xml:space="preserve">
+    <value>Wielowiązkowy szyfrowany strumień dupleksowy o niskim opóźnieniu i omijaniu DPI.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyDesc" xml:space="preserve">
+    <value>Blokuje IPv6 i wycieki Teredo.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyTitle" xml:space="preserve">
+    <value>Tryb tylko IPv4</value>
+  </data>
+  <data name="UiCfg_KillSwitchDesc" xml:space="preserve">
+    <value>Blokuje ruch w razie zerwania połączenia.</value>
+  </data>
+  <data name="UiCfg_KillSwitchTitle" xml:space="preserve">
+    <value>Kill Switch (Ochrona)</value>
+  </data>
+  <data name="UiCfg_LanguageDesc" xml:space="preserve">
+    <value>Automatycznie dopasowany do systemu lub wybrany ręcznie.</value>
+  </data>
+  <data name="UiCfg_LanguageTitle" xml:space="preserve">
+    <value>Język interfejsu</value>
+  </data>
+  <data name="UiCfg_LockBanner" xml:space="preserve">
+    <value>VPN jest aktywny — rozłącz go, aby zmienić parametry sieci.</value>
+  </data>
+  <data name="UiCfg_LockProtoTooltip" xml:space="preserve">
+    <value>Rozłącz VPN, aby zmienić protokół</value>
+  </data>
+  <data name="UiCfg_LockTooltipShort" xml:space="preserve">
+    <value>Rozłącz VPN, aby zmienić</value>
+  </data>
+  <data name="UiCfg_ProtoAutoDesc" xml:space="preserve">
+    <value>Inteligentny potok wybiera najlepszy transport i przełącza się natychmiast przy blokadach.</value>
+  </data>
+  <data name="UiCfg_ProtoAutoModeTitle" xml:space="preserve">
+    <value>Auto • Inteligentny wybór</value>
+  </data>
+  <data name="UiCfg_ProtoAutoStar" xml:space="preserve">
+    <value>Auto ★</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTitle" xml:space="preserve">
+    <value>Wybór automatyczny (Zalecane)</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTooltip" xml:space="preserve">
+    <value>Automatyczny dobór (zalecane) — inteligentna rotacja transportów przy blokadach.</value>
+  </data>
+  <data name="UiCfg_ProtoHeader" xml:space="preserve">
+    <value>PROTOKÓŁ I TRANSPORT</value>
+  </data>
+  <data name="UiCfg_ProtoHintAuto" xml:space="preserve">
+    <value>Automatyczny dobór (zalecane): {0}. Kliknij protokół poniżej, aby wybrać ręcznie.</value>
+  </data>
+  <data name="UiCfg_ProtoHintLocked" xml:space="preserve">
+    <value>Zablokowano protokół {0}. Kliknij Auto, aby przywrócić rotację.</value>
+  </data>
+  <data name="UiCfg_ReliabilityHeader" xml:space="preserve">
+    <value>NIEZAWODNOŚĆ I BEZPIECZEŃSTWO</value>
+  </data>
+  <data name="UiCfg_RuBypassDesc" xml:space="preserve">
+    <value>Domeny .ru, podsieci i usługi RU zawsze omijają VPN dla ochrony IP.</value>
+  </data>
+  <data name="UiCfg_RuBypassTitle" xml:space="preserve">
+    <value>Pełne omijanie RU</value>
+  </data>
+  <data name="UiCfg_RuBypassTooltip" xml:space="preserve">
+    <value>Obowiązkowe omijanie RU zawsze włączone</value>
+  </data>
+  <data name="UiCfg_SpeedFinal" xml:space="preserve">
+    <value>{0:F1} Mb/s ({1:F1} MB/s){2} (Szczyt: {3:F1} Mb/s)</value>
+  </data>
+  <data name="UiCfg_SpeedLive" xml:space="preserve">
+    <value>{0:F1} Mb/s ({1:F1} MB/s) [{2}s]</value>
+  </data>
+  <data name="UiCfg_SpeedTestDesc" xml:space="preserve">
+    <value>Pomiar prędkości i opóźnienia.</value>
+  </data>
+  <data name="UiCfg_SpeedTestTitle" xml:space="preserve">
+    <value>Test prędkości sieci</value>
+  </data>
+  <data name="UiCfg_StartupDesc" xml:space="preserve">
+    <value>Automatyczne uruchamianie przy logowaniu.</value>
+  </data>
+  <data name="UiCfg_StartupTitle" xml:space="preserve">
+    <value>Uruchamiaj z Windows</value>
+  </data>
+  <data name="UiCfg_Subtitle" xml:space="preserve">
+    <value>Automatyczny rotacyjny potok transportów z obfuskacją i ochroną przed blokadami.</value>
+  </data>
+  <data name="UiCfg_ThemesDesc" xml:space="preserve">
+    <value>Katalog motywów i style.</value>
+  </data>
+  <data name="UiCfg_ThemesTitle" xml:space="preserve">
+    <value>Motywy wyglądu</value>
+  </data>
+  <data name="UiCfg_TimezoneDesc" xml:space="preserve">
+    <value>Dopasowuje strefę Windows do kraju VPN i przywraca po rozłączeniu.</value>
+  </data>
+  <data name="UiCfg_TimezoneTitle" xml:space="preserve">
+    <value>Strefa czasowa serwera</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyActive" xml:space="preserve">
+    <value>Sterowanie głosem aktywne przez Samsung Bixby.</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyCmds" xml:space="preserve">
+    <value>• „Włącz VPN w Obxodka”
+• „Wyłącz VPN w Obxodka”
+• „Sprawdź status Obxodka”
+• Bixby Routines: skróty „Włącz VPN” / „Wyłącz VPN”</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintActive" xml:space="preserve">
+    <value>Powiedz „Hi, Bixby” lub dodaj akcję Obxodki w Bixby Routines:</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintOff" xml:space="preserve">
+    <value>Powiedz „Hi, Bixby” i jedno z poleceń:</value>
+  </data>
+  <data name="UiCfg_VoiceDesc" xml:space="preserve">
+    <value>Steruj VPN głosem bez otwierania aplikacji.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiActive" xml:space="preserve">
+    <value>Sterowanie głosem aktywne przez Google Gemini.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiCmds" xml:space="preserve">
+    <value>• „Włącz VPN w Obxodka” / „Połącz Obxodka”
+• „Wyłącz VPN w Obxodka” / „Rozłącz Obxodka”
+• „Sprawdź status Obxodka”</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiHint" xml:space="preserve">
+    <value>Steruj VPN przez Gemini. Powiedz „OK Google” lub „Hej Google” i jedną z komend:</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfigured" xml:space="preserve">
+    <value>Na urządzeniu nie skonfigurowano asystenta głosowego.</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfiguredShort" xml:space="preserve">
+    <value>Nie skonfigurowano</value>
+  </data>
+  <data name="UiCfg_VoiceOpenAndroidBtn" xml:space="preserve">
+    <value>Otwórz ustawienia asystenta Android</value>
+  </data>
+  <data name="UiCfg_VoiceSayPrompt" xml:space="preserve">
+    <value>Powiedz „OK Google” i jedno z poleceń:</value>
+  </data>
+  <data name="UiCfg_VoiceSettingsOff" xml:space="preserve">
+    <value>Sterowanie głosem jest wyłączone w ustawieniach.</value>
+  </data>
+  <data name="UiCfg_VoiceTitle" xml:space="preserve">
+    <value>Asystent głosowy</value>
+  </data>
+  <data name="UiDel_ItemDevices" xml:space="preserve">
+    <value>Wszystkie powiązane urządzenia (HWID)</value>
+  </data>
+  <data name="UiDel_ItemKeys" xml:space="preserve">
+    <value>Osobiste klucze szyfrowania i tokeny</value>
+  </data>
+  <data name="UiDel_ItemSubs" xml:space="preserve">
+    <value>Wszystkie aktywne subskrypcje i pozostały czas</value>
+  </data>
+  <data name="UiDel_Title" xml:space="preserve">
+    <value>USUNIĘCIE KONTA</value>
+  </data>
+  <data name="UiDel_Warning" xml:space="preserve">
+    <value>Ta operacja jest nieodwracalna. Wszystkie dane profilu zostaną trwale usunięte:</value>
+  </data>
+  <data name="UiDev_ActiveAt" xml:space="preserve">
+    <value>Aktywny: {0}</value>
+  </data>
+  <data name="UiDev_CurrentDevice" xml:space="preserve">
+    <value>Bieżące urządzenie</value>
+  </data>
+  <data name="UiDlg_Accept" xml:space="preserve">
+    <value>Akceptuj</value>
+  </data>
+  <data name="UiDlg_Allow" xml:space="preserve">
+    <value>Zezwól</value>
+  </data>
+  <data name="UiDlg_Back" xml:space="preserve">
+    <value>Wstecz</value>
+  </data>
+  <data name="UiDlg_CancelUpper" xml:space="preserve">
+    <value>ANULUJ</value>
+  </data>
+  <data name="UiDlg_Continue" xml:space="preserve">
+    <value>Kontynuuj</value>
+  </data>
+  <data name="UiDlg_Delete" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="UiDlg_DeleteUpper" xml:space="preserve">
+    <value>USUŃ</value>
+  </data>
+  <data name="UiDlg_DoneReady" xml:space="preserve">
+    <value>Gotowe</value>
+  </data>
+  <data name="UiDlg_Fix" xml:space="preserve">
+    <value>Popraw</value>
+  </data>
+  <data name="UiDlg_GotIt" xml:space="preserve">
+    <value>Rozumiem</value>
+  </data>
+  <data name="UiDlg_Later" xml:space="preserve">
+    <value>Później</value>
+  </data>
+  <data name="UiDlg_NoConnection" xml:space="preserve">
+    <value>Brak połączenia</value>
+  </data>
+  <data name="UiDlg_OpenSettings" xml:space="preserve">
+    <value>Otwórz ustawienia</value>
+  </data>
+  <data name="UiDlg_Refresh" xml:space="preserve">
+    <value>Odśwież</value>
+  </data>
+  <data name="UiDlg_Update" xml:space="preserve">
+    <value>Aktualizuj</value>
+  </data>
+  <data name="UiMain_ApplyingTheme" xml:space="preserve">
+    <value>Stosowanie motywu...</value>
+  </data>
+  <data name="UiMain_ConfiguringVisuals" xml:space="preserve">
+    <value>Konfigurowanie wyglądu</value>
+  </data>
+  <data name="UiMain_ResettingTheme" xml:space="preserve">
+    <value>Resetowanie motywu...</value>
+  </data>
+  <data name="UiMain_RestoringSystemLook" xml:space="preserve">
+    <value>Przywracanie stylu systemowego</value>
+  </data>
+  <data name="UiNav_Config" xml:space="preserve">
+    <value>Konfiguracja</value>
+  </data>
+  <data name="UiNav_Devices" xml:space="preserve">
+    <value>Urządzenia</value>
+  </data>
+  <data name="UiNav_DevicesShort" xml:space="preserve">
+    <value>Urządzenia</value>
+  </data>
+  <data name="UiNav_Logout" xml:space="preserve">
+    <value>Wyloguj</value>
+  </data>
+  <data name="UiNav_LogoutConfirm" xml:space="preserve">
+    <value>Wylogować się z konta?</value>
+  </data>
+  <data name="UiNav_LogoutTitle" xml:space="preserve">
+    <value>Wylogowanie</value>
+  </data>
+  <data name="UiNav_OptionsShort" xml:space="preserve">
+    <value>Opcje</value>
+  </data>
+  <data name="UiNav_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="UiNav_ReportBug" xml:space="preserve">
+    <value>Zgłoś błąd</value>
+  </data>
+  <data name="UiNav_Reviews" xml:space="preserve">
+    <value>Opinie</value>
+  </data>
+  <data name="UiNav_Settings" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="UiNav_Split" xml:space="preserve">
+    <value>Dzielony tunel</value>
+  </data>
+  <data name="UiNav_StatusOffline" xml:space="preserve">
+    <value>Rozłączony</value>
+  </data>
+  <data name="UiNav_TunnelShort" xml:space="preserve">
+    <value>Tunel</value>
+  </data>
+  <data name="UiPay_AmountRangeFx" xml:space="preserve">
+    <value>Kwota doładowania musi wynosić od {0}{1} do {0}{2}.</value>
+  </data>
+  <data name="UiPay_AmountRangeRub" xml:space="preserve">
+    <value>Kwota doładowania musi wynosić od {0} ₽ do {1:N0} ₽.</value>
+  </data>
+  <data name="UiPay_BadgeHoursBonus" xml:space="preserve">
+    <value>+{0}g BONUS</value>
+  </data>
+  <data name="UiPay_BadgeNoBonus" xml:space="preserve">
+    <value>BEZ BONUSU</value>
+  </data>
+  <data name="UiPay_BadgePctBonus" xml:space="preserve">
+    <value>+{0}% BONUS</value>
+  </data>
+  <data name="UiPay_BadgeZeroBonus" xml:space="preserve">
+    <value>0% BONUS</value>
+  </data>
+  <data name="UiPay_BuyGooglePlayTemplate" xml:space="preserve">
+    <value>Kup za {0} (Google Play)</value>
+  </data>
+  <data name="UiPay_BuySimpleTemplate" xml:space="preserve">
+    <value>Kup za {0}</value>
+  </data>
+  <data name="UiPay_BuyTemplate" xml:space="preserve">
+    <value>Kup za {0} ({1})</value>
+  </data>
+  <data name="UiPay_CheckBtn" xml:space="preserve">
+    <value>Sprawdź</value>
+  </data>
+  <data name="UiPay_CheckTitle" xml:space="preserve">
+    <value>Sprawdzenie płatności</value>
+  </data>
+  <data name="UiPay_CheckingBtn" xml:space="preserve">
+    <value>Sprawdzanie...</value>
+  </data>
+  <data name="UiPay_ConstructorSubEur" xml:space="preserve">
+    <value>Od 5 € do 100 €. Obsługa kart z Europy i WNP oraz PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorSubRu" xml:space="preserve">
+    <value>Od 50 ₽ do 10 000 ₽. Bonus do +140% godzin od 300 ₽</value>
+  </data>
+  <data name="UiPay_ConstructorSubUsd" xml:space="preserve">
+    <value>Od $5 do $100. Obsługa kart międzynarodowych (Visa, MC) i PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorTitle" xml:space="preserve">
+    <value>KALKULATOR TARYFY — WŁASNA KWOTA</value>
+  </data>
+  <data name="UiPay_CreditFxBase" xml:space="preserve">
+    <value>Doładujemy: {0} godzin (1 jedn. = 100g)</value>
+  </data>
+  <data name="UiPay_CreditRubBase" xml:space="preserve">
+    <value>Doładujemy: {0} godzin (1 ₽ = 1 godz.)</value>
+  </data>
+  <data name="UiPay_CreditWithBonus" xml:space="preserve">
+    <value>Doładujemy: {0} godzin ({1}g baza + {2}g bonus)</value>
+  </data>
+  <data name="UiPay_DefaultSubtitle" xml:space="preserve">
+    <value>Wybierz wygodny pakiet godzin bez limitów prędkości</value>
+  </data>
+  <data name="UiPay_DescMaxGlobal" xml:space="preserve">
+    <value>Największy pakiet dla rodziny i wszystkich urządzeń (do 5 naraz).</value>
+  </data>
+  <data name="UiPay_DescMaxRu" xml:space="preserve">
+    <value>Maksymalna korzyść dla wszystkich urządzeń (do 5 naraz).</value>
+  </data>
+  <data name="UiPay_DescOptimalGlobal" xml:space="preserve">
+    <value>Najpopularniejszy plan do streamingu, YouTube 4K i gier.</value>
+  </data>
+  <data name="UiPay_DescOptimalRu" xml:space="preserve">
+    <value>Idealny na kilka miesięcy aktywnego streamingu i gier.</value>
+  </data>
+  <data name="UiPay_DescStarter" xml:space="preserve">
+    <value>Świetny wybór na start i do codziennego użytku.</value>
+  </data>
+  <data name="UiPay_DescStarterEur" xml:space="preserve">
+    <value>Karta europejska / zagraniczna lub PayPal. Bez ograniczeń.</value>
+  </data>
+  <data name="UiPay_DescStarterGlobal" xml:space="preserve">
+    <value>Karty międzynarodowe lub PayPal. Bez ograniczeń.</value>
+  </data>
+  <data name="UiPay_GpBasicSub" xml:space="preserve">
+    <value>250g baza + 10g bonus</value>
+  </data>
+  <data name="UiPay_GpBasicTitle" xml:space="preserve">
+    <value>Podstawowy — 260 godzin (+4%)</value>
+  </data>
+  <data name="UiPay_GpConnectError" xml:space="preserve">
+    <value>Nie udało się połączyć z Google Play Billing. Sprawdź dostępność Usług Google Play i logowanie.</value>
+  </data>
+  <data name="UiPay_GpMiniSub" xml:space="preserve">
+    <value>Łatwy start bez zbędnych kosztów</value>
+  </data>
+  <data name="UiPay_GpMiniTitle" xml:space="preserve">
+    <value>Mini — 100 godzin</value>
+  </data>
+  <data name="UiPay_GpProSub" xml:space="preserve">
+    <value>2000g baza + 2700g bonus</value>
+  </data>
+  <data name="UiPay_GpProTitle" xml:space="preserve">
+    <value>Pro — 4700 godzin (+135%)</value>
+  </data>
+  <data name="UiPay_GpUltraSub" xml:space="preserve">
+    <value>5000g baza + 7000g bonus</value>
+  </data>
+  <data name="UiPay_GpUltraTitle" xml:space="preserve">
+    <value>Ultra — 12 000 godzin (+140%)</value>
+  </data>
+  <data name="UiPay_Hit120" xml:space="preserve">
+    <value>HIT +120%</value>
+  </data>
+  <data name="UiPay_Hit50" xml:space="preserve">
+    <value>HIT +50%</value>
+  </data>
+  <data name="UiPay_HoursWithBonus" xml:space="preserve">
+    <value>{0} godzin (+{1}h bonus)</value>
+  </data>
+  <data name="UiPay_InfoEur" xml:space="preserve">
+    <value>Obsługiwane są PayPal oraz karty Visa/Mastercard z Europy, Kazachstanu, Uzbekistanu, Armenii, Gruzji i niesankcjonowanych banków Białorusi (płatności międzynarodowe EUR muszą być włączone).</value>
+  </data>
+  <data name="UiPay_InfoRu" xml:space="preserve">
+    <value>Przy płatności SBP otwiera się link do aplikacji banku. Weryfikacja kartą może potrwać 2–15 minut; godziny naliczają się automatycznie.</value>
+  </data>
+  <data name="UiPay_InfoTitle" xml:space="preserve">
+    <value>Informacje o księgowaniu płatności</value>
+  </data>
+  <data name="UiPay_InfoUsd" xml:space="preserve">
+    <value>Obsługiwane są PayPal oraz karty Visa/Mastercard z Europy, Kazachstanu, Uzbekistanu, Armenii, Gruzji i niesankcjonowanych banków Białorusi (płatności międzynarodowe USD muszą być włączone).</value>
+  </data>
+  <data name="UiPay_InvoiceOpenedFmt" xml:space="preserve">
+    <value>Rachunek na {0} ({1}) otwarto w przeglądarce. Saldo zaktualizuje się automatycznie po płatności.</value>
+  </data>
+  <data name="UiPay_LinkGenFailed" xml:space="preserve">
+    <value>Nie udało się wygenerować linku płatności Lava.top.</value>
+  </data>
+  <data name="UiPay_MaxVip22" xml:space="preserve">
+    <value>MAKSIMUM (VIP x2.2)</value>
+  </data>
+  <data name="UiPay_MaxVip235" xml:space="preserve">
+    <value>MAKSIMUM (VIP x2.35)</value>
+  </data>
+  <data name="UiPay_MethodCardShort" xml:space="preserve">
+    <value>Karta</value>
+  </data>
+  <data name="UiPay_MethodGlobalCardBtn" xml:space="preserve">
+    <value>💳 Karta międzynarodowa</value>
+  </data>
+  <data name="UiPay_MethodRuCardBtn" xml:space="preserve">
+    <value>💳 Karta RU</value>
+  </data>
+  <data name="UiPay_MethodRuCardShort" xml:space="preserve">
+    <value>Karta RU</value>
+  </data>
+  <data name="UiPay_MethodSbpBtn" xml:space="preserve">
+    <value>⚡ SBP (QR / bank)</value>
+  </data>
+  <data name="UiPay_MethodSbpShort" xml:space="preserve">
+    <value>SBP</value>
+  </data>
+  <data name="UiPay_MethodsHintEur" xml:space="preserve">
+    <value>Metody płatności: Karta europejska i WNP (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintGlobal" xml:space="preserve">
+    <value>Metody płatności: Karta międzynarodowa (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintRu" xml:space="preserve">
+    <value>Metody: SBP (QR / bank) • Karty bankowe (Mir, Visa, MC)</value>
+  </data>
+  <data name="UiPay_MoreGooglePlaySub" xml:space="preserve">
+    <value>Od 100 do 12 000 godzin — cena automatycznie w Twojej walucie</value>
+  </data>
+  <data name="UiPay_MoreGooglePlayTitle" xml:space="preserve">
+    <value>WIĘCEJ OPCJI (GOOGLE PLAY)</value>
+  </data>
+  <data name="UiPay_OpenPayError" xml:space="preserve">
+    <value>Nieoczekiwany błąd podczas otwierania strony płatności.</value>
+  </data>
+  <data name="UiPay_Optimal" xml:space="preserve">
+    <value>OPTYMALNY</value>
+  </data>
+  <data name="UiPay_PayBtnTemplate" xml:space="preserve">
+    <value>Zapłać {0} ({1})</value>
+  </data>
+  <data name="UiPay_PendingDesc" xml:space="preserve">
+    <value>Płatność przekazano do banku. Jeśli ma status „Przetwarzanie”, godziny zostaną dodane automatycznie po rozliczeniu (2–15 min).</value>
+  </data>
+  <data name="UiPay_PendingTitle" xml:space="preserve">
+    <value>Oczekiwanie na potwierdzenie płatności...</value>
+  </data>
+  <data name="UiPay_PresetChipTemplate" xml:space="preserve">
+    <value>{0} ({1}g)</value>
+  </data>
+  <data name="UiPay_PurchaseErrorFmt" xml:space="preserve">
+    <value>Błąd zakupu: {0}</value>
+  </data>
+  <data name="UiPay_Starter" xml:space="preserve">
+    <value>STARTOWY</value>
+  </data>
+  <data name="UiPay_StarterBonus50" xml:space="preserve">
+    <value>STARTOWY (+50%)</value>
+  </data>
+  <data name="UiPay_StillProcessing" xml:space="preserve">
+    <value>Płatność jest nadal przetwarzana przez bramkę. Gdy tylko zostanie potwierdzona, godziny pojawią się na saldzie.</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalEur" xml:space="preserve">
+    <value>Płatność międzynarodowa (Europa i świat): karty Visa/MC i PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalUsd" xml:space="preserve">
+    <value>Płatność międzynarodowa: karty Visa/Mastercard i PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGooglePlay" xml:space="preserve">
+    <value>Płatność przez Google Play — godziny nie przepadają, gdy VPN jest wyłączony</value>
+  </data>
+  <data name="UiPay_SubtitleRu" xml:space="preserve">
+    <value>Płatność SBP i karty — godziny nie przepadają, gdy VPN jest wyłączony</value>
+  </data>
+  <data name="UiPay_Title" xml:space="preserve">
+    <value>PLANY TARYFOWE</value>
+  </data>
+  <data name="UiPay_UnexpectedPayError" xml:space="preserve">
+    <value>Wystąpił nieoczekiwany błąd podczas płatności.</value>
+  </data>
+  <data name="UiPlat_AllFilesFilter" xml:space="preserve">
+    <value>Wszystkie pliki (*.*)</value>
+  </data>
+  <data name="UiPlat_BatteryBody" xml:space="preserve">
+    <value>Aby połączenie VPN było stabilne przy wyłączonym ekranie, zezwól aplikacji na pracę bez ograniczeń baterii.
+
+Zezwolić teraz?</value>
+  </data>
+  <data name="UiPlat_BatteryTitle" xml:space="preserve">
+    <value>Praca w tle i bateria</value>
+  </data>
+  <data name="UiPlat_CertFoundDetails" xml:space="preserve">
+    <value>Znaleziono w '{0}'. Odcisk: {1}</value>
+  </data>
+  <data name="UiPlat_CertStoreMachine" xml:space="preserve">
+    <value>Magazyn komputera</value>
+  </data>
+  <data name="UiPlat_CertStoreUser" xml:space="preserve">
+    <value>Magazyn użytkownika</value>
+  </data>
+  <data name="UiPlat_CertSystemStoreAndroid" xml:space="preserve">
+    <value>Wykryto w magazynie systemowym Android</value>
+  </data>
+  <data name="UiPlat_CertTrustedStore" xml:space="preserve">
+    <value>Wykryto w zaufanych urzędach</value>
+  </data>
+  <data name="UiPlat_CertUserStoreAndroid" xml:space="preserve">
+    <value>Zainstalowano w „Certyfikaty użytkownika”</value>
+  </data>
+  <data name="UiPlat_EnableBtn" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="UiPlat_ExeFilter" xml:space="preserve">
+    <value>Pliki wykonywalne (*.exe)</value>
+  </data>
+  <data name="UiPlat_HolidayMessage" xml:space="preserve">
+    <value>Wesołych Świąt! Włączyć motyw świąteczny?</value>
+  </data>
+  <data name="UiPlat_HolidayTitle" xml:space="preserve">
+    <value>Wesołych Świąt!</value>
+  </data>
+  <data name="UiPlat_NotifChannelDesc" xml:space="preserve">
+    <value>Pokazuje stan połączenia</value>
+  </data>
+  <data name="UiPlat_PickExeTitle" xml:space="preserve">
+    <value>Wybierz plik wykonywalny (.exe) omijający VPN</value>
+  </data>
+  <data name="UiPlat_QrNoActivity" xml:space="preserve">
+    <value>Okno aplikacji jest niedostępne do uruchomienia skanera.</value>
+  </data>
+  <data name="UiPlat_QrPlayDownloading" xml:space="preserve">
+    <value>Moduł skanera pobiera się z Google Play. Spróbuj ponownie za minutę.</value>
+  </data>
+  <data name="UiPlat_QrStartError" xml:space="preserve">
+    <value>Błąd uruchamiania skanera kodów QR.</value>
+  </data>
+  <data name="UiPlat_SecBadSha" xml:space="preserve">
+    <value>Suma kontrolna pobranej aktualizacji nie zgadza się z wydaniem. Uruchomienie zablokowane.</value>
+  </data>
+  <data name="UiPlat_SecBadSig" xml:space="preserve">
+    <value>Podpis cyfrowy instalatora jest brakujący lub uszkodzony. Aktualizacja zablokowana.</value>
+  </data>
+  <data name="UiPlat_SecMissingSha" xml:space="preserve">
+    <value>Brak wymaganej sumy kontrolnej SHA-256 w wydaniu. Aktualizacja zablokowana.</value>
+  </data>
+  <data name="UiPlat_SecurityErrorTitle" xml:space="preserve">
+    <value>Błąd bezpieczeństwa</value>
+  </data>
+  <data name="UiPlat_SystemVpnFailed" xml:space="preserve">
+    <value>Nie udało się uruchomić systemowej usługi VPN.</value>
+  </data>
+  <data name="UiPlat_TileConnected" xml:space="preserve">
+    <value>Połączono</value>
+  </data>
+  <data name="UiPlat_TileDisconnected" xml:space="preserve">
+    <value>Rozłączono</value>
+  </data>
+  <data name="UiPlat_TunAllocFailed" xml:space="preserve">
+    <value>System Android nie mógł przydzielić deskryptora interfejsu TUN.</value>
+  </data>
+  <data name="UiPlat_TunInitError" xml:space="preserve">
+    <value>Błąd inicjalizacji TUN: {0}</value>
+  </data>
+  <data name="UiPlat_TunRevoked" xml:space="preserve">
+    <value>Uprawnienie VPN zostało cofnięte lub jest używane przez inną aplikację.</value>
+  </data>
+  <data name="UiPlat_UpToDate" xml:space="preserve">
+    <value>Masz już najnowszą wersję (v{0}).</value>
+  </data>
+  <data name="UiPlat_UpToDateSource" xml:space="preserve">
+    <value>Masz już najnowszą wersję v{0} ({1}).</value>
+  </data>
+  <data name="UiPlat_UpdateAvailableTitle" xml:space="preserve">
+    <value>Dostępna aktualizacja</value>
+  </data>
+  <data name="UiPlat_UpdateDirectBody" xml:space="preserve">
+    <value>Dostępna nowa wersja Obxodka v{0} (masz v{1}).{2}
+
+Pobrać i zainstalować teraz?</value>
+  </data>
+  <data name="UiPlat_UpdateDirectTitle" xml:space="preserve">
+    <value>Aktualizacja Obxodka</value>
+  </data>
+  <data name="UiPlat_UpdateGpBody" xml:space="preserve">
+    <value>W Google Play jest dostępna nowa wersja v{0} (masz v{1}).{2}
+
+Zaktualizować teraz?</value>
+  </data>
+  <data name="UiPlat_UpdateMsStoreBody" xml:space="preserve">
+    <value>W Microsoft Store dostępna jest nowa wersja v{0} (masz v{1}).{2}
+
+Otworzyć stronę w Microsoft Store?</value>
+  </data>
+  <data name="UiPlat_UpdatesTitle" xml:space="preserve">
+    <value>Aktualizacje</value>
+  </data>
+  <data name="UiPlat_UserDeclinedVpn" xml:space="preserve">
+    <value>Użytkownik odrzucił żądanie połączenia</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyConnecting" xml:space="preserve">
+    <value>VPN Obxodka już się łączy</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyOff" xml:space="preserve">
+    <value>VPN Obxodka jest już wyłączony</value>
+  </data>
+  <data name="UiPlat_VoiceConnectingNow" xml:space="preserve">
+    <value>VPN Obxodka właśnie się łączy</value>
+  </data>
+  <data name="UiPlat_VoiceDisconnectingNow" xml:space="preserve">
+    <value>VPN Obxodka rozłącza się</value>
+  </data>
+  <data name="UiPlat_VoiceOff" xml:space="preserve">
+    <value>Sterowanie głosem jest wyłączone w ustawieniach Obxodki</value>
+  </data>
+  <data name="UiPlat_VoiceTurnedOff" xml:space="preserve">
+    <value>VPN Obxodka wyłączony</value>
+  </data>
+  <data name="UiPlat_VoiceTurningOnBg" xml:space="preserve">
+    <value>Włączam VPN Obxodka w tle</value>
+  </data>
+  <data name="UiPlat_VoiceUnknownCmd" xml:space="preserve">
+    <value>Nieznane polecenie dla Obxodki</value>
+  </data>
+  <data name="UiPlat_VoiceWorking" xml:space="preserve">
+    <value>VPN Obxodka działa</value>
+  </data>
+  <data name="UiPlat_VoiceWorkingLocation" xml:space="preserve">
+    <value>VPN Obxodka działa ({0})</value>
+  </data>
+  <data name="UiPlat_WhatNew" xml:space="preserve">
+    <value>
+
+Co nowego:
+{0}</value>
+  </data>
+  <data name="UiPlat_WinNotifLostBody" xml:space="preserve">
+    <value>Utracono połączenie z serwerem. Czy chcesz połączyć się ponownie?</value>
+  </data>
+  <data name="UiPlat_WinNotifLostTitle" xml:space="preserve">
+    <value>Nagłe rozłączenie</value>
+  </data>
+  <data name="UiPlat_WinNotifReconnect" xml:space="preserve">
+    <value>Połącz ponownie</value>
+  </data>
+  <data name="UiProf_AccountMgmt" xml:space="preserve">
+    <value>ZARZĄDZANIE KONTEM</value>
+  </data>
+  <data name="UiProf_ActivateBtn" xml:space="preserve">
+    <value>Aktywuj</value>
+  </data>
+  <data name="UiProf_AdBlockActiveRules" xml:space="preserve">
+    <value>Filtrowanie L3 aktywne (aktywne reguły: {0:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockActiveStats" xml:space="preserve">
+    <value>Filtrowanie L3 aktywne ({0:N0} reguł, zablokowano: {1:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockDesc" xml:space="preserve">
+    <value>Filtrowanie reklam i trackerów L3</value>
+  </data>
+  <data name="UiProf_AdBlockTitle" xml:space="preserve">
+    <value>Blokowanie reklam</value>
+  </data>
+  <data name="UiProf_BalanceHeader" xml:space="preserve">
+    <value>SALDO</value>
+  </data>
+  <data name="UiProf_BankProcessingHint" xml:space="preserve">
+    <value>Przetwarzanie płatności przez bank trwa 2–15 minut. Godziny zostaną dodane automatycznie.</value>
+  </data>
+  <data name="UiProf_DeleteAccount" xml:space="preserve">
+    <value>Usuń konto</value>
+  </data>
+  <data name="UiProf_GoogleAccount" xml:space="preserve">
+    <value>KONTO GOOGLE</value>
+  </data>
+  <data name="UiProf_LockVpnHint" xml:space="preserve">
+    <value>To ustawienie można zmienić tylko przy wyłączonym VPN.</value>
+  </data>
+  <data name="UiProf_PrivacyHeader" xml:space="preserve">
+    <value>PRYWATNOŚĆ I FILTROWANIE</value>
+  </data>
+  <data name="UiProf_PromoDesc" xml:space="preserve">
+    <value>Aktywuj kod promocyjny lub zaproś znajomego (+24h bonusu)</value>
+  </data>
+  <data name="UiProf_PromoPlaceholder" xml:space="preserve">
+    <value>Wpisz kod promo lub znajomego...</value>
+  </data>
+  <data name="UiProf_PromoTitle" xml:space="preserve">
+    <value>Kod promocyjny i program poleceń</value>
+  </data>
+  <data name="UiProf_ProviderAccount" xml:space="preserve">
+    <value>KONTO {0}</value>
+  </data>
+  <data name="UiProf_SignOutAccount" xml:space="preserve">
+    <value>Wyloguj się z konta</value>
+  </data>
+  <data name="UiProf_SubHeader" xml:space="preserve">
+    <value>SUBSKRYPCJA</value>
+  </data>
+  <data name="UiProf_TelemetryDesc" xml:space="preserve">
+    <value>Wysyłaj anonimowe statystyki błędów</value>
+  </data>
+  <data name="UiProf_TelemetryTitle" xml:space="preserve">
+    <value>Telemetria</value>
+  </data>
+  <data name="UiProf_TopUpBtn" xml:space="preserve">
+    <value>Doładuj</value>
+  </data>
+  <data name="UiProf_UntilDate" xml:space="preserve">
+    <value>do {0}</value>
+  </data>
+  <data name="UiProf_ZeroBalance" xml:space="preserve">
+    <value>0g 00m</value>
+  </data>
+  <data name="UiProf_ZeroBalanceSec" xml:space="preserve">
+    <value>0g 00m 00s</value>
+  </data>
+  <data name="UiSplit_ActiveAppsCount" xml:space="preserve">
+    <value>{0} apl.</value>
+  </data>
+  <data name="UiSplit_ActiveBadge" xml:space="preserve">
+    <value>Aktywne</value>
+  </data>
+  <data name="UiSplit_ActiveBypassHeader" xml:space="preserve">
+    <value>POMIJANE APLIKACJE (SZYBKIE WYŁĄCZANIE)</value>
+  </data>
+  <data name="UiSplit_ActiveRoutesHeader" xml:space="preserve">
+    <value>AKTYWNE TRASY OMIAJĄCE VPN</value>
+  </data>
+  <data name="UiSplit_AddUpper" xml:space="preserve">
+    <value>DODAJ</value>
+  </data>
+  <data name="UiSplit_CannotExcludeApp" xml:space="preserve">
+    <value>Nie można dodać aplikacji Obxodka do listy wyjątków.</value>
+  </data>
+  <data name="UiSplit_CannotExcludeDomain" xml:space="preserve">
+    <value>Nie można dodać domen lub zasobów Obxodka do wyjątków.</value>
+  </data>
+  <data name="UiSplit_CustomDomainsHeader" xml:space="preserve">
+    <value>WŁASNE DOMENY I ADRESY IP POZA VPN</value>
+  </data>
+  <data name="UiSplit_DomainPlaceholder" xml:space="preserve">
+    <value>Wpisz domenę (mybank.ru) lub IP (1.2.3.4)...</value>
+  </data>
+  <data name="UiSplit_EmptyCustomDomains" xml:space="preserve">
+    <value>Brak jeszcze własnych domen lub adresów IP.</value>
+  </data>
+  <data name="UiSplit_FilterAll" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="UiSplit_FilterAllCount" xml:space="preserve">
+    <value>Wszystkie ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedCount" xml:space="preserve">
+    <value>Pomijane ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedEmpty" xml:space="preserve">
+    <value>Pomijane (0)</value>
+  </data>
+  <data name="UiSplit_InvalidDomainHint" xml:space="preserve">
+    <value>Wpisz poprawną domenę (np. mybank.ru) lub adres IPv4.</value>
+  </data>
+  <data name="UiSplit_LockBanner" xml:space="preserve">
+    <value>VPN aktywny — rozłącz go, aby zmienić reguły dzielonego tunelu.</value>
+  </data>
+  <data name="UiSplit_MoreChips" xml:space="preserve">
+    <value>+{0} więcej</value>
+  </data>
+  <data name="UiSplit_RefreshUpper" xml:space="preserve">
+    <value>ODŚWIEŻ</value>
+  </data>
+  <data name="UiSplit_RoutesCount" xml:space="preserve">
+    <value>{0} tras</value>
+  </data>
+  <data name="UiSplit_RoutesHint" xml:space="preserve">
+    <value>Trasy pojawią się automatycznie po połączeniu z VPN i otwarciu wybranych stron lub aplikacji.</value>
+  </data>
+  <data name="UiSplit_RoutesWaiting" xml:space="preserve">
+    <value>Oczekiwanie na ruch: trasy są dodawane natychmiast przy otwarciu wybranych stron lub aplikacji.</value>
+  </data>
+  <data name="UiSplit_RuCatsHeader" xml:space="preserve">
+    <value>KATEGORIE USŁUG RU (POMINIĘCIE VPN)</value>
+  </data>
+  <data name="UiSplit_RuFullAlwaysOn" xml:space="preserve">
+    <value>Pełne omijanie RU (zawsze włączone)</value>
+  </data>
+  <data name="UiSplit_RuSubnetsDefault" xml:space="preserve">
+    <value>ru_subnets.bin (7 416 podsieci RU) • domeny .RU, .РФ, .SU i .YANDEX</value>
+  </data>
+  <data name="UiSplit_RuSubnetsSynced" xml:space="preserve">
+    <value>ru_subnets.bin (7 416 podsieci RU) • .RU/.РФ/.SU • +{0} domen category-ru</value>
+  </data>
+  <data name="UiSplit_SearchPlaceholder" xml:space="preserve">
+    <value>Szukaj wg nazwy lub .exe / pakietu...</value>
+  </data>
+  <data name="UiSplit_SmartBrowserDesc" xml:space="preserve">
+    <value>Wybrane lokalne usługi i domeny otwierają się bezpośrednio bez wyłączania VPN.</value>
+  </data>
+  <data name="UiSplit_SmartBrowserTitle" xml:space="preserve">
+    <value>Inteligentny routing w przeglądarce</value>
+  </data>
+  <data name="UiSplit_TabApps" xml:space="preserve">
+    <value>Aplikacje (.exe)</value>
+  </data>
+  <data name="UiSplit_TabSites" xml:space="preserve">
+    <value>Strony i usługi RU</value>
+  </data>
+  <data name="UiSplit_TabSitesCount" xml:space="preserve">
+    <value>Strony i usługi RU ({0})</value>
+  </data>
+  <data name="UiSplit_Title" xml:space="preserve">
+    <value>Dzielone tunelowanie</value>
+  </data>
+  <data name="UiTheme_ActiveBadge" xml:space="preserve">
+    <value>Aktywny</value>
+  </data>
+  <data name="UiTheme_AlreadyActive" xml:space="preserve">
+    <value>Motyw jest już aktywny</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveDesc" xml:space="preserve">
+    <value>Nie wstrzymuj wideo ani efektów po utracie fokusu lub minimalizacji</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveTitle" xml:space="preserve">
+    <value>Zawsze aktywne efekty i wideo</value>
+  </data>
+  <data name="UiTheme_AmbientDesc" xml:space="preserve">
+    <value>Zapętlona atmosfera motywu przy otwartym oknie</value>
+  </data>
+  <data name="UiTheme_AmbientTitle" xml:space="preserve">
+    <value>Dźwięk tła motywu</value>
+  </data>
+  <data name="UiTheme_ApplyShort" xml:space="preserve">
+    <value>Zastosuj</value>
+  </data>
+  <data name="UiTheme_ApplyTheme" xml:space="preserve">
+    <value>Zastosuj motyw</value>
+  </data>
+  <data name="UiTheme_AuthorFmt" xml:space="preserve">
+    <value>Autor: {0}</value>
+  </data>
+  <data name="UiTheme_BadgeFrame" xml:space="preserve">
+    <value>Ramka</value>
+  </data>
+  <data name="UiTheme_BadgeParticles" xml:space="preserve">
+    <value>Cząsteczki</value>
+  </data>
+  <data name="UiTheme_BadgeShaders" xml:space="preserve">
+    <value>Shadery</value>
+  </data>
+  <data name="UiTheme_BadgeSounds" xml:space="preserve">
+    <value>Dźwięki</value>
+  </data>
+  <data name="UiTheme_CardOpacityDesc" xml:space="preserve">
+    <value>Dostosuj przezroczystość, aby widzieć tło motywu</value>
+  </data>
+  <data name="UiTheme_CardOpacityTitle" xml:space="preserve">
+    <value>Przezroczystość kart</value>
+  </data>
+  <data name="UiTheme_CatalogErrFmt" xml:space="preserve">
+    <value>Błąd ładowania katalogu motywów: {0}</value>
+  </data>
+  <data name="UiTheme_CatalogUnavailable" xml:space="preserve">
+    <value>Katalog motywów jest tymczasowo niedostępny lub pusty.</value>
+  </data>
+  <data name="UiTheme_ClickDesc" xml:space="preserve">
+    <value>Dźwięki przycisków i przełączników</value>
+  </data>
+  <data name="UiTheme_ClickTitle" xml:space="preserve">
+    <value>Dźwięki kliknięć</value>
+  </data>
+  <data name="UiTheme_Community" xml:space="preserve">
+    <value>Społeczność</value>
+  </data>
+  <data name="UiTheme_CustomDescFallback" xml:space="preserve">
+    <value>Niestandardowy motyw Obxodka.</value>
+  </data>
+  <data name="UiTheme_DeleteConfirm" xml:space="preserve">
+    <value>Czy na pewno chcesz usunąć motyw '{0}' z urządzenia?</value>
+  </data>
+  <data name="UiTheme_DeleteFailed" xml:space="preserve">
+    <value>Nie udało się usunąć motywu.</value>
+  </data>
+  <data name="UiTheme_DeleteTip" xml:space="preserve">
+    <value>Usuń motyw</value>
+  </data>
+  <data name="UiTheme_DeleteTitle" xml:space="preserve">
+    <value>Usuwanie motywu</value>
+  </data>
+  <data name="UiTheme_Download" xml:space="preserve">
+    <value>Pobierz</value>
+  </data>
+  <data name="UiTheme_DownloadAndApply" xml:space="preserve">
+    <value>Pobierz i zastosuj</value>
+  </data>
+  <data name="UiTheme_DownloadErrStatus" xml:space="preserve">
+    <value>Błąd pobierania motywu: {0}</value>
+  </data>
+  <data name="UiTheme_DownloadErrTitle" xml:space="preserve">
+    <value>Błąd pobierania motywu</value>
+  </data>
+  <data name="UiTheme_DownloadErrorStatus" xml:space="preserve">
+    <value>Błąd pobierania</value>
+  </data>
+  <data name="UiTheme_DownloadFailedFallback" xml:space="preserve">
+    <value>Nie udało się pobrać motywu.</value>
+  </data>
+  <data name="UiTheme_Downloading" xml:space="preserve">
+    <value>Pobieranie...</value>
+  </data>
+  <data name="UiTheme_DownloadingPct" xml:space="preserve">
+    <value>Pobieranie {0}%</value>
+  </data>
+  <data name="UiTheme_EmptyFilters" xml:space="preserve">
+    <value>Nie znaleziono motywów dla wybranych filtrów.</value>
+  </data>
+  <data name="UiTheme_EmptyInstalled" xml:space="preserve">
+    <value>Nie masz jeszcze zainstalowanych motywów.
+Przejdź do zakładki „Społeczność”, aby pobrać motywy!</value>
+  </data>
+  <data name="UiTheme_ExceptionFmt" xml:space="preserve">
+    <value>Wyjątek: {0}</value>
+  </data>
+  <data name="UiTheme_FilterAnim" xml:space="preserve">
+    <value>Animacja</value>
+  </data>
+  <data name="UiTheme_FilterSound" xml:space="preserve">
+    <value>Dźwięk</value>
+  </data>
+  <data name="UiTheme_FilterVideo" xml:space="preserve">
+    <value>Wideo</value>
+  </data>
+  <data name="UiTheme_FramesDesc" xml:space="preserve">
+    <value>Ramka ekranu, narożniki i obramowanie kart motywu</value>
+  </data>
+  <data name="UiTheme_FramesTitle" xml:space="preserve">
+    <value>Ozdobne ramki</value>
+  </data>
+  <data name="UiTheme_GlowDesc" xml:space="preserve">
+    <value>Dostosuj jasność neonowej aury i kryształu</value>
+  </data>
+  <data name="UiTheme_GlowTitle" xml:space="preserve">
+    <value>Intensywność neonowej poświaty</value>
+  </data>
+  <data name="UiTheme_Installed" xml:space="preserve">
+    <value>Zainstalowane</value>
+  </data>
+  <data name="UiTheme_InstalledCount" xml:space="preserve">
+    <value>Zainstalowane ({0})</value>
+  </data>
+  <data name="UiTheme_Official" xml:space="preserve">
+    <value>Oficjalny</value>
+  </data>
+  <data name="UiTheme_OfficialTip" xml:space="preserve">
+    <value>Oficjalny zweryfikowany motyw zespołu OctoCore</value>
+  </data>
+  <data name="UiTheme_ParallaxDesc" xml:space="preserve">
+    <value>Delikatne przesuwanie tła za kursorem myszy</value>
+  </data>
+  <data name="UiTheme_ParallaxTitle" xml:space="preserve">
+    <value>Paralaksa i ruch tapety</value>
+  </data>
+  <data name="UiTheme_ParticlesDesc" xml:space="preserve">
+    <value>Animowane cząsteczki (płatki sakury, płatki śniegu, gwiazdy)</value>
+  </data>
+  <data name="UiTheme_ParticlesTitle" xml:space="preserve">
+    <value>Żywa animacja i cząsteczki</value>
+  </data>
+  <data name="UiTheme_PreviewAnimBtn" xml:space="preserve">
+    <value>Animowany przycisk</value>
+  </data>
+  <data name="UiTheme_PreviewShaders" xml:space="preserve">
+    <value>Shadery ekranowe</value>
+  </data>
+  <data name="UiTheme_PreviewSoundPack" xml:space="preserve">
+    <value>Pakiet dźwiękowy</value>
+  </data>
+  <data name="UiTheme_PreviewTip" xml:space="preserve">
+    <value>Podgląd motywu</value>
+  </data>
+  <data name="UiTheme_PreviewVideoBg" xml:space="preserve">
+    <value>Tło wideo</value>
+  </data>
+  <data name="UiTheme_ReportSent" xml:space="preserve">
+    <value>Zgłoszenie motywu '{0}' zostało wysłane do moderacji. Dziękujemy za dbanie o bezpieczeństwo społeczności!</value>
+  </data>
+  <data name="UiTheme_ReportTip" xml:space="preserve">
+    <value>Zgłoś motyw</value>
+  </data>
+  <data name="UiTheme_ReportTitle" xml:space="preserve">
+    <value>Zgłoszenie motywu</value>
+  </data>
+  <data name="UiTheme_Reset" xml:space="preserve">
+    <value>Resetuj motyw</value>
+  </data>
+  <data name="UiTheme_SearchPlaceholder" xml:space="preserve">
+    <value>Szukaj motywów (sakura, neon, cyberpunk, dark)...</value>
+  </data>
+  <data name="UiTheme_SeasonalDesc" xml:space="preserve">
+    <value>Zimowy śnieg, świąteczne ikony i motywy zależne od daty</value>
+  </data>
+  <data name="UiTheme_SeasonalTitle" xml:space="preserve">
+    <value>Efekty sezonowe i ikony</value>
+  </data>
+  <data name="UiTheme_SfxDesc" xml:space="preserve">
+    <value>Odtwarzaj dźwięki kliknięć i połączenia</value>
+  </data>
+  <data name="UiTheme_SfxTitle" xml:space="preserve">
+    <value>Efekty dźwiękowe motywu</value>
+  </data>
+  <data name="UiTheme_SfxVolTitle" xml:space="preserve">
+    <value>Głośność efektów dźwiękowych</value>
+  </data>
+  <data name="UiTheme_Subtitle" xml:space="preserve">
+    <value>Personalizacja aplikacji i żywe motywy</value>
+  </data>
+  <data name="UiTheme_SyncGitHubTip" xml:space="preserve">
+    <value>Synchronizuj z GitHub</value>
+  </data>
+  <data name="UiTheme_UnknownDownloadErr" xml:space="preserve">
+    <value>Nieznany błąd pobierania</value>
+  </data>
+  <data name="UiTheme_UnknownUpdateErr" xml:space="preserve">
+    <value>Nieznany błąd podczas aktualizacji</value>
+  </data>
+  <data name="UiTheme_UpdateAvailTip" xml:space="preserve">
+    <value>Dostępna aktualizacja do v{0}</value>
+  </data>
+  <data name="UiTheme_UpdateBtnFmt" xml:space="preserve">
+    <value>Aktualizuj (v{0})</value>
+  </data>
+  <data name="UiTheme_UpdateErrStatus" xml:space="preserve">
+    <value>Błąd aktualizacji motywu: {0}</value>
+  </data>
+  <data name="UiTheme_UpdateErrTitle" xml:space="preserve">
+    <value>Błąd aktualizacji motywu</value>
+  </data>
+  <data name="UiTheme_UpdateTitle" xml:space="preserve">
+    <value>Aktualizacja motywu</value>
+  </data>
+  <data name="UiTheme_Updated" xml:space="preserve">
+    <value>Motyw '{0}' został zaktualizowany do v{1}!</value>
+  </data>
+  <data name="UiTheme_UpdatedApplied" xml:space="preserve">
+    <value>Motyw '{0}' został zaktualizowany do v{1} i zastosowany!</value>
+  </data>
+  <data name="UiTheme_Updating" xml:space="preserve">
+    <value>Aktualizowanie...</value>
+  </data>
+  <data name="UiTheme_UpdatingPct" xml:space="preserve">
+    <value>Aktualizacja {0}%</value>
+  </data>
+  <data name="UiTheme_VideoDesc" xml:space="preserve">
+    <value>Odtwarzaj wideo w tle zamiast statycznego obrazu</value>
+  </data>
+  <data name="UiTheme_VideoTitle" xml:space="preserve">
+    <value>Wideo w tle motywu</value>
+  </data>
+  <data name="UiVpn_AssistantDisabledConfirm" xml:space="preserve">
+    <value>Sterowanie głosowe przez Google Gemini i Samsung Bixby jest obecnie wyłączone w ustawieniach aplikacji.
+
+Otworzyć ustawienia Obxodka?</value>
+  </data>
+  <data name="UiVpn_CannotConnect" xml:space="preserve">
+    <value>Nie udało się połączyć z serwerem.</value>
+  </data>
+  <data name="UiVpn_CertHowToAndroid" xml:space="preserve">
+    <value>Jak usunąć:
+1. W ustawieniach otwórz „Zaufane poświadczenia” (lub „Pamięć poświadczeń”).
+2. Przejdź na zakładkę „Użytkownik”.
+3. Wybierz certyfikat i kliknij „Usuń”.</value>
+  </data>
+  <data name="UiVpn_CertHowToWindows" xml:space="preserve">
+    <value>Jak usunąć:
+1. W oknie „certmgr” rozwiń „Zaufane główne urzędy certyfikacji” -&gt; „Certyfikaty”.
+2. Znajdź certyfikat, kliknij prawym przyciskiem -&gt; „Usuń”.</value>
+  </data>
+  <data name="UiVpn_CertMissingRelogin" xml:space="preserve">
+    <value>Brak certyfikatu VPN. Zaloguj się ponownie.</value>
+  </data>
+  <data name="UiVpn_CertVerifyFailed" xml:space="preserve">
+    <value>Błąd weryfikacji certyfikatu serwera. Odśwież listę serwerów lub skontaktuj się z pomocą.</value>
+  </data>
+  <data name="UiVpn_ConnTimeout" xml:space="preserve">
+    <value>Nie udało się połączyć z serwerem (limit czasu).
+
+Możliwe przyczyny:
+• Blokada TLS/protokołu przez dostawcę
+• Niestabilny internet
+
+Spróbuj ponownie.</value>
+  </data>
+  <data name="UiVpn_CopiedBadge" xml:space="preserve">
+    <value>Skopiowano {0}!</value>
+  </data>
+  <data name="UiVpn_Counting" xml:space="preserve">
+    <value>Liczenie...</value>
+  </data>
+  <data name="UiVpn_DisclosureBody" xml:space="preserve">
+    <value>Aplikacja Obxodka korzysta z usługi Android VpnService do utworzenia szyfrowanego tunelu i ochrony ruchu sieciowego.
+
+• Nie przechowujemy historii przeglądania, logów ani danych osobowych.
+• Cały ruch jest przesyłany w formie zaszyfrowanej.
+
+Czy zgadzasz się na użycie połączenia VPN?</value>
+  </data>
+  <data name="UiVpn_DisclosureTitle" xml:space="preserve">
+    <value>Ochrona i użycie VPN</value>
+  </data>
+  <data name="UiVpn_Download" xml:space="preserve">
+    <value>Odebrano</value>
+  </data>
+  <data name="UiVpn_Duration" xml:space="preserve">
+    <value>Czas</value>
+  </data>
+  <data name="UiVpn_GenericToggleError" xml:space="preserve">
+    <value>Wystąpił błąd podczas łączenia lub rozłączania</value>
+  </data>
+  <data name="UiVpn_KeyExpired" xml:space="preserve">
+    <value>Klucz wygasł lub urządzenie nie jest autoryzowane. Zaloguj się ponownie.</value>
+  </data>
+  <data name="UiVpn_LimitTitle" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="UiVpn_LogSavedHint" xml:space="preserve">
+    <value>
+
+Szczegółowy log zapisano w:
+{0}</value>
+  </data>
+  <data name="UiVpn_LoginRequiredAssistantBody" xml:space="preserve">
+    <value>Zaloguj się do Obxodka, aby włączać VPN z szybkich ustawień lub głosem.</value>
+  </data>
+  <data name="UiVpn_LoginRequiredTitle" xml:space="preserve">
+    <value>Wymagane logowanie</value>
+  </data>
+  <data name="UiVpn_MitmBody" xml:space="preserve">
+    <value>Na urządzeniu zainstalowano zewnętrzny certyfikat główny:
+„{0}”
+
+UWAGA: Poza VPN certyfikat ten pozwala na odszyfrowanie ruchu HTTPS i przechwytywanie haseł.
+
+{1}
+
+Otworzyć ustawienia, aby go usunąć?</value>
+  </data>
+  <data name="UiVpn_MitmTitle" xml:space="preserve">
+    <value>Wykryto certyfikat przechwytujący!</value>
+  </data>
+  <data name="UiVpn_NetFailureTitle" xml:space="preserve">
+    <value>Awaria sieci</value>
+  </data>
+  <data name="UiVpn_NoAvailableTime" xml:space="preserve">
+    <value>Brak dostępnego czasu.</value>
+  </data>
+  <data name="UiVpn_NoInternetBody" xml:space="preserve">
+    <value>Urządzenie jest połączone z siecią, ale brak dostępu do internetu.
+
+Możliwe, że skończył się pakiet danych, wymagane jest logowanie Wi-Fi lub wystąpiła awaria u operatora.
+
+Sprawdź połączenie i spróbuj ponownie.</value>
+  </data>
+  <data name="UiVpn_NoInternetTitle" xml:space="preserve">
+    <value>Brak dostępu do internetu</value>
+  </data>
+  <data name="UiVpn_NoNetworkBody" xml:space="preserve">
+    <value>Brak dostępu do internetu (Wi-Fi lub kabel sieciowy odłączony).
+
+Sprawdź połączenie z siecią i spróbuj ponownie.</value>
+  </data>
+  <data name="UiVpn_NoNetworkBodyMobile" xml:space="preserve">
+    <value>Brak połączenia z siecią (Wi-Fi i dane mobilne są wyłączone).
+
+Sprawdź dostęp do internetu i spróbuj ponownie.</value>
+  </data>
+  <data name="UiVpn_NoNetworkTitle" xml:space="preserve">
+    <value>Brak połączenia z siecią</value>
+  </data>
+  <data name="UiVpn_RefreshServers" xml:space="preserve">
+    <value>Odśwież listę</value>
+  </data>
+  <data name="UiVpn_SelectServerFallback" xml:space="preserve">
+    <value>Wybierz serwer</value>
+  </data>
+  <data name="UiVpn_ServerListEmpty" xml:space="preserve">
+    <value>Lista serwerów jest pusta</value>
+  </data>
+  <data name="UiVpn_ServerListFailedRetry" xml:space="preserve">
+    <value>Nie udało się pobrać listy serwerów. Sprawdź internet i naciśnij START.</value>
+  </data>
+  <data name="UiVpn_ServerNotFound" xml:space="preserve">
+    <value>Nie znaleziono serwera. Sprawdź połączenie z internetem.</value>
+  </data>
+  <data name="UiVpn_ServerOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="UiVpn_ServerSelect" xml:space="preserve">
+    <value>Wybierz serwer</value>
+  </data>
+  <data name="UiVpn_ServerSelectPrompt" xml:space="preserve">
+    <value>Wybierz najlepszą lokalizację do połączenia:</value>
+  </data>
+  <data name="UiVpn_SessionExpiredRelogin" xml:space="preserve">
+    <value>Sesja wygasła. Zaloguj się ponownie.</value>
+  </data>
+  <data name="UiVpn_SwitchServerFailed" xml:space="preserve">
+    <value>Nie udało się przełączyć serwera: {0}</value>
+  </data>
+  <data name="UiVpn_SwitchServerTitle" xml:space="preserve">
+    <value>Zmiana serwera</value>
+  </data>
+  <data name="UiVpn_Switching" xml:space="preserve">
+    <value>Przełączanie...</value>
+  </data>
+  <data name="UiVpn_SwitchingServer" xml:space="preserve">
+    <value>Zmiana serwera...</value>
+  </data>
+  <data name="UiVpn_TapToRefresh" xml:space="preserve">
+    <value>Kliknij, aby odświeżyć</value>
+  </data>
+  <data name="UiVpn_TempUnavailable" xml:space="preserve">
+    <value>Serwer tymczasowo niedostępny lub połączenie zostało przerwane.
+
+Sprawdź internet lub spróbuj ponownie.</value>
+  </data>
+  <data name="UiVpn_ThirdPartyPrompt" xml:space="preserve">
+    <value>Wykryto inny VPN ({0}).
+
+Jeśli już go wyłączyłeś, Obxodka zneutralizuje pozostały adapter i połączy się.
+
+Kontynuować?</value>
+  </data>
+  <data name="UiVpn_ThirdPartyTitle" xml:space="preserve">
+    <value>Inny VPN</value>
+  </data>
+  <data name="UiVpn_TimeExpiredBody" xml:space="preserve">
+    <value>Skończył się dostępny czas na koncie.
+
+Doładuj saldo, aby ponownie włączyć VPN.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredShort" xml:space="preserve">
+    <value>Czas taryfy wygasł. Doładuj saldo.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredTitle" xml:space="preserve">
+    <value>Czas minął</value>
+  </data>
+  <data name="UiVpn_TopUpBalanceBtn" xml:space="preserve">
+    <value>Doładuj saldo</value>
+  </data>
+  <data name="UiVpn_Traffic" xml:space="preserve">
+    <value>Ruch</value>
+  </data>
+  <data name="UiVpn_Upload" xml:space="preserve">
+    <value>Wysłano</value>
+  </data>
+  <data name="Vpn_AllProtos0Rx" xml:space="preserve">
+    <value>Nie udało się nawiązać połączenia dwukierunkowego (0 RX) przez żaden protokół.</value>
+  </data>
+  <data name="Vpn_ApplyingNetworkSettings" xml:space="preserve">
+    <value>Stosowanie ustawień sieciowych...</value>
+  </data>
+  <data name="Vpn_BuildingRoute" xml:space="preserve">
+    <value>Budowanie trasy przez {0}...</value>
+  </data>
+  <data name="Vpn_CertMissingRelogin" xml:space="preserve">
+    <value>Brak certyfikatu VPN. Zaloguj się ponownie.</value>
+  </data>
+  <data name="Vpn_CertOldRelogin" xml:space="preserve">
+    <value>Wykryto przestarzały certyfikat. Zaloguj się ponownie.</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedDuplex" xml:space="preserve">
+    <value>Połączenie potwierdzone (wysłano {0} B, odebrano {1} B)! Aktywacja...</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedSecureDuplex" xml:space="preserve">
+    <value>Połączenie potwierdzone (wysłano {0} B, odebrano {1} B)! Ustanowiono bezpieczne połączenie.</value>
+  </data>
+  <data name="Vpn_CheckingChannelDuplex" xml:space="preserve">
+    <value>Sprawdzanie kanału (wysyłanie i odbiór)...</value>
+  </data>
+  <data name="Vpn_CheckingInternetAndDns" xml:space="preserve">
+    <value>Sprawdzanie dostępu do internetu i DNS...</value>
+  </data>
+  <data name="Vpn_CheckingTunnelReadiness" xml:space="preserve">
+    <value>Sprawdzanie gotowości tunelu (TX/RX)...</value>
+  </data>
+  <data name="Vpn_CleaningOldSettings" xml:space="preserve">
+    <value>Czyszczenie starych ustawień sieci...</value>
+  </data>
+  <data name="Vpn_ConnectAction" xml:space="preserve">
+    <value>POŁĄCZ</value>
+  </data>
+  <data name="Vpn_ConnectErrorFmt" xml:space="preserve">
+    <value>Błąd połączenia: {0}</value>
+  </data>
+  <data name="Vpn_Connected" xml:space="preserve">
+    <value>Połączono</value>
+  </data>
+  <data name="Vpn_Connecting" xml:space="preserve">
+    <value>Łączenie...</value>
+  </data>
+  <data name="Vpn_ConnectingToNode" xml:space="preserve">
+    <value>Łączenie z {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingToServer" xml:space="preserve">
+    <value>Łączenie z serwerem {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingViaCloudflareShield" xml:space="preserve">
+    <value>Łączenie przez Cloudflare Shield (maskowanie w chmurze)...</value>
+  </data>
+  <data name="Vpn_ConnectingViaVoileStream" xml:space="preserve">
+    <value>Łączenie przez wielowiązkowy Voile Stream (kanał bezpośredni)...</value>
+  </data>
+  <data name="Vpn_ConnectingWithProtocol" xml:space="preserve">
+    <value>Łączenie z {0}:{1} ({2})...</value>
+  </data>
+  <data name="Vpn_ConnectionFailed" xml:space="preserve">
+    <value>Błąd: {0}</value>
+  </data>
+  <data name="Vpn_ConnectionRestored" xml:space="preserve">
+    <value>[SMART CONNECT] Połączenie przywrócone!</value>
+  </data>
+  <data name="Vpn_ConnectionRestoredTls" xml:space="preserve">
+    <value>[SMART CONNECT] Połączenie przywrócone przez TCP/TLS!</value>
+  </data>
+  <data name="Vpn_DefaultConnectionError" xml:space="preserve">
+    <value>Błąd połączenia</value>
+  </data>
+  <data name="Vpn_DisconnectAction" xml:space="preserve">
+    <value>ROZŁĄCZ</value>
+  </data>
+  <data name="Vpn_Disconnected" xml:space="preserve">
+    <value>Rozłączono</value>
+  </data>
+  <data name="Vpn_Disconnecting" xml:space="preserve">
+    <value>Rozłączanie...</value>
+  </data>
+  <data name="Vpn_DisconnectingVpn" xml:space="preserve">
+    <value>Rozłączanie VPN...</value>
+  </data>
+  <data name="Vpn_DnsFailureDetected" xml:space="preserve">
+    <value>Wykryto awarię systemowego DNS. Automatyczne przywracanie serwerów...</value>
+  </data>
+  <data name="Vpn_DnsRestoredSuccessfully" xml:space="preserve">
+    <value>Systemowy DNS został pomyślnie przywrócony (Yandex / Cloudflare).</value>
+  </data>
+  <data name="Vpn_DomainRoute" xml:space="preserve">
+    <value>[DOMAINS] Trasowanie przez: {0}</value>
+  </data>
+  <data name="Vpn_DownlinkChecking" xml:space="preserve">
+    <value>Sprawdzanie połączenia z serwerem (odebrano {0} B)...</value>
+  </data>
+  <data name="Vpn_DownlinkCheckingDuplex" xml:space="preserve">
+    <value>Sprawdzanie kanału (wysłano {0} B, odebrano {1} B)...</value>
+  </data>
+  <data name="Vpn_DownlinkVerified" xml:space="preserve">
+    <value>Połączenie potwierdzone (odebrano {0} B)! Aktywacja...</value>
+  </data>
+  <data name="Vpn_DownlinkVerifiedSecure" xml:space="preserve">
+    <value>Połączenie potwierdzone (odebrano {0} B)! Ustanowiono bezpieczne połączenie.</value>
+  </data>
+  <data name="Vpn_EnablingDnsProtection" xml:space="preserve">
+    <value>Włączanie ochrony przed wyciekiem DNS...</value>
+  </data>
+  <data name="Vpn_HandshakeTimeout" xml:space="preserve">
+    <value>Limit czasu połączenia: serwer {0}:{1} nie odpowiedział na uzgadnianie TLS.</value>
+  </data>
+  <data name="Vpn_InitializingAdapter" xml:space="preserve">
+    <value>Inicjowanie adaptera ({0})...</value>
+  </data>
+  <data name="Vpn_InitializingWintunAdapter" xml:space="preserve">
+    <value>Inicjowanie wirtualnego adaptera Wintun...</value>
+  </data>
+  <data name="Vpn_InternetAndDnsHealthy" xml:space="preserve">
+    <value>Internet i systemowy DNS działają poprawnie.</value>
+  </data>
+  <data name="Vpn_InvalidServerIp" xml:space="preserve">
+    <value>Otrzymano nieprawidłowy adres IP z serwera.</value>
+  </data>
+  <data name="Vpn_IpAcquiring" xml:space="preserve">
+    <value>Uzyskiwanie...</value>
+  </data>
+  <data name="Vpn_IpAssigned" xml:space="preserve">
+    <value>Uzyskano IP: {0}</value>
+  </data>
+  <data name="Vpn_IpNotAssigned" xml:space="preserve">
+    <value>Nieprzypisany</value>
+  </data>
+  <data name="Vpn_KillSwitchBlockingReconnectFailed" xml:space="preserve">
+    <value>Nie udało się przywrócić połączenia. Kill Switch blokuje wyciek IP. Naciśnij Stop, aby rozłączyć.</value>
+  </data>
+  <data name="Vpn_MainNodeUnavailableDirectly" xml:space="preserve">
+    <value>Główny węzeł niedostępny bezpośrednio, próba tras zapasowych...</value>
+  </data>
+  <data name="Vpn_MtuHoleFound" xml:space="preserve">
+    <value>Znaleziono okno MTU: {0} B</value>
+  </data>
+  <data name="Vpn_MtuHoleFoundWithPing" xml:space="preserve">
+    <value>Znaleziono okno MTU: {0} B (ping {1} ms)</value>
+  </data>
+  <data name="Vpn_MtuLocked" xml:space="preserve">
+    <value>MTU zablokowane: {0} B</value>
+  </data>
+  <data name="Vpn_MtuSyncingWithServer" xml:space="preserve">
+    <value>Synchronizacja MTU z serwerem ({0} B)...</value>
+  </data>
+  <data name="Vpn_NoIncomingTraffic" xml:space="preserve">
+    <value>Brak ruchu przychodzącego z serwera (0 RX). Ponowne łączenie ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_NoRoutesAvailable" xml:space="preserve">
+    <value>Brak dostępnych tras lub protokołów do połączenia.</value>
+  </data>
+  <data name="Vpn_NodeUnavailableTryingBackup" xml:space="preserve">
+    <value>Serwer {0} jest niedostępny lub brak ruchu. Próba węzła zapasowego...</value>
+  </data>
+  <data name="Vpn_PacketBlockDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Wykryto blokadę przesyłu pakietów. Automatyczne przełączanie...</value>
+  </data>
+  <data name="Vpn_PacketLossDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Wykryto utratę pakietów. Próba odzyskania trasy...</value>
+  </data>
+  <data name="Vpn_PermissionDenied" xml:space="preserve">
+    <value>Nie udzielono uprawnień VPN</value>
+  </data>
+  <data name="Vpn_PhysNetDownRoutesReset" xml:space="preserve">
+    <value>Sieć fizyczna odłączona. Trasy zresetowane.</value>
+  </data>
+  <data name="Vpn_PhysNetDownWaiting" xml:space="preserve">
+    <value>Sieć fizyczna odłączona. Oczekiwanie na połączenie...</value>
+  </data>
+  <data name="Vpn_PhysNetRestoredConnecting" xml:space="preserve">
+    <value>Sieć przywrócona. Łączenie z węzłem...</value>
+  </data>
+  <data name="Vpn_PhysNetworkLost" xml:space="preserve">
+    <value>Utracono połączenie z siecią fizyczną.</value>
+  </data>
+  <data name="Vpn_PhysNetworkUnavailable" xml:space="preserve">
+    <value>Brak połączenia z siecią (Wi-Fi lub kabel sieciowy odłączony).</value>
+  </data>
+  <data name="Vpn_PingReceived" xml:space="preserve">
+    <value>Odebrano ping (RTT={0} ms)</value>
+  </data>
+  <data name="Vpn_PleaseWait" xml:space="preserve">
+    <value>CZEKAJ</value>
+  </data>
+  <data name="Vpn_ProbingDuplex" xml:space="preserve">
+    <value>Test MTU (#{2}, {0}-&gt;{1} B): wysłano {3} B, odebrano {4} B...</value>
+  </data>
+  <data name="Vpn_ProbingMtuHole" xml:space="preserve">
+    <value>Sondowanie MTU (przejście #{2}: {0} -&gt; {1} B)...</value>
+  </data>
+  <data name="Vpn_Protected" xml:space="preserve">
+    <value>Chronione</value>
+  </data>
+  <data name="Vpn_ProtectedConnectionActive" xml:space="preserve">
+    <value>Chronione połączenie jest aktywne.</value>
+  </data>
+  <data name="Vpn_ProtoNoResponse0Rx" xml:space="preserve">
+    <value>Protokół {0} ({1}:{2}) nie otrzymał pakietów zwrotnych (0 RX).</value>
+  </data>
+  <data name="Vpn_ProtoNotRegistered" xml:space="preserve">
+    <value>Protokół transportowy '{0}' nie jest zarejestrowany w potoku.</value>
+  </data>
+  <data name="Vpn_ProtoProviderThrottled16k" xml:space="preserve">
+    <value>Protokół {0} ({1}:{2}) jest ograniczany przez dostawcę (zawieszenie po 16 KB).</value>
+  </data>
+  <data name="Vpn_ProtocolSwitched" xml:space="preserve">
+    <value>Przełączono na protokół {0}.</value>
+  </data>
+  <data name="Vpn_ProtocolUnavailableSwitching" xml:space="preserve">
+    <value>Brak odpowiedzi od {0} (0 RX). Przełączanie na {1}...</value>
+  </data>
+  <data name="Vpn_ReconnectAfterRoamFailed" xml:space="preserve">
+    <value>Nie udało się przywrócić połączenia po zmianie sieci.</value>
+  </data>
+  <data name="Vpn_ReconnectRequiresPrev" xml:space="preserve">
+    <value>Nie można połączyć ponownie bez wcześniej nawiązanego połączenia.</value>
+  </data>
+  <data name="Vpn_ReconnectingAttempt" xml:space="preserve">
+    <value>Ponowne łączenie ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_RedirectingTraffic" xml:space="preserve">
+    <value>Przekierowywanie ruchu do tunelu...</value>
+  </data>
+  <data name="Vpn_ResolvingFastestNode" xml:space="preserve">
+    <value>Szukanie najszybszego węzła (Happy Eyeballs)...</value>
+  </data>
+  <data name="Vpn_RestoringNetworkSettings" xml:space="preserve">
+    <value>Przywracanie ustawień sieciowych i DNS...</value>
+  </data>
+  <data name="Vpn_Retry" xml:space="preserve">
+    <value>PONÓW</value>
+  </data>
+  <data name="Vpn_RingEmpty" xml:space="preserve">
+    <value>Lista protokołów i serwerów jest pusta.</value>
+  </data>
+  <data name="Vpn_RotatingProtocol" xml:space="preserve">
+    <value>Przełączanie protokołu na {0}...</value>
+  </data>
+  <data name="Vpn_RxResponseTimeout" xml:space="preserve">
+    <value>Serwer nie odpowiada na żądania (wysłano {0} B, odebrano 0 B).</value>
+  </data>
+  <data name="Vpn_ScanningMtuHole" xml:space="preserve">
+    <value>Szukanie okna MTU ({0} -&gt; {1} B, krok {2})...</value>
+  </data>
+  <data name="Vpn_ServerLinkLost" xml:space="preserve">
+    <value>Utracono połączenie z serwerem.</value>
+  </data>
+  <data name="Vpn_ServerLinkLostReconnectFailed" xml:space="preserve">
+    <value>Utracono połączenie z serwerem. Nie udało się przywrócić połączenia.</value>
+  </data>
+  <data name="Vpn_ServerUnavailableTryingBackup" xml:space="preserve">
+    <value>Serwer {0} jest niedostępny lub brak ruchu. Próba serwera zapasowego...</value>
+  </data>
+  <data name="Vpn_SessionCancelled" xml:space="preserve">
+    <value>Sesja anulowana.</value>
+  </data>
+  <data name="Vpn_StartAction" xml:space="preserve">
+    <value>START</value>
+  </data>
+  <data name="Vpn_StartingAdapter" xml:space="preserve">
+    <value>Uruchamianie adaptera ({0})...</value>
+  </data>
+  <data name="Vpn_StopAction" xml:space="preserve">
+    <value>STOP</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupNodeSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Pomyślnie przełączono na nowy węzeł!</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupServerSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Pomyślnie przełączono na nowy serwer!</value>
+  </data>
+  <data name="Vpn_SwitchingToAutonomousDns" xml:space="preserve">
+    <value>Obxodka przełącza się na autonomiczny chroniony DNS.</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupNode" xml:space="preserve">
+    <value>[SMART CONNECT] Przełączanie na węzeł zapasowy: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupServer" xml:space="preserve">
+    <value>[SMART CONNECT] Przełączanie na serwer zapasowy: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToCloudflareShield" xml:space="preserve">
+    <value>[FAILOVER] Kanał bezpośredni niedostępny. Przełączanie na Cloudflare Shield...</value>
+  </data>
+  <data name="Vpn_SwitchingToDirectStream" xml:space="preserve">
+    <value>[FAILOVER] Osłona chmurowa niedostępna. Przełączanie na bezpośredni Voile Stream...</value>
+  </data>
+  <data name="Vpn_TestingMtuCandidate" xml:space="preserve">
+    <value>Testowanie MTU: {0} B...</value>
+  </data>
+  <data name="Vpn_ThirdPartyVpnWarning" xml:space="preserve">
+    <value>[UWAGA] Wykryto aktywny inny VPN: '{0}'. Proszę go wyłączyć!</value>
+  </data>
+  <data name="Vpn_TryingProtocol" xml:space="preserve">
+    <value>Łączenie przez {0} ({1}/{2})...</value>
+  </data>
+  <data name="Vpn_TxTransmissionFailed" xml:space="preserve">
+    <value>Błąd transmisji wychodzącej (TX=0). Sprawdź gniazdo lub zaporę.</value>
+  </data>
+  <data name="Vpn_VpnDisconnectedSystem" xml:space="preserve">
+    <value>[SYSTEM] VPN rozłączony.</value>
+  </data>
+  <data name="WinPre_NoInternetAccess" xml:space="preserve">
+    <value>Brak dostępu do internetu: komputer nie może połączyć się z żadnym hostem sieciowym.
+
+Częste przyczyny:
+• Kill Switch innego wcześniej używanego VPN blokuje ruch wychodzący.
+• Odłączony kabel sieciowy lub połączenie Wi-Fi.
+
+Sprawdź połączenie i spróbuj ponownie.</value>
+  </data>
+  <data name="WinPre_NoPhysicalNet" xml:space="preserve">
+    <value>Brak połączenia z siecią (Wi-Fi lub kabel sieciowy odłączony).
+
+Sprawdź fizyczne połączenie sieciowe i spróbuj ponownie.</value>
+  </data>
+</root>

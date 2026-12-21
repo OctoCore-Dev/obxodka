@@ -95,7 +95,7 @@
                         CornerRadius="10"
                         HeightRequest="44"
                         Style="{StaticResource BtnSecondary}"
-                        Text="Отмена" />
+                        Text="Cancel" />
 
                     <Button
                         x:Name="AcceptButton"

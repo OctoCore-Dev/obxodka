@@ -1,0 +1,2726 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Acct_ActiveNow" xml:space="preserve">
+    <value>当前活跃</value>
+  </data>
+  <data name="Acct_AdBlockDisabled" xml:space="preserve">
+    <value>广告与跟踪器过滤已关闭</value>
+  </data>
+  <data name="Acct_AttentionTitle" xml:space="preserve">
+    <value>注意</value>
+  </data>
+  <data name="Acct_ButtonCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Acct_ButtonConfirmDelete" xml:space="preserve">
+    <value>确定删除</value>
+  </data>
+  <data name="Acct_ButtonConfirmYes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Acct_ButtonOk" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Acct_CannotDeleteCurrentDevice" xml:space="preserve">
+    <value>无法移除当前设备。</value>
+  </data>
+  <data name="Acct_ConnectionProblem" xml:space="preserve">
+    <value>连接出现问题。</value>
+  </data>
+  <data name="Acct_DeleteAccountButton" xml:space="preserve">
+    <value>删除账户</value>
+  </data>
+  <data name="Acct_DeleteAccountConfirm" xml:space="preserve">
+    <value>永久删除账户？此操作不可撤销。</value>
+  </data>
+  <data name="Acct_DeleteAccountFailed" xml:space="preserve">
+    <value>无法删除账户。</value>
+  </data>
+  <data name="Acct_DeleteAccountSuccess" xml:space="preserve">
+    <value>账户已成功删除。</value>
+  </data>
+  <data name="Acct_DeleteDeviceConfirm" xml:space="preserve">
+    <value>移除此设备吗？</value>
+  </data>
+  <data name="Acct_DeleteDeviceTitle" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Acct_DeletingProgress" xml:space="preserve">
+    <value>正在删除...</value>
+  </data>
+  <data name="Acct_ErrorTitle" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Acct_LoadDevicesFailed" xml:space="preserve">
+    <value>无法加载设备列表。</value>
+  </data>
+  <data name="Acct_LoginRequired" xml:space="preserve">
+    <value>请先登录。</value>
+  </data>
+  <data name="Acct_NoServerConnection" xml:space="preserve">
+    <value>无法连接到服务器。</value>
+  </data>
+  <data name="Acct_PromoActivateFailed" xml:space="preserve">
+    <value>无法激活兑换码。</value>
+  </data>
+  <data name="Acct_PromoActivatedSuccess" xml:space="preserve">
+    <value>兑换码已成功激活！</value>
+  </data>
+  <data name="Acct_ReferralCodePrompt" xml:space="preserve">
+    <value>请输入优惠码或好友推荐码。</value>
+  </data>
+  <data name="Acct_ReferralCopiedMessage" xml:space="preserve">
+    <value>您的推荐码 {0} 已复制到剪贴板。</value>
+  </data>
+  <data name="Acct_ReferralCopiedTitle" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="Acct_RemoveDeviceFailed" xml:space="preserve">
+    <value>无法移除设备。</value>
+  </data>
+  <data name="Acct_SuccessTitle" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Api_HttpErrorFmt" xml:space="preserve">
+    <value>服务器错误 {0}: {1}</value>
+  </data>
+  <data name="Api_NoInternet" xml:space="preserve">
+    <value>无网络连接。请检查网络后重试。</value>
+  </data>
+  <data name="Api_ProfileLoadFailed" xml:space="preserve">
+    <value>获取个人资料失败</value>
+  </data>
+  <data name="Api_ReachFailed" xml:space="preserve">
+    <value>无法连接服务器</value>
+  </data>
+  <data name="Api_SessionExpiredRemoved" xml:space="preserve">
+    <value>会话已过期或设备已被移除。</value>
+  </data>
+  <data name="Auth_ClipboardEmpty" xml:space="preserve">
+    <value>剪贴板为空。</value>
+  </data>
+  <data name="Auth_ClipboardNoCode" xml:space="preserve">
+    <value>剪贴板中未找到 6 位验证码。</value>
+  </data>
+  <data name="Auth_ClipboardReadFailed" xml:space="preserve">
+    <value>无法读取剪贴板。</value>
+  </data>
+  <data name="Auth_CodeVerificationFailed" xml:space="preserve">
+    <value>无法验证验证码。</value>
+  </data>
+  <data name="Auth_ConnectionError" xml:space="preserve">
+    <value>服务器连接错误。</value>
+  </data>
+  <data name="Auth_EmailRequired" xml:space="preserve">
+    <value>未填写邮箱，请返回。</value>
+  </data>
+  <data name="Auth_EnterSixDigitCode" xml:space="preserve">
+    <value>请输入 6 位验证码。</value>
+  </data>
+  <data name="Auth_EnterValidEmail" xml:space="preserve">
+    <value>请输入有效的邮箱地址。</value>
+  </data>
+  <data name="Auth_GetCodeButton" xml:space="preserve">
+    <value>获取验证码</value>
+  </data>
+  <data name="Auth_QrDesktopHint" xml:space="preserve">
+    <value>Android 支持相机扫描二维码。电脑端请使用 6 位验证码或粘贴剪贴板链接。</value>
+  </data>
+  <data name="Auth_QrInvalidPayload" xml:space="preserve">
+    <value>二维码不包含 Obxodka VPN 登录数据。</value>
+  </data>
+  <data name="Auth_QrNoGoogleServicesHint" xml:space="preserve">
+    <value>此设备缺少 Google Play 服务，无法使用相机扫码。
+
+请使用邮箱中的 6 位验证码登录。</value>
+  </data>
+  <data name="Auth_QrScanFailed" xml:space="preserve">
+    <value>无法扫描二维码。</value>
+  </data>
+  <data name="Auth_QrScannerUnavailableTitle" xml:space="preserve">
+    <value>二维码扫描器不可用</value>
+  </data>
+  <data name="Auth_VerifyCodeButton" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Cli_AdminRequiredTitle" xml:space="preserve">
+    <value>需要管理员权限</value>
+  </data>
+  <data name="Cli_AliasCardTitle" xml:space="preserve">
+    <value>永久别名 OBX (POWERSHELL)</value>
+  </data>
+  <data name="Cli_AliasInstalled" xml:space="preserve">
+    <value>已将别名 'obx' 和 'obxodka' 添加到 PowerShell 配置文件。</value>
+  </data>
+  <data name="Cli_AuthFailedFmt" xml:space="preserve">
+    <value>授权失败：{0}</value>
+  </data>
+  <data name="Cli_AutoInstallLabel" xml:space="preserve">
+    <value>自动安装</value>
+  </data>
+  <data name="Cli_BalanceLabel" xml:space="preserve">
+    <value>余额</value>
+  </data>
+  <data name="Cli_BoolOff" xml:space="preserve">
+    <value>○ 关 (false)</value>
+  </data>
+  <data name="Cli_BoolOn" xml:space="preserve">
+    <value>● 开 (true)</value>
+  </data>
+  <data name="Cli_BypassRuEnabled" xml:space="preserve">
+    <value>bypass-ru = true（强制 RU 分流）</value>
+  </data>
+  <data name="Cli_BypassRuLockedWarn" xml:space="preserve">
+    <value>'bypass-ru' 已锁定开启，以保护 IP 地址免遭封锁。</value>
+  </data>
+  <data name="Cli_BytesUnitFmt" xml:space="preserve">
+    <value>{0} 字节</value>
+  </data>
+  <data name="Cli_CodeSentToFmt" xml:space="preserve">
+    <value>验证码已发送至 {0}。</value>
+  </data>
+  <data name="Cli_ColAddress" xml:space="preserve">
+    <value>地址</value>
+  </data>
+  <data name="Cli_ColAlias" xml:space="preserve">
+    <value>别名</value>
+  </data>
+  <data name="Cli_ColCommand" xml:space="preserve">
+    <value>命令</value>
+  </data>
+  <data name="Cli_ColDescription" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Cli_ColLocation" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="Cli_ColParam" xml:space="preserve">
+    <value>参数</value>
+  </data>
+  <data name="Cli_ColPing" xml:space="preserve">
+    <value>延迟</value>
+  </data>
+  <data name="Cli_ColRule" xml:space="preserve">
+    <value>规则</value>
+  </data>
+  <data name="Cli_ColStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Cli_ColType" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Cli_ColValue" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="Cli_CompletionUsage" xml:space="preserve">
+    <value>请指定 Shell：obx completion powershell | bash | zsh</value>
+  </data>
+  <data name="Cli_ConfigUsage" xml:space="preserve">
+    <value>用法：obx config get [key] | obx config set &lt;key&gt; &lt;value&gt;</value>
+  </data>
+  <data name="Cli_ConnectFailedStateFmt" xml:space="preserve">
+    <value>无法建立连接（状态：{0}）。</value>
+  </data>
+  <data name="Cli_ConnectFlagsLabelFmt" xml:space="preserve">
+    <value>connect 参数：{0}</value>
+  </data>
+  <data name="Cli_ConnectHintFmt" xml:space="preserve">
+    <value>连接命令：{0}</value>
+  </data>
+  <data name="Cli_ConnectingToFmt" xml:space="preserve">
+    <value>正在连接到 {0} ({1}:{2})...</value>
+  </data>
+  <data name="Cli_ConnectionErrorTitle" xml:space="preserve">
+    <value>连接错误</value>
+  </data>
+  <data name="Cli_DetailsLabel" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="Cli_DiagCardTitle" xml:space="preserve">
+    <value>OBXODKA 诊断</value>
+  </data>
+  <data name="Cli_DiagNoneDetectedCheck" xml:space="preserve">
+    <value>✔ 未检测到</value>
+  </data>
+  <data name="Cli_DiagSpinner" xml:space="preserve">
+    <value>正在诊断网络、DNS Anti-Poison 与隧道权限...</value>
+  </data>
+  <data name="Cli_DisconnectAndRestoreHint" xml:space="preserve">
+    <value>断开并恢复路由</value>
+  </data>
+  <data name="Cli_DisconnectedRestored" xml:space="preserve">
+    <value>隧道已断开，路由与 DNS 已恢复。</value>
+  </data>
+  <data name="Cli_DisconnectingTunnel" xml:space="preserve">
+    <value>正在断开隧道并回滚系统路由...</value>
+  </data>
+  <data name="Cli_EnterCodePrompt" xml:space="preserve">
+    <value>输入邮件中的验证码：</value>
+  </data>
+  <data name="Cli_EnterEmailHint" xml:space="preserve">
+    <value>请提供邮箱（例如：obx auth --email user@example.com）。</value>
+  </data>
+  <data name="Cli_ExpectedBoolFmt" xml:space="preserve">
+    <value>预期为 true/false（或 on/off, 1/0），实际收到：'{0}'。</value>
+  </data>
+  <data name="Cli_FetchingServers" xml:space="preserve">
+    <value>正在获取服务器列表...</value>
+  </data>
+  <data name="Cli_FindingBestServer" xml:space="preserve">
+    <value>正在查找最佳服务器...</value>
+  </data>
+  <data name="Cli_HelpAlias" xml:space="preserve">
+    <value>安装永久别名 'obx'</value>
+  </data>
+  <data name="Cli_HelpCompletion" xml:space="preserve">
+    <value>Shell 自动补全脚本</value>
+  </data>
+  <data name="Cli_HelpConfig" xml:space="preserve">
+    <value>设置 (lang, kill-switch, adblock...)</value>
+  </data>
+  <data name="Cli_HelpConnect" xml:space="preserve">
+    <value>连接 VPN 并显示实时仪表盘</value>
+  </data>
+  <data name="Cli_HelpDiag" xml:space="preserve">
+    <value>权限、DNS 与 API 诊断</value>
+  </data>
+  <data name="Cli_HelpDisconnect" xml:space="preserve">
+    <value>断开活动隧道</value>
+  </data>
+  <data name="Cli_HelpLogin" xml:space="preserve">
+    <value>通过邮箱登录</value>
+  </data>
+  <data name="Cli_HelpLogout" xml:space="preserve">
+    <value>退出登录并清除令牌</value>
+  </data>
+  <data name="Cli_HelpServers" xml:space="preserve">
+    <value>服务器列表与延迟测试</value>
+  </data>
+  <data name="Cli_HelpSplit" xml:space="preserve">
+    <value>分流规则管理</value>
+  </data>
+  <data name="Cli_HelpStatus" xml:space="preserve">
+    <value>隧道状态与流量图</value>
+  </data>
+  <data name="Cli_HelpWhoami" xml:space="preserve">
+    <value>显示账户与剩余时长</value>
+  </data>
+  <data name="Cli_HideLogs" xml:space="preserve">
+    <value>隐藏日志</value>
+  </data>
+  <data name="Cli_HintLinuxSudo" xml:space="preserve">
+    <value>请使用以下方式运行：sudo obxodka start（或 sudo obx start）</value>
+  </data>
+  <data name="Cli_HintWinAdmin" xml:space="preserve">
+    <value>以管理员身份打开 PowerShell 并运行：obx start</value>
+  </data>
+  <data name="Cli_InvalidCodeShort" xml:space="preserve">
+    <value>验证码无效</value>
+  </data>
+  <data name="Cli_LoadingProfile" xml:space="preserve">
+    <value>正在加载资料...</value>
+  </data>
+  <data name="Cli_LogErrorFmt" xml:space="preserve">
+    <value>错误：{0}</value>
+  </data>
+  <data name="Cli_LogStateFmt" xml:space="preserve">
+    <value>状态：{0}</value>
+  </data>
+  <data name="Cli_LoginSuccessFmt" xml:space="preserve">
+    <value>已登录：{0}</value>
+  </data>
+  <data name="Cli_LogoutSuccess" xml:space="preserve">
+    <value>会话已清除，本地令牌已移除。</value>
+  </data>
+  <data name="Cli_ManualLabel" xml:space="preserve">
+    <value>或手动</value>
+  </data>
+  <data name="Cli_NoActiveTunnelInfo" xml:space="preserve">
+    <value>未找到活动的 CLI VPN 隧道。</value>
+  </data>
+  <data name="Cli_NoActiveTunnelJsonMsg" xml:space="preserve">
+    <value>未找到活动隧道</value>
+  </data>
+  <data name="Cli_NoAvailableServers" xml:space="preserve">
+    <value>无可用服务器</value>
+  </data>
+  <data name="Cli_NoCodeEntered" xml:space="preserve">
+    <value>未输入验证码。</value>
+  </data>
+  <data name="Cli_NotAuthorizedConnectError" xml:space="preserve">
+    <value>未登录。请先运行：obx auth</value>
+  </data>
+  <data name="Cli_NotAuthorizedWarn" xml:space="preserve">
+    <value>未登录。请运行：obx auth</value>
+  </data>
+  <data name="Cli_PingingServersFmt" xml:space="preserve">
+    <value>正在测试 {0} 台服务器延迟...</value>
+  </data>
+  <data name="Cli_PreflightFailedFmt" xml:space="preserve">
+    <value>网络检查失败：{0}</value>
+  </data>
+  <data name="Cli_PrivNeedAdmin" xml:space="preserve">
+    <value>需要以管理员身份运行</value>
+  </data>
+  <data name="Cli_PrivNeedSudoTun" xml:space="preserve">
+    <value>需要 sudo (root) 和 /dev/net/tun</value>
+  </data>
+  <data name="Cli_ProfileCardTitle" xml:space="preserve">
+    <value>OBXODKA 个人资料</value>
+  </data>
+  <data name="Cli_Protection" xml:space="preserve">
+    <value>防护</value>
+  </data>
+  <data name="Cli_Protocol" xml:space="preserve">
+    <value>协议</value>
+  </data>
+  <data name="Cli_ReasonLabel" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="Cli_ReloadShellHint" xml:space="preserve">
+    <value>请重新打开终端或运行：. $PROFILE</value>
+  </data>
+  <data name="Cli_ReloginRequiredFmt" xml:space="preserve">
+    <value>需要重新登录：{0}</value>
+  </data>
+  <data name="Cli_Rx" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="Cli_SendCodeFailedFmt" xml:space="preserve">
+    <value>发送验证码失败：{0}</value>
+  </data>
+  <data name="Cli_SendingCodeFmt" xml:space="preserve">
+    <value>正在向 {0} 发送验证码...</value>
+  </data>
+  <data name="Cli_Server" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="Cli_ServerNotFoundFmt" xml:space="preserve">
+    <value>未找到服务器 '{0}'。请查看列表：obx servers</value>
+  </data>
+  <data name="Cli_ShowLogs" xml:space="preserve">
+    <value>显示日志</value>
+  </data>
+  <data name="Cli_SolutionLabel" xml:space="preserve">
+    <value>解决方案</value>
+  </data>
+  <data name="Cli_SplitAddedFmt" xml:space="preserve">
+    <value>已添加到排除列表：{0}</value>
+  </data>
+  <data name="Cli_SplitEmptyInfo" xml:space="preserve">
+    <value>分流排除列表为空。请添加：obx split add discord.exe</value>
+  </data>
+  <data name="Cli_SplitRemovedFmt" xml:space="preserve">
+    <value>已从排除列表移除：{0}</value>
+  </data>
+  <data name="Cli_SplitRuleNotFoundFmt" xml:space="preserve">
+    <value>未找到规则 '{0}'。</value>
+  </data>
+  <data name="Cli_SplitTypeApp" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="Cli_SplitTypeDomain" xml:space="preserve">
+    <value>域名 / IP</value>
+  </data>
+  <data name="Cli_SplitUsage" xml:space="preserve">
+    <value>用法：obx split list | add &lt;domain-or-exe&gt; | remove &lt;domain-or-exe&gt;</value>
+  </data>
+  <data name="Cli_StartCmdLabel" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="Cli_StateLabel" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Cli_StatusCardTitle" xml:space="preserve">
+    <value>OBXODKA 状态</value>
+  </data>
+  <data name="Cli_StopSignalFailedFmt" xml:space="preserve">
+    <value>停止 PID {0} 失败：{1}</value>
+  </data>
+  <data name="Cli_StopSignalSentFmt" xml:space="preserve">
+    <value>已向 PID {0} 发送停止信号。</value>
+  </data>
+  <data name="Cli_SystemLabel" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="Cli_ThirdPartyVpnFmt" xml:space="preserve">
+    <value>检测到第三方 VPN：{0}</value>
+  </data>
+  <data name="Cli_TunnelPrivLabel" xml:space="preserve">
+    <value>隧道权限</value>
+  </data>
+  <data name="Cli_Tx" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="Cli_UnknownCmdFmt" xml:space="preserve">
+    <value>未知命令：'{0}'。请运行 'obx --help' 查看帮助。</value>
+  </data>
+  <data name="Cli_UnknownKeyFmt" xml:space="preserve">
+    <value>未知键 '{0}'。可用：protocol, lang, {1}</value>
+  </data>
+  <data name="Cli_UnknownLangFmt" xml:space="preserve">
+    <value>未知语言 '{0}'。可用：auto, {1}</value>
+  </data>
+  <data name="Cli_UnknownProtoFmt" xml:space="preserve">
+    <value>未知协议 '{0}'。可用：auto, stream, ws, xhttp, reality</value>
+  </data>
+  <data name="Cli_Uptime" xml:space="preserve">
+    <value>在线时长</value>
+  </data>
+  <data name="Cli_VerifyingSession" xml:space="preserve">
+    <value>正在验证代码并创建会话...</value>
+  </data>
+  <data name="Cli_VpnConflictsLabel" xml:space="preserve">
+    <value>VPN 冲突</value>
+  </data>
+  <data name="Cli_ZeroBalanceTopUp" xml:space="preserve">
+    <value>0 小时（请充值）</value>
+  </data>
+  <data name="Err_AccountBanned" xml:space="preserve">
+    <value>您的账户已被封禁</value>
+  </data>
+  <data name="Err_AuthFailedPrefix" xml:space="preserve">
+    <value>登录失败：{0}</value>
+  </data>
+  <data name="Err_BadGateway" xml:space="preserve">
+    <value>服务器暂时不可用 (502/504)，请稍后重试。</value>
+  </data>
+  <data name="Err_DeviceLimit" xml:space="preserve">
+    <value>设备数量已达上限（最多 3 台）</value>
+  </data>
+  <data name="Err_DuplicateDevice" xml:space="preserve">
+    <value>此设备已注册账户，请直接登录。</value>
+  </data>
+  <data name="Err_EmailTaken" xml:space="preserve">
+    <value>该邮箱已被注册。</value>
+  </data>
+  <data name="Err_InternalServer" xml:space="preserve">
+    <value>服务器内部错误 (500)，请稍后再试。</value>
+  </data>
+  <data name="Err_InvalidCredentials" xml:space="preserve">
+    <value>邮箱或密码错误</value>
+  </data>
+  <data name="Err_NetworkUnreachable" xml:space="preserve">
+    <value>无法连接服务器。请检查网络或关闭本地 VPN/AdGuard。</value>
+  </data>
+  <data name="Err_ServerTryLater" xml:space="preserve">
+    <value>服务器错误，请稍后再试。</value>
+  </data>
+  <data name="Err_SslBlocked" xml:space="preserve">
+    <value>安全连接出错。请关闭正在拦截流量的其他 VPN、AdGuard 或杀毒软件。</value>
+  </data>
+  <data name="Err_Unauthorized" xml:space="preserve">
+    <value>未找到账户或密码错误</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>发生意外错误</value>
+  </data>
+  <data name="Err_UnknownRegistration" xml:space="preserve">
+    <value>未知注册错误</value>
+  </data>
+  <data name="Fmt_DurationHms" xml:space="preserve">
+    <value>{0}时{1:D2}分{2:D2}秒</value>
+  </data>
+  <data name="Fmt_DurationMs" xml:space="preserve">
+    <value>{0:D2}分{1:D2}秒</value>
+  </data>
+  <data name="Fmt_DurationZero" xml:space="preserve">
+    <value>0时00分00秒</value>
+  </data>
+  <data name="Lang_SystemAuto" xml:space="preserve">
+    <value>跟随系统 (自动)</value>
+  </data>
+  <data name="Loc_City_Almaty" xml:space="preserve">
+    <value>阿拉木图</value>
+  </data>
+  <data name="Loc_City_Amsterdam" xml:space="preserve">
+    <value>阿姆斯特丹</value>
+  </data>
+  <data name="Loc_City_Ashburn" xml:space="preserve">
+    <value>阿什本</value>
+  </data>
+  <data name="Loc_City_Atlanta" xml:space="preserve">
+    <value>亚特兰大</value>
+  </data>
+  <data name="Loc_City_Berlin" xml:space="preserve">
+    <value>柏林</value>
+  </data>
+  <data name="Loc_City_Chicago" xml:space="preserve">
+    <value>芝加哥</value>
+  </data>
+  <data name="Loc_City_Copenhagen" xml:space="preserve">
+    <value>哥本哈根</value>
+  </data>
+  <data name="Loc_City_Dallas" xml:space="preserve">
+    <value>达拉斯</value>
+  </data>
+  <data name="Loc_City_Dubai" xml:space="preserve">
+    <value>迪拜</value>
+  </data>
+  <data name="Loc_City_Falkenstein" xml:space="preserve">
+    <value>法尔肯施泰因</value>
+  </data>
+  <data name="Loc_City_Frankfurt" xml:space="preserve">
+    <value>法兰克福</value>
+  </data>
+  <data name="Loc_City_Helsinki" xml:space="preserve">
+    <value>赫尔辛基</value>
+  </data>
+  <data name="Loc_City_HongKong" xml:space="preserve">
+    <value>香港</value>
+  </data>
+  <data name="Loc_City_Istanbul" xml:space="preserve">
+    <value>伊斯坦布尔</value>
+  </data>
+  <data name="Loc_City_London" xml:space="preserve">
+    <value>伦敦</value>
+  </data>
+  <data name="Loc_City_LosAngeles" xml:space="preserve">
+    <value>洛杉矶</value>
+  </data>
+  <data name="Loc_City_Madrid" xml:space="preserve">
+    <value>马德里</value>
+  </data>
+  <data name="Loc_City_Miami" xml:space="preserve">
+    <value>迈阿密</value>
+  </data>
+  <data name="Loc_City_Milan" xml:space="preserve">
+    <value>米兰</value>
+  </data>
+  <data name="Loc_City_Montreal" xml:space="preserve">
+    <value>蒙特利尔</value>
+  </data>
+  <data name="Loc_City_Munich" xml:space="preserve">
+    <value>慕尼黑</value>
+  </data>
+  <data name="Loc_City_NewJersey" xml:space="preserve">
+    <value>新泽西</value>
+  </data>
+  <data name="Loc_City_NewYork" xml:space="preserve">
+    <value>纽约</value>
+  </data>
+  <data name="Loc_City_Nuremberg" xml:space="preserve">
+    <value>纽伦堡</value>
+  </data>
+  <data name="Loc_City_Osaka" xml:space="preserve">
+    <value>大阪</value>
+  </data>
+  <data name="Loc_City_Oslo" xml:space="preserve">
+    <value>奥斯陆</value>
+  </data>
+  <data name="Loc_City_Paris" xml:space="preserve">
+    <value>巴黎</value>
+  </data>
+  <data name="Loc_City_Prague" xml:space="preserve">
+    <value>布拉格</value>
+  </data>
+  <data name="Loc_City_Riga" xml:space="preserve">
+    <value>里加</value>
+  </data>
+  <data name="Loc_City_Rome" xml:space="preserve">
+    <value>罗马</value>
+  </data>
+  <data name="Loc_City_SanJose" xml:space="preserve">
+    <value>圣何塞</value>
+  </data>
+  <data name="Loc_City_Seattle" xml:space="preserve">
+    <value>西雅图</value>
+  </data>
+  <data name="Loc_City_Singapore" xml:space="preserve">
+    <value>新加坡</value>
+  </data>
+  <data name="Loc_City_Stockholm" xml:space="preserve">
+    <value>斯德哥尔摩</value>
+  </data>
+  <data name="Loc_City_Tallinn" xml:space="preserve">
+    <value>塔林</value>
+  </data>
+  <data name="Loc_City_Tashkent" xml:space="preserve">
+    <value>塔什干</value>
+  </data>
+  <data name="Loc_City_Tokyo" xml:space="preserve">
+    <value>东京</value>
+  </data>
+  <data name="Loc_City_Toronto" xml:space="preserve">
+    <value>多伦多</value>
+  </data>
+  <data name="Loc_City_Vienna" xml:space="preserve">
+    <value>维也纳</value>
+  </data>
+  <data name="Loc_City_Vilnius" xml:space="preserve">
+    <value>维尔纽斯</value>
+  </data>
+  <data name="Loc_City_Warsaw" xml:space="preserve">
+    <value>华沙</value>
+  </data>
+  <data name="Loc_City_Zurich" xml:space="preserve">
+    <value>苏黎世</value>
+  </data>
+  <data name="Loc_Country_AE" xml:space="preserve">
+    <value>阿联酋</value>
+  </data>
+  <data name="Loc_Country_AT" xml:space="preserve">
+    <value>奥地利</value>
+  </data>
+  <data name="Loc_Country_CA" xml:space="preserve">
+    <value>加拿大</value>
+  </data>
+  <data name="Loc_Country_CH" xml:space="preserve">
+    <value>瑞士</value>
+  </data>
+  <data name="Loc_Country_CZ" xml:space="preserve">
+    <value>捷克</value>
+  </data>
+  <data name="Loc_Country_DE" xml:space="preserve">
+    <value>德国</value>
+  </data>
+  <data name="Loc_Country_DK" xml:space="preserve">
+    <value>丹麦</value>
+  </data>
+  <data name="Loc_Country_EE" xml:space="preserve">
+    <value>爱沙尼亚</value>
+  </data>
+  <data name="Loc_Country_ES" xml:space="preserve">
+    <value>西班牙</value>
+  </data>
+  <data name="Loc_Country_FI" xml:space="preserve">
+    <value>芬兰</value>
+  </data>
+  <data name="Loc_Country_FR" xml:space="preserve">
+    <value>法国</value>
+  </data>
+  <data name="Loc_Country_GB" xml:space="preserve">
+    <value>英国</value>
+  </data>
+  <data name="Loc_Country_HK" xml:space="preserve">
+    <value>香港</value>
+  </data>
+  <data name="Loc_Country_IT" xml:space="preserve">
+    <value>意大利</value>
+  </data>
+  <data name="Loc_Country_JP" xml:space="preserve">
+    <value>日本</value>
+  </data>
+  <data name="Loc_Country_KZ" xml:space="preserve">
+    <value>哈萨克斯坦</value>
+  </data>
+  <data name="Loc_Country_LT" xml:space="preserve">
+    <value>立陶宛</value>
+  </data>
+  <data name="Loc_Country_LV" xml:space="preserve">
+    <value>拉脱维亚</value>
+  </data>
+  <data name="Loc_Country_NL" xml:space="preserve">
+    <value>荷兰</value>
+  </data>
+  <data name="Loc_Country_NO" xml:space="preserve">
+    <value>挪威</value>
+  </data>
+  <data name="Loc_Country_PL" xml:space="preserve">
+    <value>波兰</value>
+  </data>
+  <data name="Loc_Country_SE" xml:space="preserve">
+    <value>瑞典</value>
+  </data>
+  <data name="Loc_Country_SG" xml:space="preserve">
+    <value>新加坡</value>
+  </data>
+  <data name="Loc_Country_TR" xml:space="preserve">
+    <value>土耳其</value>
+  </data>
+  <data name="Loc_Country_US" xml:space="preserve">
+    <value>美国</value>
+  </data>
+  <data name="Loc_Country_UZ" xml:space="preserve">
+    <value>乌兹别克斯坦</value>
+  </data>
+  <data name="Loc_MirrorsTag" xml:space="preserve">
+    <value>镜像</value>
+  </data>
+  <data name="Proto_BadgeAuto" xml:space="preserve">
+    <value>选择中...</value>
+  </data>
+  <data name="Proto_DescReality" xml:space="preserve">
+    <value>直连隐身协议，支持 TLS 前 SessionID 校验与合法网站伪装。</value>
+  </data>
+  <data name="Proto_DescWs" xml:space="preserve">
+    <value>基于 CDN 的 WebSocket 加密云盾，用于突破严格封锁。</value>
+  </data>
+  <data name="Proto_DescXhttp" xml:space="preserve">
+    <value>分离式 HTTP 传输（GET/POST），可稳定对抗强 DPI 过滤。</value>
+  </data>
+  <data name="Proto_ShortAuto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Set_AddExeFailed" xml:space="preserve">
+    <value>无法添加 .exe 文件。</value>
+  </data>
+  <data name="Set_ButtonReset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Set_DeleteRuleConfirm" xml:space="preserve">
+    <value>删除规则？</value>
+  </data>
+  <data name="Set_DeleteRuleTitle" xml:space="preserve">
+    <value>删除规则</value>
+  </data>
+  <data name="Set_InvalidDomainOrIp" xml:space="preserve">
+    <value>请输入有效的域名或 IP 地址。</value>
+  </data>
+  <data name="Set_LoadAppsFailed" xml:space="preserve">
+    <value>加载应用列表失败。</value>
+  </data>
+  <data name="Set_ResetRulesConfirm" xml:space="preserve">
+    <value>重置所有应用的 VPN 分流规则吗？</value>
+  </data>
+  <data name="Set_ResetRulesTitle" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Set_RuleAlreadyExists" xml:space="preserve">
+    <value>规则已存在。</value>
+  </data>
+  <data name="Set_SpeedTestBtnStart" xml:space="preserve">
+    <value>测速</value>
+  </data>
+  <data name="Set_SpeedTestBtnStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Set_SpeedTestConnecting" xml:space="preserve">
+    <value>正在连接并测量延迟...</value>
+  </data>
+  <data name="Set_SpeedTestFailed" xml:space="preserve">
+    <value>测速失败（请检查网络）</value>
+  </data>
+  <data name="Set_SpeedTestStarting" xml:space="preserve">
+    <value>正在开始测速...</value>
+  </data>
+  <data name="Set_VpnDisconnectRequired" xml:space="preserve">
+    <value>请先断开 VPN 再修改应用列表。</value>
+  </data>
+  <data name="Store_PaymentPendingBody" xml:space="preserve">
+    <value>Google Play 正在处理您的付款。</value>
+  </data>
+  <data name="Store_PaymentPendingTitle" xml:space="preserve">
+    <value>处理中</value>
+  </data>
+  <data name="Store_PaymentSuccessBody" xml:space="preserve">
+    <value>支付成功！您的余额已充值。</value>
+  </data>
+  <data name="Store_PaymentSuccessHours" xml:space="preserve">
+    <value>支付成功！时长已计入您的余额。</value>
+  </data>
+  <data name="Store_PaymentSuccessTitle" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Store_PaymentVerifyError" xml:space="preserve">
+    <value>充值时长时连接服务器出错。请确认网络畅通后重试。</value>
+  </data>
+  <data name="Store_ThemeAppliedSuccess" xml:space="preserve">
+    <value>主题已成功应用！</value>
+  </data>
+  <data name="Store_ThemeApplyFailed" xml:space="preserve">
+    <value>无法应用主题。</value>
+  </data>
+  <data name="Store_ThemeDeletedSuccess" xml:space="preserve">
+    <value>主题已删除。</value>
+  </data>
+  <data name="Store_ThemeResetConfirm" xml:space="preserve">
+    <value>恢复默认主题吗？</value>
+  </data>
+  <data name="UiAuth_BrandTitle" xml:space="preserve">
+    <value>OBXODKA</value>
+  </data>
+  <data name="UiAuth_ChangeEmail" xml:space="preserve">
+    <value>更改邮箱</value>
+  </data>
+  <data name="UiAuth_CodeHintAndroid" xml:space="preserve">
+    <value>请输入邮件或网站二维码窗口中的 6 位数字验证码。</value>
+  </data>
+  <data name="UiAuth_CodeHintDefault" xml:space="preserve">
+    <value>请输入发送至您邮箱的 6 位数字验证码。</value>
+  </data>
+  <data name="UiAuth_CodePlaceholder" xml:space="preserve">
+    <value>6 位验证码</value>
+  </data>
+  <data name="UiAuth_CodeSentTarget" xml:space="preserve">
+    <value>验证码已发送至 {0}。
+请输入邮件中的 6 位数字验证码：</value>
+  </data>
+  <data name="UiAuth_ConnFailTitle" xml:space="preserve">
+    <value>连接失败</value>
+  </data>
+  <data name="UiAuth_EmailPlaceholder" xml:space="preserve">
+    <value>您的邮箱</value>
+  </data>
+  <data name="UiAuth_InvalidEmailTitle" xml:space="preserve">
+    <value>邮箱无效</value>
+  </data>
+  <data name="UiAuth_PasteCodeBtn" xml:space="preserve">
+    <value>从剪贴板粘贴验证码</value>
+  </data>
+  <data name="UiAuth_ScanQrBtn" xml:space="preserve">
+    <value>扫描网站二维码</value>
+  </data>
+  <data name="UiAuth_SendErrorTitle" xml:space="preserve">
+    <value>发送失败</value>
+  </data>
+  <data name="UiAuth_SpamHint" xml:space="preserve">
+    <value>验证码已发送至您的邮箱，请留意垃圾邮件文件夹。
+官方发件邮箱：no-reply.obxodkavpn@gmail.com</value>
+  </data>
+  <data name="UiAuth_Subtitle" xml:space="preserve">
+    <value>无需密码即可快速登录与注册。一键连接，即刻受保护。</value>
+  </data>
+  <data name="UiAuth_TypoBody" xml:space="preserve">
+    <value>邮箱地址可能有误：
+{0}
+
+您是否是指：
+{1}？
+
+要更正地址吗？</value>
+  </data>
+  <data name="UiAuth_TypoTitle" xml:space="preserve">
+    <value>可能存在拼写错误</value>
+  </data>
+  <data name="UiAv_AccountLabel" xml:space="preserve">
+    <value>账户</value>
+  </data>
+  <data name="UiAv_AdBlockDesc" xml:space="preserve">
+    <value>在 DNS 数据包级别过滤广告和追踪器</value>
+  </data>
+  <data name="UiAv_AddBtn" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="UiAv_AuthCodeSentFmt" xml:space="preserve">
+    <value>验证码已发送至 {0}，请查收邮件。</value>
+  </data>
+  <data name="UiAv_AuthEnterCode" xml:space="preserve">
+    <value>请输入邮件中的验证码。</value>
+  </data>
+  <data name="UiAv_AuthEnterEmail" xml:space="preserve">
+    <value>请输入有效的电子邮箱地址。</value>
+  </data>
+  <data name="UiAv_AuthInvalidCode" xml:space="preserve">
+    <value>验证码无效。</value>
+  </data>
+  <data name="UiAv_AuthSendFailed" xml:space="preserve">
+    <value>发送验证码失败。</value>
+  </data>
+  <data name="UiAv_AuthSendingCode" xml:space="preserve">
+    <value>正在发送验证码...</value>
+  </data>
+  <data name="UiAv_AuthVerifyingCode" xml:space="preserve">
+    <value>正在验证...</value>
+  </data>
+  <data name="UiAv_AutoRecommended" xml:space="preserve">
+    <value>自动（推荐）</value>
+  </data>
+  <data name="UiAv_AutoRecommendedDesc" xml:space="preserve">
+    <value>智能选择并在受阻时即时轮换传输协议</value>
+  </data>
+  <data name="UiAv_AutoReconnectDesc" xml:space="preserve">
+    <value>网络切换时自动恢复会话</value>
+  </data>
+  <data name="UiAv_BalanceDaysFmt" xml:space="preserve">
+    <value>{0} 天 {1} 小时</value>
+  </data>
+  <data name="UiAv_BalanceHoursFmt" xml:space="preserve">
+    <value>{0:F1} 小时</value>
+  </data>
+  <data name="UiAv_BalanceTimeLabel" xml:space="preserve">
+    <value>剩余时长</value>
+  </data>
+  <data name="UiAv_BlockIpv6Desc" xml:space="preserve">
+    <value>当节点不支持 IPv6 路由时禁用 IPv6 流量</value>
+  </data>
+  <data name="UiAv_BlockIpv6Title" xml:space="preserve">
+    <value>IPv6 泄漏防护</value>
+  </data>
+  <data name="UiAv_ClientVersionLabel" xml:space="preserve">
+    <value>客户端版本</value>
+  </data>
+  <data name="UiAv_ConnectionProtocol" xml:space="preserve">
+    <value>连接协议</value>
+  </data>
+  <data name="UiAv_DeleteDeviceFailed" xml:space="preserve">
+    <value>移除设备失败：{0}</value>
+  </data>
+  <data name="UiAv_DeviceRemoved" xml:space="preserve">
+    <value>设备已从账户移除。</value>
+  </data>
+  <data name="UiAv_DiagApiFail" xml:space="preserve">
+    <value>✖ 不可达</value>
+  </data>
+  <data name="UiAv_DiagApiOk" xml:space="preserve">
+    <value>✔ 可达 ({0} ms)</value>
+  </data>
+  <data name="UiAv_DiagConflictLine" xml:space="preserve">
+    <value>VPN 冲突：{0}</value>
+  </data>
+  <data name="UiAv_DiagConflictNone" xml:space="preserve">
+    <value>未检测到</value>
+  </data>
+  <data name="UiAv_DiagDnsUnresolved" xml:space="preserve">
+    <value>解析失败</value>
+  </data>
+  <data name="UiAv_DiagHeader" xml:space="preserve">
+    <value>网络与 TUN 权限诊断</value>
+  </data>
+  <data name="UiAv_DiagInitialHint" xml:space="preserve">
+    <value>点击“运行诊断”以检查权限、DNS 和 API。</value>
+  </data>
+  <data name="UiAv_DiagMtuLine" xml:space="preserve">
+    <value>Smart MTU：{0} 字节</value>
+  </data>
+  <data name="UiAv_DiagOsLine" xml:space="preserve">
+    <value>系统：{0}</value>
+  </data>
+  <data name="UiAv_DiagPrivFail" xml:space="preserve">
+    <value>✖ 无权限</value>
+  </data>
+  <data name="UiAv_DiagRunning" xml:space="preserve">
+    <value>正在检查权限、DNS Anti-Poison 和 API 可用性...</value>
+  </data>
+  <data name="UiAv_DiagTunLine" xml:space="preserve">
+    <value>隧道权限：{0} ({1})</value>
+  </data>
+  <data name="UiAv_ErrorShort" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="UiAv_ForceWsDesc" xml:space="preserve">
+    <value>在严格过滤 H2 的网络中使用 WSS 传输</value>
+  </data>
+  <data name="UiAv_ForceWsTitle" xml:space="preserve">
+    <value>强制使用 WebSocket</value>
+  </data>
+  <data name="UiAv_KillSwitchDesc" xml:space="preserve">
+    <value>连接断开时阻止绕过隧道的流量</value>
+  </data>
+  <data name="UiAv_ListEmpty" xml:space="preserve">
+    <value>列表为空</value>
+  </data>
+  <data name="UiAv_LoadDevicesFailed" xml:space="preserve">
+    <value>加载设备失败：{0}</value>
+  </data>
+  <data name="UiAv_LoadServersFailed" xml:space="preserve">
+    <value>加载服务器失败：{0}</value>
+  </data>
+  <data name="UiAv_NetErrorShort" xml:space="preserve">
+    <value>网络错误</value>
+  </data>
+  <data name="UiAv_NoServers" xml:space="preserve">
+    <value>没有可用服务器，请检查网络连接。</value>
+  </data>
+  <data name="UiAv_PrivLinuxRoot" xml:space="preserve">
+    <value>配置 Linux 路由需要 root 权限（请通过 sudo 或 pkexec 运行）。</value>
+  </data>
+  <data name="UiAv_PrivOsUnsupported" xml:space="preserve">
+    <value>不支持此操作系统。</value>
+  </data>
+  <data name="UiAv_PrivWinAdmin" xml:space="preserve">
+    <value>管理员 (Wintun)</value>
+  </data>
+  <data name="UiAv_PrivWinNeedAdmin" xml:space="preserve">
+    <value>要在 Windows 上启动 Wintun，请以管理员身份运行此应用。</value>
+  </data>
+  <data name="UiAv_ReferralCodeLabel" xml:space="preserve">
+    <value>邀请码</value>
+  </data>
+  <data name="UiAv_RunDiagBtn" xml:space="preserve">
+    <value>运行诊断</value>
+  </data>
+  <data name="UiAv_SelectServerEllipsis" xml:space="preserve">
+    <value>选择服务器...</value>
+  </data>
+  <data name="UiAv_SessionEndedFmt" xml:space="preserve">
+    <value>会话已结束：{0}</value>
+  </data>
+  <data name="UiAv_SplitDesc" xml:space="preserve">
+    <value>流量将直接绕过 VPN 的域名、IP 或可执行文件。</value>
+  </data>
+  <data name="UiAv_SplitPlaceholder" xml:space="preserve">
+    <value>例如：gosuslugi.ru 或 discord.exe</value>
+  </data>
+  <data name="UiAv_TelemetryDesc" xml:space="preserve">
+    <value>仅发送关键连接错误以提升稳定性</value>
+  </data>
+  <data name="UiAv_TelemetryTitle" xml:space="preserve">
+    <value>匿名错误遥测</value>
+  </data>
+  <data name="UiAv_ThirdPartyVpnWarn" xml:space="preserve">
+    <value>警告：检测到第三方 VPN ({0})。</value>
+  </data>
+  <data name="UiAv_ToggleOff" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="UiAv_ToggleOn" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="UiAv_TunNotSupported" xml:space="preserve">
+    <value>当前操作系统不支持 TUN 连接。</value>
+  </data>
+  <data name="UiCfg_AutoReconnectDesc" xml:space="preserve">
+    <value>切换网络时自动恢复连接。</value>
+  </data>
+  <data name="UiCfg_AutoReconnectTitle" xml:space="preserve">
+    <value>自动重连</value>
+  </data>
+  <data name="UiCfg_AutoUpper" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="UiCfg_BadgeActive" xml:space="preserve">
+    <value>运行中</value>
+  </data>
+  <data name="UiCfg_BadgeProbing" xml:space="preserve">
+    <value>探测中</value>
+  </data>
+  <data name="UiCfg_BadgeSelected" xml:space="preserve">
+    <value>已选定</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyDesc" xml:space="preserve">
+    <value>强制使用 WebSocket CDN。</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyTitle" xml:space="preserve">
+    <value>仅通过 Cloudflare</value>
+  </data>
+  <data name="UiCfg_DefaultCardDesc" xml:space="preserve">
+    <value>低延迟抗 DPI 的多路加密双工传输流。</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyDesc" xml:space="preserve">
+    <value>阻止 IPv6 与 Teredo 泄漏。</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyTitle" xml:space="preserve">
+    <value>仅 IPv4 模式</value>
+  </data>
+  <data name="UiCfg_KillSwitchDesc" xml:space="preserve">
+    <value>断线时自动拦截未加密流量。</value>
+  </data>
+  <data name="UiCfg_KillSwitchTitle" xml:space="preserve">
+    <value>Kill Switch (断网保护)</value>
+  </data>
+  <data name="UiCfg_LanguageDesc" xml:space="preserve">
+    <value>自动跟随系统语言或手动选择。</value>
+  </data>
+  <data name="UiCfg_LanguageTitle" xml:space="preserve">
+    <value>界面语言</value>
+  </data>
+  <data name="UiCfg_LockBanner" xml:space="preserve">
+    <value>VPN 运行中 — 请先断开连接再修改网络参数。</value>
+  </data>
+  <data name="UiCfg_LockProtoTooltip" xml:space="preserve">
+    <value>请先断开 VPN 再切换协议</value>
+  </data>
+  <data name="UiCfg_LockTooltipShort" xml:space="preserve">
+    <value>请先断开 VPN 再修改</value>
+  </data>
+  <data name="UiCfg_ProtoAutoDesc" xml:space="preserve">
+    <value>智能通道自动匹配最佳传输并在遭遇封锁时毫秒级切换。</value>
+  </data>
+  <data name="UiCfg_ProtoAutoModeTitle" xml:space="preserve">
+    <value>自动 • 智能优选</value>
+  </data>
+  <data name="UiCfg_ProtoAutoStar" xml:space="preserve">
+    <value>自动 ★</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTitle" xml:space="preserve">
+    <value>自动选择（推荐）</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTooltip" xml:space="preserve">
+    <value>自动优选（推荐）— 遭遇封锁时智能轮换所有传输协议。</value>
+  </data>
+  <data name="UiCfg_ProtoHeader" xml:space="preserve">
+    <value>协议与传输</value>
+  </data>
+  <data name="UiCfg_ProtoHintAuto" xml:space="preserve">
+    <value>自动优选（推荐）：{0}。点击下方协议可手动锁定。</value>
+  </data>
+  <data name="UiCfg_ProtoHintLocked" xml:space="preserve">
+    <value>已锁定协议 {0}。点击“自动”可恢复智能轮换。</value>
+  </data>
+  <data name="UiCfg_ReliabilityHeader" xml:space="preserve">
+    <value>可靠性与安全</value>
+  </data>
+  <data name="UiCfg_RuBypassDesc" xml:space="preserve">
+    <value>.ru 域名、网段及俄罗斯服务始终绕过 VPN 以保护节点 IP。</value>
+  </data>
+  <data name="UiCfg_RuBypassTitle" xml:space="preserve">
+    <value>全面直连 RU 流量</value>
+  </data>
+  <data name="UiCfg_RuBypassTooltip" xml:space="preserve">
+    <value>强制直连 RU 域规则始终开启</value>
+  </data>
+  <data name="UiCfg_SpeedFinal" xml:space="preserve">
+    <value>{0:F1} Mbps ({1:F1} MB/s){2}（峰值：{3:F1} Mbps）</value>
+  </data>
+  <data name="UiCfg_SpeedLive" xml:space="preserve">
+    <value>{0:F1} Mbps ({1:F1} MB/s) [{2}秒]</value>
+  </data>
+  <data name="UiCfg_SpeedTestDesc" xml:space="preserve">
+    <value>测量下载速度与延迟。</value>
+  </data>
+  <data name="UiCfg_SpeedTestTitle" xml:space="preserve">
+    <value>网络测速</value>
+  </data>
+  <data name="UiCfg_StartupDesc" xml:space="preserve">
+    <value>登录系统时自动启动应用。</value>
+  </data>
+  <data name="UiCfg_StartupTitle" xml:space="preserve">
+    <value>开机自启动</value>
+  </data>
+  <data name="UiCfg_Subtitle" xml:space="preserve">
+    <value>具备混淆与抗封锁保护的自动轮换传输通道。</value>
+  </data>
+  <data name="UiCfg_ThemesDesc" xml:space="preserve">
+    <value>主题商店与动态样式。</value>
+  </data>
+  <data name="UiCfg_ThemesTitle" xml:space="preserve">
+    <value>外观主题</value>
+  </data>
+  <data name="UiCfg_TimezoneDesc" xml:space="preserve">
+    <value>连接时自动同步 Windows 时区至节点国家，断开后恢复。</value>
+  </data>
+  <data name="UiCfg_TimezoneTitle" xml:space="preserve">
+    <value>匹配服务器时区</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyActive" xml:space="preserve">
+    <value>Samsung Bixby 语音控制已开启。</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyCmds" xml:space="preserve">
+    <value>• “打开 Obxodka VPN”
+• “关闭 Obxodka VPN”
+• “检查 Obxodka 状态”
+• Bixby 日常程序：快捷方式“开启 VPN”/“关闭 VPN”</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintActive" xml:space="preserve">
+    <value>说“Hi, Bixby”或在 Bixby 日常程序中添加操作：</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintOff" xml:space="preserve">
+    <value>说“Hi, Bixby”并说出以下命令之一：</value>
+  </data>
+  <data name="UiCfg_VoiceDesc" xml:space="preserve">
+    <value>无需打开应用，直接通过语音控制 VPN。</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiActive" xml:space="preserve">
+    <value>Google Gemini 语音控制已开启。</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiCmds" xml:space="preserve">
+    <value>• “打开 Obxodka VPN”
+• “关闭 Obxodka VPN”
+• “查看 Obxodka 状态”</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiHint" xml:space="preserve">
+    <value>使用 Gemini 语音控制 VPN。说“Hey Google”后说出以下命令：</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfigured" xml:space="preserve">
+    <value>您的设备尚未配置语音助手。</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfiguredShort" xml:space="preserve">
+    <value>未配置</value>
+  </data>
+  <data name="UiCfg_VoiceOpenAndroidBtn" xml:space="preserve">
+    <value>打开 Android 助手设置</value>
+  </data>
+  <data name="UiCfg_VoiceSayPrompt" xml:space="preserve">
+    <value>说“Hey Google”并说出以下命令之一：</value>
+  </data>
+  <data name="UiCfg_VoiceSettingsOff" xml:space="preserve">
+    <value>Obxodka 设置中已关闭语音控制。</value>
+  </data>
+  <data name="UiCfg_VoiceTitle" xml:space="preserve">
+    <value>语音助手</value>
+  </data>
+  <data name="UiDel_ItemDevices" xml:space="preserve">
+    <value>所有已绑定的设备 (HWID)</value>
+  </data>
+  <data name="UiDel_ItemKeys" xml:space="preserve">
+    <value>个人加密密钥与令牌</value>
+  </data>
+  <data name="UiDel_ItemSubs" xml:space="preserve">
+    <value>所有有效订阅与剩余时长</value>
+  </data>
+  <data name="UiDel_Title" xml:space="preserve">
+    <value>删除账户</value>
+  </data>
+  <data name="UiDel_Warning" xml:space="preserve">
+    <value>此操作无法撤销。您的所有个人资料数据将被永久删除：</value>
+  </data>
+  <data name="UiDev_ActiveAt" xml:space="preserve">
+    <value>活跃时间：{0}</value>
+  </data>
+  <data name="UiDev_CurrentDevice" xml:space="preserve">
+    <value>当前设备</value>
+  </data>
+  <data name="UiDlg_Accept" xml:space="preserve">
+    <value>接受</value>
+  </data>
+  <data name="UiDlg_Allow" xml:space="preserve">
+    <value>允许</value>
+  </data>
+  <data name="UiDlg_Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="UiDlg_CancelUpper" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="UiDlg_Continue" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="UiDlg_Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="UiDlg_DeleteUpper" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="UiDlg_DoneReady" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="UiDlg_Fix" xml:space="preserve">
+    <value>修正</value>
+  </data>
+  <data name="UiDlg_GotIt" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="UiDlg_Later" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="UiDlg_NoConnection" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="UiDlg_OpenSettings" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="UiDlg_Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="UiDlg_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="UiMain_ApplyingTheme" xml:space="preserve">
+    <value>正在应用主题...</value>
+  </data>
+  <data name="UiMain_ConfiguringVisuals" xml:space="preserve">
+    <value>正在配置视觉外观</value>
+  </data>
+  <data name="UiMain_ResettingTheme" xml:space="preserve">
+    <value>正在重置主题...</value>
+  </data>
+  <data name="UiMain_RestoringSystemLook" xml:space="preserve">
+    <value>正在恢复系统外观</value>
+  </data>
+  <data name="UiNav_Config" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="UiNav_Devices" xml:space="preserve">
+    <value>设备</value>
+  </data>
+  <data name="UiNav_DevicesShort" xml:space="preserve">
+    <value>设备</value>
+  </data>
+  <data name="UiNav_Logout" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="UiNav_LogoutConfirm" xml:space="preserve">
+    <value>确定要退出当前账户吗？</value>
+  </data>
+  <data name="UiNav_LogoutTitle" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="UiNav_OptionsShort" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="UiNav_Profile" xml:space="preserve">
+    <value>个人资料</value>
+  </data>
+  <data name="UiNav_ReportBug" xml:space="preserve">
+    <value>反馈问题</value>
+  </data>
+  <data name="UiNav_Reviews" xml:space="preserve">
+    <value>评价</value>
+  </data>
+  <data name="UiNav_Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="UiNav_Split" xml:space="preserve">
+    <value>分流</value>
+  </data>
+  <data name="UiNav_StatusOffline" xml:space="preserve">
+    <value>已断开</value>
+  </data>
+  <data name="UiNav_TunnelShort" xml:space="preserve">
+    <value>隧道</value>
+  </data>
+  <data name="UiPay_AmountRangeFx" xml:space="preserve">
+    <value>充值金额需在 {0}{1} 至 {0}{2} 之间。</value>
+  </data>
+  <data name="UiPay_AmountRangeRub" xml:space="preserve">
+    <value>充值金额需在 {0} ₽ 至 {1:N0} ₽ 之间。</value>
+  </data>
+  <data name="UiPay_BadgeHoursBonus" xml:space="preserve">
+    <value>+{0}小时赠送</value>
+  </data>
+  <data name="UiPay_BadgeNoBonus" xml:space="preserve">
+    <value>无赠送</value>
+  </data>
+  <data name="UiPay_BadgePctBonus" xml:space="preserve">
+    <value>+{0}% 赠送</value>
+  </data>
+  <data name="UiPay_BadgeZeroBonus" xml:space="preserve">
+    <value>0% 赠送</value>
+  </data>
+  <data name="UiPay_BuyGooglePlayTemplate" xml:space="preserve">
+    <value>使用 Google Play 支付 {0}</value>
+  </data>
+  <data name="UiPay_BuySimpleTemplate" xml:space="preserve">
+    <value>以 {0} 购买</value>
+  </data>
+  <data name="UiPay_BuyTemplate" xml:space="preserve">
+    <value>以 {0} 购买 ({1})</value>
+  </data>
+  <data name="UiPay_CheckBtn" xml:space="preserve">
+    <value>检查状态</value>
+  </data>
+  <data name="UiPay_CheckTitle" xml:space="preserve">
+    <value>付款查询</value>
+  </data>
+  <data name="UiPay_CheckingBtn" xml:space="preserve">
+    <value>检查中...</value>
+  </data>
+  <data name="UiPay_ConstructorSubEur" xml:space="preserve">
+    <value>5 € 至 100 €。支持欧洲/独联体银行卡及 PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorSubRu" xml:space="preserve">
+    <value>50 ₽ 至 10,000 ₽。满 300 ₽ 最高赠送 +140% 时长</value>
+  </data>
+  <data name="UiPay_ConstructorSubUsd" xml:space="preserve">
+    <value>$5 至 $100。支持国际银行卡 (Visa、MC) 与 PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorTitle" xml:space="preserve">
+    <value>自定义套餐 — 自选金额</value>
+  </data>
+  <data name="UiPay_CreditFxBase" xml:space="preserve">
+    <value>到账时长：{0} 小时（1 单位 = 100 小时）</value>
+  </data>
+  <data name="UiPay_CreditRubBase" xml:space="preserve">
+    <value>到账时长：{0} 小时（1 ₽ = 1 小时）</value>
+  </data>
+  <data name="UiPay_CreditWithBonus" xml:space="preserve">
+    <value>到账时长：{0} 小时（{1} 小时基础 + {2} 小时赠送）</value>
+  </data>
+  <data name="UiPay_DefaultSubtitle" xml:space="preserve">
+    <value>选择适合您的不限速时长套餐</value>
+  </data>
+  <data name="UiPay_DescMaxGlobal" xml:space="preserve">
+    <value>家庭与全设备尊享套餐（最多支持 5 台同时使用）。</value>
+  </data>
+  <data name="UiPay_DescMaxRu" xml:space="preserve">
+    <value>全设备超值方案（最多支持 5 台同时在线）。</value>
+  </data>
+  <data name="UiPay_DescOptimalGlobal" xml:space="preserve">
+    <value>流媒体、4K 视频与游戏最受欢迎套餐。</value>
+  </data>
+  <data name="UiPay_DescOptimalRu" xml:space="preserve">
+    <value>适合数月高清流媒体和游戏畅玩。</value>
+  </data>
+  <data name="UiPay_DescStarter" xml:space="preserve">
+    <value>日常浏览与体验的理想选择。</value>
+  </data>
+  <data name="UiPay_DescStarterEur" xml:space="preserve">
+    <value>支持欧洲/国际银行卡或 PayPal。不限速。</value>
+  </data>
+  <data name="UiPay_DescStarterGlobal" xml:space="preserve">
+    <value>支持国际银行卡或 PayPal。不限速。</value>
+  </data>
+  <data name="UiPay_GpBasicSub" xml:space="preserve">
+    <value>250 小时基础 + 10 小时赠送</value>
+  </data>
+  <data name="UiPay_GpBasicTitle" xml:space="preserve">
+    <value>基础包 — 260 小时 (+4%)</value>
+  </data>
+  <data name="UiPay_GpConnectError" xml:space="preserve">
+    <value>无法连接 Google Play 计费服务，请确认 Google Play 服务可用且已登录账户。</value>
+  </data>
+  <data name="UiPay_GpMiniSub" xml:space="preserve">
+    <value>轻松体验，经济实惠</value>
+  </data>
+  <data name="UiPay_GpMiniTitle" xml:space="preserve">
+    <value>迷你包 — 100 小时</value>
+  </data>
+  <data name="UiPay_GpProSub" xml:space="preserve">
+    <value>2000 小时基础 + 2700 小时赠送</value>
+  </data>
+  <data name="UiPay_GpProTitle" xml:space="preserve">
+    <value>专业包 — 4,700 小时 (+135%)</value>
+  </data>
+  <data name="UiPay_GpUltraSub" xml:space="preserve">
+    <value>5000 小时基础 + 7000 小时赠送</value>
+  </data>
+  <data name="UiPay_GpUltraTitle" xml:space="preserve">
+    <value>至尊包 — 12,000 小时 (+140%)</value>
+  </data>
+  <data name="UiPay_Hit120" xml:space="preserve">
+    <value>热销 +120%</value>
+  </data>
+  <data name="UiPay_Hit50" xml:space="preserve">
+    <value>热销 +50%</value>
+  </data>
+  <data name="UiPay_HoursWithBonus" xml:space="preserve">
+    <value>{0} 小时（含 +{1} 小时赠送）</value>
+  </data>
+  <data name="UiPay_InfoEur" xml:space="preserve">
+    <value>支持 PayPal 及欧洲、哈萨克斯坦、乌兹别克斯坦、亚美尼亚、格鲁吉亚与非受制裁白俄罗斯银行的 Visa/Mastercard（需开通国际欧元支付）。</value>
+  </data>
+  <data name="UiPay_InfoRu" xml:space="preserve">
+    <value>SBP 将直接跳转至银行应用。银行卡清算可能需要 2–15 分钟，确认后时长自动到账。</value>
+  </data>
+  <data name="UiPay_InfoTitle" xml:space="preserve">
+    <value>付款到账说明</value>
+  </data>
+  <data name="UiPay_InfoUsd" xml:space="preserve">
+    <value>支持 PayPal 及欧洲、哈萨克斯坦、乌兹别克斯坦、亚美尼亚、格鲁吉亚与非受制裁白俄罗斯银行的 Visa/Mastercard（需开通国际美元支付）。</value>
+  </data>
+  <data name="UiPay_InvoiceOpenedFmt" xml:space="preserve">
+    <value>{0} ({1}) 账单已在浏览器中打开，付款成功后余额将自动更新。</value>
+  </data>
+  <data name="UiPay_LinkGenFailed" xml:space="preserve">
+    <value>无法生成 Lava.top 支付链接。</value>
+  </data>
+  <data name="UiPay_MaxVip22" xml:space="preserve">
+    <value>旗舰版 (VIP x2.2)</value>
+  </data>
+  <data name="UiPay_MaxVip235" xml:space="preserve">
+    <value>旗舰版 (VIP x2.35)</value>
+  </data>
+  <data name="UiPay_MethodCardShort" xml:space="preserve">
+    <value>银行卡</value>
+  </data>
+  <data name="UiPay_MethodGlobalCardBtn" xml:space="preserve">
+    <value>💳 国际银行卡</value>
+  </data>
+  <data name="UiPay_MethodRuCardBtn" xml:space="preserve">
+    <value>💳 RF 银行卡</value>
+  </data>
+  <data name="UiPay_MethodRuCardShort" xml:space="preserve">
+    <value>RF 银行卡</value>
+  </data>
+  <data name="UiPay_MethodSbpBtn" xml:space="preserve">
+    <value>⚡ SBP (扫码/银行)</value>
+  </data>
+  <data name="UiPay_MethodSbpShort" xml:space="preserve">
+    <value>SBP</value>
+  </data>
+  <data name="UiPay_MethodsHintEur" xml:space="preserve">
+    <value>支付方式：欧洲/独联体银行卡 (Visa、Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintGlobal" xml:space="preserve">
+    <value>支付方式：国际银行卡 (Visa、Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintRu" xml:space="preserve">
+    <value>支持方式：SBP（二维码/银行）• 银行卡（Mir、Visa、MC）</value>
+  </data>
+  <data name="UiPay_MoreGooglePlaySub" xml:space="preserve">
+    <value>100 至 12,000 小时 — 自动按您所在地区的货币计价</value>
+  </data>
+  <data name="UiPay_MoreGooglePlayTitle" xml:space="preserve">
+    <value>更多套餐 (GOOGLE PLAY)</value>
+  </data>
+  <data name="UiPay_OpenPayError" xml:space="preserve">
+    <value>打开付款页面时发生意外错误。</value>
+  </data>
+  <data name="UiPay_Optimal" xml:space="preserve">
+    <value>优选版</value>
+  </data>
+  <data name="UiPay_PayBtnTemplate" xml:space="preserve">
+    <value>支付 {0} ({1})</value>
+  </data>
+  <data name="UiPay_PendingDesc" xml:space="preserve">
+    <value>付款已提交至银行处理。若显示“处理中”，清算完成后（2–15 分钟）时长将自动到账。</value>
+  </data>
+  <data name="UiPay_PendingTitle" xml:space="preserve">
+    <value>等待付款确认...</value>
+  </data>
+  <data name="UiPay_PresetChipTemplate" xml:space="preserve">
+    <value>{0} ({1}小时)</value>
+  </data>
+  <data name="UiPay_PurchaseErrorFmt" xml:space="preserve">
+    <value>购买失败：{0}</value>
+  </data>
+  <data name="UiPay_Starter" xml:space="preserve">
+    <value>入门版</value>
+  </data>
+  <data name="UiPay_StarterBonus50" xml:space="preserve">
+    <value>入门版 (+50%)</value>
+  </data>
+  <data name="UiPay_StillProcessing" xml:space="preserve">
+    <value>支付网关仍在处理中，确认后时长将立即计入余额。</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalEur" xml:space="preserve">
+    <value>欧洲及全球支付：支持 Visa/Mastercard 与 PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalUsd" xml:space="preserve">
+    <value>全球支付：支持 Visa/Mastercard 银行卡与 PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGooglePlay" xml:space="preserve">
+    <value>通过 Google Play 付款 — 关闭 VPN 时不消耗时长</value>
+  </data>
+  <data name="UiPay_SubtitleRu" xml:space="preserve">
+    <value>通过 SBP 及银行卡支付 — 关闭 VPN 时不消耗时长</value>
+  </data>
+  <data name="UiPay_Title" xml:space="preserve">
+    <value>套餐方案</value>
+  </data>
+  <data name="UiPay_UnexpectedPayError" xml:space="preserve">
+    <value>付款过程中发生意外错误。</value>
+  </data>
+  <data name="UiPlat_AllFilesFilter" xml:space="preserve">
+    <value>所有文件 (*.*)</value>
+  </data>
+  <data name="UiPlat_BatteryBody" xml:space="preserve">
+    <value>为保持息屏时 VPN 稳定不断线，请允许应用不受电池优化限制。
+
+立即允许吗？</value>
+  </data>
+  <data name="UiPlat_BatteryTitle" xml:space="preserve">
+    <value>后台运行与电池</value>
+  </data>
+  <data name="UiPlat_CertFoundDetails" xml:space="preserve">
+    <value>位于“{0}”。指纹：{1}</value>
+  </data>
+  <data name="UiPlat_CertStoreMachine" xml:space="preserve">
+    <value>计算机证书存储</value>
+  </data>
+  <data name="UiPlat_CertStoreUser" xml:space="preserve">
+    <value>用户证书存储</value>
+  </data>
+  <data name="UiPlat_CertSystemStoreAndroid" xml:space="preserve">
+    <value>在 Android 系统证书库中发现</value>
+  </data>
+  <data name="UiPlat_CertTrustedStore" xml:space="preserve">
+    <value>在受信任的证书颁发机构中发现</value>
+  </data>
+  <data name="UiPlat_CertUserStoreAndroid" xml:space="preserve">
+    <value>已安装于“用户证书”中</value>
+  </data>
+  <data name="UiPlat_EnableBtn" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="UiPlat_ExeFilter" xml:space="preserve">
+    <value>可执行文件 (*.exe)</value>
+  </data>
+  <data name="UiPlat_HolidayMessage" xml:space="preserve">
+    <value>节日快乐！是否开启节日主题？</value>
+  </data>
+  <data name="UiPlat_HolidayTitle" xml:space="preserve">
+    <value>节日快乐！</value>
+  </data>
+  <data name="UiPlat_NotifChannelDesc" xml:space="preserve">
+    <value>显示连接状态</value>
+  </data>
+  <data name="UiPlat_PickExeTitle" xml:space="preserve">
+    <value>选择要绕过 VPN 的可执行文件 (.exe)</value>
+  </data>
+  <data name="UiPlat_QrNoActivity" xml:space="preserve">
+    <value>应用窗口不可用，无法启动扫描器。</value>
+  </data>
+  <data name="UiPlat_QrPlayDownloading" xml:space="preserve">
+    <value>扫码模块正在从 Google Play 下载，请一分钟后重试。</value>
+  </data>
+  <data name="UiPlat_QrStartError" xml:space="preserve">
+    <value>无法启动二维码扫描器。</value>
+  </data>
+  <data name="UiPlat_SecBadSha" xml:space="preserve">
+    <value>下载的更新校验和与官方版本不匹配，为保安全已阻止启动。</value>
+  </data>
+  <data name="UiPlat_SecBadSig" xml:space="preserve">
+    <value>安装程序数字签名缺失或已损坏，已阻止更新。</value>
+  </data>
+  <data name="UiPlat_SecMissingSha" xml:space="preserve">
+    <value>发行说明中缺少必需的 SHA-256 校验和，已阻止更新。</value>
+  </data>
+  <data name="UiPlat_SecurityErrorTitle" xml:space="preserve">
+    <value>安全错误</value>
+  </data>
+  <data name="UiPlat_SystemVpnFailed" xml:space="preserve">
+    <value>无法启动系统 VPN 服务。</value>
+  </data>
+  <data name="UiPlat_TileConnected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="UiPlat_TileDisconnected" xml:space="preserve">
+    <value>已断开</value>
+  </data>
+  <data name="UiPlat_TunAllocFailed" xml:space="preserve">
+    <value>Android 无法分配 TUN 接口描述符。</value>
+  </data>
+  <data name="UiPlat_TunInitError" xml:space="preserve">
+    <value>TUN 初始化错误：{0}</value>
+  </data>
+  <data name="UiPlat_TunRevoked" xml:space="preserve">
+    <value>VPN 权限已被系统收回或正被其他应用占用。</value>
+  </data>
+  <data name="UiPlat_UpToDate" xml:space="preserve">
+    <value>您当前已是最新版本 (v{0})。</value>
+  </data>
+  <data name="UiPlat_UpToDateSource" xml:space="preserve">
+    <value>您当前已是最新版本 v{0} ({1})。</value>
+  </data>
+  <data name="UiPlat_UpdateAvailableTitle" xml:space="preserve">
+    <value>发现新版本</value>
+  </data>
+  <data name="UiPlat_UpdateDirectBody" xml:space="preserve">
+    <value>Obxodka 新版本 v{0} 已发布（当前安装 v{1}）。{2}
+
+立即下载并安装吗？</value>
+  </data>
+  <data name="UiPlat_UpdateDirectTitle" xml:space="preserve">
+    <value>Obxodka 更新</value>
+  </data>
+  <data name="UiPlat_UpdateGpBody" xml:space="preserve">
+    <value>Google Play 已有新版本 v{0}（当前安装 v{1}）。{2}
+
+立即更新吗？</value>
+  </data>
+  <data name="UiPlat_UpdateMsStoreBody" xml:space="preserve">
+    <value>Microsoft Store 已有新版本 v{0}（当前安装 v{1}）。{2}
+
+是否打开 Microsoft Store 页面？</value>
+  </data>
+  <data name="UiPlat_UpdatesTitle" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="UiPlat_UserDeclinedVpn" xml:space="preserve">
+    <value>用户拒绝了连接请求</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyConnecting" xml:space="preserve">
+    <value>Obxodka VPN 正在连接中</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyOff" xml:space="preserve">
+    <value>Obxodka VPN 已处于关闭状态</value>
+  </data>
+  <data name="UiPlat_VoiceConnectingNow" xml:space="preserve">
+    <value>Obxodka VPN 正在连接</value>
+  </data>
+  <data name="UiPlat_VoiceDisconnectingNow" xml:space="preserve">
+    <value>Obxodka VPN 正在断开</value>
+  </data>
+  <data name="UiPlat_VoiceOff" xml:space="preserve">
+    <value>Obxodka 设置中已关闭语音控制</value>
+  </data>
+  <data name="UiPlat_VoiceTurnedOff" xml:space="preserve">
+    <value>Obxodka VPN 已关闭</value>
+  </data>
+  <data name="UiPlat_VoiceTurningOnBg" xml:space="preserve">
+    <value>正在后台开启 Obxodka VPN</value>
+  </data>
+  <data name="UiPlat_VoiceUnknownCmd" xml:space="preserve">
+    <value>未知的 Obxodka 命令</value>
+  </data>
+  <data name="UiPlat_VoiceWorking" xml:space="preserve">
+    <value>Obxodka VPN 正在运行</value>
+  </data>
+  <data name="UiPlat_VoiceWorkingLocation" xml:space="preserve">
+    <value>Obxodka VPN 正在运行 ({0})</value>
+  </data>
+  <data name="UiPlat_WhatNew" xml:space="preserve">
+    <value>
+
+更新内容：
+{0}</value>
+  </data>
+  <data name="UiPlat_WinNotifLostBody" xml:space="preserve">
+    <value>与服务器的连接已断开，是否立即重连？</value>
+  </data>
+  <data name="UiPlat_WinNotifLostTitle" xml:space="preserve">
+    <value>意外断开连接</value>
+  </data>
+  <data name="UiPlat_WinNotifReconnect" xml:space="preserve">
+    <value>重新连接</value>
+  </data>
+  <data name="UiProf_AccountMgmt" xml:space="preserve">
+    <value>账户管理</value>
+  </data>
+  <data name="UiProf_ActivateBtn" xml:space="preserve">
+    <value>激活</value>
+  </data>
+  <data name="UiProf_AdBlockActiveRules" xml:space="preserve">
+    <value>L3 过滤已开启（启用规则：{0:N0}）</value>
+  </data>
+  <data name="UiProf_AdBlockActiveStats" xml:space="preserve">
+    <value>L3 过滤已开启（{0:N0} 条规则，已拦截：{1:N0}）</value>
+  </data>
+  <data name="UiProf_AdBlockDesc" xml:space="preserve">
+    <value>L3 广告与追踪器过滤</value>
+  </data>
+  <data name="UiProf_AdBlockTitle" xml:space="preserve">
+    <value>广告拦截</value>
+  </data>
+  <data name="UiProf_BalanceHeader" xml:space="preserve">
+    <value>余额</value>
+  </data>
+  <data name="UiProf_BankProcessingHint" xml:space="preserve">
+    <value>付款后银行处理约需 2–15 分钟，时长将自动到账。</value>
+  </data>
+  <data name="UiProf_DeleteAccount" xml:space="preserve">
+    <value>删除账户</value>
+  </data>
+  <data name="UiProf_GoogleAccount" xml:space="preserve">
+    <value>GOOGLE 账户</value>
+  </data>
+  <data name="UiProf_LockVpnHint" xml:space="preserve">
+    <value>仅在关闭 VPN 时才能更改此设置。</value>
+  </data>
+  <data name="UiProf_PrivacyHeader" xml:space="preserve">
+    <value>隐私与过滤</value>
+  </data>
+  <data name="UiProf_PromoDesc" xml:space="preserve">
+    <value>激活优惠码或邀请好友（赠送 24 小时）</value>
+  </data>
+  <data name="UiProf_PromoPlaceholder" xml:space="preserve">
+    <value>输入优惠码或好友邀请码...</value>
+  </data>
+  <data name="UiProf_PromoTitle" xml:space="preserve">
+    <value>优惠码与邀请计划</value>
+  </data>
+  <data name="UiProf_ProviderAccount" xml:space="preserve">
+    <value>{0} 账户</value>
+  </data>
+  <data name="UiProf_SignOutAccount" xml:space="preserve">
+    <value>退出当前账户</value>
+  </data>
+  <data name="UiProf_SubHeader" xml:space="preserve">
+    <value>订阅</value>
+  </data>
+  <data name="UiProf_TelemetryDesc" xml:space="preserve">
+    <value>发送匿名错误统计信息</value>
+  </data>
+  <data name="UiProf_TelemetryTitle" xml:space="preserve">
+    <value>遥测统计</value>
+  </data>
+  <data name="UiProf_TopUpBtn" xml:space="preserve">
+    <value>充值</value>
+  </data>
+  <data name="UiProf_UntilDate" xml:space="preserve">
+    <value>有效期至 {0}</value>
+  </data>
+  <data name="UiProf_ZeroBalance" xml:space="preserve">
+    <value>0小时 00分</value>
+  </data>
+  <data name="UiProf_ZeroBalanceSec" xml:space="preserve">
+    <value>0小时 00分 00秒</value>
+  </data>
+  <data name="UiSplit_ActiveAppsCount" xml:space="preserve">
+    <value>{0} 个应用</value>
+  </data>
+  <data name="UiSplit_ActiveBadge" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="UiSplit_ActiveBypassHeader" xml:space="preserve">
+    <value>已绕过的应用（快速关闭）</value>
+  </data>
+  <data name="UiSplit_ActiveRoutesHeader" xml:space="preserve">
+    <value>活跃直连分流路由</value>
+  </data>
+  <data name="UiSplit_AddUpper" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="UiSplit_CannotExcludeApp" xml:space="preserve">
+    <value>无法将 Obxodka 应用本身加入排除列表。</value>
+  </data>
+  <data name="UiSplit_CannotExcludeDomain" xml:space="preserve">
+    <value>无法将 Obxodka 自身域名或资源加入排除列表。</value>
+  </data>
+  <data name="UiSplit_CustomDomainsHeader" xml:space="preserve">
+    <value>自定义绕过 VPN 的域名与 IP</value>
+  </data>
+  <data name="UiSplit_DomainPlaceholder" xml:space="preserve">
+    <value>输入域名 (mybank.ru) 或 IP (1.2.3.4)...</value>
+  </data>
+  <data name="UiSplit_EmptyCustomDomains" xml:space="preserve">
+    <value>暂无自定义域名或 IP 地址。</value>
+  </data>
+  <data name="UiSplit_FilterAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="UiSplit_FilterAllCount" xml:space="preserve">
+    <value>全部 ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedCount" xml:space="preserve">
+    <value>已绕过 ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedEmpty" xml:space="preserve">
+    <value>已绕过 (0)</value>
+  </data>
+  <data name="UiSplit_InvalidDomainHint" xml:space="preserve">
+    <value>请输入有效的域名（如 mybank.ru）或 IPv4 地址。</value>
+  </data>
+  <data name="UiSplit_LockBanner" xml:space="preserve">
+    <value>VPN 运行中 — 请先断开再编辑分流规则。</value>
+  </data>
+  <data name="UiSplit_MoreChips" xml:space="preserve">
+    <value>还有 +{0}</value>
+  </data>
+  <data name="UiSplit_RefreshUpper" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="UiSplit_RoutesCount" xml:space="preserve">
+    <value>{0} 条路由</value>
+  </data>
+  <data name="UiSplit_RoutesHint" xml:space="preserve">
+    <value>连接 VPN 并打开所选网站或应用后，活动路由将自动显示在这里。</value>
+  </data>
+  <data name="UiSplit_RoutesWaiting" xml:space="preserve">
+    <value>等待流量触发：访问所选网站或应用时将立即添加直连路由。</value>
+  </data>
+  <data name="UiSplit_RuCatsHeader" xml:space="preserve">
+    <value>RU 服务分类（绕过 VPN）</value>
+  </data>
+  <data name="UiSplit_RuFullAlwaysOn" xml:space="preserve">
+    <value>全面直连 RU（始终开启）</value>
+  </data>
+  <data name="UiSplit_RuSubnetsDefault" xml:space="preserve">
+    <value>ru_subnets.bin (7,416 个 RU 网段) • 全部 .RU、.РФ、.SU 和 .YANDEX 域名</value>
+  </data>
+  <data name="UiSplit_RuSubnetsSynced" xml:space="preserve">
+    <value>ru_subnets.bin (7,416 个 RU 网段) • .RU/.РФ/.SU • +{0} 个 category-ru 域名</value>
+  </data>
+  <data name="UiSplit_SearchPlaceholder" xml:space="preserve">
+    <value>按名称或 .exe / 包名搜索...</value>
+  </data>
+  <data name="UiSplit_SmartBrowserDesc" xml:space="preserve">
+    <value>无需关闭 VPN，所选本地服务与域名将直接通过本地网络访问。</value>
+  </data>
+  <data name="UiSplit_SmartBrowserTitle" xml:space="preserve">
+    <value>浏览器智能分流</value>
+  </data>
+  <data name="UiSplit_TabApps" xml:space="preserve">
+    <value>应用程序 (.exe)</value>
+  </data>
+  <data name="UiSplit_TabSites" xml:space="preserve">
+    <value>网站与 RU 服务</value>
+  </data>
+  <data name="UiSplit_TabSitesCount" xml:space="preserve">
+    <value>网站与 RU 服务 ({0})</value>
+  </data>
+  <data name="UiSplit_Title" xml:space="preserve">
+    <value>分流规则</value>
+  </data>
+  <data name="UiTheme_ActiveBadge" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="UiTheme_AlreadyActive" xml:space="preserve">
+    <value>主题已启用</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveDesc" xml:space="preserve">
+    <value>窗口失焦或最小化时不暂停视频与动画特效</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveTitle" xml:space="preserve">
+    <value>始终保持特效与视频运行</value>
+  </data>
+  <data name="UiTheme_AmbientDesc" xml:space="preserve">
+    <value>窗口开启时循环播放主题氛围音</value>
+  </data>
+  <data name="UiTheme_AmbientTitle" xml:space="preserve">
+    <value>主题环境音</value>
+  </data>
+  <data name="UiTheme_ApplyShort" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="UiTheme_ApplyTheme" xml:space="preserve">
+    <value>应用主题</value>
+  </data>
+  <data name="UiTheme_AuthorFmt" xml:space="preserve">
+    <value>作者：{0}</value>
+  </data>
+  <data name="UiTheme_BadgeFrame" xml:space="preserve">
+    <value>边框</value>
+  </data>
+  <data name="UiTheme_BadgeParticles" xml:space="preserve">
+    <value>粒子</value>
+  </data>
+  <data name="UiTheme_BadgeShaders" xml:space="preserve">
+    <value>着色器</value>
+  </data>
+  <data name="UiTheme_BadgeSounds" xml:space="preserve">
+    <value>音效</value>
+  </data>
+  <data name="UiTheme_CardOpacityDesc" xml:space="preserve">
+    <value>调节界面透明度以透出底层主题背景</value>
+  </data>
+  <data name="UiTheme_CardOpacityTitle" xml:space="preserve">
+    <value>卡片透明度</value>
+  </data>
+  <data name="UiTheme_CatalogErrFmt" xml:space="preserve">
+    <value>加载主题目录失败：{0}</value>
+  </data>
+  <data name="UiTheme_CatalogUnavailable" xml:space="preserve">
+    <value>主题目录暂时不可用或为空。</value>
+  </data>
+  <data name="UiTheme_ClickDesc" xml:space="preserve">
+    <value>为按钮与开关提供声音反馈</value>
+  </data>
+  <data name="UiTheme_ClickTitle" xml:space="preserve">
+    <value>点击音效</value>
+  </data>
+  <data name="UiTheme_Community" xml:space="preserve">
+    <value>社区</value>
+  </data>
+  <data name="UiTheme_CustomDescFallback" xml:space="preserve">
+    <value>Obxodka 自定义主题。</value>
+  </data>
+  <data name="UiTheme_DeleteConfirm" xml:space="preserve">
+    <value>确定要从设备中删除主题“{0}”吗？</value>
+  </data>
+  <data name="UiTheme_DeleteFailed" xml:space="preserve">
+    <value>无法删除主题。</value>
+  </data>
+  <data name="UiTheme_DeleteTip" xml:space="preserve">
+    <value>删除主题</value>
+  </data>
+  <data name="UiTheme_DeleteTitle" xml:space="preserve">
+    <value>删除主题</value>
+  </data>
+  <data name="UiTheme_Download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="UiTheme_DownloadAndApply" xml:space="preserve">
+    <value>下载并应用</value>
+  </data>
+  <data name="UiTheme_DownloadErrStatus" xml:space="preserve">
+    <value>下载主题失败：{0}</value>
+  </data>
+  <data name="UiTheme_DownloadErrTitle" xml:space="preserve">
+    <value>主题下载错误</value>
+  </data>
+  <data name="UiTheme_DownloadErrorStatus" xml:space="preserve">
+    <value>下载失败</value>
+  </data>
+  <data name="UiTheme_DownloadFailedFallback" xml:space="preserve">
+    <value>无法下载主题。</value>
+  </data>
+  <data name="UiTheme_Downloading" xml:space="preserve">
+    <value>正在下载...</value>
+  </data>
+  <data name="UiTheme_DownloadingPct" xml:space="preserve">
+    <value>下载中 {0}%</value>
+  </data>
+  <data name="UiTheme_EmptyFilters" xml:space="preserve">
+    <value>没有找到符合所选筛选条件的主题。</value>
+  </data>
+  <data name="UiTheme_EmptyInstalled" xml:space="preserve">
+    <value>您尚未安装任何主题。
+前往“社区”标签页浏览并下载主题！</value>
+  </data>
+  <data name="UiTheme_ExceptionFmt" xml:space="preserve">
+    <value>异常：{0}</value>
+  </data>
+  <data name="UiTheme_FilterAnim" xml:space="preserve">
+    <value>动画</value>
+  </data>
+  <data name="UiTheme_FilterSound" xml:space="preserve">
+    <value>音效</value>
+  </data>
+  <data name="UiTheme_FilterVideo" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="UiTheme_FramesDesc" xml:space="preserve">
+    <value>屏幕边框、角标装饰及卡片框线</value>
+  </data>
+  <data name="UiTheme_FramesTitle" xml:space="preserve">
+    <value>装饰边框</value>
+  </data>
+  <data name="UiTheme_GlowDesc" xml:space="preserve">
+    <value>调节霓虹光环与量子水晶的发光亮度</value>
+  </data>
+  <data name="UiTheme_GlowTitle" xml:space="preserve">
+    <value>霓虹光晕强度</value>
+  </data>
+  <data name="UiTheme_Installed" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="UiTheme_InstalledCount" xml:space="preserve">
+    <value>已安装 ({0})</value>
+  </data>
+  <data name="UiTheme_Official" xml:space="preserve">
+    <value>官方</value>
+  </data>
+  <data name="UiTheme_OfficialTip" xml:space="preserve">
+    <value>OctoCore 开发团队官方认证主题</value>
+  </data>
+  <data name="UiTheme_ParallaxDesc" xml:space="preserve">
+    <value>背景壁纸随鼠标指针微距视差移动</value>
+  </data>
+  <data name="UiTheme_ParallaxTitle" xml:space="preserve">
+    <value>视差与壁纸动态跟随</value>
+  </data>
+  <data name="UiTheme_ParticlesDesc" xml:space="preserve">
+    <value>动态粒子效果（樱花瓣、雪花、星辰）</value>
+  </data>
+  <data name="UiTheme_ParticlesTitle" xml:space="preserve">
+    <value>动态动画与粒子效果</value>
+  </data>
+  <data name="UiTheme_PreviewAnimBtn" xml:space="preserve">
+    <value>动态按钮</value>
+  </data>
+  <data name="UiTheme_PreviewShaders" xml:space="preserve">
+    <value>屏幕着色器</value>
+  </data>
+  <data name="UiTheme_PreviewSoundPack" xml:space="preserve">
+    <value>音效包</value>
+  </data>
+  <data name="UiTheme_PreviewTip" xml:space="preserve">
+    <value>主题预览</value>
+  </data>
+  <data name="UiTheme_PreviewVideoBg" xml:space="preserve">
+    <value>动态视频背景</value>
+  </data>
+  <data name="UiTheme_ReportSent" xml:space="preserve">
+    <value>对主题“{0}”的举报已提交审核，感谢您共同维护社区安全！</value>
+  </data>
+  <data name="UiTheme_ReportTip" xml:space="preserve">
+    <value>举报主题</value>
+  </data>
+  <data name="UiTheme_ReportTitle" xml:space="preserve">
+    <value>主题举报</value>
+  </data>
+  <data name="UiTheme_Reset" xml:space="preserve">
+    <value>重置主题</value>
+  </data>
+  <data name="UiTheme_SearchPlaceholder" xml:space="preserve">
+    <value>搜索主题 (sakura, neon, cyberpunk, dark)...</value>
+  </data>
+  <data name="UiTheme_SeasonalDesc" xml:space="preserve">
+    <value>根据日期展示冬季雪花、节日图标与庆典主题</value>
+  </data>
+  <data name="UiTheme_SeasonalTitle" xml:space="preserve">
+    <value>节日特效与图标</value>
+  </data>
+  <data name="UiTheme_SfxDesc" xml:space="preserve">
+    <value>播放点击及隧道连接音效</value>
+  </data>
+  <data name="UiTheme_SfxTitle" xml:space="preserve">
+    <value>主题音效</value>
+  </data>
+  <data name="UiTheme_SfxVolTitle" xml:space="preserve">
+    <value>音效音量</value>
+  </data>
+  <data name="UiTheme_Subtitle" xml:space="preserve">
+    <value>应用外观定制与动态主题</value>
+  </data>
+  <data name="UiTheme_SyncGitHubTip" xml:space="preserve">
+    <value>从 GitHub 同步</value>
+  </data>
+  <data name="UiTheme_UnknownDownloadErr" xml:space="preserve">
+    <value>未知下载错误</value>
+  </data>
+  <data name="UiTheme_UnknownUpdateErr" xml:space="preserve">
+    <value>未知更新错误</value>
+  </data>
+  <data name="UiTheme_UpdateAvailTip" xml:space="preserve">
+    <value>可更新至版本 v{0}</value>
+  </data>
+  <data name="UiTheme_UpdateBtnFmt" xml:space="preserve">
+    <value>更新 (v{0})</value>
+  </data>
+  <data name="UiTheme_UpdateErrStatus" xml:space="preserve">
+    <value>主题更新失败：{0}</value>
+  </data>
+  <data name="UiTheme_UpdateErrTitle" xml:space="preserve">
+    <value>主题更新错误</value>
+  </data>
+  <data name="UiTheme_UpdateTitle" xml:space="preserve">
+    <value>主题更新</value>
+  </data>
+  <data name="UiTheme_Updated" xml:space="preserve">
+    <value>主题“{0}”已更新至 v{1}！</value>
+  </data>
+  <data name="UiTheme_UpdatedApplied" xml:space="preserve">
+    <value>主题“{0}”已更新至 v{1} 并启用！</value>
+  </data>
+  <data name="UiTheme_Updating" xml:space="preserve">
+    <value>正在更新...</value>
+  </data>
+  <data name="UiTheme_UpdatingPct" xml:space="preserve">
+    <value>更新中 {0}%</value>
+  </data>
+  <data name="UiTheme_VideoDesc" xml:space="preserve">
+    <value>在背景循环播放动态视频替代静态壁纸</value>
+  </data>
+  <data name="UiTheme_VideoTitle" xml:space="preserve">
+    <value>主题视频背景</value>
+  </data>
+  <data name="UiVpn_AssistantDisabledConfirm" xml:space="preserve">
+    <value>目前已在应用设置中禁用 Google Gemini 和 Samsung Bixby 语音控制。
+
+是否打开 Obxodka 设置？</value>
+  </data>
+  <data name="UiVpn_CannotConnect" xml:space="preserve">
+    <value>无法建立与服务器的连接。</value>
+  </data>
+  <data name="UiVpn_CertHowToAndroid" xml:space="preserve">
+    <value>删除方法：
+1. 在设置中打开“受信任的凭据”。
+2. 切换到“用户”选项卡。
+3. 点击该证书并选择“移除”。</value>
+  </data>
+  <data name="UiVpn_CertHowToWindows" xml:space="preserve">
+    <value>删除方法：
+1. 在打开的“certmgr”窗口中展开“受信任的根证书颁发机构” -&gt; “证书”。
+2. 找到该证书，右键点击 -&gt; “删除”。</value>
+  </data>
+  <data name="UiVpn_CertMissingRelogin" xml:space="preserve">
+    <value>缺少 VPN 证书，请重新登录。</value>
+  </data>
+  <data name="UiVpn_CertVerifyFailed" xml:space="preserve">
+    <value>服务器安全证书验证失败，请刷新服务器列表或联系客服。</value>
+  </data>
+  <data name="UiVpn_ConnTimeout" xml:space="preserve">
+    <value>无法连接服务器（响应超时）。
+
+可能原因：
+• 运营商拦截 TLS 或协议
+• 网络连接不稳定
+
+请重试。</value>
+  </data>
+  <data name="UiVpn_CopiedBadge" xml:space="preserve">
+    <value>已复制 {0}！</value>
+  </data>
+  <data name="UiVpn_Counting" xml:space="preserve">
+    <value>计算中...</value>
+  </data>
+  <data name="UiVpn_DisclosureBody" xml:space="preserve">
+    <value>Obxodka 使用 Android VpnService 建立安全加密隧道，以保护您的网络流量。
+
+• 我们不保存浏览历史、网络日志或个人数据。
+• 所有数据均经过加密传输。
+
+您同意使用 VPN 连接来保护网络吗？</value>
+  </data>
+  <data name="UiVpn_DisclosureTitle" xml:space="preserve">
+    <value>VPN 隐私与使用说明</value>
+  </data>
+  <data name="UiVpn_Download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="UiVpn_Duration" xml:space="preserve">
+    <value>时长</value>
+  </data>
+  <data name="UiVpn_GenericToggleError" xml:space="preserve">
+    <value>连接或断开时发生错误</value>
+  </data>
+  <data name="UiVpn_KeyExpired" xml:space="preserve">
+    <value>密钥已过期或设备未授权，请重新登录账户。</value>
+  </data>
+  <data name="UiVpn_LimitTitle" xml:space="preserve">
+    <value>限额</value>
+  </data>
+  <data name="UiVpn_LogSavedHint" xml:space="preserve">
+    <value>
+
+详细日志已保存至：
+{0}</value>
+  </data>
+  <data name="UiVpn_LoginRequiredAssistantBody" xml:space="preserve">
+    <value>登录 Obxodka 账户后，即可通过快捷设置面板或语音命令开关 VPN。</value>
+  </data>
+  <data name="UiVpn_LoginRequiredTitle" xml:space="preserve">
+    <value>需要登录</value>
+  </data>
+  <data name="UiVpn_MitmBody" xml:space="preserve">
+    <value>您的设备安装了第三方根证书：
+“{0}”
+
+警告：未使用 VPN 时，该证书可能使运营商或第三方解密 HTTPS 流量并窃取密码。
+
+{1}
+
+是否打开设置将其移除？</value>
+  </data>
+  <data name="UiVpn_MitmTitle" xml:space="preserve">
+    <value>检测到流量拦截证书！</value>
+  </data>
+  <data name="UiVpn_NetFailureTitle" xml:space="preserve">
+    <value>网络故障</value>
+  </data>
+  <data name="UiVpn_NoAvailableTime" xml:space="preserve">
+    <value>无可用时长。</value>
+  </data>
+  <data name="UiVpn_NoInternetBody" xml:space="preserve">
+    <value>设备已连接到网络，但无法访问互联网。
+
+可能是流量余额不足、需要 Wi-Fi 认证或运营商网络故障。
+
+请检查连接后重试。</value>
+  </data>
+  <data name="UiVpn_NoInternetTitle" xml:space="preserve">
+    <value>无法访问互联网</value>
+  </data>
+  <data name="UiVpn_NoNetworkBody" xml:space="preserve">
+    <value>设备无互联网连接（Wi-Fi 或网线未连接）。
+
+请检查网络后重试。</value>
+  </data>
+  <data name="UiVpn_NoNetworkBodyMobile" xml:space="preserve">
+    <value>无网络连接（Wi-Fi 或移动数据已关闭）。
+
+请检查互联网连接后重试。</value>
+  </data>
+  <data name="UiVpn_NoNetworkTitle" xml:space="preserve">
+    <value>无网络连接</value>
+  </data>
+  <data name="UiVpn_RefreshServers" xml:space="preserve">
+    <value>刷新列表</value>
+  </data>
+  <data name="UiVpn_SelectServerFallback" xml:space="preserve">
+    <value>请选择服务器</value>
+  </data>
+  <data name="UiVpn_ServerListEmpty" xml:space="preserve">
+    <value>服务器列表为空</value>
+  </data>
+  <data name="UiVpn_ServerListFailedRetry" xml:space="preserve">
+    <value>无法获取服务器列表。请检查网络并点击“启动”重试。</value>
+  </data>
+  <data name="UiVpn_ServerNotFound" xml:space="preserve">
+    <value>无法找到服务器，请检查设备的网络连接。</value>
+  </data>
+  <data name="UiVpn_ServerOnline" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="UiVpn_ServerSelect" xml:space="preserve">
+    <value>选择服务器</value>
+  </data>
+  <data name="UiVpn_ServerSelectPrompt" xml:space="preserve">
+    <value>选择最佳连接节点位置：</value>
+  </data>
+  <data name="UiVpn_SessionExpiredRelogin" xml:space="preserve">
+    <value>会话已过期，请重新登录。</value>
+  </data>
+  <data name="UiVpn_SwitchServerFailed" xml:space="preserve">
+    <value>切换服务器失败：{0}</value>
+  </data>
+  <data name="UiVpn_SwitchServerTitle" xml:space="preserve">
+    <value>切换服务器</value>
+  </data>
+  <data name="UiVpn_Switching" xml:space="preserve">
+    <value>正在切换...</value>
+  </data>
+  <data name="UiVpn_SwitchingServer" xml:space="preserve">
+    <value>正在切换服务器...</value>
+  </data>
+  <data name="UiVpn_TapToRefresh" xml:space="preserve">
+    <value>点击刷新</value>
+  </data>
+  <data name="UiVpn_TempUnavailable" xml:space="preserve">
+    <value>服务器暂时不可用或网络已中断。
+
+请检查网络连接后重试。</value>
+  </data>
+  <data name="UiVpn_ThirdPartyPrompt" xml:space="preserve">
+    <value>检测到第三方 VPN ({0})。
+
+如果您已关闭它，Obxodka 将自动清理残留适配器并连接。
+
+是否继续？</value>
+  </data>
+  <data name="UiVpn_ThirdPartyTitle" xml:space="preserve">
+    <value>第三方 VPN</value>
+  </data>
+  <data name="UiVpn_TimeExpiredBody" xml:space="preserve">
+    <value>您的可用余额时长已用尽。
+
+请充值后重新开启 VPN。</value>
+  </data>
+  <data name="UiVpn_TimeExpiredShort" xml:space="preserve">
+    <value>套餐时长已耗尽，请充值。</value>
+  </data>
+  <data name="UiVpn_TimeExpiredTitle" xml:space="preserve">
+    <value>时长已用尽</value>
+  </data>
+  <data name="UiVpn_TopUpBalanceBtn" xml:space="preserve">
+    <value>充值余额</value>
+  </data>
+  <data name="UiVpn_Traffic" xml:space="preserve">
+    <value>流量</value>
+  </data>
+  <data name="UiVpn_Upload" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="Vpn_AllProtos0Rx" xml:space="preserve">
+    <value>无法通过任何协议建立双向连接 (0 RX)。</value>
+  </data>
+  <data name="Vpn_ApplyingNetworkSettings" xml:space="preserve">
+    <value>正在应用网络设置...</value>
+  </data>
+  <data name="Vpn_BuildingRoute" xml:space="preserve">
+    <value>正在构建经由 {0} 的路由...</value>
+  </data>
+  <data name="Vpn_CertMissingRelogin" xml:space="preserve">
+    <value>缺少 VPN 证书。请重新登录。</value>
+  </data>
+  <data name="Vpn_CertOldRelogin" xml:space="preserve">
+    <value>检测到过期证书。请重新登录。</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedDuplex" xml:space="preserve">
+    <value>连接已确认（已发送 {0} B，已接收 {1} B）！正在激活...</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedSecureDuplex" xml:space="preserve">
+    <value>连接已确认（已发送 {0} B，已接收 {1} B）！安全连接已建立。</value>
+  </data>
+  <data name="Vpn_CheckingChannelDuplex" xml:space="preserve">
+    <value>正在检测双向通道（发送与接收）...</value>
+  </data>
+  <data name="Vpn_CheckingInternetAndDns" xml:space="preserve">
+    <value>正在检查互联网和 DNS 连接...</value>
+  </data>
+  <data name="Vpn_CheckingTunnelReadiness" xml:space="preserve">
+    <value>正在检查隧道就绪状态 (TX/RX)...</value>
+  </data>
+  <data name="Vpn_CleaningOldSettings" xml:space="preserve">
+    <value>正在清理旧网络设置...</value>
+  </data>
+  <data name="Vpn_ConnectAction" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="Vpn_ConnectErrorFmt" xml:space="preserve">
+    <value>连接错误：{0}</value>
+  </data>
+  <data name="Vpn_Connected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="Vpn_Connecting" xml:space="preserve">
+    <value>正在连接...</value>
+  </data>
+  <data name="Vpn_ConnectingToNode" xml:space="preserve">
+    <value>正在连接至 {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingToServer" xml:space="preserve">
+    <value>正在连接至服务器 {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingViaCloudflareShield" xml:space="preserve">
+    <value>正在通过 Cloudflare Shield（云端伪装）连接...</value>
+  </data>
+  <data name="Vpn_ConnectingViaVoileStream" xml:space="preserve">
+    <value>正在通过多路 Voile Stream（直连通道）连接...</value>
+  </data>
+  <data name="Vpn_ConnectingWithProtocol" xml:space="preserve">
+    <value>正在连接至 {0}:{1} ({2})...</value>
+  </data>
+  <data name="Vpn_ConnectionFailed" xml:space="preserve">
+    <value>错误：{0}</value>
+  </data>
+  <data name="Vpn_ConnectionRestored" xml:space="preserve">
+    <value>[SMART CONNECT] 连接已恢复！</value>
+  </data>
+  <data name="Vpn_ConnectionRestoredTls" xml:space="preserve">
+    <value>[SMART CONNECT] 已通过 TCP/TLS 恢复连接！</value>
+  </data>
+  <data name="Vpn_DefaultConnectionError" xml:space="preserve">
+    <value>连接错误</value>
+  </data>
+  <data name="Vpn_DisconnectAction" xml:space="preserve">
+    <value>断开</value>
+  </data>
+  <data name="Vpn_Disconnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="Vpn_Disconnecting" xml:space="preserve">
+    <value>正在断开...</value>
+  </data>
+  <data name="Vpn_DisconnectingVpn" xml:space="preserve">
+    <value>正在断开 VPN...</value>
+  </data>
+  <data name="Vpn_DnsFailureDetected" xml:space="preserve">
+    <value>检测到系统 DNS 故障，正在自动恢复服务器...</value>
+  </data>
+  <data name="Vpn_DnsRestoredSuccessfully" xml:space="preserve">
+    <value>系统 DNS 已成功恢复 (Yandex / Cloudflare)。</value>
+  </data>
+  <data name="Vpn_DomainRoute" xml:space="preserve">
+    <value>[DOMAINS] 路由经由: {0}</value>
+  </data>
+  <data name="Vpn_DownlinkChecking" xml:space="preserve">
+    <value>正在验证服务器连接（已接收 {0} B）...</value>
+  </data>
+  <data name="Vpn_DownlinkCheckingDuplex" xml:space="preserve">
+    <value>正在检查通道（已发送 {0} B，已接收 {1} B）...</value>
+  </data>
+  <data name="Vpn_DownlinkVerified" xml:space="preserve">
+    <value>连接已确认（已接收 {0} B）！正在激活...</value>
+  </data>
+  <data name="Vpn_DownlinkVerifiedSecure" xml:space="preserve">
+    <value>连接已确认（已接收 {0} B）！安全连接已建立。</value>
+  </data>
+  <data name="Vpn_EnablingDnsProtection" xml:space="preserve">
+    <value>正在启用 DNS 泄漏保护...</value>
+  </data>
+  <data name="Vpn_HandshakeTimeout" xml:space="preserve">
+    <value>连接超时：服务器 {0}:{1} 未响应 TLS 握手。</value>
+  </data>
+  <data name="Vpn_InitializingAdapter" xml:space="preserve">
+    <value>正在初始化适配器 ({0})...</value>
+  </data>
+  <data name="Vpn_InitializingWintunAdapter" xml:space="preserve">
+    <value>正在初始化 Wintun 虚拟网卡...</value>
+  </data>
+  <data name="Vpn_InternetAndDnsHealthy" xml:space="preserve">
+    <value>互联网与系统 DNS 状态正常。</value>
+  </data>
+  <data name="Vpn_InvalidServerIp" xml:space="preserve">
+    <value>从服务器收到无效的 IP 地址。</value>
+  </data>
+  <data name="Vpn_IpAcquiring" xml:space="preserve">
+    <value>正在获取...</value>
+  </data>
+  <data name="Vpn_IpAssigned" xml:space="preserve">
+    <value>已分配 IP: {0}</value>
+  </data>
+  <data name="Vpn_IpNotAssigned" xml:space="preserve">
+    <value>未分配</value>
+  </data>
+  <data name="Vpn_KillSwitchBlockingReconnectFailed" xml:space="preserve">
+    <value>恢复连接失败。Kill Switch 正在阻止 IP 泄漏。请按停止以断开连接。</value>
+  </data>
+  <data name="Vpn_MainNodeUnavailableDirectly" xml:space="preserve">
+    <value>主节点直连不可用，正在尝试备用路径...</value>
+  </data>
+  <data name="Vpn_MtuHoleFound" xml:space="preserve">
+    <value>已找到可用 MTU：{0} B</value>
+  </data>
+  <data name="Vpn_MtuHoleFoundWithPing" xml:space="preserve">
+    <value>已找到可用 MTU：{0} B（延迟 {1} 毫秒）</value>
+  </data>
+  <data name="Vpn_MtuLocked" xml:space="preserve">
+    <value>已锁定 MTU：{0} B</value>
+  </data>
+  <data name="Vpn_MtuSyncingWithServer" xml:space="preserve">
+    <value>正在与服务器同步 MTU ({0} B)...</value>
+  </data>
+  <data name="Vpn_NoIncomingTraffic" xml:space="preserve">
+    <value>未收到服务器入站流量 (0 RX)。正在重连 ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_NoRoutesAvailable" xml:space="preserve">
+    <value>没有可用于连接的路由或协议。</value>
+  </data>
+  <data name="Vpn_NodeUnavailableTryingBackup" xml:space="preserve">
+    <value>服务器 {0} 不可用或无流量，正在尝试备用节点...</value>
+  </data>
+  <data name="Vpn_PacketBlockDetected" xml:space="preserve">
+    <value>[SMART CONNECT] 检测到数据包被拦截，正在自动切换...</value>
+  </data>
+  <data name="Vpn_PacketLossDetected" xml:space="preserve">
+    <value>[SMART CONNECT] 检测到丢包，正在尝试恢复路由...</value>
+  </data>
+  <data name="Vpn_PermissionDenied" xml:space="preserve">
+    <value>未授予 VPN 权限</value>
+  </data>
+  <data name="Vpn_PhysNetDownRoutesReset" xml:space="preserve">
+    <value>物理网络已断开，路由已重置。</value>
+  </data>
+  <data name="Vpn_PhysNetDownWaiting" xml:space="preserve">
+    <value>物理网络已断开。正在等待连接...</value>
+  </data>
+  <data name="Vpn_PhysNetRestoredConnecting" xml:space="preserve">
+    <value>网络已恢复。正在连接到节点...</value>
+  </data>
+  <data name="Vpn_PhysNetworkLost" xml:space="preserve">
+    <value>物理网络连接已丢失。</value>
+  </data>
+  <data name="Vpn_PhysNetworkUnavailable" xml:space="preserve">
+    <value>无网络连接（Wi-Fi 或网线已断开）。</value>
+  </data>
+  <data name="Vpn_PingReceived" xml:space="preserve">
+    <value>已收到响应 (RTT={0} 毫秒)</value>
+  </data>
+  <data name="Vpn_PleaseWait" xml:space="preserve">
+    <value>请稍候</value>
+  </data>
+  <data name="Vpn_ProbingDuplex" xml:space="preserve">
+    <value>MTU 探测 (#{2}, {0}-&gt;{1} B)：发送 {3} B，接收 {4} B...</value>
+  </data>
+  <data name="Vpn_ProbingMtuHole" xml:space="preserve">
+    <value>正在探测 MTU 窗口（第 {2} 轮：{0} -&gt; {1} B）...</value>
+  </data>
+  <data name="Vpn_Protected" xml:space="preserve">
+    <value>已受保护</value>
+  </data>
+  <data name="Vpn_ProtectedConnectionActive" xml:space="preserve">
+    <value>安全连接已激活。</value>
+  </data>
+  <data name="Vpn_ProtoNoResponse0Rx" xml:space="preserve">
+    <value>协议 {0} ({1}:{2}) 未收到响应数据包 (0 RX)。</value>
+  </data>
+  <data name="Vpn_ProtoNotRegistered" xml:space="preserve">
+    <value>传输协议 '{0}' 未在管道中注册。</value>
+  </data>
+  <data name="Vpn_ProtoProviderThrottled16k" xml:space="preserve">
+    <value>协议 {0} ({1}:{2}) 被运营商限速（16 KB 后卡死）。</value>
+  </data>
+  <data name="Vpn_ProtocolSwitched" xml:space="preserve">
+    <value>已切换至协议 {0}。</value>
+  </data>
+  <data name="Vpn_ProtocolUnavailableSwitching" xml:space="preserve">
+    <value>{0} 无响应 (0 RX)。正在切换至 {1}...</value>
+  </data>
+  <data name="Vpn_ReconnectAfterRoamFailed" xml:space="preserve">
+    <value>网络切换后未能恢复连接。</value>
+  </data>
+  <data name="Vpn_ReconnectRequiresPrev" xml:space="preserve">
+    <value>没有先前建立的连接，无法重新连接。</value>
+  </data>
+  <data name="Vpn_ReconnectingAttempt" xml:space="preserve">
+    <value>正在重连 ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_RedirectingTraffic" xml:space="preserve">
+    <value>正在将流量路由至隧道...</value>
+  </data>
+  <data name="Vpn_ResolvingFastestNode" xml:space="preserve">
+    <value>正在寻找最快节点 (Happy Eyeballs)...</value>
+  </data>
+  <data name="Vpn_RestoringNetworkSettings" xml:space="preserve">
+    <value>正在恢复网络设置和 DNS...</value>
+  </data>
+  <data name="Vpn_Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="Vpn_RingEmpty" xml:space="preserve">
+    <value>协议和服务器列表为空。</value>
+  </data>
+  <data name="Vpn_RotatingProtocol" xml:space="preserve">
+    <value>正在将协议切换至 {0}...</value>
+  </data>
+  <data name="Vpn_RxResponseTimeout" xml:space="preserve">
+    <value>服务器未响应请求（已发送 {0} B，已接收 0 B）。</value>
+  </data>
+  <data name="Vpn_ScanningMtuHole" xml:space="preserve">
+    <value>正在探测 MTU 窗口 ({0} -&gt; {1} B，步长 {2})...</value>
+  </data>
+  <data name="Vpn_ServerLinkLost" xml:space="preserve">
+    <value>与服务器的连接已断开。</value>
+  </data>
+  <data name="Vpn_ServerLinkLostReconnectFailed" xml:space="preserve">
+    <value>与服务器的连接已断开，且恢复连接失败。</value>
+  </data>
+  <data name="Vpn_ServerUnavailableTryingBackup" xml:space="preserve">
+    <value>服务器 {0} 不可用或无流量，正在尝试备用服务器...</value>
+  </data>
+  <data name="Vpn_SessionCancelled" xml:space="preserve">
+    <value>会话已取消。</value>
+  </data>
+  <data name="Vpn_StartAction" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="Vpn_StartingAdapter" xml:space="preserve">
+    <value>正在启动适配器 ({0})...</value>
+  </data>
+  <data name="Vpn_StopAction" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupNodeSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] 已成功切换至新节点！</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupServerSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] 已成功切换至新服务器！</value>
+  </data>
+  <data name="Vpn_SwitchingToAutonomousDns" xml:space="preserve">
+    <value>Obxodka 正在切换至独立安全 DNS。</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupNode" xml:space="preserve">
+    <value>[SMART CONNECT] 正在切换至备用节点：{0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupServer" xml:space="preserve">
+    <value>[SMART CONNECT] 正在切换至备用服务器：{0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToCloudflareShield" xml:space="preserve">
+    <value>[FAILOVER] 直连通道不可用，正在切换至 Cloudflare Shield...</value>
+  </data>
+  <data name="Vpn_SwitchingToDirectStream" xml:space="preserve">
+    <value>[FAILOVER] 云盾不可用，正在切换至直连 Voile Stream...</value>
+  </data>
+  <data name="Vpn_TestingMtuCandidate" xml:space="preserve">
+    <value>正在测试 MTU：{0} B...</value>
+  </data>
+  <data name="Vpn_ThirdPartyVpnWarning" xml:space="preserve">
+    <value>[警告] 检测到正在运行的第三方 VPN：“{0}”。请先关闭它！</value>
+  </data>
+  <data name="Vpn_TryingProtocol" xml:space="preserve">
+    <value>正在尝试 {0} ({1}/{2})...</value>
+  </data>
+  <data name="Vpn_TxTransmissionFailed" xml:space="preserve">
+    <value>出站传输失败 (TX=0)。请检查套接字或本地防火墙。</value>
+  </data>
+  <data name="Vpn_VpnDisconnectedSystem" xml:space="preserve">
+    <value>[SYSTEM] VPN 已断开。</value>
+  </data>
+  <data name="WinPre_NoInternetAccess" xml:space="preserve">
+    <value>无法访问互联网：计算机无法连接到任何网络节点。
+
+常见原因：
+• 之前使用的其他 VPN 的 Kill Switch 阻止了出站流量。
+• 网线或 Wi-Fi 已断开。
+
+请检查网络连接并重试。</value>
+  </data>
+  <data name="WinPre_NoPhysicalNet" xml:space="preserve">
+    <value>无网络连接（Wi-Fi 或网线已断开）。
+
+请检查物理网络连接并重试。</value>
+  </data>
+</root>

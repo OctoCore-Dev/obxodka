@@ -334,7 +334,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
             if (!await _adapter.PreparePermissionsAndStartServiceAsync(ct).ConfigureAwait(false))
             {
                 UpdateState(AppVpnState.Disconnected);
-                ReportError("VPN разрешение не выдано", false);
+                ReportError(LocalizationService.Get("Vpn_PermissionDenied", "VPN permission was not granted"), false);
                 return;
             }
 
@@ -357,7 +357,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
             }
             if (ring.Count == 0)
             {
-                throw new InvalidOperationException("Нет доступных маршрутов или протоколов для подключения.");
+                throw new InvalidOperationException(LocalizationService.Get("Vpn_NoRoutesAvailable", "No available routes or protocols to connect."));
             }
 
             lock (_routesLock)
@@ -372,7 +372,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                     stepToken.ThrowIfCancellationRequested();
                     if (IsSessionStale(epoch))
                     {
-                        throw new OperationCanceledException("Сессия отменена.");
+                        throw new OperationCanceledException(LocalizationService.Get("Vpn_SessionCancelled", "Session cancelled."));
                     }
 
                     var resolvedStepIp = IPAddress.TryParse(step.Host, out _)
@@ -385,7 +385,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                     var effectiveIpv6 = ValidateIpv6(_engine.AssignedIpV6);
                     if (!IPAddress.TryParse(ipv4, out _))
                     {
-                        throw new InvalidOperationException("Получен некорректный IP-адрес от сервера.");
+                        throw new InvalidOperationException(LocalizationService.Get("Vpn_InvalidServerIp", "Invalid IP address received from server."));
                     }
 
                     _currentAssignedIp = ipv4;
@@ -469,12 +469,14 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                 : $"[VPN-ORCHESTRATOR FATAL] Connection pipeline failed: {ex.Message} | Ring: {ringSummary}";
             AppLogger.LogError(telemetryMessage, ex);
             var activePort = _engine.ConnectedServerPort > 0 ? _engine.ConnectedServerPort : serverPort;
-            var isPostHandshakeTimeout = ex.Message.Contains("зависание после 16 КБ", StringComparison.OrdinalIgnoreCase) ||
+            var isPostHandshakeTimeout = ex.Message.Contains("16 KB", StringComparison.OrdinalIgnoreCase) ||
+                                         ex.Message.Contains("16 КБ", StringComparison.OrdinalIgnoreCase) ||
                                          ex.Message.Contains("0 RX", StringComparison.OrdinalIgnoreCase) ||
+                                         ex.Message.Contains("зависание после 16 КБ", StringComparison.OrdinalIgnoreCase) ||
                                          ex.Message.Contains("не получил ответных пакетов", StringComparison.OrdinalIgnoreCase);
             var errMsg = (ex is TimeoutException || ex.InnerException is TimeoutException) && !isPostHandshakeTimeout
-                ? $"Таймаут подключения: сервер {_currentServerIp}:{activePort} не ответил на TLS хэндшейк."
-                : $"Ошибка подключения: {ex.Message}";
+                ? LocalizationService.Format("Vpn_HandshakeTimeout", "Connection timeout: server {0}:{1} did not respond to TLS handshake.", _currentServerIp, activePort)
+                : LocalizationService.Format("Vpn_ConnectErrorFmt", "Connection error: {0}", ex.Message);
             UpdateState(AppVpnState.Error);
             OnLogUpdated?.Invoke(errMsg);
             DispatchError(errMsg);
@@ -592,7 +594,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                 AppLogger.LogError($"[NETWORK ROAMING RECONNECT] {ex.Message}", ex);
                 if (!IsSessionStale(epoch))
                 {
-                    ReportError("Не удалось восстановить подключение после смены сети.");
+                    ReportError(LocalizationService.Get("Vpn_ReconnectAfterRoamFailed", "Failed to restore connection after network change."));
                 }
             }
         }, ct);
@@ -673,7 +675,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
         }
 
         AppLogger.LogWarning("[VPN-ORCHESTRATOR] Physical uplink lost during active session. Suspending tunnel routes...");
-        OnLogUpdated?.Invoke("Физическая сеть отключена. Маршруты сброшены.");
+        OnLogUpdated?.Invoke(LocalizationService.Get("Vpn_PhysNetDownRoutesReset", "Physical network disconnected. Routes reset."));
         UpdateState(AppVpnState.Reconnecting);
         _ = Task.Run(async () =>
         {
@@ -697,7 +699,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
         }
 
         AppLogger.Log("[VPN-ORCHESTRATOR] Physical uplink restored. Resuming connection...");
-        OnLogUpdated?.Invoke("Сеть восстановлена. Подключение к узлу...");
+        OnLogUpdated?.Invoke(LocalizationService.Get("Vpn_PhysNetRestoredConnecting", "Network restored. Connecting to node..."));
         _ = Task.Run(async () =>
         {
             if (IsSessionStale(epoch))
@@ -738,7 +740,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                 if (!OctopusEngine.IsUplinkAvailable)
                 {
                     AppLogger.LogWarning("[DEAD CONNECTION] Physical network is down. Suspending failover loops.");
-                    OnLogUpdated?.Invoke("Физическая сеть отключена. Ожидание подключения...");
+                    OnLogUpdated?.Invoke(LocalizationService.Get("Vpn_PhysNetDownWaiting", "Physical network disconnected. Waiting for connection..."));
                     UpdateState(AppVpnState.Reconnecting);
                     await _adapter.HandlePhysicalUplinkLostAsync().ConfigureAwait(false);
                     return;
@@ -827,7 +829,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                 }
 
                 await StopVpnAsync().ConfigureAwait(false);
-                ReportError("Ни один из протоколов не получил ответного трафика (0 RX).", false);
+                ReportError(LocalizationService.Get("Vpn_AllProtos0Rx", "Could not establish a two-way connection (0 RX) over any protocol."), false);
             }
             finally
             {
@@ -857,7 +859,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                     await StopVpnAsync().ConfigureAwait(false);
                 }
 
-                ReportError("Связь с сервером потеряна.", false);
+                ReportError(LocalizationService.Get("Vpn_ServerLinkLost", "Connection to server lost."), false);
             });
             return;
         }
@@ -877,7 +879,7 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
                 if (!OctopusEngine.IsUplinkAvailable)
                 {
                     AppLogger.LogWarning("[ENGINE DROP] Physical network is down. Dropping routes without retry loops.");
-                    OnLogUpdated?.Invoke("Физическая сеть отключена. Ожидание подключения...");
+                    OnLogUpdated?.Invoke(LocalizationService.Get("Vpn_PhysNetDownWaiting", "Physical network disconnected. Waiting for connection..."));
                     UpdateState(AppVpnState.Reconnecting);
                     await _adapter.HandlePhysicalUplinkLostAsync().ConfigureAwait(false);
                     return;
@@ -939,12 +941,20 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
 
                 if (killSwitch && _adapter.SupportsKillSwitch)
                 {
-                    ReportError("Не удалось восстановить связь. Kill Switch блокирует утечку IP. Нажмите «Стоп» для отключения.", false);
+                    ReportError(
+                        LocalizationService.Get(
+                            "Vpn_KillSwitchBlockingReconnectFailed",
+                            "Failed to restore connection. Kill Switch is blocking IP leaks. Press Stop to disconnect."),
+                        false);
                 }
                 else
                 {
                     await StopVpnAsync().ConfigureAwait(false);
-                    ReportError("Связь с сервером потеряна. Не удалось восстановить подключение.", false);
+                    ReportError(
+                        LocalizationService.Get(
+                            "Vpn_ServerLinkLostReconnectFailed",
+                            "Connection to server lost. Failed to restore connection."),
+                        false);
                 }
             }
             finally

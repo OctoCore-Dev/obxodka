@@ -17,8 +17,9 @@ public sealed partial class WindowsVpnService
         //проверка физической доступности сети без лишних задержек
         if (!OctopusEngine.IsUplinkAvailable)
         {
-            return "Отсутствует подключение к сети (Wi-Fi или сетевой кабель отключены).\n\n" +
-                   "Проверьте физическое сетевое подключение и повторите попытку.";
+            return LocalizationService.Get(
+                "WinPre_NoPhysicalNet",
+                "No network connection (Wi-Fi or network cable disconnected).\n\nCheck your physical network connection and try again.");
         }
 
         OctopusEngine.Current.EmitStatus(VpnStatusMessages.CheckingInternetAndDns);
@@ -44,11 +45,9 @@ public sealed partial class WindowsVpnService
         var internetOk = referenceResults.Any(r => r.ok);
         if (!internetOk && !serverOk)
         {
-            return "Нет доступа в интернет: компьютер не может подключиться ни к одному узлу сети.\n\n" +
-                   "Частые причины:\n" +
-                   "• Kill Switch другого ранее работавшего VPN блокирует исходящий трафик.\n" +
-                   "• Отключен сетевой кабель или Wi-Fi соединение.\n\n" +
-                   "Проверьте сетевое подключение и повторите попытку.";
+            return LocalizationService.Get(
+                "WinPre_NoInternetAccess",
+                "No internet access: the computer cannot reach any network host.\n\nCommon causes:\n• A Kill Switch from a previously used VPN is blocking outbound traffic.\n• Ethernet cable or Wi-Fi is disconnected.\n\nCheck your network connection and try again.");
         }
 
         if (!serverOk)

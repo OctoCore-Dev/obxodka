@@ -25,6 +25,7 @@ public sealed partial class App : Application, IDisposable
                 _connectivity,
                 new AvaloniaMainThreadService(),
                 new AvaloniaDeviceInfoService());
+            LocalizationService.Initialize();
 
             _mainViewModel = new MainViewModel();
             var window = new MainWindow

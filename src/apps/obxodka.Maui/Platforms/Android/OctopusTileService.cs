@@ -127,24 +127,24 @@ public sealed class OctopusTileService : TileService
                 case AppVpnState.Connected:
                     tile.State = TileState.Active;
                     tile.Subtitle = !string.IsNullOrWhiteSpace(OctopusEngine.Current.ActiveServerLocation)
-                        ? OctopusEngine.Current.ActiveServerLocation
-                        : "Подключено";
+                        ? ServerLocationFormatter.Format(OctopusEngine.Current.ActiveServerLocation, OctopusEngine.Current.ActiveServerFlag)
+                        : LocalizationService.Get("UiPlat_TileConnected", "Connected");
                     break;
 
                 case AppVpnState.Connecting:
                 case AppVpnState.Reconnecting:
                     tile.State = TileState.Active;
-                    tile.Subtitle = "Подключение...";
+                    tile.Subtitle = VpnStatusMessages.Connecting;
                     break;
 
                 case AppVpnState.Disconnecting:
                     tile.State = TileState.Inactive;
-                    tile.Subtitle = "Отключение...";
+                    tile.Subtitle = VpnStatusMessages.Disconnecting;
                     break;
 
                 default:
                     tile.State = TileState.Inactive;
-                    tile.Subtitle = "Отключено";
+                    tile.Subtitle = LocalizationService.Get("UiPlat_TileDisconnected", "Disconnected");
                     break;
             }
 

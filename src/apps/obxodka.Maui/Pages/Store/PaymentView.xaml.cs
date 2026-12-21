@@ -15,8 +15,23 @@ public sealed partial class PaymentView : IAdaptivePage
     public PaymentView()
     {
         InitializeComponent();
+        LocalizationService.LanguageChanged += OnLanguageChanged;
+        Unloaded += OnViewUnloaded;
         SetCurrency("RUB");
     }
+
+    private void OnViewUnloaded(object? sender, EventArgs e)
+    {
+        Unloaded -= OnViewUnloaded;
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged() =>
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            UpdateMethodSwitcherUi();
+            UpdateCurrencyCardsUi();
+        });
 
     public event EventHandler? PaymentCompleted;
     public event EventHandler? PaymentCancelled;

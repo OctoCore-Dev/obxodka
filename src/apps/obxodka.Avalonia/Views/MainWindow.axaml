@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:obxodka.Avalonia.ViewModels"
         xmlns:views="using:obxodka.Avalonia.Views"
+        xmlns:loc="using:obxodka.Avalonia.Helpers"
         x:Class="obxodka.Avalonia.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="Obxodka"
@@ -56,53 +57,53 @@
             </Button>
 
             <Button Classes="nav-btn" Classes.active="{Binding IsProfileTab}"
-                    Command="{Binding SelectTabCommand}" CommandParameter="profile" ToolTip.Tip="Профиль">
+                    Command="{Binding SelectTabCommand}" CommandParameter="profile" ToolTip.Tip="{loc:Translate UiNav_Profile}">
               <Grid ColumnDefinitions="56,*">
                 <Border Grid.Column="0" Width="3" Height="18" CornerRadius="1.5"
                         Background="{StaticResource PrimaryBrush}" HorizontalAlignment="Left"
                         IsVisible="{Binding IsProfileTab}"/>
                 <PathIcon Grid.Column="0" Data="{StaticResource IconPerson24}" Width="20" Height="20"
                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                <TextBlock Grid.Column="1" Text="Профиль" FontFamily="{StaticResource AppFontMedium}" FontSize="13.5"
+                <TextBlock Grid.Column="1" Text="{loc:Translate UiNav_Profile}" FontFamily="{StaticResource AppFontMedium}" FontSize="13.5"
                            VerticalAlignment="Center" IsVisible="{Binding IsSidebarExpanded}"/>
               </Grid>
             </Button>
 
             <Button Classes="nav-btn" Classes.active="{Binding IsDevicesTab}"
-                    Command="{Binding SelectTabCommand}" CommandParameter="devices" ToolTip.Tip="Устройства">
+                    Command="{Binding SelectTabCommand}" CommandParameter="devices" ToolTip.Tip="{loc:Translate UiNav_Devices}">
               <Grid ColumnDefinitions="56,*">
                 <Border Grid.Column="0" Width="3" Height="18" CornerRadius="1.5"
                         Background="{StaticResource PrimaryBrush}" HorizontalAlignment="Left"
                         IsVisible="{Binding IsDevicesTab}"/>
                 <PathIcon Grid.Column="0" Data="{StaticResource IconDevices24}" Width="20" Height="20"
                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                <TextBlock Grid.Column="1" Text="Устройства" FontFamily="{StaticResource AppFontMedium}" FontSize="13.5"
+                <TextBlock Grid.Column="1" Text="{loc:Translate UiNav_Devices}" FontFamily="{StaticResource AppFontMedium}" FontSize="13.5"
                            VerticalAlignment="Center" IsVisible="{Binding IsSidebarExpanded}"/>
               </Grid>
             </Button>
 
             <Button Classes="nav-btn" Classes.active="{Binding IsSettingsTab}"
-                    Command="{Binding SelectTabCommand}" CommandParameter="settings" ToolTip.Tip="Настройки">
+                    Command="{Binding SelectTabCommand}" CommandParameter="settings" ToolTip.Tip="{loc:Translate UiNav_Settings}">
               <Grid ColumnDefinitions="56,*">
                 <Border Grid.Column="0" Width="3" Height="18" CornerRadius="1.5"
                         Background="{StaticResource PrimaryBrush}" HorizontalAlignment="Left"
                         IsVisible="{Binding IsSettingsTab}"/>
                 <PathIcon Grid.Column="0" Data="{StaticResource IconSettings24}" Width="20" Height="20"
                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                <TextBlock Grid.Column="1" Text="Настройки" FontFamily="{StaticResource AppFontMedium}" FontSize="13.5"
+                <TextBlock Grid.Column="1" Text="{loc:Translate UiNav_Settings}" FontFamily="{StaticResource AppFontMedium}" FontSize="13.5"
                            VerticalAlignment="Center" IsVisible="{Binding IsSidebarExpanded}"/>
               </Grid>
             </Button>
 
             <Button Classes="nav-btn" Classes.active="{Binding IsSplitTab}"
-                    Command="{Binding SelectTabCommand}" CommandParameter="split" ToolTip.Tip="Split Tunnel">
+                    Command="{Binding SelectTabCommand}" CommandParameter="split" ToolTip.Tip="{loc:Translate UiNav_Split}">
               <Grid ColumnDefinitions="56,*">
                 <Border Grid.Column="0" Width="3" Height="18" CornerRadius="1.5"
                         Background="{StaticResource PrimaryBrush}" HorizontalAlignment="Left"
                         IsVisible="{Binding IsSplitTab}"/>
                 <PathIcon Grid.Column="0" Data="{StaticResource IconSplit24}" Width="20" Height="20"
                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                <TextBlock Grid.Column="1" Text="Split Tunnel" FontFamily="{StaticResource AppFontMedium}" FontSize="13.5"
+                <TextBlock Grid.Column="1" Text="{loc:Translate UiNav_Split}" FontFamily="{StaticResource AppFontMedium}" FontSize="13.5"
                            VerticalAlignment="Center" IsVisible="{Binding IsSidebarExpanded}"/>
               </Grid>
             </Button>
@@ -150,7 +151,7 @@
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
               <PathIcon Data="{StaticResource IconServer24}" Width="18" Height="18"
                         Foreground="{StaticResource AccentBrush}"/>
-              <TextBlock Text="Выбор сервера" FontFamily="{StaticResource AppFontTitle}" FontSize="17"
+              <TextBlock Text="{loc:Translate UiVpn_ServerSelect}" FontFamily="{StaticResource AppFontTitle}" FontSize="17"
                          Foreground="{StaticResource TextPrimaryBrush}"/>
             </StackPanel>
             <Button Grid.Column="1" Classes="subtle-btn" CornerRadius="14" Padding="8"
@@ -160,7 +161,7 @@
             </Button>
           </Grid>
 
-          <TextBlock Grid.Row="1" Text="Выберите оптимальную локацию для подключения:"
+          <TextBlock Grid.Row="1" Text="{loc:Translate UiVpn_ServerSelectPrompt}"
                      FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
 
           <ScrollViewer Grid.Row="2">
@@ -197,7 +198,7 @@
             </ItemsControl>
           </ScrollViewer>
 
-          <Button Grid.Row="3" Classes="subtle-btn" Height="40" Content="Обновить список"
+          <Button Grid.Row="3" Classes="subtle-btn" Height="40" Content="{loc:Translate UiVpn_RefreshServers}"
                   Command="{Binding RefreshServersCommand}" HorizontalAlignment="Stretch"/>
         </Grid>
       </Border>

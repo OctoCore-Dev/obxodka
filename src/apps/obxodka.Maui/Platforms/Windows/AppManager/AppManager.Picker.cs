@@ -15,8 +15,11 @@ public sealed partial class AppManager
     public static string? PickExecutableFile()
     {
         var buffer = Marshal.AllocHGlobal(2048 * sizeof(char));
-        var filterPtr = Marshal.StringToHGlobalUni("Исполняемые файлы (*.exe)\0*.exe\0Все файлы (*.*)\0*.*\0\0");
-        var titlePtr = Marshal.StringToHGlobalUni("Выберите исполняемый файл (.exe) для обхода VPN");
+        var exeFilter = LocalizationService.Get("UiPlat_ExeFilter", "Executable files (*.exe)");
+        var allFilter = LocalizationService.Get("UiPlat_AllFilesFilter", "All files (*.*)");
+        var filterPtr = Marshal.StringToHGlobalUni($"{exeFilter}\0*.exe\0{allFilter}\0*.*\0\0");
+        var titlePtr = Marshal.StringToHGlobalUni(
+            LocalizationService.Get("UiPlat_PickExeTitle", "Select executable (.exe) to bypass VPN"));
         try
         {
             Marshal.WriteInt16(buffer, 0);

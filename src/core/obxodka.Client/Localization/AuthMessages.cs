@@ -3,22 +3,52 @@ namespace obxodka.Client.Localization;
 //пользовательские сообщения и тексты ошибок экрана авторизации
 public static class AuthMessages
 {
-    public const string QrDesktopHint =
-        "Сканирование QR-кода камерой поддерживается на Android. На ПК используйте 6-значный код или вставьте ссылку из буфера.";
+    public static string QrDesktopHint =>
+        LocalizationService.Get(
+            "Auth_QrDesktopHint",
+            "Camera QR scanning is supported on Android. On PC, use the 6-digit code or paste the link from clipboard.");
 
-    public const string QrInvalidPayload = "QR-код не содержит данных авторизации Обходка VPN.";
-    public const string QrScanFailed = "Не удалось отсканировать QR-код.";
-    public const string QrScannerUnavailableTitle = "Сканер QR недоступен";
-    public const string QrNoGoogleServicesHint =
-        "На вашем телефоне отсутствуют сервисы Google Play, поэтому сканирование QR-кода по камере работать не будет.\n\nПожалуйста, пройдите вход с помощью 6-значного кода с почты.";
-    public const string ClipboardEmpty = "Буфер обмена пуст.";
-    public const string ClipboardNoCode = "В буфере обмена не найден 6-значный код.";
-    public const string ClipboardReadFailed = "Не удалось прочитать буфер обмена.";
-    public const string EnterValidEmail = "Пожалуйста, введите корректный Email.";
-    public const string EnterSixDigitCode = "Пожалуйста, введите 6-значный код.";
-    public const string EmailRequired = "Email не указан. Вернитесь назад.";
-    public const string ConnectionError = "Ошибка соединения с сервером.";
-    public const string CodeVerificationFailed = "Не удалось проверить код.";
-    public const string GetCodeButton = "Получить код";
-    public const string VerifyCodeButton = "Войти";
+    public static string QrInvalidPayload =>
+        LocalizationService.Get("Auth_QrInvalidPayload", "QR code does not contain Obxodka VPN auth data.");
+
+    public static string QrScanFailed =>
+        LocalizationService.Get("Auth_QrScanFailed", "Failed to scan QR code.");
+
+    public static string QrScannerUnavailableTitle =>
+        LocalizationService.Get("Auth_QrScannerUnavailableTitle", "QR scanner unavailable");
+
+    public static string QrNoGoogleServicesHint =>
+        LocalizationService.Get(
+            "Auth_QrNoGoogleServicesHint",
+            "Google Play Services are unavailable on this device, so camera QR scanning will not work.\n\nPlease sign in using the 6-digit code from your email.");
+
+    public static string ClipboardEmpty =>
+        LocalizationService.Get("Auth_ClipboardEmpty", "Clipboard is empty.");
+
+    public static string ClipboardNoCode =>
+        LocalizationService.Get("Auth_ClipboardNoCode", "No 6-digit code found in clipboard.");
+
+    public static string ClipboardReadFailed =>
+        LocalizationService.Get("Auth_ClipboardReadFailed", "Failed to read clipboard.");
+
+    public static string EnterValidEmail =>
+        LocalizationService.Get("Auth_EnterValidEmail", "Please enter a valid Email.");
+
+    public static string EnterSixDigitCode =>
+        LocalizationService.Get("Auth_EnterSixDigitCode", "Please enter the 6-digit code.");
+
+    public static string EmailRequired =>
+        LocalizationService.Get("Auth_EmailRequired", "Email is missing. Please go back.");
+
+    public static string ConnectionError =>
+        LocalizationService.Get("Auth_ConnectionError", "Server connection error.");
+
+    public static string CodeVerificationFailed =>
+        LocalizationService.Get("Auth_CodeVerificationFailed", "Failed to verify code.");
+
+    public static string GetCodeButton =>
+        LocalizationService.Get("Auth_GetCodeButton", "Get code");
+
+    public static string VerifyCodeButton =>
+        LocalizationService.Get("Auth_VerifyCodeButton", "Sign in");
 }

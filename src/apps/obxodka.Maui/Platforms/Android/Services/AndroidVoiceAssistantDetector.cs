@@ -91,7 +91,7 @@ internal static class AndroidVoiceAssistantDetector
         {
             return new VoiceAssistantDetectionResult(
                 DetectedVoiceAssistantKind.None,
-                "Не настроен",
+                LocalizationService.Get("UiCfg_VoiceNotConfiguredShort", "Not configured"),
                 IsDefaultSystemAssistant: false,
                 HasBixbyRoutines: hasBixbyRoutines);
         }
@@ -117,7 +117,7 @@ internal static class AndroidVoiceAssistantDetector
                         HasBixbyRoutines: hasBixbyRoutines)
                     : new VoiceAssistantDetectionResult(
                         DetectedVoiceAssistantKind.None,
-                        "Не настроен",
+                        LocalizationService.Get("UiCfg_VoiceNotConfiguredShort", "Not configured"),
                         IsDefaultSystemAssistant: false,
                         HasBixbyRoutines: hasBixbyRoutines);
     }

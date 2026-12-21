@@ -6,6 +6,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
     xmlns:account="clr-namespace:obxodka.Pages.Account"
+    xmlns:loc="clr-namespace:obxodka.Helpers"
     x:Name="ThisProfileView">
     <Grid
         x:Name="RootLayoutGrid"
@@ -23,12 +24,68 @@
                 HorizontalOptions="Fill"
                 Spacing="14">
 
-                <Label
-                    x:Name="ProfileTitleLabel"
+                <Grid
                     Margin="0,0,0,4"
-                    HorizontalOptions="Start"
-                    Style="{StaticResource PageHeaderTitle}"
-                    Text="Профиль" />
+                    ColumnDefinitions="*, Auto"
+                    ColumnSpacing="12">
+                    <Label
+                        x:Name="ProfileTitleLabel"
+                        Grid.Column="0"
+                        HorizontalOptions="Start"
+                        Style="{StaticResource PageHeaderTitle}"
+                        Text="{loc:Translate UiNav_Profile}"
+                        VerticalOptions="Center" />
+
+                    <Border
+                        x:Name="LanguagePillBorder"
+                        Grid.Column="1"
+                        Padding="12,6"
+                        BackgroundColor="{DynamicResource BgSurface}"
+                        Stroke="{DynamicResource BorderSubtle}"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="1"
+                        VerticalOptions="Center">
+                        <Grid ColumnDefinitions="Auto, Auto, Auto" ColumnSpacing="8">
+                            <Border
+                                Grid.Column="0"
+                                Padding="7,2"
+                                BackgroundColor="{DynamicResource BgElevated}"
+                                Stroke="{DynamicResource BorderSubtle}"
+                                StrokeShape="RoundRectangle 6"
+                                StrokeThickness="1"
+                                VerticalOptions="Center">
+                                <Label
+                                    x:Name="LanguageFlagLabel"
+                                    FontFamily="{DynamicResource AppFontBold}"
+                                    FontSize="12"
+                                    Text="🌐"
+                                    TextColor="{DynamicResource TextSecondary}"
+                                    VerticalOptions="Center" />
+                            </Border>
+                            <Label
+                                x:Name="LanguageNameLabel"
+                                Grid.Column="1"
+                                FontFamily="{DynamicResource AppFontMedium}"
+                                FontSize="13"
+                                Text=""
+                                TextColor="{DynamicResource TextPrimary}"
+                                VerticalOptions="Center" />
+                            <mi:MauiIcon
+                                Grid.Column="2"
+                                Icon="{mi:Fluent Icon=ChevronDown16}"
+                                IconColor="{DynamicResource TextMuted}"
+                                IconSize="14"
+                                VerticalOptions="Center" />
+                            <Picker
+                                x:Name="LanguagePicker"
+                                Grid.ColumnSpan="3"
+                                HorizontalOptions="Fill"
+                                Opacity="0.01"
+                                SelectedIndexChanged="OnLanguagePickerChanged"
+                                VerticalOptions="Fill" />
+                        </Grid>
+                    </Border>
+                </Grid>
 
                 <Grid
                     x:Name="ProfileTopGrid"
@@ -77,7 +134,7 @@
                                         CharacterSpacing="1"
                                         FontSize="10"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="GOOGLE АККАУНТ"
+                                        Text="{loc:Translate UiProf_GoogleAccount}"
                                         TextTransform="Uppercase"
                                         VerticalOptions="Center" />
                                 </HorizontalStackLayout>
@@ -108,13 +165,13 @@
                                         <Label
                                             FontSize="10"
                                             Style="{StaticResource LabelMuted}"
-                                            Text="БАЛАНС" />
+                                            Text="{loc:Translate UiProf_BalanceHeader}" />
                                         <Label
                                             x:Name="ProfileTokenLabel"
                                             FontFamily="{DynamicResource AppFontBold}"
                                             FontSize="18"
                                             LineBreakMode="TailTruncation"
-                                            Text="0ч 00м"
+                                            Text="{loc:Translate UiProf_ZeroBalance}"
                                             TextColor="{DynamicResource Accent}" />
                                     </VerticalStackLayout>
                                     <VerticalStackLayout
@@ -124,12 +181,12 @@
                                         <Label
                                             FontSize="10"
                                             Style="{StaticResource LabelMuted}"
-                                            Text="ПОДПИСКА" />
+                                            Text="{loc:Translate UiProf_SubHeader}" />
                                         <Label
                                             x:Name="ProfileSubLabel"
                                             FontFamily="{DynamicResource AppFontBold}"
                                             FontSize="14"
-                                            Text="до 01.01.2026"
+                                            Text=""
                                             TextColor="{DynamicResource TextPrimary}" />
                                     </VerticalStackLayout>
                                 </HorizontalStackLayout>
@@ -139,7 +196,7 @@
                                     HeightRequest="40"
                                     MinimumHeightRequest="0"
                                     Padding="16,0"
-                                    Text="Пополнить"
+                                    Text="{loc:Translate UiProf_TopUpBtn}"
                                     VerticalOptions="Center" />
                             </Grid>
                             <Grid
@@ -161,7 +218,7 @@
                                     FontSize="11"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="После оплаты банковская обработка (СБП/карты) занимает 2-15 минут. Часы начисляются автоматически." />
+                                    Text="{loc:Translate UiProf_BankProcessingHint}" />
                             </Grid>
                         </VerticalStackLayout>
                     </Border>
@@ -170,7 +227,7 @@
                 <Label
                     Margin="0,6,0,0"
                     Style="{StaticResource SectionTitle}"
-                    Text="ПРИВАТНОСТЬ И ФИЛЬТРАЦИЯ" />
+                    Text="{loc:Translate UiProf_PrivacyHeader}" />
 
                 <Border
                     x:Name="CardAdBlock"
@@ -191,12 +248,12 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontMedium}"
                                     FontSize="15"
-                                    Text="Блокировка рекламы" />
+                                    Text="{loc:Translate UiProf_AdBlockTitle}" />
                                 <Label
                                     x:Name="AdBlockSubtitleLabel"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="L3 фильтрация рекламы и трекеров" />
+                                    Text="{loc:Translate UiProf_AdBlockDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="AdBlockSwitch"
@@ -211,7 +268,7 @@
                                 FontSize="12"
                                 HorizontalTextAlignment="Center"
                                 LineBreakMode="WordWrap"
-                                Text="Изменение настройки возможно только при выключенном VPN."
+                                Text="{loc:Translate UiProf_LockVpnHint}"
                                 TextColor="{DynamicResource Error}"
                                 VerticalTextAlignment="Center" />
                             <Border.Triggers>
@@ -244,11 +301,11 @@
                             <Label
                                 FontFamily="{DynamicResource AppFontMedium}"
                                 FontSize="15"
-                                Text="Телеметрия" />
+                                Text="{loc:Translate UiProf_TelemetryTitle}" />
                             <Label
                                 LineBreakMode="WordWrap"
                                 Style="{StaticResource LabelMuted}"
-                                Text="Отправлять анонимную статистику ошибок" />
+                                Text="{loc:Translate UiProf_TelemetryDesc}" />
                         </VerticalStackLayout>
                         <Switch
                             x:Name="TelemetrySwitch"
@@ -279,12 +336,12 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontMedium}"
                                     FontSize="15"
-                                    Text="Промокод и реферальная программа" />
+                                    Text="{loc:Translate UiProf_PromoTitle}" />
                                 <Label
                                     FontSize="12"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Активируйте промокод или пригласите друга (+24 часа бонуса)" />
+                                    Text="{loc:Translate UiProf_PromoDesc}" />
                             </VerticalStackLayout>
                             <Border
                                 Grid.Column="2"
@@ -325,7 +382,7 @@
                                     BackgroundColor="Transparent"
                                     Completed="OnActivatePromoClickedAsync"
                                     FontSize="14"
-                                    Placeholder="Введите промокод или код друга..."
+                                    Placeholder="{loc:Translate UiProf_PromoPlaceholder}"
                                     PlaceholderColor="{DynamicResource TextMuted}"
                                     ReturnType="Send"
                                     TextColor="{DynamicResource TextPrimary}"
@@ -346,7 +403,7 @@
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="13"
                                         MinimumHeightRequest="0"
-                                        Text="Активировать"
+                                        Text="{loc:Translate UiProf_ActivateBtn}"
                                         TextColor="{DynamicResource TextOnPrimary}" />
                                     <ActivityIndicator
                                         x:Name="LoaderActivatePromo"
@@ -366,7 +423,7 @@
                 <Label
                     Margin="0,4,0,0"
                     Style="{StaticResource SectionTitle}"
-                    Text="УПРАВЛЕНИЕ АККАУНТОМ" />
+                    Text="{loc:Translate UiProf_AccountMgmt}" />
 
                 <VerticalStackLayout Spacing="0">
                     <Border
@@ -388,7 +445,7 @@
                                 Grid.Column="1"
                                 FontFamily="{DynamicResource AppFontMedium}"
                                 FontSize="15"
-                                Text="Выйти из аккаунта"
+                                Text="{loc:Translate UiProf_SignOutAccount}"
                                 TextColor="{DynamicResource Error}"
                                 VerticalOptions="Center" />
                             <mi:MauiIcon
@@ -418,7 +475,7 @@
                                 Grid.Column="1"
                                 FontFamily="{DynamicResource AppFontMedium}"
                                 FontSize="15"
-                                Text="Удалить аккаунт"
+                                Text="{loc:Translate UiProf_DeleteAccount}"
                                 TextColor="{DynamicResource Error}"
                                 VerticalOptions="Center" />
                             <mi:MauiIcon

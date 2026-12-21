@@ -5,7 +5,8 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:helpers="clr-namespace:obxodka.Helpers"
-    xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons">
+    xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+    xmlns:loc="clr-namespace:obxodka.Helpers">
 
     <Grid
         x:Name="RootPaymentGrid"
@@ -23,7 +24,7 @@
                 FontSize="{OnIdiom Desktop=24,
                                    Default=22}"
                 HorizontalOptions="Center"
-                Text="ТАРИФНЫЕ ПЛАНЫ"
+                Text="{loc:Translate UiPay_Title}"
                 TextColor="{DynamicResource TextPrimary}" />
             <Label
                 x:Name="PaymentSubtitleLabel"
@@ -31,7 +32,7 @@
                 HorizontalOptions="Center"
                 HorizontalTextAlignment="Center"
                 Style="{StaticResource LabelMuted}"
-                Text="Выберите удобный пакет часов доступа без ограничений по скорости" />
+                Text="{loc:Translate UiPay_DefaultSubtitle}" />
 
             <Border
                 Margin="0,6,0,0"
@@ -116,7 +117,7 @@
                         FontSize="12"
                         HeightRequest="32"
                         MinimumHeightRequest="0"
-                        Text="⚡ СБП (QR / банк)"
+                        Text="{loc:Translate UiPay_MethodSbpBtn}"
                         TextColor="{DynamicResource Accent}" />
                     <Button
                         x:Name="BtnMethodSecond"
@@ -131,7 +132,7 @@
                         FontSize="12"
                         HeightRequest="32"
                         MinimumHeightRequest="0"
-                        Text="💳 Карта РФ"
+                        Text="{loc:Translate UiPay_MethodRuCardBtn}"
                         TextColor="{DynamicResource TextSecondary}" />
                 </Grid>
             </Border>
@@ -142,7 +143,7 @@
                 HorizontalOptions="Center"
                 HorizontalTextAlignment="Center"
                 Style="{StaticResource LabelMuted}"
-                Text="Способы оплаты: СБП • Карты банков РФ" />
+                Text="{loc:Translate UiPay_MethodsHintRu}" />
         </VerticalStackLayout>
 
         <ScrollView
@@ -175,7 +176,7 @@
                             Grid.Column="0"
                             FontFamily="{DynamicResource AppFontBold}"
                             FontSize="13"
-                            Text="Ожидание подтверждения оплаты..."
+                            Text="{loc:Translate UiPay_PendingTitle}"
                             TextColor="{DynamicResource Accent}" />
                         <Label
                             x:Name="PendingPaymentStatusLabel"
@@ -184,7 +185,7 @@
                             FontSize="12"
                             LineBreakMode="WordWrap"
                             Style="{StaticResource LabelMuted}"
-                            Text="Оплата передана на обработку в банк. Если в банковском приложении отображается статус «Покупка обрабатывается», время начислится автоматически после завершения клиринга (2–15 мин)." />
+                            Text="{loc:Translate UiPay_PendingDesc}" />
                         <Button
                             x:Name="BtnCheckPayment"
                             Grid.Row="0"
@@ -198,7 +199,7 @@
                             FontSize="12"
                             HeightRequest="38"
                             MinimumHeightRequest="0"
-                            Text="Проверить"
+                            Text="{loc:Translate UiPay_CheckBtn}"
                             TextColor="{DynamicResource BgBase}"
                             VerticalOptions="Center" />
                     </Grid>
@@ -227,7 +228,7 @@
                                 Grid.Row="0"
                                 FontFamily="{DynamicResource AppFontBold}"
                                 FontSize="11"
-                                Text="СТАРТОВЫЙ"
+                                Text="{loc:Translate UiPay_Starter}"
                                 TextColor="{DynamicResource Primary}"
                                 VerticalOptions="Center" />
                             <Label
@@ -249,7 +250,7 @@
                                 FontSize="12"
                                 LineBreakMode="WordWrap"
                                 Style="{StaticResource LabelMuted}"
-                                Text="Отличный выбор для знакомства и повседневного использования." />
+                                Text="{loc:Translate UiPay_DescStarter}" />
 
                             <Border
                                 x:Name="Btn300Border"
@@ -298,7 +299,7 @@
                                     Grid.Column="0"
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="11"
-                                    Text="ОПТИМАЛЬНЫЙ"
+                                    Text="{loc:Translate UiPay_Optimal}"
                                     TextColor="{DynamicResource Accent}"
                                     VerticalOptions="Center" />
                                 <Border
@@ -313,7 +314,7 @@
                                         x:Name="Card2BadgeLabel"
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="10"
-                                        Text="ХИТ +50%"
+                                        Text="{loc:Translate UiPay_Hit50}"
                                         TextColor="{DynamicResource Accent}" />
                                 </Border>
                             </Grid>
@@ -337,7 +338,7 @@
                                 FontSize="12"
                                 LineBreakMode="WordWrap"
                                 Style="{StaticResource LabelMuted}"
-                                Text="Идеально на несколько месяцев активного стриминга и игр." />
+                                Text="{loc:Translate UiPay_DescOptimalRu}" />
 
                             <Border
                                 x:Name="Btn500Border"
@@ -385,7 +386,7 @@
                                 Grid.Row="0"
                                 FontFamily="{DynamicResource AppFontBold}"
                                 FontSize="11"
-                                Text="МАКСИМУМ (VIP x2.2)"
+                                Text="{loc:Translate UiPay_MaxVip22}"
                                 TextColor="{DynamicResource Warning}"
                                 VerticalOptions="Center" />
                             <Label
@@ -407,7 +408,7 @@
                                 FontSize="12"
                                 LineBreakMode="WordWrap"
                                 Style="{StaticResource LabelMuted}"
-                                Text="Максимальная выгода для всех ваших устройств (до 5 одновременно)." />
+                                Text="{loc:Translate UiPay_DescMaxRu}" />
 
                             <Border
                                 x:Name="Btn1000Border"
@@ -455,12 +456,12 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="12"
-                                    Text="БОЛЬШЕ ВАРИАНТОВ (GOOGLE PLAY)"
+                                    Text="{loc:Translate UiPay_MoreGooglePlayTitle}"
                                     TextColor="{DynamicResource Accent}" />
                                 <Label
                                     FontSize="12"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="От 100 до 12 000 часов — цена автоматически в вашей валюте" />
+                                    Text="{loc:Translate UiPay_MoreGooglePlaySub}" />
                             </VerticalStackLayout>
                             <Border
                                 Grid.Column="1"
@@ -491,12 +492,12 @@
                                     <Label
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="14"
-                                        Text="Мини — 100 часов"
+                                        Text="{loc:Translate UiPay_GpMiniTitle}"
                                         TextColor="{DynamicResource TextPrimary}" />
                                     <Label
                                         FontSize="12"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Легкий старт без лишних затрат" />
+                                        Text="{loc:Translate UiPay_GpMiniSub}" />
                                 </VerticalStackLayout>
                                 <Border
                                     x:Name="BtnGoogle100Border"
@@ -543,12 +544,12 @@
                                     <Label
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="14"
-                                        Text="Базовый — 260 часов (+4%)"
+                                        Text="{loc:Translate UiPay_GpBasicTitle}"
                                         TextColor="{DynamicResource TextPrimary}" />
                                     <Label
                                         FontSize="12"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="250ч база + 10ч бонус" />
+                                        Text="{loc:Translate UiPay_GpBasicSub}" />
                                 </VerticalStackLayout>
                                 <Border
                                     x:Name="BtnGoogle250Border"
@@ -595,12 +596,12 @@
                                     <Label
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="14"
-                                        Text="Профи — 4700 часов (+135%)"
+                                        Text="{loc:Translate UiPay_GpProTitle}"
                                         TextColor="{DynamicResource TextPrimary}" />
                                     <Label
                                         FontSize="12"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="2000ч база + 2700ч бонус" />
+                                        Text="{loc:Translate UiPay_GpProSub}" />
                                 </VerticalStackLayout>
                                 <Border
                                     x:Name="BtnGoogle2000Border"
@@ -647,12 +648,12 @@
                                     <Label
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="14"
-                                        Text="Ультра — 12 000 часов (+140%)"
+                                        Text="{loc:Translate UiPay_GpUltraTitle}"
                                         TextColor="{DynamicResource Accent}" />
                                     <Label
                                         FontSize="12"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="5000ч база + 7000ч бонус" />
+                                        Text="{loc:Translate UiPay_GpUltraSub}" />
                                 </VerticalStackLayout>
                                 <Border
                                     x:Name="BtnGoogle5000Border"
@@ -704,13 +705,13 @@
                                 <Label
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="12"
-                                    Text="КОНСТРУКТОР ТАРИФА — СВОЯ СУММА"
+                                    Text="{loc:Translate UiPay_ConstructorTitle}"
                                     TextColor="{DynamicResource Accent}" />
                                 <Label
                                     x:Name="ConstructorSubtitleLabel"
                                     FontSize="12"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="От 50 ₽ до 10 000 ₽. Бонус до +140% часов при пополнении от 300 ₽" />
+                                    Text="{loc:Translate UiPay_ConstructorSubRu}" />
                             </VerticalStackLayout>
                             <Border
                                 Grid.Column="1"
@@ -970,14 +971,14 @@
                             <Label
                                 FontFamily="{DynamicResource AppFontBold}"
                                 FontSize="12"
-                                Text="Информация о зачислении платежей"
+                                Text="{loc:Translate UiPay_InfoTitle}"
                                 TextColor="{DynamicResource TextPrimary}" />
                             <Label
                                 x:Name="PaymentInfoNoticeLabel"
                                 FontSize="11"
                                 LineBreakMode="WordWrap"
                                 Style="{StaticResource LabelMuted}"
-                                Text="При оплате картой РФ или через СБП межбанковская проверка может занимать от 2 до 15 минут (статус «Покупка обрабатывается» в банке). Время начисляется на баланс автоматически сразу после подтверждения платежной системой." />
+                                Text="{loc:Translate UiPay_InfoRu}" />
                         </VerticalStackLayout>
                     </Grid>
                 </Border>

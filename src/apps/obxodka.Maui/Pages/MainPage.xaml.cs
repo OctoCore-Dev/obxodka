@@ -98,7 +98,9 @@ public sealed partial class MainPage : IDisposable
         _themeManager.RestoreActiveThemeAtStartup();
         UpdateAllViewsOpacity();
         Seasonal.StateChanged -= OnSeasonalStateChanged;
+        LocalizationService.LanguageChanged -= OnAppLanguageChanged;
         Seasonal.StateChanged += OnSeasonalStateChanged;
+        LocalizationService.LanguageChanged += OnAppLanguageChanged;
         Seasonal.StartWatching();
         ApplySeasonalVisuals(triggerCelebration: false);
 
@@ -212,6 +214,10 @@ public sealed partial class MainPage : IDisposable
     public long RemainingSeconds { get; private set; }
     public IVpnService VpnService { get; }
 
+    private void OnAppLanguageChanged() =>
+        MainThread.BeginInvokeOnMainThread(() =>
+            DesktopSidebar?.UpdateVpnStatus(VpnService.CurrentState == AppVpnState.Connected));
+
     //отложенное уплотнение кучи после выгрузки тяжелых ресурсов темы или временных вкладок
     internal static void ScheduleMemoryTrim()
     {
@@ -273,6 +279,7 @@ public sealed partial class MainPage : IDisposable
         _themeManager.CardOpacityChanged -= OnCardOpacityChanged;
         _themeManager.GlowIntensityChanged -= OnGlowIntensityChanged;
         Seasonal.StateChanged -= OnSeasonalStateChanged;
+        LocalizationService.LanguageChanged -= OnAppLanguageChanged;
 
         if (_tabContentConfiguration is not null)
         {
@@ -324,7 +331,7 @@ public sealed partial class MainPage : IDisposable
     }
 
     private void HandleApiUnauthorized() =>
-        HandleForceLogout("Сессия истекла. Пожалуйста, войдите снова.");
+        HandleForceLogout(LocalizationService.Get("UiVpn_SessionExpiredRelogin", "Session expired. Please sign in again."));
 
     private void OnDeleteCancelRequested(object? sender, EventArgs e) =>
         _ = SwitchTabAsync("profile");
@@ -474,7 +481,10 @@ public sealed partial class MainPage : IDisposable
 
                 //сначала очищаем сессию и переводим на экран входа чтобы фоновые запросы больше не вызывали 401
                 await PerformLogoutAsync();
-                await DisplayAlertAsync("Внимание", message, "OK");
+                await DisplayAlertAsync(
+                    AccountMessages.AttentionTitle,
+                    message,
+                    AccountMessages.ButtonOk);
             }
             catch (Exception ex)
             {
@@ -703,17 +713,17 @@ public sealed partial class MainPage : IDisposable
         {
             case BackgroundVpnActionKind.NoInternet:
                 await NeoAlert.ShowAsync(
-                    "Нет подключения к сети",
-                    "Отсутствует подключение к сети (Wi-Fi или мобильная сеть отключены).\n\nПожалуйста, проверьте доступ в интернет и повторите попытку.",
-                    "Понятно");
+                    LocalizationService.Get("UiVpn_NoNetworkTitle", "No network connection"),
+                    LocalizationService.Get("UiVpn_NoNetworkBodyMobile", "No network connection (Wi-Fi and mobile data are off).\n\nPlease check internet access and try again."),
+                    LocalizationService.Get("UiDlg_GotIt", "Got it"));
                 break;
 
             case BackgroundVpnActionKind.NoBalance:
                 var openPayment = await NeoAlert.ShowConfirmAsync(
-                    "Закончилось время",
-                    "У вас закончилось доступное время баланса.\n\nПополните баланс, чтобы снова включить VPN.",
-                    "Пополнить баланс",
-                    "Отмена");
+                    LocalizationService.Get("UiVpn_TimeExpiredTitle", "Time expired"),
+                    LocalizationService.Get("UiVpn_TimeExpiredBody", "Your available balance time has run out.\n\nTop up your balance to enable VPN again."),
+                    LocalizationService.Get("UiVpn_TopUpBalanceBtn", "Top up balance"),
+                    AccountMessages.ButtonCancel);
                 if (openPayment && _activeTab != "auth")
                 {
                     await SwitchTabAsync("payment");
@@ -723,9 +733,9 @@ public sealed partial class MainPage : IDisposable
 
             case BackgroundVpnActionKind.RequireAuth:
                 await NeoAlert.ShowAsync(
-                    "Требуется вход",
-                    "Войдите в аккаунт Obxodka, чтобы включать VPN из шторки быстрых настроек или голосовой командой.",
-                    "Понятно");
+                    LocalizationService.Get("UiVpn_LoginRequiredTitle", "Sign-in required"),
+                    LocalizationService.Get("UiVpn_LoginRequiredAssistantBody", "Sign in to your Obxodka account to toggle VPN from Quick Settings or by voice command."),
+                    LocalizationService.Get("UiDlg_GotIt", "Got it"));
                 break;
 
             case BackgroundVpnActionKind.RequireVpnPermission:
@@ -743,10 +753,10 @@ public sealed partial class MainPage : IDisposable
 
             case BackgroundVpnActionKind.AssistantDisabled:
                 var openSettings = await NeoAlert.ShowConfirmAsync(
-                    "Голосовой помощник отключён",
-                    "Управление VPN через Google Gemini и Samsung Bixby сейчас выключено в настройках приложения.\n\nОткрыть настройки Обходки?",
-                    "Открыть настройки",
-                    "Отмена");
+                    LocalizationService.Get("UiPlat_VoiceOff", "Voice control is disabled in Obxodka settings"),
+                    LocalizationService.Get("UiVpn_AssistantDisabledConfirm", "Voice control via Google Gemini / Samsung Bixby is currently disabled in settings.\n\nOpen Obxodka settings?"),
+                    LocalizationService.Get("UiDlg_OpenSettings", "Open settings"),
+                    AccountMessages.ButtonCancel);
                 if (openSettings && _activeTab != "auth")
                 {
                     await SwitchTabAsync("configuration");
@@ -758,7 +768,11 @@ public sealed partial class MainPage : IDisposable
 
     private async Task HandleLogoutClickAsync()
     {
-        var confirm = await DisplayAlertAsync("Выход", "Выйти из аккаунта?", "Да", "Отмена");
+        var confirm = await DisplayAlertAsync(
+            LocalizationService.Get("UiNav_LogoutTitle", "Sign out"),
+            LocalizationService.Get("UiNav_LogoutConfirm", "Sign out of your account?"),
+            AccountMessages.ButtonConfirmYes,
+            AccountMessages.ButtonCancel);
         if (confirm)
         {
             await PerformLogoutAsync();

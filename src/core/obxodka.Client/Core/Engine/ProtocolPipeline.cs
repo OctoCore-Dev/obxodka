@@ -212,7 +212,7 @@ public static class ProtocolPipelineRegistry
         if (string.IsNullOrWhiteSpace(protocolName) ||
             string.Equals(protocolName, "AUTO", StringComparison.OrdinalIgnoreCase))
         {
-            return "Подбор...";
+            return LocalizationService.Get("Proto_BadgeAuto", "Selecting...");
         }
 
         if (TryFindFactoryByProtocolName(protocolName, out var customFactory) &&
@@ -238,7 +238,7 @@ public static class ProtocolPipelineRegistry
         ArgumentNullException.ThrowIfNull(step);
         var transport = s_factories.TryGetValue(step.Kind, out var factory)
             ? factory.CreateTransport(step, preferredAssignedIp)
-            : throw new NotSupportedException($"Транспортный протокол '{step.Kind}' не зарегистрирован в конвейере.");
+            : throw new NotSupportedException(LocalizationService.Format("Vpn_ProtoNotRegistered", "Transport protocol '{0}' is not registered in the pipeline.", step.Kind));
         transport.ProtectSockets(OctopusEngine.Current.ProtectSocket);
         return transport;
     }
@@ -251,7 +251,9 @@ internal sealed class ObxodkaWebSocketProtocolFactory : ITransportProtocolFactor
     public string FriendlyName => "WebSocket (Cloudflare)";
     public string ShortTag => "WebSocket";
     public string TransportSummary => "WSS CDN 443";
-    public string Description => "Защищённый облачный щит через WebSocket поверх CDN для обхода жёстких блокировок.";
+    public string Description => LocalizationService.Get(
+        "Proto_DescWs",
+        "Protected cloud shield over WebSocket/CDN to bypass strict censorship.");
     public int Order => 1;
 
     public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>
@@ -265,7 +267,9 @@ internal sealed class ObxodkaXhttpProtocolFactory : ITransportProtocolFactory
     public string FriendlyName => "XHTTP (Split-HTTP)";
     public string ShortTag => "XHTTP";
     public string TransportSummary => "Split-HTTP 443";
-    public string Description => "Разделённый HTTP-транспорт (GET/POST) для устойчивой работы при агрессивной фильтрации.";
+    public string Description => LocalizationService.Get(
+        "Proto_DescXhttp",
+        "Split HTTP transport (GET/POST) resilient against aggressive DPI.");
     public int Order => 2;
 
     public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>
@@ -279,7 +283,9 @@ internal sealed class ObxodkaRealityProtocolFactory : ITransportProtocolFactory
     public string FriendlyName => "Obxodka Reality";
     public string ShortTag => "Reality";
     public string TransportSummary => "TLS 1.3 Reality 443";
-    public string Description => "Прямой стелс-протокол с проверкой SessionID до TLS и маскировкой под легальный сайт.";
+    public string Description => LocalizationService.Get(
+        "Proto_DescReality",
+        "Direct stealth protocol with pre-TLS SessionID auth and website camouflage.");
     public int Order => 0;
 
     public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>

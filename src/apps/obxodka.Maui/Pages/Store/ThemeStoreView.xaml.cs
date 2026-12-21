@@ -11,6 +11,7 @@ public sealed partial class ThemeStoreView : IAdaptivePage
     private int _renderGeneration;
     private double _pendingRestoreScrollY;
     private string _activeFilter = "all";
+    private string? _renderedLanguageCode;
     private ThemeCatalogResponse? _currentCatalog;
     private string _currentTab = "community";
     private bool _isUpdatingSliderInternally;
@@ -57,10 +58,29 @@ public sealed partial class ThemeStoreView : IAdaptivePage
         ThemeCardsStack.GestureRecognizers.Add(swipeLeft);
         ThemeCardsStack.GestureRecognizers.Add(swipeRight);
 
+        LocalizationService.LanguageChanged += OnLanguageChanged;
         Unloaded += OnViewUnloaded;
     }
 
     private void OnViewUnloaded(object? sender, EventArgs e) => Cleanup();
+
+    private void OnLanguageChanged() =>
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            UpdateTabButtons();
+            RenderThemes(false);
+            if (IsPreviewModalOpen && _previewModalModel is { } previewModel)
+            {
+                if (_cardMap.TryGetValue(previewModel.Id, out var entry))
+                {
+                    OpenThemePreviewModal(entry.Model);
+                }
+                else
+                {
+                    OpenThemePreviewModal(previewModel);
+                }
+            }
+        });
     public event EventHandler? BackRequested;
 
 
@@ -91,6 +111,7 @@ public sealed partial class ThemeStoreView : IAdaptivePage
         _searchDebounceCts = null;
 
         Unloaded -= OnViewUnloaded;
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
         ThemeScrollView.Scrolled -= OnThemeScrollViewScrolled;
 
         if (_themeManager is { } manager)
@@ -153,6 +174,10 @@ public sealed partial class ThemeStoreView : IAdaptivePage
             var modalW = Math.Clamp(viewport.ContentWidth - 40.0, 280.0, 500.0);
             ThemePreviewModalCard.MaximumWidthRequest = modalW;
             ThemePreviewModalCard.WidthRequest = modalW;
+            if (viewport.WindowHeight > 0)
+            {
+                ThemePreviewModalCard.MaximumHeightRequest = Math.Max(280.0, viewport.WindowHeight - 40.0);
+            }
         }
 
         BtnBackText.IsVisible = !isCompact;
@@ -522,7 +547,9 @@ public sealed partial class ThemeStoreView : IAdaptivePage
         }
 
         var pct = (int)Math.Round(progress * 100);
-        label.Text = pct > 0 ? $"Загрузка {pct}%..." : "Загрузка...";
+        label.Text = pct > 0
+            ? LocalizationService.Format("UiTheme_DownloadingPct", "Downloading {0}%", pct)
+            : LocalizationService.Get("UiTheme_Downloading", "Downloading...");
     }
 
     public async Task PlayEntranceAnimationAsync()
@@ -603,7 +630,7 @@ public sealed partial class ThemeStoreView : IAdaptivePage
         }
         catch (Exception ex)
         {
-            LabelStatus.Text = $"Ошибка загрузки каталога тем: {ex.Message}";
+            LabelStatus.Text = LocalizationService.Format("UiTheme_CatalogErrFmt", "Failed to load theme catalog: {0}", ex.Message);
             LabelStatus.IsVisible = true;
         }
         finally

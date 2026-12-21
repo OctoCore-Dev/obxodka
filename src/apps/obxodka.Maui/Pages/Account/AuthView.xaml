@@ -3,7 +3,8 @@
 <ContentView
     x:Class="obxodka.Pages.Account.AuthView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:loc="clr-namespace:obxodka.Helpers">
     <Grid>
         <VerticalStackLayout
             x:Name="ContentLayout"
@@ -30,7 +31,7 @@
                     FontFamily="{DynamicResource AppFontBold}"
                     FontSize="28"
                     HorizontalOptions="Center"
-                    Text="ОБХОДКА" />
+                    Text="{loc:Translate UiAuth_BrandTitle}" />
             </VerticalStackLayout>
 
             <Border
@@ -59,7 +60,7 @@
                                 HorizontalOptions="Center"
                                 HorizontalTextAlignment="Center"
                                 Style="{StaticResource LabelMuted}"
-                                Text="Быстрый вход и регистрация без паролей. Один клик — и вы в безопасности." />
+                                Text="{loc:Translate UiAuth_Subtitle}" />
 
                             <Grid RowDefinitions="Auto, Auto">
                                 <Border Grid.Row="0" Style="{StaticResource NeoInput}">
@@ -69,7 +70,7 @@
                                         ClearButtonVisibility="WhileEditing"
                                         Completed="OnGetCodeClickedAsync"
                                         Keyboard="Email"
-                                        Placeholder="Ваш Email"
+                                        Placeholder="{loc:Translate UiAuth_EmailPlaceholder}"
                                         ReturnType="Done"
                                         TextChanged="OnEmailEntryTextChanged" />
                                 </Border>
@@ -100,7 +101,7 @@
                                         Clicked="OnGetCodeClickedAsync"
                                         FontFamily="{DynamicResource AppFontMedium}"
                                         FontSize="14"
-                                        Text="Получить код"
+                                        Text="{loc:Translate Auth_GetCodeButton}"
                                         TextColor="{DynamicResource TextPrimary}" />
                                     <ActivityIndicator
                                         x:Name="GetCodeLoader"
@@ -122,7 +123,7 @@
                                 IsVisible="{OnPlatform Android=True,
                                                        Default=False}"
                                 Style="{StaticResource BtnGhost}"
-                                Text="Сканировать QR-код с сайта" />
+                                Text="{loc:Translate UiAuth_ScanQrBtn}" />
                         </VerticalStackLayout>
 
                         <VerticalStackLayout
@@ -135,8 +136,7 @@
                                 HorizontalOptions="Center"
                                 HorizontalTextAlignment="Center"
                                 Style="{StaticResource LabelMuted}"
-                                Text="{OnPlatform Android='Введите 6-значный код из письма или QR-окна на сайте.',
-                                                  Default='Введите 6-значный код, отправленный на ваш Email.'}" />
+                                Text="{loc:Translate UiAuth_CodeHintDefault}" />
 
                             <Border Style="{StaticResource NeoInput}">
                                 <Entry
@@ -145,7 +145,7 @@
                                     HorizontalTextAlignment="Center"
                                     Keyboard="Numeric"
                                     MaxLength="6"
-                                    Placeholder="6-значный код"
+                                    Placeholder="{loc:Translate UiAuth_CodePlaceholder}"
                                     TextChanged="OnCodeEntryTextChanged" />
                             </Border>
 
@@ -155,7 +155,7 @@
                                 FontSize="12"
                                 HeightRequest="34"
                                 Style="{StaticResource BtnGhost}"
-                                Text="Вставить код из буфера" />
+                                Text="{loc:Translate UiAuth_PasteCodeBtn}" />
 
                             <Label
                                 Margin="0,-4,0,0"
@@ -163,7 +163,7 @@
                                 HorizontalOptions="Center"
                                 HorizontalTextAlignment="Center"
                                 Style="{StaticResource LabelMuted}"
-                                Text="Код отправлен на вашу почту, проверьте папку «Спам».&#x0a;Официальный аккаунт: no-reply.obxodkavpn@gmail.com" />
+                                Text="{loc:Translate UiAuth_SpamHint}" />
 
                             <Border
                                 Margin="0,4,0,0"
@@ -177,7 +177,7 @@
                                         Clicked="OnVerifyCodeClickedAsync"
                                         FontFamily="{DynamicResource AppFontMedium}"
                                         FontSize="14"
-                                        Text="Войти"
+                                        Text="{loc:Translate Auth_VerifyCodeButton}"
                                         TextColor="{DynamicResource TextPrimary}" />
                                     <ActivityIndicator
                                         x:Name="VerifyCodeLoader"
@@ -194,7 +194,7 @@
                             <Button
                                 Clicked="OnBackToEmailClickedAsync"
                                 Style="{StaticResource BtnGhost}"
-                                Text="Изменить Email" />
+                                Text="{loc:Translate UiAuth_ChangeEmail}" />
                         </VerticalStackLayout>
                     </Grid>
                 </VerticalStackLayout>

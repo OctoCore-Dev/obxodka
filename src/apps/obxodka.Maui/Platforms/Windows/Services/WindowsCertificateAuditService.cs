@@ -139,8 +139,10 @@ public sealed class WindowsCertificateAuditService : ICertificateAuditService
                         ? cert.FriendlyName
                         : cert.GetNameInfo(X509NameType.SimpleName, false);
 
-                    var locName = location == StoreLocation.CurrentUser ? "Хранилище пользователя" : "Хранилище компьютера";
-                    var details = $"Найден в '{locName}'. Отпечаток: {thumbprint}";
+                    var locName = location == StoreLocation.CurrentUser
+                        ? LocalizationService.Get("UiPlat_CertStoreUser", "User store")
+                        : LocalizationService.Get("UiPlat_CertStoreMachine", "Machine store");
+                    var details = LocalizationService.Format("UiPlat_CertFoundDetails", "Found in '{0}'. Thumbprint: {1}", locName, thumbprint);
                     return new CertificateAuditResult(true, name, thumbprint, details);
                 }
             }

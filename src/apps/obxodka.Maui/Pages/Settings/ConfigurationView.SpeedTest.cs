@@ -174,7 +174,12 @@ public sealed partial class ConfigurationView
 
                             MainThread.BeginInvokeOnMainThread(() =>
                             {
-                                SpeedTestResultLabel.Text = $"{currentMbps:F1} Мбит/с ({currentInstantMBs:F1} МБ/с) [{remaining}с]";
+                                SpeedTestResultLabel.Text = LocalizationService.Format(
+                                    "UiCfg_SpeedLive",
+                                    "{0:F1} Mbps ({1:F1} MB/s) [{2}s]",
+                                    currentMbps,
+                                    currentInstantMBs,
+                                    remaining);
                                 SpeedTestResultLabel.TextColor = CyanColor;
                             });
                         }
@@ -198,7 +203,13 @@ public sealed partial class ConfigurationView
                     MainThread.BeginInvokeOnMainThread(() =>
                     {
                         var pingText = pingMs > 0 ? $" • {pingMs} ms" : "";
-                        SpeedTestResultLabel.Text = $"{avgMbps:F1} Мбит/с ({avgSpeedMBs:F1} МБ/с){pingText} (Пик: {peakMbps:F1} Мбит/с)";
+                        SpeedTestResultLabel.Text = LocalizationService.Format(
+                            "UiCfg_SpeedFinal",
+                            "{0:F1} Mbps ({1:F1} MB/s){2} (Peak: {3:F1} Mbps)",
+                            avgMbps,
+                            avgSpeedMBs,
+                            pingText,
+                            peakMbps);
                         SpeedTestResultLabel.TextColor = EmeraldColor;
                     });
                 }, token);

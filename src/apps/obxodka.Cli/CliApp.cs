@@ -171,7 +171,7 @@ public sealed class CliApp : IDisposable
 
         if (string.IsNullOrWhiteSpace(email))
         {
-            CliAnsiUi.PrintError("Укажите email (например: obx auth --email user@example.com).");
+            CliAnsiUi.PrintError(LocalizationService.Get("Cli_EnterEmailHint", "Specify email (e.g. obx auth --email user@example.com)."));
             return 2;
         }
 
@@ -179,34 +179,40 @@ public sealed class CliApp : IDisposable
         if (string.IsNullOrWhiteSpace(code))
         {
             var (sent, sendErr) = await CliAnsiUi.RunWithSpinnerAsync(
-                $"Отправка кода подтверждения на {email}...",
+                LocalizationService.Format("Cli_SendingCodeFmt", "Sending verification code to {0}...", email),
                 () => _apiService.RequestCodeAsync(new EmailAuthRequest(email), ct),
                 ct).ConfigureAwait(false);
             if (!sent)
             {
-                CliAnsiUi.PrintError($"Не удалось отправить код: {sendErr ?? "ошибка сети"}");
+                CliAnsiUi.PrintError(LocalizationService.Format(
+                    "Cli_SendCodeFailedFmt",
+                    "Failed to send code: {0}",
+                    sendErr ?? LocalizationService.Get("UiAv_NetErrorShort", "network error")));
                 return 1;
             }
 
-            CliAnsiUi.PrintSuccess($"Код подтверждения отправлен на {email}.");
-            Console.Write($"  {CliAnsiUi.PaintBold("›", CliAnsiUi.Cyan)} Введите код из письма: ");
+            CliAnsiUi.PrintSuccess(LocalizationService.Format("Cli_CodeSentToFmt", "Verification code sent to {0}.", email));
+            Console.Write($"  {CliAnsiUi.PaintBold("›", CliAnsiUi.Cyan)} {LocalizationService.Get("Cli_EnterCodePrompt", "Enter code from email: ")}");
             code = Console.ReadLine()?.Trim();
         }
 
         if (string.IsNullOrWhiteSpace(code))
         {
-            CliAnsiUi.PrintError("Код подтверждения не введён.");
+            CliAnsiUi.PrintError(LocalizationService.Get("Cli_NoCodeEntered", "Verification code was not entered."));
             return 2;
         }
 
         var req = new EmailVerifyRequest(email, code, PlatformServices.DeviceInfo.DeviceId, PlatformServices.DeviceInfo.Name);
         var (ok, data, verifyErr) = await CliAnsiUi.RunWithSpinnerAsync(
-            "Проверка кода и выпуск сессии...",
+            LocalizationService.Get("Cli_VerifyingSession", "Verifying code and issuing session..."),
             () => _apiService.VerifyCodeAsync(req, ct),
             ct).ConfigureAwait(false);
         if (!ok || data is null)
         {
-            CliAnsiUi.PrintError($"Авторизация не удалась: {verifyErr ?? "неверный код"}");
+            CliAnsiUi.PrintError(LocalizationService.Format(
+                "Cli_AuthFailedFmt",
+                "Authorization failed: {0}",
+                verifyErr ?? LocalizationService.Get("Cli_InvalidCodeShort", "invalid code")));
             return 1;
         }
 
@@ -229,7 +235,7 @@ public sealed class CliApp : IDisposable
         }
         else
         {
-            CliAnsiUi.PrintSuccess($"Вход выполнен: {CliAnsiUi.PaintBold(session.Email, CliAnsiUi.Cyan)}");
+            CliAnsiUi.PrintSuccess(LocalizationService.Format("Cli_LoginSuccessFmt", "Signed in: {0}", CliAnsiUi.PaintBold(session.Email, CliAnsiUi.Cyan)));
         }
 
         return 0;
@@ -245,7 +251,7 @@ public sealed class CliApp : IDisposable
         }
         else
         {
-            CliAnsiUi.PrintSuccess("Сессия очищена, локальные токены удалены.");
+            CliAnsiUi.PrintSuccess(LocalizationService.Get("Cli_LogoutSuccess", "Session cleared, local tokens removed."));
         }
 
         return 0;
@@ -263,7 +269,7 @@ public sealed class CliApp : IDisposable
             }
             else
             {
-                CliAnsiUi.PrintWarn("Вы не авторизованы. Выполните: obx auth");
+                CliAnsiUi.PrintWarn(LocalizationService.Get("Cli_NotAuthorizedWarn", "Not signed in. Run: obx auth"));
             }
 
             return 1;
@@ -271,7 +277,7 @@ public sealed class CliApp : IDisposable
 
         var (ok, profile, _) = cmd.IsJson
             ? await _apiService.GetProfileAsync(ct: ct).ConfigureAwait(false)
-            : await CliAnsiUi.RunWithSpinnerAsync("Загрузка профиля...", () => _apiService.GetProfileAsync(ct: ct), ct).ConfigureAwait(false);
+            : await CliAnsiUi.RunWithSpinnerAsync(LocalizationService.Get("Cli_LoadingProfile", "Loading profile..."), () => _apiService.GetProfileAsync(ct: ct), ct).ConfigureAwait(false);
         var balanceSec = ok && profile is not null ? profile.BalanceSeconds : session.BalanceSeconds;
         var span = TimeSpan.FromSeconds(Math.Max(0, balanceSec));
         var hours = Math.Round(span.TotalHours, 1);
@@ -284,13 +290,15 @@ public sealed class CliApp : IDisposable
         }
 
         var balanceText = balanceSec > 0
-            ? CliAnsiUi.PaintBold($"{hours:F1} ч ({(int)span.TotalDays} дн. {span.Hours} ч)", CliAnsiUi.Green)
-            : CliAnsiUi.Paint("0 ч (пополните баланс)", CliAnsiUi.Amber);
+            ? CliAnsiUi.PaintBold(
+                $"{LocalizationService.Format("UiAv_BalanceHoursFmt", "{0:F1} h", hours)} ({LocalizationService.Format("UiAv_BalanceDaysFmt", "{0} d {1} h", (int)span.TotalDays, span.Hours)})",
+                CliAnsiUi.Green)
+            : CliAnsiUi.Paint(LocalizationService.Get("Cli_ZeroBalanceTopUp", "0 h (top up balance)"), CliAnsiUi.Amber);
         CliAnsiUi.RenderCard(
-            "ПРОФИЛЬ OBXODKA",
+            LocalizationService.Get("Cli_ProfileCardTitle", "OBXODKA PROFILE"),
             [
-                ("Аккаунт", CliAnsiUi.PaintBold(session.Email ?? "—", CliAnsiUi.White)),
-                ("Баланс", balanceText)
+                (LocalizationService.Get("UiAv_AccountLabel", "Account"), CliAnsiUi.PaintBold(session.Email ?? "—", CliAnsiUi.White)),
+                (LocalizationService.Get("Cli_BalanceLabel", "Balance"), balanceText)
             ]);
         return 0;
     }
@@ -300,10 +308,13 @@ public sealed class CliApp : IDisposable
     {
         var (ok, servers, err) = cmd.IsJson
             ? await _apiService.GetServersAsync(ct: ct).ConfigureAwait(false)
-            : await CliAnsiUi.RunWithSpinnerAsync("Получение списка серверов...", () => _apiService.GetServersAsync(ct: ct), ct).ConfigureAwait(false);
+            : await CliAnsiUi.RunWithSpinnerAsync(LocalizationService.Get("Cli_FetchingServers", "Fetching server list..."), () => _apiService.GetServersAsync(ct: ct), ct).ConfigureAwait(false);
         if (!ok || servers is null || servers.Count == 0)
         {
-            CliAnsiUi.PrintError($"Не удалось получить список серверов: {err ?? "список пуст"}");
+            CliAnsiUi.PrintError(LocalizationService.Format(
+                "UiAv_LoadServersFailed",
+                "Failed to load servers: {0}",
+                err ?? LocalizationService.Get("UiAv_ListEmpty", "list is empty")));
             return 1;
         }
 
@@ -316,7 +327,10 @@ public sealed class CliApp : IDisposable
 
             pings = cmd.IsJson
                 ? await PingAllAsync().ConfigureAwait(false)
-                : await CliAnsiUi.RunWithSpinnerAsync($"Измерение пинга до {servers.Count} серверов...", PingAllAsync, ct).ConfigureAwait(false);
+                : await CliAnsiUi.RunWithSpinnerAsync(
+                    LocalizationService.Format("Cli_PingingServersFmt", "Pinging {0} servers...", servers.Count),
+                    PingAllAsync,
+                    ct).ConfigureAwait(false);
         }
         else
         {
@@ -336,7 +350,8 @@ public sealed class CliApp : IDisposable
                 slug = $"{baseSlug}-{suffix++}";
             }
 
-            items.Add(new CliServerOutput(slug, s.Location, s.Location, s.Ip, s.Port, pings[i]));
+            var displayLocation = ServerLocationFormatter.Format(s);
+            items.Add(new CliServerOutput(slug, displayLocation, displayLocation, s.Ip, s.Port, pings[i]));
         }
 
         if (cmd.IsJson)
@@ -345,7 +360,9 @@ public sealed class CliApp : IDisposable
             return 0;
         }
 
-        string[] headers = doPing ? ["ID", "ЛОКАЦИЯ", "АДРЕС", "ПИНГ"] : ["ID", "ЛОКАЦИЯ", "АДРЕС", "СТАТУС"];
+        string[] headers = doPing
+            ? ["ID", LocalizationService.Get("Cli_ColLocation", "LOCATION"), LocalizationService.Get("Cli_ColAddress", "ADDRESS"), LocalizationService.Get("Cli_ColPing", "PING")]
+            : ["ID", LocalizationService.Get("Cli_ColLocation", "LOCATION"), LocalizationService.Get("Cli_ColAddress", "ADDRESS"), LocalizationService.Get("Cli_ColStatus", "STATUS")];
         List<string[]> rows = [];
         for (var i = 0; i < items.Count; i++)
         {
@@ -363,7 +380,7 @@ public sealed class CliApp : IDisposable
         }
 
         CliAnsiUi.RenderTable(headers, rows, [false, false, false, true]);
-        CliAnsiUi.PrintInfo($"Подключение: {CliAnsiUi.Paint("obx start " + items[0].Id, CliAnsiUi.Cyan)}");
+        CliAnsiUi.PrintInfo(LocalizationService.Format("Cli_ConnectHintFmt", "Connect: {0}", CliAnsiUi.Paint("obx start " + items[0].Id, CliAnsiUi.Cyan)));
         return 0;
     }
 
@@ -373,7 +390,7 @@ public sealed class CliApp : IDisposable
         var session = await AuthManager.LoadSessionAsync().ConfigureAwait(false);
         if (!session.IsLoggedIn)
         {
-            CliAnsiUi.PrintError("Вы не авторизованы. Сначала выполните: obx auth");
+            CliAnsiUi.PrintError(LocalizationService.Get("Cli_NotAuthorizedConnectError", "Not signed in. First run: obx auth"));
             return 1;
         }
 
@@ -383,18 +400,18 @@ public sealed class CliApp : IDisposable
         {
             if (cmd.IsJson)
             {
-                await Console.Error.WriteLineAsync($"{{\"error\":\"{privNote}\"}}".AsMemory(), ct).ConfigureAwait(false);
+                await Console.Error.WriteLineAsync($"{{\"error\":\"{System.Text.Json.JsonEncodedText.Encode(privNote)}\"}}".AsMemory(), ct).ConfigureAwait(false);
             }
             else
             {
                 var hint = OperatingSystem.IsWindows()
-                    ? "Откройте PowerShell от имени администратора и выполните: obx start"
-                    : "Запустите через: sudo obxodka start (или sudo obx start)";
+                    ? LocalizationService.Get("Cli_HintWinAdmin", "Open PowerShell as Administrator and run: obx start")
+                    : LocalizationService.Get("Cli_HintLinuxSudo", "Run with: sudo obxodka start (or sudo obx start)");
                 CliAnsiUi.RenderCard(
-                    "ТРЕБУЮТСЯ ПРАВА АДМИНИСТРАТОРА",
+                    LocalizationService.Get("Cli_AdminRequiredTitle", "ADMINISTRATOR PRIVILEGES REQUIRED"),
                     [
-                        ("Причина", CliAnsiUi.Paint(privNote, CliAnsiUi.Red)),
-                        ("Решение", CliAnsiUi.Paint(hint, CliAnsiUi.Cyan))
+                        (LocalizationService.Get("Cli_ReasonLabel", "Reason"), CliAnsiUi.Paint(privNote, CliAnsiUi.Red)),
+                        (LocalizationService.Get("Cli_SolutionLabel", "Solution"), CliAnsiUi.Paint(hint, CliAnsiUi.Cyan))
                     ],
                     CliAnsiUi.Red);
             }
@@ -408,7 +425,7 @@ public sealed class CliApp : IDisposable
         {
             if (!ProtocolPipelineRegistry.TryParsePreferredProtocol(requestedProtocol, out var normalizedProtocol))
             {
-                CliAnsiUi.PrintError($"Неизвестный протокол '{requestedProtocol}'. Доступны: auto, stream, ws, xhttp, reality");
+                CliAnsiUi.PrintError(LocalizationService.Format("Cli_UnknownProtoFmt", "Unknown protocol '{0}'. Available: auto, stream, ws, xhttp, reality", requestedProtocol));
                 return 2;
             }
 
@@ -424,10 +441,13 @@ public sealed class CliApp : IDisposable
 
         var (ok, servers, err) = cmd.IsJson
             ? await _apiService.GetServersAsync(ct: ct).ConfigureAwait(false)
-            : await CliAnsiUi.RunWithSpinnerAsync("Поиск оптимального сервера...", () => _apiService.GetServersAsync(ct: ct), ct).ConfigureAwait(false);
+            : await CliAnsiUi.RunWithSpinnerAsync(LocalizationService.Get("Cli_FindingBestServer", "Finding optimal server..."), () => _apiService.GetServersAsync(ct: ct), ct).ConfigureAwait(false);
         if (!ok || servers is null || servers.Count == 0)
         {
-            CliAnsiUi.PrintError($"Не удалось получить серверы: {err ?? "нет доступных серверов"}");
+            CliAnsiUi.PrintError(LocalizationService.Format(
+                "UiAv_LoadServersFailed",
+                "Failed to load servers: {0}",
+                err ?? LocalizationService.Get("Cli_NoAvailableServers", "no available servers")));
             return 1;
         }
 
@@ -435,28 +455,28 @@ public sealed class CliApp : IDisposable
         var selected = SelectServer(servers, requested);
         if (selected is null)
         {
-            CliAnsiUi.PrintError($"Сервер '{requested}' не найден. Проверьте список: obx servers");
+            CliAnsiUi.PrintError(LocalizationService.Format("Cli_ServerNotFoundFmt", "Server '{0}' not found. Check list: obx servers", requested ?? string.Empty));
             return 2;
         }
 
         using var adapterScope = CreatePlatformAdapter();
         if (adapterScope is null)
         {
-            CliAnsiUi.PrintError("Текущая ОС не поддерживается для TUN-подключения.");
+            CliAnsiUi.PrintError(LocalizationService.Get("UiAv_TunNotSupported", "Current OS does not support TUN connection."));
             return 1;
         }
 
         var preflightError = await adapterScope.Adapter.RunNetworkPreflightAsync().ConfigureAwait(false);
         if (!string.IsNullOrWhiteSpace(preflightError))
         {
-            CliAnsiUi.PrintError($"Проверка сети не пройдена: {preflightError}");
+            CliAnsiUi.PrintError(LocalizationService.Format("Cli_PreflightFailedFmt", "Network check failed: {0}", preflightError));
             return 1;
         }
 
         var conflict = adapterScope.Adapter.DetectConflictingVpn();
         if (!string.IsNullOrWhiteSpace(conflict) && !cmd.IsJson)
         {
-            CliAnsiUi.PrintWarn($"Обнаружен сторонний VPN: {conflict}");
+            CliAnsiUi.PrintWarn(LocalizationService.Format("Cli_ThirdPartyVpnFmt", "Third-party VPN detected: {0}", conflict));
         }
 
         using var orchestrator = new VpnSessionOrchestrator(adapterScope.Adapter);
@@ -486,7 +506,7 @@ public sealed class CliApp : IDisposable
             var runtime = new CliRuntimeState(
                 Environment.ProcessId,
                 currentState.ToString(),
-                selected.Location,
+                ServerLocationFormatter.Format(selected),
                 selected.Ip,
                 selected.Port,
                 OctopusEngine.Current.ActiveProtocol,
@@ -505,7 +525,7 @@ public sealed class CliApp : IDisposable
         orchestrator.OnStateChanged += state =>
         {
             currentState = state;
-            PushLog($"Состояние: {state}");
+            PushLog(LocalizationService.Format("Cli_LogStateFmt", "State: {0}", state));
             PersistState();
         };
 
@@ -520,11 +540,11 @@ public sealed class CliApp : IDisposable
         orchestrator.OnErrorOccurred += error =>
         {
             lastError = error;
-            PushLog($"ОШИБКА: {error}");
+            PushLog(LocalizationService.Format("Cli_LogErrorFmt", "ERROR: {0}", error));
         };
         orchestrator.OnForceLogoutRequested += reason =>
         {
-            lastError = $"Требуется повторный вход: {reason}";
+            lastError = LocalizationService.Format("Cli_ReloginRequiredFmt", "Sign-in required: {0}", reason);
             PushLog(lastError);
         };
 
@@ -555,7 +575,7 @@ public sealed class CliApp : IDisposable
             else
             {
                 _ = await CliAnsiUi.RunWithSpinnerAsync(
-                    $"Подключение к {selected.Location} ({selected.Ip}:{selected.Port})...",
+                    LocalizationService.Format("Cli_ConnectingToFmt", "Connecting to {0} ({1}:{2})...", ServerLocationFormatter.Format(selected), selected.Ip, selected.Port),
                     async () =>
                     {
                         await orchestrator.StartVpnAsync(selected.Ip, selected.Port, fallbacks).ConfigureAwait(false);
@@ -567,19 +587,19 @@ public sealed class CliApp : IDisposable
             //строгая проверка: если оркестратор не вышел в Connected — немедленно завершаем с ошибкой
             if (orchestrator.CurrentState != AppVpnState.Connected)
             {
-                var reason = lastError ?? $"Не удалось установить соединение (состояние: {orchestrator.CurrentState}).";
+                var reason = lastError ?? LocalizationService.Format("Cli_ConnectFailedStateFmt", "Failed to establish connection (state: {0}).", orchestrator.CurrentState);
                 if (cmd.IsJson)
                 {
-                    await Console.Error.WriteLineAsync($"{{\"state\":\"{orchestrator.CurrentState}\",\"error\":\"{reason}\"}}".AsMemory(), ct).ConfigureAwait(false);
+                    await Console.Error.WriteLineAsync($"{{\"state\":\"{orchestrator.CurrentState}\",\"error\":\"{System.Text.Json.JsonEncodedText.Encode(reason)}\"}}".AsMemory(), ct).ConfigureAwait(false);
                 }
                 else
                 {
                     CliAnsiUi.RenderCard(
-                        "ОШИБКА ПОДКЛЮЧЕНИЯ",
+                        LocalizationService.Get("Cli_ConnectionErrorTitle", "CONNECTION ERROR"),
                         [
-                            ("Сервер", CliAnsiUi.Paint($"{selected.Location} ({selected.Ip}:{selected.Port})", CliAnsiUi.White)),
-                            ("Статус", CliAnsiUi.PaintBold(orchestrator.CurrentState.ToString(), CliAnsiUi.Red)),
-                            ("Детали", CliAnsiUi.Paint(reason, CliAnsiUi.Red))
+                            (LocalizationService.Get("Cli_Server", "Server"), CliAnsiUi.Paint($"{ServerLocationFormatter.Format(selected)} ({selected.Ip}:{selected.Port})", CliAnsiUi.White)),
+                            (LocalizationService.Get("Cli_ColStatus", "STATUS"), CliAnsiUi.PaintBold(orchestrator.CurrentState.ToString(), CliAnsiUi.Red)),
+                            (LocalizationService.Get("Cli_DetailsLabel", "Details"), CliAnsiUi.Paint(reason, CliAnsiUi.Red))
                         ],
                         CliAnsiUi.Red);
                 }
@@ -630,14 +650,14 @@ public sealed class CliApp : IDisposable
             else
             {
                 _ = await CliAnsiUi.RunWithSpinnerAsync(
-                    "Отключение туннеля и откат системных маршрутов...",
+                    LocalizationService.Get("Cli_DisconnectingTunnel", "Disconnecting tunnel and rolling back system routes..."),
                     async () =>
                     {
                         await orchestrator.StopVpnAsync().ConfigureAwait(false);
                         return true;
                     },
                     CancellationToken.None).ConfigureAwait(false);
-                CliAnsiUi.PrintSuccess("Туннель отключён, маршруты и DNS восстановлены.");
+                CliAnsiUi.PrintSuccess(LocalizationService.Get("Cli_DisconnectedRestored", "Tunnel disconnected, routes and DNS restored."));
             }
 
             return 0;
@@ -691,7 +711,7 @@ public sealed class CliApp : IDisposable
                 renderedLines = CliAnsiUi.RenderLiveDashboard(
                     renderedLines,
                     state.ToString(),
-                    server.Location,
+                    ServerLocationFormatter.Format(server),
                     $"{server.Ip}:{server.Port}",
                     OctopusEngine.Current.ActiveProtocol ?? "auto",
                     SmartMtuEngine.CurrentMtu,
@@ -761,11 +781,13 @@ public sealed class CliApp : IDisposable
             CliRuntimeStateStore.Clear();
             if (cmd.IsJson)
             {
-                Console.WriteLine(/*lang=json,strict*/ "{\"disconnected\":false,\"message\":\"Активный туннель не найден\"}");
+                var msgJson = System.Text.Json.JsonEncodedText.Encode(
+                    LocalizationService.Get("Cli_NoActiveTunnelJsonMsg", "No active tunnel found"));
+                Console.WriteLine($"{{\"disconnected\":false,\"message\":\"{msgJson}\"}}");
             }
             else
             {
-                CliAnsiUi.PrintInfo("Активный VPN-туннель CLI не найден.");
+                CliAnsiUi.PrintInfo(LocalizationService.Get("Cli_NoActiveTunnelInfo", "No active CLI VPN tunnel found."));
             }
 
             return 0;
@@ -795,14 +817,14 @@ public sealed class CliApp : IDisposable
             }
             else
             {
-                CliAnsiUi.PrintSuccess($"Сигнал остановки отправлен процессу PID {state.ProcessId}.");
+                CliAnsiUi.PrintSuccess(LocalizationService.Format("Cli_StopSignalSentFmt", "Stop signal sent to PID {0}.", state.ProcessId));
             }
 
             return 0;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            CliAnsiUi.PrintError($"Не удалось остановить процесс PID {state.ProcessId}: {ex.Message}");
+            CliAnsiUi.PrintError(LocalizationService.Format("Cli_StopSignalFailedFmt", "Failed to stop PID {0}: {1}", state.ProcessId, ex.Message));
             return 1;
         }
     }
@@ -834,10 +856,10 @@ public sealed class CliApp : IDisposable
             else if (state is null)
             {
                 CliAnsiUi.RenderCard(
-                    "OBXODKA СТАТУС",
+                    LocalizationService.Get("Cli_StatusCardTitle", "OBXODKA STATUS"),
                     [
-                        ("Состояние", CliAnsiUi.PaintBold("○ Disconnected", CliAnsiUi.Muted)),
-                        ("Запуск", CliAnsiUi.Paint("obx start", CliAnsiUi.Cyan))
+                        (LocalizationService.Get("Cli_StateLabel", "State"), CliAnsiUi.PaintBold("○ Disconnected", CliAnsiUi.Muted)),
+                        (LocalizationService.Get("Cli_StartCmdLabel", "Start"), CliAnsiUi.Paint("obx start", CliAnsiUi.Cyan))
                     ]);
             }
             else
@@ -908,9 +930,22 @@ public sealed class CliApp : IDisposable
                     return 0;
                 }
 
+                if (string.Equals(name, "lang", StringComparison.OrdinalIgnoreCase))
+                {
+                    var langCode = LocalizationService.CurrentLanguageCode;
+                    Console.WriteLine(cmd.IsJson
+                        ? $"{{\"lang\":\"{langCode}\"}}"
+                        : $"  {CliAnsiUi.Paint("lang", CliAnsiUi.Cyan)} = {CliAnsiUi.PaintBold(langCode, CliAnsiUi.Green)}");
+                    return 0;
+                }
+
                 if (!s_configKeys.TryGetValue(name, out var meta))
                 {
-                    CliAnsiUi.PrintError($"Неизвестный ключ '{name}'. Доступны: protocol, {string.Join(", ", s_configKeys.Keys)}");
+                    CliAnsiUi.PrintError(LocalizationService.Format(
+                        "Cli_UnknownKeyFmt",
+                        "Unknown key '{0}'. Available: protocol, lang, {1}",
+                        name,
+                        string.Join(", ", s_configKeys.Keys)));
                     return 2;
                 }
 
@@ -925,11 +960,18 @@ public sealed class CliApp : IDisposable
             var map = new Dictionary<string, string>(StringComparer.Ordinal);
             List<string[]> rows = [];
             var currentProto = ProtocolPipelineRegistry.GetPreferredProtocol();
+            var currentLang = LocalizationService.CurrentLanguageCode;
             map["protocol"] = currentProto;
+            map["lang"] = currentLang;
             rows.Add(
             [
                 CliAnsiUi.PaintBold("protocol", CliAnsiUi.Cyan),
                 CliAnsiUi.PaintBold(currentProto, CliAnsiUi.Green)
+            ]);
+            rows.Add(
+            [
+                CliAnsiUi.PaintBold("lang", CliAnsiUi.Cyan),
+                CliAnsiUi.PaintBold(currentLang, CliAnsiUi.Green)
             ]);
             foreach (var (name, meta) in s_configKeys)
             {
@@ -939,7 +981,9 @@ public sealed class CliApp : IDisposable
                 rows.Add(
                 [
                     CliAnsiUi.PaintBold(name, CliAnsiUi.Cyan),
-                    val ? CliAnsiUi.PaintBold("● вкл (true)", CliAnsiUi.Green) : CliAnsiUi.Paint("○ выкл (false)", CliAnsiUi.Muted)
+                    val
+                        ? CliAnsiUi.PaintBold(LocalizationService.Get("Cli_BoolOn", "● on (true)"), CliAnsiUi.Green)
+                        : CliAnsiUi.Paint(LocalizationService.Get("Cli_BoolOff", "○ off (false)"), CliAnsiUi.Muted)
                 ]);
             }
 
@@ -949,7 +993,9 @@ public sealed class CliApp : IDisposable
             }
             else
             {
-                CliAnsiUi.RenderTable(["ПАРАМЕТР", "ЗНАЧЕНИЕ"], rows);
+                CliAnsiUi.RenderTable(
+                    [LocalizationService.Get("Cli_ColParam", "PARAMETER"), LocalizationService.Get("Cli_ColValue", "VALUE")],
+                    rows);
             }
 
             return 0;
@@ -963,7 +1009,7 @@ public sealed class CliApp : IDisposable
             {
                 if (!ProtocolPipelineRegistry.TryParsePreferredProtocol(rawVal, out var normalizedProto))
                 {
-                    CliAnsiUi.PrintError($"Неизвестный протокол '{rawVal}'. Доступны: auto, stream, ws, xhttp, reality");
+                    CliAnsiUi.PrintError(LocalizationService.Format("Cli_UnknownProtoFmt", "Unknown protocol '{0}'. Available: auto, stream, ws, xhttp, reality", rawVal));
                     return 2;
                 }
 
@@ -972,15 +1018,35 @@ public sealed class CliApp : IDisposable
                 return 0;
             }
 
+            if (string.Equals(name, "lang", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!LocalizationService.SetLanguage(rawVal))
+                {
+                    var supportedCodes = string.Join(", ",
+                        LocalizationService.SupportedLanguages
+                            .Where(static l => l.Code != LocalizationService.AutoLanguageCode)
+                            .Select(static l => l.Code));
+                    CliAnsiUi.PrintError(LocalizationService.Format("Cli_UnknownLangFmt", "Unknown language '{0}'. Available: auto, {1}", rawVal, supportedCodes));
+                    return 2;
+                }
+
+                CliAnsiUi.PrintSuccess($"lang = {LocalizationService.CurrentLanguageCode}");
+                return 0;
+            }
+
             if (!s_configKeys.TryGetValue(name, out var meta))
             {
-                CliAnsiUi.PrintError($"Неизвестный ключ '{name}'. Доступны: protocol, {string.Join(", ", s_configKeys.Keys)}");
+                CliAnsiUi.PrintError(LocalizationService.Format(
+                    "Cli_UnknownKeyFmt",
+                    "Unknown key '{0}'. Available: protocol, lang, {1}",
+                    name,
+                    string.Join(", ", s_configKeys.Keys)));
                 return 2;
             }
 
             if (!TryParseBool(rawVal, out var parsedBool))
             {
-                CliAnsiUi.PrintError($"Ожидается true/false (или on/off, 1/0), получено: '{rawVal}'.");
+                CliAnsiUi.PrintError(LocalizationService.Format("Cli_ExpectedBoolFmt", "Expected true/false (or on/off, 1/0), got: '{0}'.", rawVal));
                 return 2;
             }
 
@@ -989,11 +1055,11 @@ public sealed class CliApp : IDisposable
                 PlatformServices.Preferences.Set(meta.Key, true);
                 if (!parsedBool)
                 {
-                    CliAnsiUi.PrintWarn("Параметр 'bypass-ru' заблокирован во включённом состоянии для защиты IP-адресов от блокировок.");
+                    CliAnsiUi.PrintWarn(LocalizationService.Get("Cli_BypassRuLockedWarn", "'bypass-ru' is locked on to protect IP addresses from blocking."));
                 }
                 else
                 {
-                    CliAnsiUi.PrintSuccess("bypass-ru = true (обязательный обход РФ)");
+                    CliAnsiUi.PrintSuccess(LocalizationService.Get("Cli_BypassRuEnabled", "bypass-ru = true (mandatory RU bypass)"));
                 }
 
                 return 0;
@@ -1012,7 +1078,7 @@ public sealed class CliApp : IDisposable
             return 0;
         }
 
-        CliAnsiUi.PrintError("Использование: obx config get [key] | obx config set <key> <value>");
+        CliAnsiUi.PrintError(LocalizationService.Get("Cli_ConfigUsage", "Usage: obx config get [key] | obx config set <key> <value>"));
         return 2;
     }
 
@@ -1030,18 +1096,22 @@ public sealed class CliApp : IDisposable
             }
             else if (rules.Count == 0)
             {
-                CliAnsiUi.PrintInfo("Список исключений сплит-туннеля пуст. Добавьте: obx split add discord.exe");
+                CliAnsiUi.PrintInfo(LocalizationService.Get("Cli_SplitEmptyInfo", "Split tunnel exclusion list is empty. Add one: obx split add discord.exe"));
             }
             else
             {
-                var rows = rules.Select(static r => new[]
+                var appLabel = LocalizationService.Get("Cli_SplitTypeApp", "Application");
+                var domainLabel = LocalizationService.Get("Cli_SplitTypeDomain", "Domain / IP");
+                var rows = rules.Select(r => new[]
                 {
                     CliAnsiUi.PaintBold(r, CliAnsiUi.White),
                     r.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
-                        ? CliAnsiUi.Paint("Приложение", CliAnsiUi.Violet)
-                        : CliAnsiUi.Paint("Домен / IP", CliAnsiUi.Cyan)
+                        ? CliAnsiUi.Paint(appLabel, CliAnsiUi.Violet)
+                        : CliAnsiUi.Paint(domainLabel, CliAnsiUi.Cyan)
                 }).ToList();
-                CliAnsiUi.RenderTable(["ПРАВИЛО", "ТИП"], rows);
+                CliAnsiUi.RenderTable(
+                    [LocalizationService.Get("Cli_ColRule", "RULE"), LocalizationService.Get("Cli_ColType", "TYPE")],
+                    rows);
             }
 
             return 0;
@@ -1056,7 +1126,7 @@ public sealed class CliApp : IDisposable
                 SaveSplitRules(rules);
             }
 
-            CliAnsiUi.PrintSuccess($"Добавлено в исключения: {entry}");
+            CliAnsiUi.PrintSuccess(LocalizationService.Format("Cli_SplitAddedFmt", "Added to exclusions: {0}", entry));
             return 0;
         }
 
@@ -1067,17 +1137,17 @@ public sealed class CliApp : IDisposable
             if (removed)
             {
                 SaveSplitRules(rules);
-                CliAnsiUi.PrintSuccess($"Удалено из исключений: {entry}");
+                CliAnsiUi.PrintSuccess(LocalizationService.Format("Cli_SplitRemovedFmt", "Removed from exclusions: {0}", entry));
             }
             else
             {
-                CliAnsiUi.PrintWarn($"Правило '{entry}' не найдено.");
+                CliAnsiUi.PrintWarn(LocalizationService.Format("Cli_SplitRuleNotFoundFmt", "Rule '{0}' not found.", entry));
             }
 
             return 0;
         }
 
-        CliAnsiUi.PrintError("Использование: obx split list | add <domain-or-exe> | remove <domain-or-exe>");
+        CliAnsiUi.PrintError(LocalizationService.Get("Cli_SplitUsage", "Usage: obx split list | add <domain-or-exe> | remove <domain-or-exe>"));
         return 2;
     }
 
@@ -1114,7 +1184,7 @@ public sealed class CliApp : IDisposable
 
         var diag = cmd.IsJson
             ? await RunDiagCoreAsync().ConfigureAwait(false)
-            : await CliAnsiUi.RunWithSpinnerAsync("Диагностика сети, DNS Anti-Poison и прав туннеля...", RunDiagCoreAsync, ct).ConfigureAwait(false);
+            : await CliAnsiUi.RunWithSpinnerAsync(LocalizationService.Get("Cli_DiagSpinner", "Diagnosing network, DNS Anti-Poison, and tunnel privileges..."), RunDiagCoreAsync, ct).ConfigureAwait(false);
 
         if (cmd.IsJson)
         {
@@ -1126,24 +1196,24 @@ public sealed class CliApp : IDisposable
             ? CliAnsiUi.PaintBold($"✔ OK ({diag.TunnelPrivilegeNote})", CliAnsiUi.Green)
             : CliAnsiUi.PaintBold($"✖ {diag.TunnelPrivilegeNote}", CliAnsiUi.Red);
         var apiText = diag.ApiReachable
-            ? CliAnsiUi.PaintBold($"✔ Доступен ({diag.ApiLatencyMs} ms)", CliAnsiUi.Green)
-            : CliAnsiUi.PaintBold("✖ Недоступен", CliAnsiUi.Red);
+            ? CliAnsiUi.PaintBold(LocalizationService.Format("UiAv_DiagApiOk", "✔ Reachable ({0} ms)", diag.ApiLatencyMs), CliAnsiUi.Green)
+            : CliAnsiUi.PaintBold(LocalizationService.Get("UiAv_DiagApiFail", "✖ Unreachable"), CliAnsiUi.Red);
         var dnsText = diag.ResolvedApiIps.Length > 0
             ? CliAnsiUi.Paint($"✔ {string.Join(", ", diag.ResolvedApiIps)}", CliAnsiUi.Green)
-            : CliAnsiUi.Paint("✖ не удалось разрешить", CliAnsiUi.Red);
+            : CliAnsiUi.Paint($"✖ {LocalizationService.Get("UiAv_DiagDnsUnresolved", "failed to resolve")}", CliAnsiUi.Red);
         var conflictText = string.IsNullOrWhiteSpace(diag.ConflictingVpn)
-            ? CliAnsiUi.Paint("✔ не обнаружены", CliAnsiUi.Green)
+            ? CliAnsiUi.Paint(LocalizationService.Get("Cli_DiagNoneDetectedCheck", "✔ none detected"), CliAnsiUi.Green)
             : CliAnsiUi.Paint($"▲ {diag.ConflictingVpn}", CliAnsiUi.Amber);
 
         CliAnsiUi.RenderCard(
-            "ДИАГНОСТИКА OBXODKA",
+            LocalizationService.Get("Cli_DiagCardTitle", "OBXODKA DIAGNOSTICS"),
             [
-                ("Система", CliAnsiUi.Paint(diag.Os, CliAnsiUi.White)),
-                ("Права туннеля", privText),
+                (LocalizationService.Get("Cli_SystemLabel", "System"), CliAnsiUi.Paint(diag.Os, CliAnsiUi.White)),
+                (LocalizationService.Get("Cli_TunnelPrivLabel", "Tunnel privileges"), privText),
                 ("API Obxodka", apiText),
                 ("DNS Anti-Poison", dnsText),
-                ("Smart MTU", CliAnsiUi.PaintBold($"{diag.CurrentMtu} байт", CliAnsiUi.Cyan)),
-                ("Конфликты VPN", conflictText)
+                ("Smart MTU", CliAnsiUi.PaintBold(LocalizationService.Format("Cli_BytesUnitFmt", "{0} bytes", diag.CurrentMtu), CliAnsiUi.Cyan)),
+                (LocalizationService.Get("Cli_VpnConflictsLabel", "VPN conflicts"), conflictText)
             ]);
         return 0;
     }
@@ -1179,16 +1249,16 @@ public sealed class CliApp : IDisposable
                     }
                 }
 
-                CliAnsiUi.PrintSuccess("Алиасы 'obx' и 'obxodka' добавлены в профиль PowerShell (для обычных и админских окон).");
-                CliAnsiUi.PrintInfo("Переоткройте терминал или выполните: . $PROFILE");
+                CliAnsiUi.PrintSuccess(LocalizationService.Get("Cli_AliasInstalled", "Aliases 'obx' and 'obxodka' added to PowerShell profile (normal and admin windows)."));
+                CliAnsiUi.PrintInfo(LocalizationService.Get("Cli_ReloadShellHint", "Reopen the terminal or run: . $PROFILE"));
                 return 0;
             }
 
             CliAnsiUi.RenderCard(
-                "ПОСТОЯННЫЙ АЛИАС OBX (POWERSHELL)",
+                LocalizationService.Get("Cli_AliasCardTitle", "PERMANENT ALIAS OBX (POWERSHELL)"),
                 [
-                    ("Автоустановка", CliAnsiUi.PaintBold("obx alias --install", CliAnsiUi.Cyan)),
-                    ("Или вручную", CliAnsiUi.Paint(snippet.Replace("\n", " ; ", StringComparison.Ordinal), CliAnsiUi.Muted))
+                    (LocalizationService.Get("Cli_AutoInstallLabel", "Auto install"), CliAnsiUi.PaintBold("obx alias --install", CliAnsiUi.Cyan)),
+                    (LocalizationService.Get("Cli_ManualLabel", "Or manually"), CliAnsiUi.Paint(snippet.Replace("\n", " ; ", StringComparison.Ordinal), CliAnsiUi.Muted))
                 ]);
             return 0;
         }
@@ -1205,7 +1275,7 @@ public sealed class CliApp : IDisposable
         var script = CliCompletionGenerator.Generate(shell);
         if (script is null)
         {
-            CliAnsiUi.PrintError("Укажите оболочку: obx completion powershell | bash | zsh");
+            CliAnsiUi.PrintError(LocalizationService.Get("Cli_CompletionUsage", "Specify shell: obx completion powershell | bash | zsh"));
             return 2;
         }
 
@@ -1251,7 +1321,8 @@ public sealed class CliApp : IDisposable
             : servers.FirstOrDefault(s =>
                 string.Equals(BuildServerSlug(s), query, StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(s.Ip, query, StringComparison.OrdinalIgnoreCase) ||
-                s.Location.Contains(query, StringComparison.OrdinalIgnoreCase));
+                s.Location.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                ServerLocationFormatter.Format(s).Contains(query, StringComparison.OrdinalIgnoreCase));
 
     private static async Task<int?> MeasureTcpPingMsAsync(string ip, int port, CancellationToken ct)
     {
@@ -1278,17 +1349,21 @@ public sealed class CliApp : IDisposable
             using var identity = WindowsIdentity.GetCurrent();
             var principal = new WindowsPrincipal(identity);
             var isAdmin = principal.IsInRole(WindowsBuiltInRole.Administrator);
-            return (isAdmin, isAdmin ? "Администратор (Wintun)" : "Требуется запуск от имени администратора");
+            return (isAdmin, isAdmin
+                ? LocalizationService.Get("UiAv_PrivWinAdmin", "Administrator (Wintun)")
+                : LocalizationService.Get("Cli_PrivNeedAdmin", "Run as administrator required"));
         }
 
         if (OperatingSystem.IsLinux())
         {
             var hasNetAdmin = LinuxTunNative.HasNetAdminPrivilege();
             var hasTun = File.Exists(LinuxTunNative.TunDevicePath);
-            return (hasNetAdmin && hasTun, hasNetAdmin && hasTun ? "root + /dev/net/tun" : "Требуется sudo (root) и /dev/net/tun");
+            return (hasNetAdmin && hasTun, hasNetAdmin && hasTun
+                ? "root + /dev/net/tun"
+                : LocalizationService.Get("Cli_PrivNeedSudoTun", "Requires sudo (root) and /dev/net/tun"));
         }
 
-        return (false, "ОС не поддерживается");
+        return (false, LocalizationService.Get("UiAv_PrivOsUnsupported", "OS is not supported."));
     }
 
     private static AdapterScope? CreatePlatformAdapter()
@@ -1377,7 +1452,7 @@ public sealed class CliApp : IDisposable
 
     private static int PrintUnknownCommand(string command)
     {
-        CliAnsiUi.PrintError($"Неизвестная команда: '{command}'. Выполните 'obx --help' для справки.");
+        CliAnsiUi.PrintError(LocalizationService.Format("Cli_UnknownCmdFmt", "Unknown command: '{0}'. Run 'obx --help' for help.", command));
         return 2;
     }
 
@@ -1385,23 +1460,30 @@ public sealed class CliApp : IDisposable
     {
         CliAnsiUi.PrintBanner(GetVersionString());
         CliAnsiUi.RenderTable(
-            ["КОМАНДА", "АЛИАС", "ОПИСАНИЕ"],
             [
-                [CliAnsiUi.PaintBold("login [--email] [--code]", CliAnsiUi.Cyan), CliAnsiUi.Paint("auth", CliAnsiUi.Violet), "Войти в аккаунт по email"],
-                [CliAnsiUi.PaintBold("logout", CliAnsiUi.Cyan), "—", "Выйти и очистить токены"],
-                [CliAnsiUi.PaintBold("whoami [--json]", CliAnsiUi.Cyan), "—", "Показать аккаунт и баланс времени"],
-                [CliAnsiUi.PaintBold("servers [--ping] [--json]", CliAnsiUi.Cyan), CliAnsiUi.Paint("ls", CliAnsiUi.Violet), "Список серверов и замер пинга"],
-                [CliAnsiUi.PaintBold("connect [id] [опции]", CliAnsiUi.Cyan), CliAnsiUi.Paint("start", CliAnsiUi.Violet), "Подключиться к VPN + живой TUI"],
-                [CliAnsiUi.PaintBold("disconnect", CliAnsiUi.Cyan), CliAnsiUi.Paint("stop", CliAnsiUi.Violet), "Отключить активный туннель"],
-                [CliAnsiUi.PaintBold("status [--watch] [--json]", CliAnsiUi.Cyan), CliAnsiUi.Paint("st", CliAnsiUi.Violet), "Состояние туннеля и графики"],
-                [CliAnsiUi.PaintBold("config get | set <k> <v>", CliAnsiUi.Cyan), "—", "Настройки (kill-switch, adblock...)"],
-                [CliAnsiUi.PaintBold("split list | add | remove", CliAnsiUi.Cyan), "—", "Правила раздельного туннелирования"],
-                [CliAnsiUi.PaintBold("diag [--json]", CliAnsiUi.Cyan), "—", "Диагностика прав, DNS и API"],
-                [CliAnsiUi.PaintBold("alias [--install]", CliAnsiUi.Cyan), "—", "Установить постоянный алиас 'obx'"],
-                [CliAnsiUi.PaintBold("completion powershell|bash|zsh", CliAnsiUi.Cyan), "—", "Скрипт автодополнения оболочки"]
+                LocalizationService.Get("Cli_ColCommand", "COMMAND"),
+                LocalizationService.Get("Cli_ColAlias", "ALIAS"),
+                LocalizationService.Get("Cli_ColDescription", "DESCRIPTION")
+            ],
+            [
+                [CliAnsiUi.PaintBold("login [--email] [--code]", CliAnsiUi.Cyan), CliAnsiUi.Paint("auth", CliAnsiUi.Violet), LocalizationService.Get("Cli_HelpLogin", "Sign in via email")],
+                [CliAnsiUi.PaintBold("logout", CliAnsiUi.Cyan), "—", LocalizationService.Get("Cli_HelpLogout", "Sign out and clear tokens")],
+                [CliAnsiUi.PaintBold("whoami [--json]", CliAnsiUi.Cyan), "—", LocalizationService.Get("Cli_HelpWhoami", "Show account & balance")],
+                [CliAnsiUi.PaintBold("servers [--ping] [--json]", CliAnsiUi.Cyan), CliAnsiUi.Paint("ls", CliAnsiUi.Violet), LocalizationService.Get("Cli_HelpServers", "Server list and ping test")],
+                [CliAnsiUi.PaintBold("connect [id] [options]", CliAnsiUi.Cyan), CliAnsiUi.Paint("start", CliAnsiUi.Violet), LocalizationService.Get("Cli_HelpConnect", "Connect to VPN + live TUI")],
+                [CliAnsiUi.PaintBold("disconnect", CliAnsiUi.Cyan), CliAnsiUi.Paint("stop", CliAnsiUi.Violet), LocalizationService.Get("Cli_HelpDisconnect", "Disconnect active tunnel")],
+                [CliAnsiUi.PaintBold("status [--watch] [--json]", CliAnsiUi.Cyan), CliAnsiUi.Paint("st", CliAnsiUi.Violet), LocalizationService.Get("Cli_HelpStatus", "Tunnel status & graphs")],
+                [CliAnsiUi.PaintBold("config get | set <k> <v>", CliAnsiUi.Cyan), "—", LocalizationService.Get("Cli_HelpConfig", "Settings (lang, kill-switch, adblock...)")],
+                [CliAnsiUi.PaintBold("split list | add | remove", CliAnsiUi.Cyan), "—", LocalizationService.Get("Cli_HelpSplit", "Split-tunneling rules")],
+                [CliAnsiUi.PaintBold("diag [--json]", CliAnsiUi.Cyan), "—", LocalizationService.Get("Cli_HelpDiag", "Privileges, DNS & API diagnostics")],
+                [CliAnsiUi.PaintBold("alias [--install]", CliAnsiUi.Cyan), "—", LocalizationService.Get("Cli_HelpAlias", "Install permanent 'obx' alias")],
+                [CliAnsiUi.PaintBold("completion powershell|bash|zsh", CliAnsiUi.Cyan), "—", LocalizationService.Get("Cli_HelpCompletion", "Shell autocomplete script")]
             ]);
         Console.WriteLine();
-        CliAnsiUi.PrintInfo($"Флаги connect: {CliAnsiUi.Paint("--protocol <auto|ws|xhttp|reality>  --kill-switch  --adblock  --block-ipv6  --mtu <n>  --json", CliAnsiUi.White)}");
+        CliAnsiUi.PrintInfo(LocalizationService.Format(
+            "Cli_ConnectFlagsLabelFmt",
+            "Connect flags: {0}",
+            CliAnsiUi.Paint("--protocol <auto|ws|xhttp|reality>  --kill-switch  --adblock  --block-ipv6  --mtu <n>  --json", CliAnsiUi.White)));
     }
 
     private sealed class AdapterScope(ITunnelPlatformAdapter adapter, IDisposable? disposable) : IDisposable

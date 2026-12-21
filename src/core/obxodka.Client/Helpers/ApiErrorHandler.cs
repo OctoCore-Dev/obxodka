@@ -31,13 +31,21 @@ public static class ApiErrorHandler
     private static string ParseCommonSystemError(ReadOnlySpan<char> error)
     {
         return ContainsAny(error, s_sslErrors)
-            ? "Ошибка защищенного соединения. Пожалуйста, отключите другой VPN, AdGuard или антивирус, они блокируют трафик."
+            ? LocalizationService.Get(
+                "Err_SslBlocked",
+                "Secure connection error. Please disable another VPN, AdGuard, or antivirus as they block traffic.")
             : ContainsAny(error, s_networkErrors)
-                ? "Нет связи с сервером. Проверьте интернет-соединение или выключите локальный VPN/AdGuard."
+                ? LocalizationService.Get(
+                    "Err_NetworkUnreachable",
+                    "No connection to server. Check your internet connection or disable local VPN/AdGuard.")
                 : ContainsAny(error, s_badGatewayErrors)
-                    ? "Сервер временно недоступен (502/504). Пожалуйста, повторите попытку позже."
+                    ? LocalizationService.Get(
+                        "Err_BadGateway",
+                        "Server temporarily unavailable (502/504). Please try again later.")
                     : ContainsAny(error, s_serverErrors)
-                        ? "Произошла сбойная ошибка сервера (500). Попробуйте позже."
+                        ? LocalizationService.Get(
+                            "Err_InternalServer",
+                            "A server error occurred (500). Please try again later.")
                         : string.Empty;
     }
 
@@ -46,7 +54,7 @@ public static class ApiErrorHandler
     {
         if (string.IsNullOrWhiteSpace(error))
         {
-            return "Ошибка сервера. Попробуйте позже.";
+            return LocalizationService.Get("Err_ServerTryLater", "Server error. Please try again later.");
         }
 
         var span = error.AsSpan();
@@ -54,10 +62,10 @@ public static class ApiErrorHandler
         return !string.IsNullOrEmpty(commonError)
             ? commonError
             : ContainsAny(span, s_registrationTakenKeywords)
-                ? "Этот Email уже занят."
+                ? LocalizationService.Get("Err_EmailTaken", "This Email is already taken.")
                 : ContainsAny(span, s_registrationDuplicateDeviceKeywords)
-                    ? "На этом устройстве уже зарегистрирован аккаунт. Войдите в него."
-                    : ExtractMessageFromJson(error, "Неизвестная ошибка регистрации");
+                    ? LocalizationService.Get("Err_DuplicateDevice", "An account is already registered on this device. Please sign in.")
+                    : ExtractMessageFromJson(error, LocalizationService.Get("Err_UnknownRegistration", "Unknown registration error"));
     }
 
     //разбор ошибок входа в систему
@@ -65,7 +73,7 @@ public static class ApiErrorHandler
     {
         if (string.IsNullOrWhiteSpace(error))
         {
-            return "Неверная почта или пароль";
+            return LocalizationService.Get("Err_InvalidCredentials", "Invalid email or password");
         }
 
         var span = error.AsSpan();
@@ -73,26 +81,27 @@ public static class ApiErrorHandler
         return !string.IsNullOrEmpty(commonError)
             ? commonError
             : ContainsAny(span, s_unauthorizedKeywords)
-                ? "Аккаунт не найден или пароль неверный"
+                ? LocalizationService.Get("Err_Unauthorized", "Account not found or wrong password")
                 : ContainsAny(span, s_deviceLimitKeywords)
-                    ? "Лимит устройств исчерпан (макс. 3)"
+                    ? LocalizationService.Get("Err_DeviceLimit", "Device limit reached (max 3)")
                     : ContainsAny(span, s_bannedKeywords)
-                        ? "Ваш аккаунт заблокирован"
-                        : ExtractMessageFromJson(error, $"Ошибка авторизации: {error}");
+                        ? LocalizationService.Get("Err_AccountBanned", "Your account is blocked")
+                        : ExtractMessageFromJson(error, LocalizationService.Format("Err_AuthFailedPrefix", "Sign-in error: {0}", error));
     }
 
     //разбор общих ошибок запроса с запасным сообщением
-    public static string ParseGeneralError(string? error, string fallbackMessage = "Произошла непредвиденная ошибка")
+    public static string ParseGeneralError(string? error, string? fallbackMessage = null)
     {
+        var resolvedFallback = fallbackMessage ?? LocalizationService.Get("Err_Unexpected", "An unexpected error occurred");
         if (string.IsNullOrWhiteSpace(error))
         {
-            return fallbackMessage;
+            return resolvedFallback;
         }
 
         var commonError = ParseCommonSystemError(error.AsSpan());
         return !string.IsNullOrEmpty(commonError)
             ? commonError
-            : ExtractMessageFromJson(error, fallbackMessage);
+            : ExtractMessageFromJson(error, resolvedFallback);
     }
 
     //проверка наличия ключевых слов в строке

@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:obxodka.Avalonia.ViewModels"
+             xmlns:loc="using:obxodka.Avalonia.Helpers"
              x:Class="obxodka.Avalonia.Views.AuthView"
              x:DataType="vm:MainViewModel">
   <Grid>
@@ -9,7 +10,7 @@
       <StackPanel Margin="0,0,0,28" HorizontalAlignment="Center" Spacing="10">
         <Image Source="avares://obxodka.Avalonia/Assets/AppIcon/appiconfg.png"
                Width="90" Height="90" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="ОБХОДКА"
+        <TextBlock Text="{loc:Translate UiAuth_BrandTitle}"
                    FontFamily="{StaticResource AppFontTitle}"
                    FontSize="28" LetterSpacing="2.5"
                    Foreground="{StaticResource TextPrimaryBrush}"
@@ -25,35 +26,35 @@
 
           <!-- Шаг 1: Email -->
           <StackPanel Spacing="14" IsVisible="{Binding !IsAuthCodeSent}">
-            <TextBlock Text="Быстрый вход и регистрация без паролей. Один клик — и вы в безопасности."
+            <TextBlock Text="{loc:Translate UiAuth_Subtitle}"
                        FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center"
                        Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
 
-            <TextBox Classes="fluent-input" Text="{Binding AuthEmail}" PlaceholderText="Ваш Email"/>
+            <TextBox Classes="fluent-input" Text="{Binding AuthEmail}" PlaceholderText="{loc:Translate UiAuth_EmailPlaceholder}"/>
 
-            <Button Classes="primary-btn" Content="Получить код" Height="48"
+            <Button Classes="primary-btn" Content="{loc:Translate Auth_GetCodeButton}" Height="48"
                     Command="{Binding RequestAuthCodeCommand}"
                     IsEnabled="{Binding !IsAuthBusy}" HorizontalAlignment="Stretch"/>
           </StackPanel>
 
           <!-- Шаг 2: 6-значный код -->
           <StackPanel Spacing="12" IsVisible="{Binding IsAuthCodeSent}">
-            <TextBlock Text="Введите 6-значный код, отправленный на ваш Email."
+            <TextBlock Text="{loc:Translate UiAuth_CodeHintDefault}"
                        FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center"
                        Foreground="{StaticResource TextSecondaryBrush}"/>
 
-            <TextBox Classes="fluent-input" Text="{Binding AuthCode}" PlaceholderText="6-значный код"
+            <TextBox Classes="fluent-input" Text="{Binding AuthCode}" PlaceholderText="{loc:Translate UiAuth_CodePlaceholder}"
                      MaxLength="6" TextAlignment="Center" FontSize="16" FontWeight="SemiBold"/>
 
-            <TextBlock Text="Код отправлен на вашу почту, проверьте папку «Спам».&#x0a;Официальный аккаунт: no-reply.obxodkavpn@gmail.com"
+            <TextBlock Text="{loc:Translate UiAuth_SpamHint}"
                        FontSize="10.5" TextWrapping="Wrap" TextAlignment="Center"
                        Foreground="{StaticResource TextMutedBrush}"/>
 
-            <Button Classes="primary-btn" Content="Войти" Height="48"
+            <Button Classes="primary-btn" Content="{loc:Translate Auth_VerifyCodeButton}" Height="48"
                     Command="{Binding VerifyAuthCodeCommand}"
                     IsEnabled="{Binding !IsAuthBusy}" HorizontalAlignment="Stretch"/>
 
-            <Button Classes="ghost-btn" Content="Изменить Email"
+            <Button Classes="ghost-btn" Content="{loc:Translate UiAuth_ChangeEmail}"
                     Command="{Binding ResetAuthStepCommand}" HorizontalAlignment="Stretch"/>
           </StackPanel>
         </StackPanel>
