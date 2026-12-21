@@ -304,7 +304,7 @@ public sealed class ObxV8RealityAndStealthTests
             Assert.Contains((ushort)0x001d, keyShareGroups);
             Assert.Contains((ushort)0x44cd, seenExtTypes);
             Assert.Contains((ushort)0xca34, seenExtTypes);
-            Assert.Contains((ushort)0xfe0d, seenExtTypes);
+            Assert.DoesNotContain((ushort)0xfe0d, seenExtTypes);
             Assert.Contains((ushort)0x001b, seenExtTypes);
             Assert.DoesNotContain((ushort)0x4469, seenExtTypes);
         }

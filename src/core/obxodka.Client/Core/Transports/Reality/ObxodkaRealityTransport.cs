@@ -31,7 +31,7 @@ public sealed class ObxodkaRealityTransport(
     private readonly List<int> _receivedBurstMtus = [];
     private readonly int _serverPort = serverPort > 0 ? serverPort : 443;
     private readonly PriorityPacketQueue _txQueue = new(8192);
-    private readonly Channel<WarmRealitySocket> _warmSockets = Channel.CreateBounded<WarmRealitySocket>(2);
+    private readonly Channel<WarmRealitySocket> _warmSockets = Channel.CreateBounded<WarmRealitySocket>(1);
 
     private volatile RealityLeg? _activeLeg;
     private Task[] _activeLoopTasks = [];
@@ -86,6 +86,10 @@ public sealed class ObxodkaRealityTransport(
 
         _activeServerIp = serverIp;
         _clientThumbprint = thumbprint;
+        if (OctopusEngine.IsNodeByteCapped(serverIp))
+        {
+            _ = Interlocked.Exchange(ref _hydraEnabled, 1);
+        }
         _spkiPin = !string.IsNullOrWhiteSpace(OctopusEngine.DynamicSslPublicKeyHash)
             ? OctopusEngine.DynamicSslPublicKeyHash
             : !string.IsNullOrWhiteSpace(OctopusEngine.DirectOriginCertHash)
@@ -622,21 +626,33 @@ public sealed class ObxodkaRealityTransport(
 
         var hsPayload = Encoding.UTF8.GetBytes(hsStr);
         var hsFrame = ObxodkaFraming.Pack(ObxodkaFraming.CmdHandshake, hsPayload, out var hsLen, SmartMtuEngine.CurrentMtu);
-        var chaffFrame = ObxodkaFraming.Pack(ObxodkaFraming.CmdChaff, [], out var chaffLen, SmartMtuEngine.CurrentMtu, sessionKey);
+        var totalInitialBytes = hsLen;
 
         try
         {
             await warm.Stream.WriteAsync(hsFrame.AsMemory(0, hsLen), ct).ConfigureAwait(false);
-            await warm.Stream.WriteAsync(chaffFrame.AsMemory(0, chaffLen), ct).ConfigureAwait(false);
+            if (!hydraActive)
+            {
+                var chaffFrame = ObxodkaFraming.Pack(ObxodkaFraming.CmdChaff, [], out var chaffLen, SmartMtuEngine.CurrentMtu, sessionKey);
+                try
+                {
+                    await warm.Stream.WriteAsync(chaffFrame.AsMemory(0, chaffLen), ct).ConfigureAwait(false);
+                    totalInitialBytes += chaffLen;
+                }
+                finally
+                {
+                    ArrayPool<byte>.Shared.Return(chaffFrame);
+                }
+            }
+
             await warm.Stream.FlushAsync(ct).ConfigureAwait(false);
         }
         finally
         {
             ArrayPool<byte>.Shared.Return(hsFrame);
-            ArrayPool<byte>.Shared.Return(chaffFrame);
         }
 
-        var leg = new RealityLeg(warm.Stream, sessionKey, clientBudget, hsLen + chaffLen);
+        var leg = new RealityLeg(warm.Stream, sessionKey, clientBudget, totalInitialBytes);
         var sessionToken = _cts?.Token ?? ct;
         leg.ReaderTask = Task.Run(() => LegReaderLoopAsync(leg, sessionToken), sessionToken);
         return leg;

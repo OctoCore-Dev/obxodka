@@ -81,7 +81,7 @@ public sealed partial class ObxodkaWebSocketTransport(
         var ip = Volatile.Read(ref _lastConnectedRemoteIp);
         if (!string.IsNullOrWhiteSpace(ip))
         {
-            EdgeEndpointHealth.MarkUnhealthy(ip);
+            EdgeEndpointHealth.MarkUnhealthy(ip, penalizeSubnet: true);
         }
     }
 

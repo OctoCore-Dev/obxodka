@@ -37,6 +37,18 @@ internal static class CleanEdgeScanner
     //сброс кэша найденных чистых адресов при смене физической сети
     public static void InvalidateCache() => s_cleanCache.Clear();
 
+    //точечный сброс кэша при пометке edge ip как замороженного (чтобы не крутиться на нем 10 минут)
+    public static void InvalidateCacheForIp(IPAddress ip)
+    {
+        foreach (var kv in s_cleanCache)
+        {
+            if (kv.Value.Ips.Any(existing => existing.Equals(ip) || EdgeEndpointHealth.IsUnhealthy(existing.ToString())))
+            {
+                _ = s_cleanCache.TryRemove(kv.Key, out _);
+            }
+        }
+    }
+
     //проверка принадлежит ли адрес деградировавшему в рф пулу 188.114.96.0/20
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsThrottledDefaultEdgeIp(IPAddress ip)
@@ -108,9 +120,13 @@ internal static class CleanEdgeScanner
                 : [];
         var merged = MergeCandidates(scanned, dnsIps);
 
-        if (merged.Length > 0)
+        if (merged.Length > 0 && scanned.Length > 0)
         {
             s_cleanCache[cacheKey] = (merged, Stopwatch.GetTimestamp() + Stopwatch.Frequency * 600);
+            await OctopusEngine.Current.RegisterExternalEdgeAddressesAsync(merged, ct).ConfigureAwait(false);
+        }
+        else if (merged.Length > 0)
+        {
             await OctopusEngine.Current.RegisterExternalEdgeAddressesAsync(merged, ct).ConfigureAwait(false);
         }
 
@@ -121,11 +137,11 @@ internal static class CleanEdgeScanner
     internal static IPAddress[] GenerateProbeBatch(int count = 6)
     {
         var batchLen = Math.Clamp(count, 1, s_verifiedAnycastPrefixes.Length);
-        var result = new IPAddress[batchLen];
+        List<IPAddress> result = [with(batchLen)];
         var start = Math.Abs(Interlocked.Add(ref s_prefixCursor, batchLen)) % s_verifiedAnycastPrefixes.Length;
         Span<byte> addrBytes = stackalloc byte[4];
 
-        for (var i = 0; i < batchLen; i++)
+        for (var i = 0; i < s_verifiedAnycastPrefixes.Length && result.Count < batchLen; i++)
         {
             var (a, b, c, anchorHost) = s_verifiedAnycastPrefixes[(start + i) % s_verifiedAnycastPrefixes.Length];
             addrBytes[0] = a;
@@ -135,10 +151,27 @@ internal static class CleanEdgeScanner
             addrBytes[3] = (i & 1) == 0
                 ? anchorHost
                 : (byte)RandomNumberGenerator.GetInt32(2, 250);
-            result[i] = new IPAddress(addrBytes);
+            var ip = new IPAddress(addrBytes);
+            if (!EdgeEndpointHealth.IsPrefixPenalized(ip))
+            {
+                result.Add(ip);
+            }
         }
 
-        return result;
+        if (result.Count == 0)
+        {
+            for (var i = 0; i < batchLen; i++)
+            {
+                var (a, b, c, anchorHost) = s_verifiedAnycastPrefixes[(start + i) % s_verifiedAnycastPrefixes.Length];
+                addrBytes[0] = a;
+                addrBytes[1] = b;
+                addrBytes[2] = c;
+                addrBytes[3] = (i & 1) == 0 ? anchorHost : (byte)RandomNumberGenerator.GetInt32(2, 250);
+                result.Add(new IPAddress(addrBytes));
+            }
+        }
+
+        return [.. result];
     }
 
     //параллельное зондирование пула anycast-подсетей с отсевом заморозки 16 кб
@@ -295,8 +328,7 @@ internal static class CleanEdgeScanner
                         statusOk = statusLine.StartsWith("HTTP/1.1 200", StringComparison.OrdinalIgnoreCase) ||
                                    statusLine.StartsWith("HTTP/1.1 206", StringComparison.OrdinalIgnoreCase) ||
                                    statusLine.StartsWith("HTTP/1.1 301", StringComparison.OrdinalIgnoreCase) ||
-                                   statusLine.StartsWith("HTTP/1.1 302", StringComparison.OrdinalIgnoreCase) ||
-                                   statusLine.StartsWith("HTTP/1.1 404", StringComparison.OrdinalIgnoreCase);
+                                   statusLine.StartsWith("HTTP/1.1 302", StringComparison.OrdinalIgnoreCase);
                         if (!statusOk)
                         {
                             return (false, false, sw.ElapsedMilliseconds);
@@ -312,9 +344,7 @@ internal static class CleanEdgeScanner
                 }
 
                 sw.Stop();
-                return statusOk && totalRead >= 128
-                    ? (true, false, sw.ElapsedMilliseconds)
-                    : (false, false, sw.ElapsedMilliseconds);
+                return (false, false, sw.ElapsedMilliseconds);
             }
             finally
             {

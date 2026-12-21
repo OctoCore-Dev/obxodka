@@ -12,6 +12,8 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
     private readonly PriorityPacketQueue _txQueue = new(8192);
     private Task[] _activeLoopTasks = [];
     private volatile string? _assignedIp = preferredAssignedIp;
+    private List<SniWebSocketCandidate> _candidates = [];
+    private int _candidateIndex;
     private bool _connected;
     private CancellationTokenSource? _cts;
     private int _disposed;
@@ -22,6 +24,7 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
     private string? _lastConnectedRemoteIp;
     private Action<Socket>? _protectAction;
     private uint _sessionKey;
+    private string _thumbprint = string.Empty;
     private HttpClient? _uplinkClient;
 
     private string ActiveSni { get; set; } = configuredSni ?? AppConfig.PrimaryDomain;
@@ -37,7 +40,7 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
         var ip = Volatile.Read(ref _lastConnectedRemoteIp);
         if (!string.IsNullOrWhiteSpace(ip))
         {
-            EdgeEndpointHealth.MarkUnhealthy(ip);
+            EdgeEndpointHealth.MarkUnhealthy(ip, penalizeSubnet: true);
         }
     }
 
@@ -61,10 +64,13 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
         ObjectDisposedException.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
 
         var candidates = SniEngine.BuildXhttpCandidates(serverIp, _serverPort, _configuredSni);
+        _candidates = candidates;
+        _thumbprint = thumbprint;
         Exception? lastEx = null;
 
         for (var cIdx = 0; cIdx < candidates.Count; cIdx++)
         {
+            _candidateIndex = cIdx;
             var candidate = candidates[cIdx];
             ActiveSni = candidate.TargetSni;
             ActiveBrowserProfile = candidate.BrowserProfile;
@@ -510,85 +516,141 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
     private async Task ReaderLoopAsync(HttpResponseMessage response, Stream stream, uint sessionKey, CancellationToken ct)
     {
         var rxBuf = ArrayPool<byte>.Shared.Rent(131072);
-        var rxFilled = 0;
-        var rxOffset = 0;
+        var currentResp = response;
+        var currentStream = stream;
+        var currentKey = sessionKey;
+        var reattachAttempts = 0;
 
         try
         {
-            using (response)
+            while (!ct.IsCancellationRequested)
             {
-                while (!ct.IsCancellationRequested)
+                var rxFilled = 0;
+                var rxOffset = 0;
+                var streamFailed = false;
+
+                try
                 {
-                    if (rxFilled >= rxBuf.Length)
+                    using (currentResp)
                     {
-                        AppLogger.LogError($"[OBXODKA-XHTTP] Downlink buffer saturated ({rxFilled}/{rxBuf.Length}B) without complete frame, closing.");
-                        return;
-                    }
-
-                    var readCount = await stream.ReadAsync(rxBuf.AsMemory(rxFilled, rxBuf.Length - rxFilled), ct).ConfigureAwait(false);
-                    if (readCount <= 0)
-                    {
-                        break;
-                    }
-
-                    rxFilled += readCount;
-
-                    while (rxFilled - rxOffset >= ObxodkaFraming.HeaderSize)
-                    {
-                        var headerSpan = rxBuf.AsSpan(rxOffset, ObxodkaFraming.HeaderSize);
-                        if (!ObxodkaFraming.TryDecodeHeader(headerSpan, out var totalLen, out var payloadLen, out var command, out var salt,
-                                sessionKey))
+                        while (!ct.IsCancellationRequested)
                         {
-                            AppLogger.LogError("[OBXODKA-XHTTP] Frame header decode error, closing.");
-                            return;
+                            if (rxFilled >= rxBuf.Length)
+                            {
+                                if (rxOffset > 0)
+                                {
+                                    var rem = rxFilled - rxOffset;
+                                    if (rem > 0)
+                                    {
+                                        rxBuf.AsSpan(rxOffset, rem).CopyTo(rxBuf);
+                                    }
+
+                                    rxFilled = rem;
+                                    rxOffset = 0;
+                                }
+                                else
+                                {
+                                    AppLogger.LogError(
+                                        $"[OBXODKA-XHTTP] Downlink buffer saturated ({rxFilled}/{rxBuf.Length}B) without complete frame, closing.");
+                                    return;
+                                }
+                            }
+
+                            var readCount = await currentStream.ReadAsync(rxBuf.AsMemory(rxFilled, rxBuf.Length - rxFilled), ct)
+                                .ConfigureAwait(false);
+                            if (readCount <= 0)
+                            {
+                                break;
+                            }
+
+                            reattachAttempts = 0;
+                            rxFilled += readCount;
+
+                            while (rxFilled - rxOffset >= ObxodkaFraming.HeaderSize)
+                            {
+                                var headerSpan = rxBuf.AsSpan(rxOffset, ObxodkaFraming.HeaderSize);
+                                if (!ObxodkaFraming.TryDecodeHeader(headerSpan, out var totalLen, out var payloadLen, out var command,
+                                        out var salt, currentKey))
+                                {
+                                    AppLogger.LogError("[OBXODKA-XHTTP] Frame header decode error, closing.");
+                                    return;
+                                }
+
+                                if (!IsValidDownlinkFrameLength(totalLen, rxBuf.Length))
+                                {
+                                    AppLogger.LogError(
+                                        $"[OBXODKA-XHTTP] Invalid or oversized downlink frame length {totalLen}B (buf={rxBuf.Length}B), closing.");
+                                    return;
+                                }
+
+                                if (rxFilled - rxOffset < totalLen)
+                                {
+                                    break;
+                                }
+
+                                var payloadSpan = rxBuf.AsSpan(rxOffset + ObxodkaFraming.HeaderSize, payloadLen);
+                                if (command != ObxodkaFraming.CmdChaff && payloadLen > 0)
+                                {
+                                    ObxodkaFraming.UnmaskPayload(payloadSpan, salt, currentKey);
+                                }
+
+                                rxOffset += totalLen;
+
+                                HandleDecodedDownlinkFrame(command, payloadSpan, payloadLen);
+                            }
+
+                            if (rxOffset <= 0)
+                            {
+                                continue;
+                            }
+
+                            var remaining = rxFilled - rxOffset;
+                            if (remaining > 0)
+                            {
+                                rxBuf.AsSpan(rxOffset, remaining).CopyTo(rxBuf);
+                            }
+
+                            rxFilled = remaining;
+                            rxOffset = 0;
                         }
-
-                        if (!IsValidDownlinkFrameLength(totalLen, rxBuf.Length))
-                        {
-                            AppLogger.LogError($"[OBXODKA-XHTTP] Invalid or oversized downlink frame length {totalLen}B (buf={rxBuf.Length}B), closing.");
-                            return;
-                        }
-
-                        if (rxFilled - rxOffset < totalLen)
-                        {
-                            break;
-                        }
-
-                        var payloadSpan = rxBuf.AsSpan(rxOffset + ObxodkaFraming.HeaderSize, payloadLen);
-                        if (command != ObxodkaFraming.CmdChaff && payloadLen > 0)
-                        {
-                            ObxodkaFraming.UnmaskPayload(payloadSpan, salt, sessionKey);
-                        }
-
-                        rxOffset += totalLen;
-
-                        HandleDecodedDownlinkFrame(command, payloadSpan, payloadLen);
                     }
-
-                    if (rxOffset <= 0)
-                    {
-                        continue;
-                    }
-
-                    var remaining = rxFilled - rxOffset;
-                    if (remaining > 0)
-                    {
-                        rxBuf.AsSpan(rxOffset, remaining).CopyTo(rxBuf);
-                    }
-
-                    rxFilled = remaining;
-                    rxOffset = 0;
                 }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                {
+                    return;
+                }
+                catch (Exception ex) when (ex is IOException or SocketException or HttpRequestException or ObjectDisposedException
+                                               or InvalidOperationException)
+                {
+                    streamFailed = true;
+                    AppLogger.LogWarning($"[OBXODKA-XHTTP] Downlink reader stopped: {ex.Message}");
+                }
+
+                if (ct.IsCancellationRequested || !Volatile.Read(ref _connected) || Volatile.Read(ref _disposed) != 0)
+                {
+                    return;
+                }
+
+                //бесшовное переоткрытие downlink get при обрыве cdn/тспу с сохранением серверной сессии
+                if (streamFailed)
+                {
+                    ReportUnhealthyEndpoint();
+                }
+
+                if (reattachAttempts >= 2)
+                {
+                    return;
+                }
+
+                reattachAttempts++;
+                var reattached = await TryReattachDownlinkAsync(ct).ConfigureAwait(false);
+                if (reattached is null)
+                {
+                    return;
+                }
+
+                (currentResp, currentStream, currentKey) = reattached.Value;
             }
-        }
-        catch (OperationCanceledException)
-        {
-            //штатная остановка цикла чтения downlink
-        }
-        catch (Exception ex) when (ex is IOException or SocketException or HttpRequestException or ObjectDisposedException
-                                       or InvalidOperationException)
-        {
-            AppLogger.LogWarning($"[OBXODKA-XHTTP] Downlink reader stopped: {ex.Message}");
         }
         finally
         {
@@ -600,6 +662,90 @@ public sealed class ObxodkaXhttpTransport(int serverPort = 443, string? configur
 
             NotifyDropOnce();
         }
+    }
+
+    [SuppressMessage("Reliability", "CA2000:Ликвидировать объекты перед потерей области",
+        Justification = "Владение переходит вызывающему циклу ReaderLoopAsync и _downlinkInvoker")]
+    private async Task<(HttpResponseMessage Response, Stream Stream, uint Key)?> TryReattachDownlinkAsync(CancellationToken ct)
+    {
+        if (_candidates.Count == 0 || string.IsNullOrEmpty(_thumbprint))
+        {
+            return null;
+        }
+
+        for (var attempt = 0; attempt < Math.Min(3, _candidates.Count); attempt++)
+        {
+            if (ct.IsCancellationRequested)
+            {
+                return null;
+            }
+
+            var idx = (_candidateIndex + attempt + 1) % _candidates.Count;
+            var candidate = _candidates[idx];
+            HttpMessageInvoker? invoker = null;
+            HttpResponseMessage? resp = null;
+            try
+            {
+                invoker = new HttpMessageInvoker(
+                    CreateXhttpHandler(candidate.TargetSni, candidate.ServerHost, candidate.BrowserProfile, false), true);
+                using var attemptCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                attemptCts.CancelAfter(TimeSpan.FromMilliseconds(4500));
+
+                var cid = RandomNumberGenerator.GetInt32(10000000, 100000000);
+                var nowSec = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                var downSeed = (uint)RandomNumberGenerator.GetInt32(1, int.MaxValue);
+                var downKey = ObxodkaFraming.DeriveSessionKey(_thumbprint, 0, downSeed);
+                var hsStr = OctopusEngine.Current.BuildAuthenticatedHandshakeString(
+                    _thumbprint,
+                    _assignedIp,
+                    0,
+                    SmartMtuEngine.CurrentMtu,
+                    downSeed,
+                    nowSec,
+                    includePublicKey: true);
+
+                var uriBuilder = new UriBuilder("https", candidate.ConnectHost, candidate.Port, candidate.Path)
+                {
+                    Query = $"v={cid}"
+                };
+                using var req = new HttpRequestMessage(HttpMethod.Get, uriBuilder.Uri);
+                req.Version = HttpVersion.Version20;
+                req.VersionPolicy = HttpVersionPolicy.RequestVersionOrLower;
+                RoutingHello.ApplyBrowserHeaders(req, candidate.BrowserProfile);
+                req.Headers.Host = candidate.HostHeader;
+                _ = req.Headers.TryAddWithoutValidation("Cookie", ObxodkaFraming.PackStealthCookieHeader("down", hsStr, nowSec));
+                _ = req.Headers.TryAddWithoutValidation("Cache-Control", "no-store");
+
+                resp = await invoker.SendAsync(req, attemptCts.Token).ConfigureAwait(false);
+                var contentType = resp.Content.Headers.ContentType?.MediaType;
+                var validStreamType = string.Equals(contentType, "application/octet-stream", StringComparison.OrdinalIgnoreCase) ||
+                                      string.Equals(contentType, "application/x-protobuf", StringComparison.OrdinalIgnoreCase) ||
+                                      string.Equals(contentType, "video/mp4", StringComparison.OrdinalIgnoreCase);
+                if (!resp.IsSuccessStatusCode || !validStreamType)
+                {
+                    resp.Dispose();
+                    invoker.Dispose();
+                    continue;
+                }
+
+                var stream = await resp.Content.ReadAsStreamAsync(attemptCts.Token).ConfigureAwait(false);
+                _candidateIndex = idx;
+                ActiveSni = candidate.TargetSni;
+                ActiveBrowserProfile = candidate.BrowserProfile;
+                Volatile.Write(ref _sessionKey, downKey);
+                Interlocked.Exchange(ref _downlinkInvoker, invoker)?.Dispose();
+                AppLogger.Log($"[OBXODKA-XHTTP] Seamlessly reattached downlink GET via '{candidate.ServerHost}:{candidate.Port}'.");
+                return (resp, stream, downKey);
+            }
+            catch (Exception ex) when (ex is OperationCanceledException or IOException or SocketException or HttpRequestException
+                                           or AuthenticationException or ObjectDisposedException or InvalidOperationException)
+            {
+                resp?.Dispose();
+                invoker?.Dispose();
+            }
+        }
+
+        return null;
     }
 
     private void HandleDecodedDownlinkFrame(byte command, ReadOnlySpan<byte> payloadSpan, int payloadLen)

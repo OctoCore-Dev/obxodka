@@ -28,11 +28,10 @@ public sealed class ProtocolRotationAndXhttpTests
 
             var wsIndex = ring.FindIndex(s => s.Kind == TransportProtocolKind.ObxodkaWebSocket);
             var xhttpShieldIndex = ring.FindIndex(s => s.Kind == TransportProtocolKind.ObxodkaXhttp && s.IsShield);
-            var xhttpDirectIndex = ring.FindIndex(s => s.Kind == TransportProtocolKind.ObxodkaXhttp && !s.IsShield);
 
             Assert.True(wsIndex > 0);
             Assert.True(xhttpShieldIndex > wsIndex);
-            Assert.True(xhttpDirectIndex > xhttpShieldIndex);
+            Assert.DoesNotContain(ring, s => s.Kind == TransportProtocolKind.ObxodkaXhttp && !s.IsShield && s.Port == 443);
         }
         finally
         {
@@ -56,12 +55,11 @@ public sealed class ProtocolRotationAndXhttpTests
 
             var ring = SniEngine.BuildProtocolRotationRing(servers, AppConfig.DirectServerIp, 443, null, false);
 
-            Assert.Equal(TransportProtocolKind.ObxodkaWebSocket, ring[0].Kind);
-            Assert.Equal(TransportProtocolKind.ObxodkaXhttp, ring[1].Kind);
-            Assert.True(ring[1].IsShield);
+            var wsIdx = ring.FindIndex(s => s.Kind == TransportProtocolKind.ObxodkaWebSocket && s.IsShield);
+            var xhttpIdx = ring.FindIndex(s => s.Kind == TransportProtocolKind.ObxodkaXhttp && s.IsShield);
+            Assert.Equal(0, wsIdx);
+            Assert.True(xhttpIdx > wsIdx);
             Assert.Equal(TransportProtocolKind.ObxodkaReality, ring[^1].Kind);
-            var directXhttpIndex = ring.FindIndex(s => s.Kind == TransportProtocolKind.ObxodkaXhttp && !s.IsShield);
-            Assert.True(directXhttpIndex > 1);
         }
         finally
         {
@@ -91,6 +89,41 @@ public sealed class ProtocolRotationAndXhttpTests
         {
             EdgeEndpointHealth.ClearAll();
         }
+    }
+
+    [Fact]
+    public void EdgeEndpointHealth_PenalizeSubnetMarksSiblingInSameSlash24Unhealthy()
+    {
+        EdgeEndpointHealth.ClearAll();
+        try
+        {
+            EdgeEndpointHealth.MarkUnhealthy("104.18.32.7", 60, penalizeSubnet: true);
+            Assert.True(EdgeEndpointHealth.IsUnhealthy("104.18.32.7"));
+            Assert.True(EdgeEndpointHealth.IsUnhealthy("104.18.32.99"));
+            Assert.False(EdgeEndpointHealth.IsUnhealthy("104.18.33.7"));
+        }
+        finally
+        {
+            EdgeEndpointHealth.ClearAll();
+        }
+    }
+
+    [Fact]
+    public void SniEngine_ManualWsAndXhttpRingsExposeMultipleDistinctCdnSteps()
+    {
+        List<VpnServerDto> servers =
+        [
+            new(AppConfig.PrimaryDomain, 443, "Shield", true, 5, null, "Cloudflare", "SE", "shield",
+                ["static-edge-i7v3stm7.gcorecdn.com", "cdn-assets.octocore.dev", AppConfig.PrimaryDomain])
+        ];
+
+        var wsRing = SniEngine.BuildProtocolRotationRing(servers, AppConfig.PrimaryDomain, 443, null, true, "OBXODKA-WS");
+        Assert.True(wsRing.Count >= 2);
+        Assert.All(wsRing, s => Assert.Equal(TransportProtocolKind.ObxodkaWebSocket, s.Kind));
+
+        var xhttpRing = SniEngine.BuildProtocolRotationRing(servers, AppConfig.PrimaryDomain, 443, null, true, "OBXODKA-XHTTP");
+        Assert.True(xhttpRing.Count >= 2);
+        Assert.All(xhttpRing, s => Assert.Equal(TransportProtocolKind.ObxodkaXhttp, s.Kind));
     }
 
     [Fact]
@@ -174,8 +207,9 @@ public sealed class ProtocolRotationAndXhttpTests
     {
         var xhttpCandidates = SniEngine.BuildXhttpCandidates(AppConfig.PrimaryDomain, 443, null);
         Assert.NotEmpty(xhttpCandidates);
-        Assert.EndsWith(".gcorecdn.com", xhttpCandidates[0].ServerHost, StringComparison.OrdinalIgnoreCase);
+        Assert.False(SniEngine.IsExternalCdnHost(xhttpCandidates[0].ServerHost));
         Assert.Contains(xhttpCandidates, c => c.ServerHost.Contains("octocore.dev", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(xhttpCandidates, c => SniEngine.IsExternalCdnHost(c.ServerHost));
         Assert.DoesNotContain(xhttpCandidates, c => SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port is 8443 or 2053);
         Assert.Contains(xhttpCandidates, c => !SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port == 8443);
         Assert.Contains(xhttpCandidates, c => !SniEngine.IsExternalCdnHost(c.ServerHost) && c.Port == 2053);
@@ -237,7 +271,8 @@ public sealed class ProtocolRotationAndXhttpTests
             true);
 
         var xhttpStep = ring.First(s => s.Kind == TransportProtocolKind.ObxodkaXhttp && s.IsShield);
-        Assert.EndsWith(".gcorecdn.com", xhttpStep.Host, StringComparison.OrdinalIgnoreCase);
+        Assert.False(SniEngine.IsExternalCdnHost(xhttpStep.Host));
+        Assert.Contains(ring, s => s.Kind == TransportProtocolKind.ObxodkaXhttp && SniEngine.IsExternalCdnHost(s.Host));
     }
 
     private sealed class StubProtocolFactory(TransportProtocolKind kind, string displayName) : ITransportProtocolFactory
