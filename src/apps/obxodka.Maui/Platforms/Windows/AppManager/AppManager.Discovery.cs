@@ -17,7 +17,9 @@ public sealed partial class AppManager
                 _ = _cachedApps.RemoveAll(a => IsSelfOrProtectedApp(a.PackageName, a.PackageName, a.Name));
                 foreach (var app in _cachedApps)
                 {
-                    app.IsBypassed = bypassed.Contains(app.PackageName);
+                    var isLocked = SplitTunnelPolicy.IsMandatoryRuWindowsApp(app.PackageName);
+                    app.IsLocked = isLocked;
+                    app.IsBypassed = isLocked || bypassed.Contains(app.PackageName);
                 }
 
                 return [.. _cachedApps];
@@ -57,11 +59,13 @@ public sealed partial class AppManager
                 var cachedIconPath = GetCachedIconPath(exePath, iconsDir);
                 var hasCachedIcon = File.Exists(cachedIconPath);
 
+                var isLocked = SplitTunnelPolicy.IsMandatoryRuWindowsApp(exeName, exePath);
                 var item = new AppInfoItem(
                     friendlyName,
                     exeName,
-                    bypassed.Contains(exeName) || bypassed.Contains(exePath),
-                    hasCachedIcon ? cachedIconPath : null);
+                    isLocked || bypassed.Contains(exeName) || bypassed.Contains(exePath),
+                    hasCachedIcon ? cachedIconPath : null,
+                    isLocked);
 
                 if (!hasCachedIcon)
                 {
@@ -71,7 +75,9 @@ public sealed partial class AppManager
                 apps.Add(item);
             }
 
-            _cachedApps = [.. apps.OrderByDescending(a => a.IsBypassed).ThenBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase)];
+            _cachedApps = [.. apps.OrderByDescending(a => a.IsBypassed)
+                .ThenByDescending(a => a.IsLocked)
+                .ThenBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase)];
 
             //фоновая асинхронная подгрузка иконок без зависания ui
             if (pendingIcons.Count > 0)

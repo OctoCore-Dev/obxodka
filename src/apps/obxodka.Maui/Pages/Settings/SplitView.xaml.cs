@@ -354,25 +354,24 @@ public sealed partial class SplitView : IAdaptivePage
 
 #if WINDOWS
         var siteOpacity = editable ? 1.0 : 0.58;
-        PresetGovSwitch.IsEnabled = editable;
-        PresetBanksSwitch.IsEnabled = editable;
-        PresetMediaSwitch.IsEnabled = editable;
-        PresetMarketSwitch.IsEnabled = editable;
-        PresetRuTldsSwitch.IsEnabled = editable;
+        PresetGovSwitch.IsToggled = true;
+        PresetBanksSwitch.IsToggled = true;
+        PresetMediaSwitch.IsToggled = true;
+        PresetMarketSwitch.IsToggled = true;
+        PresetRuTldsSwitch.IsToggled = true;
+        PresetGovSwitch.IsEnabled = false;
+        PresetBanksSwitch.IsEnabled = false;
+        PresetMediaSwitch.IsEnabled = false;
+        PresetMarketSwitch.IsEnabled = false;
+        PresetRuTldsSwitch.IsEnabled = false;
+        PresetGovCard.Opacity = 0.58;
+        PresetBanksCard.Opacity = 0.58;
+        PresetMediaCard.Opacity = 0.58;
+        PresetMarketCard.Opacity = 0.58;
+        PresetRuTldsCard.Opacity = 0.58;
+
         CustomRuleEntry.IsEnabled = editable;
-
-        PresetGovCard.Opacity = siteOpacity;
-        PresetBanksCard.Opacity = siteOpacity;
-        PresetMediaCard.Opacity = siteOpacity;
-        PresetMarketCard.Opacity = siteOpacity;
-        PresetRuTldsCard.Opacity = siteOpacity;
         CustomRulesCard.Opacity = siteOpacity;
-
-        SetElementTooltip(PresetGovCard, lockTip);
-        SetElementTooltip(PresetBanksCard, lockTip);
-        SetElementTooltip(PresetMediaCard, lockTip);
-        SetElementTooltip(PresetMarketCard, lockTip);
-        SetElementTooltip(PresetRuTldsCard, lockTip);
         SetElementTooltip(CustomRulesCard, lockTip);
 #endif
     }
@@ -389,7 +388,6 @@ public sealed partial class SplitView : IAdaptivePage
         }
     }
 #if WINDOWS
-    private bool _isUpdatingInternally;
     private CancellationTokenSource? _routesDebounceCts;
 #endif
 }

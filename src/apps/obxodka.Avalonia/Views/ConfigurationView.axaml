@@ -80,6 +80,16 @@
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
+          <Grid ColumnDefinitions="*,Auto" Opacity="0.58" ToolTip.Tip="Обязательный обход РФ включён всегда">
+            <StackPanel Spacing="2">
+              <TextBlock Text="Полный обход РФ" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBlock Text="Домены .ru, подсети и РФ-сервисы всегда идут мимо VPN для защиты IP" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" IsChecked="True" IsEnabled="False" OnContent="Вкл" OffContent="Выкл"/>
+          </Grid>
+
+          <Separator Background="{StaticResource BorderSubtleBrush}"/>
+
           <Grid ColumnDefinitions="*,Auto">
             <StackPanel Spacing="2">
               <TextBlock Text="Анонимная телеметрия ошибок" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>

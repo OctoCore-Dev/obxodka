@@ -353,14 +353,17 @@
                         Grid.Column="0"
                         Padding="16,14"
                         IsVisible="{OnPlatform WinUI=True,
+                                               Android=True,
                                                Default=False}"
                         MinimumHeightRequest="66"
-                        Style="{StaticResource SettingsRowCard}">
+                        Opacity="0.58"
+                        Style="{StaticResource SettingsRowCard}"
+                        ToolTipProperties.Text="Обязательный обход РФ включён всегда">
                         <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
                             <mi:MauiIcon
                                 Grid.Column="0"
                                 Icon="{mi:Fluent Icon=Globe24}"
-                                IconColor="{DynamicResource Success}"
+                                IconColor="{DynamicResource TextMuted}"
                                 IconSize="22"
                                 VerticalOptions="Center" />
                             <VerticalStackLayout
@@ -372,20 +375,30 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Полный обход РФ" />
+                                    Text="Полный обход РФ"
+                                    TextColor="{DynamicResource TextSecondary}" />
                                 <Label
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Пускать домены .ru и РФ-сервисы мимо VPN (Split Tunnel)." />
+                                    Text="Домены .ru, подсети и РФ-сервисы всегда идут мимо VPN для защиты IP." />
                             </VerticalStackLayout>
-                            <Switch
-                                x:Name="RuAutoBypassToggle"
+                            <HorizontalStackLayout
                                 Grid.Column="2"
-                                IsToggled="True"
-                                Toggled="OnRuAutoBypassToggled"
-                                VerticalOptions="Center" />
+                                Spacing="6"
+                                VerticalOptions="Center">
+                                <mi:MauiIcon
+                                    Icon="{mi:Fluent Icon=LockClosed16}"
+                                    IconColor="{DynamicResource TextMuted}"
+                                    IconSize="14"
+                                    VerticalOptions="Center" />
+                                <Switch
+                                    x:Name="RuAutoBypassToggle"
+                                    IsEnabled="False"
+                                    IsToggled="True"
+                                    VerticalOptions="Center" />
+                            </HorizontalStackLayout>
                         </Grid>
                     </Border>
 

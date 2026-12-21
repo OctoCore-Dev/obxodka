@@ -30,8 +30,10 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
         _ = SyncWindowsStartupStateAsync();
 #else
         RunOnStartupCard.IsVisible = false;
-        RuAutoBypassCard.IsVisible = false;
         SyncTimeZoneCard.IsVisible = false;
+#endif
+#if !(WINDOWS || ANDROID)
+        RuAutoBypassCard.IsVisible = false;
 #endif
         //карточка голосового помощника временно скрыта в ui до открытия сторонних appfunctions в google gemini
         VoiceAssistantCard.IsVisible = false;
@@ -217,9 +219,14 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
             var blockIpv6 = Preferences.Get(AppPreferenceKeys.BlockIpv6, false);
             BlockIpv6Toggle.IsToggled = blockIpv6;
             OctopusEngine.Current.Pipeline.BlockIpv6Traffic = blockIpv6;
+#if WINDOWS || ANDROID
+            Preferences.Set(AppPreferenceKeys.BypassRuSites, true);
+            RuAutoBypassToggle.IsToggled = true;
+            RuAutoBypassToggle.IsEnabled = false;
+            RuAutoBypassCard.Opacity = 0.58;
+#endif
 #if WINDOWS
             RunOnStartupToggle.IsToggled = Preferences.Get(AppPreferenceKeys.RunOnStartup, false);
-            RuAutoBypassToggle.IsToggled = Preferences.Get(AppPreferenceKeys.BypassRuSites, true);
             SyncTimeZoneToggle.IsToggled = Preferences.Get(AppPreferenceKeys.SyncTimeZoneWithServer, false);
 #elif ANDROID
             VoiceAssistantToggle.IsToggled = Preferences.Get(AppPreferenceKeys.VoiceAssistantEnabled, true);
@@ -272,22 +279,6 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
         Preferences.Set(AppPreferenceKeys.BlockIpv6, e.Value);
         OctopusEngine.Current.Pipeline.BlockIpv6Traffic = e.Value;
         UpdateSelectionUi();
-    }
-
-    //включение или отключение авто-обхода российских доменов и подсетей на windows
-    private void OnRuAutoBypassToggled(object? sender, ToggledEventArgs e)
-    {
-        if (_isUpdating)
-        {
-            return;
-        }
-
-#if WINDOWS
-        Preferences.Set(AppPreferenceKeys.BypassRuSites, e.Value);
-        AppManager.SyncPolicyFromPreferences();
-#else
-        Preferences.Set(AppPreferenceKeys.BypassRuSites, e.Value);
-#endif
     }
 
     //переключение автозагрузки приложения с операционной системой
@@ -361,7 +352,11 @@ public sealed partial class ConfigurationView : IDisposable, IAdaptivePage
         SetLockedSettingRow(BlockIpv6Card, BlockIpv6Toggle, isLocked, lockTip);
 #if WINDOWS
         SetLockedSettingRow(KillSwitchCard, KillSwitchToggle, isLocked, lockTip);
-        SetLockedSettingRow(RuAutoBypassCard, RuAutoBypassToggle, isLocked, lockTip);
+#endif
+#if WINDOWS || ANDROID
+        RuAutoBypassToggle.IsToggled = true;
+        RuAutoBypassToggle.IsEnabled = false;
+        RuAutoBypassCard.Opacity = 0.58;
 #endif
     }
 

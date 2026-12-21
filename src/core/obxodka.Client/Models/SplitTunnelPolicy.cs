@@ -53,6 +53,50 @@ public sealed class SplitTunnelPolicy
         "t2.ru", "tele2.ru", "dom.ru", "ertelecom.ru", "speedtest.customs.ru", "speedtest.yandex.ru"
     }.ToFrozenSet(StringComparer.OrdinalIgnoreCase);
 
+    //браузеры яндекса не блокируем в принудительный обход целиком, чтобы пользователь мог открывать через них зарубежные сайты под vpn
+    private static readonly FrozenSet<string> s_excludedAndroidBrowsers = new[]
+    {
+        "com.yandex.browser", "com.yandex.browser.beta", "com.yandex.browser.alpha", "ru.yandex.browser"
+    }.ToFrozenSet(StringComparer.OrdinalIgnoreCase);
+
+    //обязательные российские пакеты android, которые всегда идут мимо vpn для защиты выходного ip от банов
+    private static readonly FrozenSet<string> s_mandatoryRuAndroidPackages = new[]
+    {
+        "ru.sberbankmobile", "ru.sberbank.sberbankid", "com.idamob.tinkoff.android", "com.tinkoff.investing",
+        "ru.vtb24.mobilebanking", "ru.alfabank.mobile.android", "ru.alfabank.sense", "ru.raiffeisennews",
+        "ru.gazprombank.android.mobilebank.app", "ru.psbank.mobilebank", "ru.sovcombank.halva.v1", "ru.rshb.dbo",
+        "ru.mts.bank", "com.ozon.bank", "com.yandex.bank", "ru.nspk.mirpay", "ru.nspk.sbpay",
+        "ru.yoomoney.app", "ru.yoomoney.auth",
+        "ru.gosuslugi.online", "ru.gosuslugi.pos", "ru.gosuslugi.culture", "ru.nalog.lkfl", "com.gnivc.selfemployed",
+        "ru.mos.app", "ru.mos.polls", "ru.mos.transport", "com.pochta.app", "ru.rzd.pass",
+        "ru.yandex.searchplugin", "ru.yandex.taxi", "ru.yandex.yandexmaps", "ru.yandex.yandexnavi",
+        "ru.yandex.music", "ru.kinopoisk", "ru.yandex.market", "ru.yandex.disk", "ru.yandex.mail",
+        "com.yandex.launcher", "ru.yandex.weatherplugin", "com.yandex.iot", "ru.eda.yandex", "ru.yandex.lavka",
+        "ru.yandex.key", "com.yandex.pay", "ru.yandex.mobile.drive",
+        "com.vkontakte.android", "com.vk.im", "com.vk.calls", "com.vk.clips", "com.vk.vkvideo", "com.vk.admin",
+        "ru.vk.store", "ru.mail.mailapp", "ru.mail.cloud", "ru.ok.android", "ru.rutube.app", "com.dzen.android",
+        "ru.kinopoisk.tv", "ru.more.play", "ru.ivi.client", "ru.okko.tv", "ru.wink.mobile",
+        "ru.ozon.app.android", "ru.ozon.seller", "com.wildberries.ru", "com.wildberries.work", "com.wildberries.wbdeti",
+        "ru.wb.courier", "com.avito.android", "ru.megamarket.marketplace", "ru.dublgis.dgismobile",
+        "ru.samokat.app", "ru.magnit.app", "ru.x5.app", "ru.perekrestok.app", "ru.vkusvill",
+        "ru.cdek.cdekapp", "ru.dns.shop", "ru.mvideo.app", "ru.citilink.app", "ru.lamoda.lite", "ru.apteka"
+    }.ToFrozenSet(StringComparer.OrdinalIgnoreCase);
+
+    private static readonly string[] s_mandatoryRuAndroidPrefixes =
+    [
+        "ru.yandex.", "com.yandex.", "ru.gosuslugi.", "ru.sberbank", "ru.vtb", "ru.alfabank.",
+        "com.idamob.tinkoff.", "com.vk.", "com.wildberries.", "ru.ozon.", "ru.nspk."
+    ];
+
+    //нативные российские приложения windows, исключая общие браузеры вроде browser.exe
+    private static readonly FrozenSet<string> s_mandatoryRuWindowsExes = new[]
+    {
+        "yandex.exe", "yandexmusic.exe", "yandex.music.exe", "yandex_music.exe",
+        "yandexdisk.exe", "yandexdisk2.exe", "yandextelemost.exe",
+        "kinopoisk.exe", "vk.exe", "vkmessenger.exe", "vkvideo.exe", "vkmusic.exe",
+        "sber.exe", "sberbank.exe", "gosuslugi.exe", "rutube.exe", "mailruagent.exe"
+    }.ToFrozenSet(StringComparer.OrdinalIgnoreCase);
+
     private readonly List<BypassRouteEntry> _activeBypassRoutes = [];
 
     //объект синхронизации для потокобезопасного доступа к изменяемым коллекциям
@@ -61,26 +105,32 @@ public sealed class SplitTunnelPolicy
     private HashSet<string> _bypassedExePaths = [with(StringComparer.OrdinalIgnoreCase)];
     private HashSet<string> _customDomains = [with(StringComparer.OrdinalIgnoreCase)];
 
-    //включена ли политика раздельного туннелирования
-    public bool Enabled { get; set; } = true;
+    //политика раздельного туннелирования всегда активна для обязательного обхода рф
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Экземплярный контракт политики раздельного туннелирования")]
+    public bool Enabled { get => true; set { } }
 
     //пускать ли сессии удаленного управления (RDP, AnyDesk, TeamViewer) мимо VPN во избежание обрыва связи
     public bool BypassRemoteManagement { get; set; } = true;
 
-    //направлять ли российские государственные сервисы в обход туннеля
-    public bool BypassRuGov { get; set; } = true;
+    //российские государственные сервисы всегда идут в обход туннеля
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Экземплярный контракт политики раздельного туннелирования")]
+    public bool BypassRuGov { get => true; set { } }
 
-    //направлять ли российские банки и платежные системы в обход туннеля
-    public bool BypassRuBanks { get; set; } = true;
+    //российские банки и платежные системы всегда идут в обход туннеля
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Экземплярный контракт политики раздельного туннелирования")]
+    public bool BypassRuBanks { get => true; set { } }
 
-    //направлять ли российские медиа-сервисы, ТВ и социальные сети в обход туннеля
-    public bool BypassRuMedia { get; set; } = true;
+    //российские медиа-сервисы и социальные сети всегда идут в обход туннеля
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Экземплярный контракт политики раздельного туннелирования")]
+    public bool BypassRuMedia { get => true; set { } }
 
-    //направлять ли маркетплейсы и службы доставки в обход туннеля
-    public bool BypassRuMarketplaces { get; set; } = true;
+    //российские маркетплейсы и службы доставки всегда идут в обход туннеля
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Экземплярный контракт политики раздельного туннелирования")]
+    public bool BypassRuMarketplaces { get => true; set { } }
 
-    //направлять ли абсолютно все сайты в зонах .ru, .su, .рф в обход туннеля
-    public bool BypassAllRuTlds { get; set; } = true;
+    //все домены .ru, .su, .рф и подсети рф всегда идут в обход туннеля
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Экземплярный контракт политики раздельного туннелирования")]
+    public bool BypassAllRuTlds { get => true; set { } }
 
     //направлять ли серверы замера скорости рф в обход туннеля (по умолчанию отключено для точного теста vpn)
     public bool BypassRuSpeedtest { get; set; }
@@ -147,11 +197,93 @@ public sealed class SplitTunnelPolicy
          value.Contains("wintun", StringComparison.OrdinalIgnoreCase) ||
          value.Contains("octocore", StringComparison.OrdinalIgnoreCase));
 
+    //коллекция обязательных пакетов android для прямого обхода vpn
+    public static IReadOnlyCollection<string> MandatoryRuAndroidPackages => s_mandatoryRuAndroidPackages;
+
+    //коллекция обязательных исполняемых файлов windows для прямого обхода vpn
+    public static IReadOnlyCollection<string> MandatoryRuWindowsExecutables => s_mandatoryRuWindowsExes;
+
+    //проверка является ли пакет android обязательным российским сервисом в невыключаемом обходе
+    public static bool IsMandatoryRuAndroidPackage(string? packageName)
+    {
+        if (string.IsNullOrWhiteSpace(packageName))
+        {
+            return false;
+        }
+
+        var trimmed = packageName.Trim();
+        if (IsProtectedObxodkaEntry(trimmed) || s_excludedAndroidBrowsers.Contains(trimmed))
+        {
+            return false;
+        }
+
+        if (s_mandatoryRuAndroidPackages.Contains(trimmed))
+        {
+            return true;
+        }
+
+        foreach (var prefix in s_mandatoryRuAndroidPrefixes)
+        {
+            if (trimmed.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    //проверка является ли приложение windows обязательным российским сервисом в невыключаемом обходе
+    public static bool IsMandatoryRuWindowsApp(string? exeName, string? fullPath = null)
+    {
+        if (IsProtectedObxodkaEntry(exeName) || IsProtectedObxodkaEntry(fullPath))
+        {
+            return false;
+        }
+
+        var fileName = ExtractNormalizedExeFileName(exeName);
+        if (string.IsNullOrWhiteSpace(fileName) && !string.IsNullOrWhiteSpace(fullPath))
+        {
+            fileName = ExtractNormalizedExeFileName(fullPath);
+        }
+
+        if (string.IsNullOrWhiteSpace(fileName) || fileName.Equals("browser.exe", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return s_mandatoryRuWindowsExes.Contains(fileName);
+    }
+
+    private static string ExtractNormalizedExeFileName(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
+
+        var trimmed = value.Trim();
+        var fileName = Path.GetFileName(trimmed.Replace('\\', '/'));
+        if (string.IsNullOrWhiteSpace(fileName))
+        {
+            return string.Empty;
+        }
+
+        return fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
+            ? fileName
+            : $"{fileName}.exe";
+    }
+
     //установка списка исполняемых файлов и пакетов приложений, направляемых в обход VPN
     public void SetBypassedExecutables(IEnumerable<string> packagesOrPaths)
     {
         HashSet<string> names = [with(StringComparer.OrdinalIgnoreCase)];
         HashSet<string> paths = [with(StringComparer.OrdinalIgnoreCase)];
+
+        foreach (var mandatoryExe in s_mandatoryRuWindowsExes)
+        {
+            AddExecutableNameVariants(names, mandatoryExe);
+        }
 
         foreach (var raw in packagesOrPaths)
         {
@@ -167,19 +299,12 @@ public sealed class SplitTunnelPolicy
                 var fileName = Path.GetFileName(trimmed.Replace('\\', '/'));
                 if (!string.IsNullOrWhiteSpace(fileName) && !IsProtectedObxodkaEntry(fileName))
                 {
-                    _ = names.Add(fileName);
-                    if (fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
-                    {
-                        _ = names.Add(fileName[..^4]);
-                    }
+                    AddExecutableNameVariants(names, fileName);
                 }
             }
             else
             {
-                _ = names.Add(trimmed);
-                _ = names.Add(trimmed.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
-                    ? trimmed[..^4]
-                    : $"{trimmed}.exe");
+                AddExecutableNameVariants(names, trimmed);
             }
         }
 
@@ -188,6 +313,14 @@ public sealed class SplitTunnelPolicy
             _bypassedExeNames = names;
             _bypassedExePaths = paths;
         }
+    }
+
+    private static void AddExecutableNameVariants(HashSet<string> names, string fileNameOrStem)
+    {
+        _ = names.Add(fileNameOrStem);
+        _ = names.Add(fileNameOrStem.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
+            ? fileNameOrStem[..^4]
+            : $"{fileNameOrStem}.exe");
     }
 
     //потокобезопасный снимок исключенных путей и имен исполняемых файлов

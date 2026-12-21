@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+using System.Numerics;
 using _Microsoft.Android.Resource.Designer;
 using Android.App;
 using Android.Content;
@@ -6,6 +8,7 @@ using Android.Net;
 using Android.OS;
 using Android.Runtime;
 using AndroidX.Core.App;
+using obxodka.Shared.Geo;
 using Application = Android.App.Application;
 using Environment = System.Environment;
 using OperationCanceledException = System.OperationCanceledException;
@@ -482,6 +485,11 @@ public sealed partial class OctopusVpnService : VpnService
                     .SetMtu(targetMtu)
                     .SetBlocking(true)
                     .AddRoute("0.0.0.0", 0);
+
+                if (OperatingSystem.IsAndroidVersionAtLeast(33))
+                {
+                    AddRussianSubnetExclusions(builder);
+                }
 
                 try
                 {
@@ -991,6 +999,51 @@ public sealed partial class OctopusVpnService : VpnService
             {
                 AppLogger.LogError($"[NETWORK ROAMING ERROR] {ex.Message}");
             }
+        }
+    }
+
+    //исключение российских подсетей из маршрутов android 13+ для прямого обхода .ru даже внутри браузеров
+    [SupportedOSPlatform("android33.0")]
+    private static void AddRussianSubnetExclusions(Builder builder)
+    {
+        try
+        {
+            var supernets = RuSubnetRegistry.GetTier1Supernets(16);
+            var addrBytes = new byte[4];
+            var excluded = 0;
+
+            foreach (var (netHost, maskHost) in supernets)
+            {
+                var prefixLen = BitOperations.PopCount(maskHost);
+                if (prefixLen is < 8 or > 24)
+                {
+                    continue;
+                }
+
+                BinaryPrimitives.WriteUInt32BigEndian(addrBytes, netHost);
+                try
+                {
+                    using var inet = Java.Net.InetAddress.GetByAddress(addrBytes);
+                    if (inet is null)
+                    {
+                        continue;
+                    }
+
+                    using var prefix = new Android.Net.IpPrefix(inet, prefixLen);
+                    _ = builder.ExcludeRoute(prefix);
+                    excluded++;
+                }
+                catch
+                {
+                    // ignored
+                }
+            }
+
+            AppLogger.LogDebug($"[ANDROID SPLIT] Исключено RU суперсетей из VPN маршрута: {excluded}");
+        }
+        catch (Exception ex)
+        {
+            AppLogger.LogWarning($"[ANDROID SPLIT] Ошибка исключения RU подсетей: {ex.Message}");
         }
     }
 

@@ -108,11 +108,17 @@ public sealed partial class AppManager : IAppManager
 
         var policy = WindowsSplitTunnelEngine.Policy;
         policy.Enabled = true;
-        policy.BypassRuGov = Preferences.Get(PresetGovKey, true);
-        policy.BypassRuBanks = Preferences.Get(PresetBanksKey, true);
-        policy.BypassRuMedia = Preferences.Get(PresetMediaKey, true);
-        policy.BypassRuMarketplaces = Preferences.Get(PresetMarketKey, true);
-        policy.BypassAllRuTlds = Preferences.Get(PresetRuTldsKey, true);
+        policy.BypassRuGov = true;
+        policy.BypassRuBanks = true;
+        policy.BypassRuMedia = true;
+        policy.BypassRuMarketplaces = true;
+        policy.BypassAllRuTlds = true;
+
+        Preferences.Set(PresetGovKey, true);
+        Preferences.Set(PresetBanksKey, true);
+        Preferences.Set(PresetMediaKey, true);
+        Preferences.Set(PresetMarketKey, true);
+        Preferences.Set(PresetRuTldsKey, true);
 
         var bypassedPackages = LoadBypassedPackagesList();
         policy.SetBypassedExecutables(bypassedPackages);
@@ -149,22 +155,38 @@ public sealed partial class AppManager : IAppManager
         SyncPolicyFromPreferences();
     }
 
-    //загрузка списка исключений из хранилища настроек
+    //загрузка списка исключений из хранилища настроек с гарантированным включением обязательных рф-сервисов
     private static List<string> LoadBypassedPackagesList()
     {
+        HashSet<string> result = [with(StringComparer.OrdinalIgnoreCase)];
+        foreach (var mandatory in SplitTunnelPolicy.MandatoryRuWindowsExecutables)
+        {
+            _ = result.Add(mandatory);
+        }
+
         if (!Preferences.ContainsKey(BypassedAppsKey))
         {
-            return [.. s_defaultBypassedExes];
+            foreach (var def in s_defaultBypassedExes)
+            {
+                _ = result.Add(def);
+            }
+
+            return [.. result];
         }
 
         var saved = Preferences.Get(BypassedAppsKey, string.Empty);
-        return string.IsNullOrWhiteSpace(saved)
-            ? []
-            :
-            [
-                .. saved.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                    .Where(p => !IsSelfOrProtectedApp(p, p))
-            ];
+        if (!string.IsNullOrWhiteSpace(saved))
+        {
+            foreach (var item in saved.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                if (!IsSelfOrProtectedApp(item, item))
+                {
+                    _ = result.Add(item);
+                }
+            }
+        }
+
+        return [.. result];
     }
 
     //получение сохраненных путей пользовательских исполняемых файлов

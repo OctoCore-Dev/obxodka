@@ -12,7 +12,7 @@ public sealed class CliApp : IDisposable
         ["block-ipv6"] = (AppPreferenceKeys.BlockIpv6, false),
         ["auto-reconnect"] = (AppPreferenceKeys.AutoReconnect, true),
         ["force-websocket"] = (AppPreferenceKeys.ForceWebSocket, false),
-        ["bypass-ru"] = (AppPreferenceKeys.BypassRuSites, false),
+        ["bypass-ru"] = (AppPreferenceKeys.BypassRuSites, true),
         ["sync-timezone"] = (AppPreferenceKeys.SyncTimeZoneWithServer, false)
     };
 
@@ -914,7 +914,8 @@ public sealed class CliApp : IDisposable
                     return 2;
                 }
 
-                var val = PlatformServices.Preferences.Get(meta.Key, meta.DefaultBool);
+                var val = string.Equals(name, "bypass-ru", StringComparison.OrdinalIgnoreCase)
+                    || PlatformServices.Preferences.Get(meta.Key, meta.DefaultBool);
                 Console.WriteLine(cmd.IsJson
                     ? $"{{\"{name}\":{val.ToString().ToLowerInvariant()}}}"
                     : $"  {CliAnsiUi.Paint(name, CliAnsiUi.Cyan)} = {(val ? CliAnsiUi.PaintBold("true", CliAnsiUi.Green) : CliAnsiUi.Paint("false", CliAnsiUi.Muted))}");
@@ -932,7 +933,8 @@ public sealed class CliApp : IDisposable
             ]);
             foreach (var (name, meta) in s_configKeys)
             {
-                var val = PlatformServices.Preferences.Get(meta.Key, meta.DefaultBool);
+                var val = string.Equals(name, "bypass-ru", StringComparison.OrdinalIgnoreCase)
+                    || PlatformServices.Preferences.Get(meta.Key, meta.DefaultBool);
                 map[name] = val.ToString().ToLowerInvariant();
                 rows.Add(
                 [
@@ -980,6 +982,21 @@ public sealed class CliApp : IDisposable
             {
                 CliAnsiUi.PrintError($"Ожидается true/false (или on/off, 1/0), получено: '{rawVal}'.");
                 return 2;
+            }
+
+            if (string.Equals(name, "bypass-ru", StringComparison.OrdinalIgnoreCase))
+            {
+                PlatformServices.Preferences.Set(meta.Key, true);
+                if (!parsedBool)
+                {
+                    CliAnsiUi.PrintWarn("Параметр 'bypass-ru' заблокирован во включённом состоянии для защиты IP-адресов от блокировок.");
+                }
+                else
+                {
+                    CliAnsiUi.PrintSuccess("bypass-ru = true (обязательный обход РФ)");
+                }
+
+                return 0;
             }
 
             if (string.Equals(name, "force-websocket", StringComparison.OrdinalIgnoreCase))
@@ -1297,7 +1314,12 @@ public sealed class CliApp : IDisposable
     {
         var rules = LoadSplitRules();
         var policy = WindowsSplitTunnelEngine.Policy;
-        policy.Enabled = rules.Count > 0;
+        policy.Enabled = true;
+        policy.BypassRuGov = true;
+        policy.BypassRuBanks = true;
+        policy.BypassRuMedia = true;
+        policy.BypassRuMarketplaces = true;
+        policy.BypassAllRuTlds = true;
         var apps = rules.Where(static r => r.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)).ToList();
         var domains = rules.Where(static r => !r.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)).ToList();
         policy.SetBypassedExecutables(apps);

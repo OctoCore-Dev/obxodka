@@ -28,13 +28,14 @@ public sealed partial class SplitView
                     var bypassed = _appManager.GetBypassedPackages().ToHashSet(StringComparer.OrdinalIgnoreCase);
                     foreach (var app in existingSnapshot)
                     {
-                        app.IsBypassed = bypassed.Contains(app.PackageName);
+                        app.IsBypassed = app.IsLocked || bypassed.Contains(app.PackageName);
                     }
 
                     return existingSnapshot
                         .Where(a => !SplitTunnelPolicy.IsProtectedObxodkaEntry(a.Name) &&
                                     !SplitTunnelPolicy.IsProtectedObxodkaEntry(a.PackageName))
                         .OrderByDescending(a => a.IsBypassed)
+                        .ThenByDescending(a => a.IsLocked)
                         .ThenBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase)
                         .ToList();
                 });
@@ -68,6 +69,7 @@ public sealed partial class SplitView
                         .Where(a => !SplitTunnelPolicy.IsProtectedObxodkaEntry(a.Name) &&
                                     !SplitTunnelPolicy.IsProtectedObxodkaEntry(a.PackageName))
                         .OrderByDescending(a => a.IsBypassed)
+                        .ThenByDescending(a => a.IsLocked)
                         .ThenBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase)
                         .ToList());
 
@@ -346,12 +348,14 @@ public sealed partial class SplitView
 
     private Border CreateAppChipBorder(AppInfoItem app)
     {
+        var isLocked = app.IsLocked;
         var chip = new Border
         {
             Padding = new Thickness(10, 5, 8, 5),
-            BackgroundColor = ActiveChipBg,
-            Stroke = ActiveChipColor,
+            BackgroundColor = isLocked ? InactiveChipBg : ActiveChipBg,
+            Stroke = isLocked ? InactiveChipStroke : ActiveChipColor,
             StrokeThickness = 1,
+            Opacity = isLocked ? 0.72 : 1.0,
             StrokeShape = new RoundRectangle
             {
                 CornerRadius = 14
@@ -369,11 +373,27 @@ public sealed partial class SplitView
         {
             Text = app.Name,
             FontSize = 12,
-            TextColor = ActiveChipBright,
+            TextColor = isLocked ? InactiveChipText : ActiveChipBright,
             VerticalOptions = LayoutOptions.Center,
             InputTransparent = true
         };
         nameLabel.SetDynamicResource(Label.FontFamilyProperty, "AppFontMedium");
+
+        row.Children.Add(nameLabel);
+
+        if (isLocked)
+        {
+            row.Children.Add(new MauiIcon
+            {
+                Icon = FluentIcons.LockClosed16,
+                IconColor = InactiveChipText,
+                IconSize = 12,
+                VerticalOptions = LayoutOptions.Center,
+                InputTransparent = true
+            });
+            chip.Content = row;
+            return chip;
+        }
 
         var closeLabel = new Label
         {
@@ -386,7 +406,6 @@ public sealed partial class SplitView
         };
         closeLabel.SetDynamicResource(Label.FontFamilyProperty, "AppFontBold");
 
-        row.Children.Add(nameLabel);
         row.Children.Add(closeLabel);
         chip.Content = row;
 
@@ -403,6 +422,11 @@ public sealed partial class SplitView
     {
         try
         {
+            if (app.IsLocked)
+            {
+                return;
+            }
+
             if (!IsSplitEditingAllowed)
             {
                 await _parent.DisplayAlertAsync(AccountMessages.AttentionTitle, SettingsMessages.VpnDisconnectRequired,
@@ -564,12 +588,14 @@ public sealed partial class SplitView
             {
                 foreach (var app in _allApps)
                 {
-                    app.IsBypassed = false;
+                    if (!app.IsLocked)
+                    {
+                        app.IsBypassed = false;
+                    }
                 }
             }
 
-            _activeChipBorders.Clear();
-            ActiveBypassedChipsLayout.Children.Clear();
+            RebuildAllBypassedChips();
             UpdateCountersOnly();
             if (_showOnlyBypassed)
             {
@@ -588,7 +614,7 @@ public sealed partial class SplitView
 
     private void OnAppRowTapped(object? sender, EventArgs e)
     {
-        if (sender is not VisualElement { BindingContext: AppInfoItem app } || !IsSplitEditingAllowed)
+        if (sender is not VisualElement { BindingContext: AppInfoItem app } || !IsSplitEditingAllowed || app.IsLocked)
         {
             return;
         }

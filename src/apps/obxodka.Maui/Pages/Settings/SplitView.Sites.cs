@@ -2,46 +2,6 @@ namespace obxodka.Pages.Settings;
 
 public sealed partial class SplitView
 {
-    private void OnPresetGovCardTapped(object? sender, EventArgs e)
-    {
-        if (IsSplitEditingAllowed)
-        {
-            PresetGovSwitch.IsToggled = !PresetGovSwitch.IsToggled;
-        }
-    }
-
-    private void OnPresetBanksCardTapped(object? sender, EventArgs e)
-    {
-        if (IsSplitEditingAllowed)
-        {
-            PresetBanksSwitch.IsToggled = !PresetBanksSwitch.IsToggled;
-        }
-    }
-
-    private void OnPresetMediaCardTapped(object? sender, EventArgs e)
-    {
-        if (IsSplitEditingAllowed)
-        {
-            PresetMediaSwitch.IsToggled = !PresetMediaSwitch.IsToggled;
-        }
-    }
-
-    private void OnPresetMarketCardTapped(object? sender, EventArgs e)
-    {
-        if (IsSplitEditingAllowed)
-        {
-            PresetMarketSwitch.IsToggled = !PresetMarketSwitch.IsToggled;
-        }
-    }
-
-    private void OnPresetRuTldsCardTapped(object? sender, EventArgs e)
-    {
-        if (IsSplitEditingAllowed)
-        {
-            PresetRuTldsSwitch.IsToggled = !PresetRuTldsSwitch.IsToggled;
-        }
-    }
-
     private void OnRefreshSplitRoutesClicked(object? sender, EventArgs e)
     {
 #if WINDOWS
@@ -51,25 +11,6 @@ public sealed partial class SplitView
             AppManager.SyncPolicyFromPreferences();
         }
 
-        UpdateWindowsDynamicRouteCounter();
-#endif
-    }
-
-    private void OnPresetSwitchToggled(object? sender, ToggledEventArgs e)
-    {
-#if WINDOWS
-        if (_isUpdatingInternally || !IsSplitEditingAllowed)
-        {
-            return;
-        }
-
-        ThemeAudioService.PlayClick();
-        Preferences.Set(AppManager.PresetGovKey, PresetGovSwitch.IsToggled);
-        Preferences.Set(AppManager.PresetBanksKey, PresetBanksSwitch.IsToggled);
-        Preferences.Set(AppManager.PresetMediaKey, PresetMediaSwitch.IsToggled);
-        Preferences.Set(AppManager.PresetMarketKey, PresetMarketSwitch.IsToggled);
-        Preferences.Set(AppManager.PresetRuTldsKey, PresetRuTldsSwitch.IsToggled);
-        AppManager.SyncPolicyFromPreferences();
         UpdateWindowsDynamicRouteCounter();
 #endif
     }
@@ -147,19 +88,22 @@ public sealed partial class SplitView
 
     private void LoadWindowsSitesAndPresetsState()
     {
-        _isUpdatingInternally = true;
-        try
-        {
-            PresetGovSwitch.IsToggled = Preferences.Get(AppManager.PresetGovKey, true);
-            PresetBanksSwitch.IsToggled = Preferences.Get(AppManager.PresetBanksKey, true);
-            PresetMediaSwitch.IsToggled = Preferences.Get(AppManager.PresetMediaKey, true);
-            PresetMarketSwitch.IsToggled = Preferences.Get(AppManager.PresetMarketKey, true);
-            PresetRuTldsSwitch.IsToggled = Preferences.Get(AppManager.PresetRuTldsKey, true);
-        }
-        finally
-        {
-            _isUpdatingInternally = false;
-        }
+        Preferences.Set(AppManager.PresetGovKey, true);
+        Preferences.Set(AppManager.PresetBanksKey, true);
+        Preferences.Set(AppManager.PresetMediaKey, true);
+        Preferences.Set(AppManager.PresetMarketKey, true);
+        Preferences.Set(AppManager.PresetRuTldsKey, true);
+
+        PresetGovSwitch.IsToggled = true;
+        PresetBanksSwitch.IsToggled = true;
+        PresetMediaSwitch.IsToggled = true;
+        PresetMarketSwitch.IsToggled = true;
+        PresetRuTldsSwitch.IsToggled = true;
+        PresetGovSwitch.IsEnabled = false;
+        PresetBanksSwitch.IsEnabled = false;
+        PresetMediaSwitch.IsEnabled = false;
+        PresetMarketSwitch.IsEnabled = false;
+        PresetRuTldsSwitch.IsEnabled = false;
 
         RenderCustomRulesChips();
         UpdateWindowsDynamicRouteCounter();

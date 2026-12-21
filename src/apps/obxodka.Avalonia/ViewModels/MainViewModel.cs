@@ -922,7 +922,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             KillSwitchEnabled = PlatformServices.Preferences.Get(AppPreferenceKeys.KillSwitch, true);
             AutoReconnectEnabled = PlatformServices.Preferences.Get(AppPreferenceKeys.AutoReconnect, true);
             AdBlockDnsEnabled = PlatformServices.Preferences.Get(AppPreferenceKeys.UseAdblockDns, false);
-            BlockIpv6Enabled = PlatformServices.Preferences.Get(AppPreferenceKeys.BlockIpv6, false);
+            var blockIpv6 = PlatformServices.Preferences.Get(AppPreferenceKeys.BlockIpv6, false);
+            BlockIpv6Enabled = blockIpv6;
+            PlatformServices.Preferences.Set(AppPreferenceKeys.BypassRuSites, true);
             var preferredProtocol = ProtocolPipelineRegistry.GetPreferredProtocol();
             SelectedProtocolOption = FindProtocolOption(preferredProtocol);
             ForceWebSocketEnabled = string.Equals(preferredProtocol, "OBXODKA-WS", StringComparison.OrdinalIgnoreCase);
@@ -994,7 +996,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         var rules = SplitRules.ToList();
         var policy = WindowsSplitTunnelEngine.Policy;
-        policy.Enabled = rules.Count > 0;
+        policy.Enabled = true;
+        policy.BypassRuGov = true;
+        policy.BypassRuBanks = true;
+        policy.BypassRuMedia = true;
+        policy.BypassRuMarketplaces = true;
+        policy.BypassAllRuTlds = true;
         policy.SetBypassedExecutables(rules.Where(static r => r.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)));
         policy.SetCustomRules(rules.Where(static r => !r.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)));
     }

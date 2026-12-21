@@ -16,34 +16,6 @@ public sealed class AppManager : IAppManager
     private static readonly Lock s_cacheLock = new();
     private static List<AppInfoItem>? s_cachedApps;
 
-    private static readonly HashSet<string> s_defaultCloakedPackages =
-    [
-        with(StringComparer.OrdinalIgnoreCase),
-
-        "ru.sberbankmobile",
-        "com.idamob.tinkoff.android",
-        "ru.vtb24.mobilebanking",
-        "ru.alfabank.mobile.android",
-        "ru.raiffeisennews",
-        "ru.gosuslugi.online",
-        "ru.gosuslugi.pos",
-        "ru.yandex.yandexnavi",
-        "ru.yandex.taxi",
-        "ru.yandex.search plugin",
-        "ru.yandex.market",
-        "com.vkontakte.android",
-        "com.vk.im",
-        "ru.mail.mailapp",
-        "com.wildberries.work",
-        "com.wildberries.wbdeti",
-        "ru.ozon.app.android",
-        "com.avito.android",
-        "ru.nspk.mirpay",
-        "ru.samokat.app",
-        "ru.magnit.app",
-        "ru.x5.app"
-    ];
-
     private static string PersistentFilePath => Path.Join(FileSystem.AppDataDirectory, "split_tunnel_apps.json");
 
     //получение списка установленных приложений с иконками и статусом исключения
@@ -66,7 +38,9 @@ public sealed class AppManager : IAppManager
                 {
                     foreach (var app in s_cachedApps)
                     {
-                        app.IsBypassed = bypassed.Contains(app.PackageName);
+                        var isLocked = SplitTunnelPolicy.IsMandatoryRuAndroidPackage(app.PackageName);
+                        app.IsLocked = isLocked;
+                        app.IsBypassed = isLocked || bypassed.Contains(app.PackageName);
                     }
 
                     return [.. s_cachedApps];
@@ -114,11 +88,13 @@ public sealed class AppManager : IAppManager
                     pendingIcons.Add((appInfo, pkgName, iconPath));
                 }
 
+                var isLocked = SplitTunnelPolicy.IsMandatoryRuAndroidPackage(pkgName);
                 apps.Add(new AppInfoItem
                 {
                     Name = appName,
                     PackageName = pkgName,
-                    IsBypassed = bypassed.Contains(pkgName),
+                    IsLocked = isLocked,
+                    IsBypassed = isLocked || bypassed.Contains(pkgName),
                     IconPath = hasIcon ? iconPath : null
                 });
             }
@@ -143,10 +119,12 @@ public sealed class AppManager : IAppManager
                         pendingIcons.Add((appInfo, bypassedPkg, iconPath));
                     }
 
+                    var isLocked = SplitTunnelPolicy.IsMandatoryRuAndroidPackage(bypassedPkg);
                     apps.Add(new AppInfoItem
                     {
                         Name = appName,
                         PackageName = bypassedPkg,
+                        IsLocked = isLocked,
                         IsBypassed = true,
                         IconPath = hasIcon ? iconPath : null
                     });
@@ -257,6 +235,70 @@ public sealed class AppManager : IAppManager
             return sortedSnapshot;
         });
 
+    //сбор установленных на устройстве обязательных российских пакетов для защиты ip
+    private static List<string> GetInstalledMandatoryRuPackages()
+    {
+        List<string> mandatory = [];
+        try
+        {
+            var pm = Application.Context.PackageManager;
+            if (pm is null)
+            {
+                return mandatory;
+            }
+
+            var installed = pm.GetInstalledApplications(0);
+            foreach (var appInfo in installed)
+            {
+                var pkg = appInfo.PackageName;
+                if (!string.IsNullOrWhiteSpace(pkg) && SplitTunnelPolicy.IsMandatoryRuAndroidPackage(pkg))
+                {
+                    mandatory.Add(pkg);
+                }
+            }
+        }
+        catch
+        {
+            // ignored
+        }
+
+        return mandatory;
+    }
+
+    //нормализация и обогащение списка пакетов обязательными российскими приложениями
+    private static List<string> MergeWithMandatoryRuPackages(IEnumerable<string>? packages)
+    {
+        HashSet<string> result = [with(StringComparer.OrdinalIgnoreCase)];
+
+        if (packages is not null)
+        {
+            foreach (var pkg in packages)
+            {
+                if (string.IsNullOrWhiteSpace(pkg))
+                {
+                    continue;
+                }
+
+                var normalized = pkg.Equals("ru.yandex.search plugin", StringComparison.OrdinalIgnoreCase)
+                    ? "ru.yandex.searchplugin"
+                    : pkg.Trim();
+
+                if (!normalized.Contains(' ', StringComparison.Ordinal) &&
+                    !normalized.Contains("obxodka", StringComparison.OrdinalIgnoreCase))
+                {
+                    _ = result.Add(normalized);
+                }
+            }
+        }
+
+        foreach (var pkg in GetInstalledMandatoryRuPackages())
+        {
+            _ = result.Add(pkg);
+        }
+
+        return [.. result];
+    }
+
     //получение списка пакетов приложений исключенных из маршрутизации vpn
     public List<string> GetBypassedPackages()
     {
@@ -271,10 +313,7 @@ public sealed class AppManager : IAppManager
                     var list = JsonSerializer.Deserialize<List<string>>(json);
                     if (list is not null)
                     {
-                        return
-                        [
-                            .. list.Where(p => !string.IsNullOrWhiteSpace(p) && !p.Contains("obxodka", StringComparison.OrdinalIgnoreCase))
-                        ];
+                        return MergeWithMandatoryRuPackages(list);
                     }
                 }
             }
@@ -288,17 +327,14 @@ public sealed class AppManager : IAppManager
         if (Preferences.ContainsKey(BypassedAppsKey))
         {
             var saved = Preferences.Get(BypassedAppsKey, string.Empty);
-            List<string> list = string.IsNullOrWhiteSpace(saved)
+            var list = string.IsNullOrWhiteSpace(saved)
                 ? []
-                :
-                [
-                    .. saved.Split(',', StringSplitOptions.RemoveEmptyEntries)
-                        .Where(p => !p.Contains("obxodka", StringComparison.OrdinalIgnoreCase))
-                ];
+                : saved.Split(',', StringSplitOptions.RemoveEmptyEntries);
 
+            var merged = MergeWithMandatoryRuPackages(list);
             try
             {
-                File.WriteAllText(PersistentFilePath, JsonSerializer.Serialize(list));
+                File.WriteAllText(PersistentFilePath, JsonSerializer.Serialize(merged));
                 Preferences.Set(SplitInitializedKey, true);
             }
             catch
@@ -306,29 +342,20 @@ public sealed class AppManager : IAppManager
                 // ignored
             }
 
-            return list;
+            return merged;
         }
 
-        //если приложение запущено впервые и сплит еще не инициализирован
-        if (Preferences.Get(SplitInitializedKey, false))
-        {
-            return [];
-        }
-
-        List<string> defaultList = [.. s_defaultCloakedPackages];
-        SaveBypassedPackages(defaultList);
-        return defaultList;
+        //если приложение запущено впервые или сплит уже инициализирован — обязательные рф-сервисы добавляются всегда
+        var mandatoryList = MergeWithMandatoryRuPackages(
+            Preferences.Get(SplitInitializedKey, false) ? [] : SplitTunnelPolicy.MandatoryRuAndroidPackages);
+        SaveBypassedPackages(mandatoryList);
+        return mandatoryList;
     }
 
     //сохранение обновленного списка пакетов приложений исключенных из vpn
     public void SaveBypassedPackages(List<string> packages)
     {
-        List<string> cleaned =
-        [
-            .. packages
-                .Where(p => !string.IsNullOrWhiteSpace(p) && !p.Contains("obxodka", StringComparison.OrdinalIgnoreCase))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-        ];
+        var cleaned = MergeWithMandatoryRuPackages(packages);
 
         //атомарная запись в постоянный json файл через временный файл
         try
@@ -357,7 +384,9 @@ public sealed class AppManager : IAppManager
             var set = cleaned.ToHashSet(StringComparer.OrdinalIgnoreCase);
             foreach (var app in s_cachedApps)
             {
-                app.IsBypassed = set.Contains(app.PackageName);
+                var isLocked = SplitTunnelPolicy.IsMandatoryRuAndroidPackage(app.PackageName);
+                app.IsLocked = isLocked;
+                app.IsBypassed = isLocked || set.Contains(app.PackageName);
             }
         }
     }

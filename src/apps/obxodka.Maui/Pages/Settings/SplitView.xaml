@@ -63,11 +63,20 @@
                                                          iOS='RoundRectangle 14',
                                                          Default='RoundRectangle 8'}"
                                 StrokeThickness="{DynamicResource CardBorderThickness}">
+                                <Border.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding IsLocked}"
+                                        TargetType="Border"
+                                        Value="True">
+                                        <Setter Property="Opacity" Value="0.58" />
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource BgElevated}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnAppRowTapped" />
                                 </Border.GestureRecognizers>
                                 <Grid
-                                    ColumnDefinitions="38, *, 46"
+                                    ColumnDefinitions="38, *, Auto"
                                     ColumnSpacing="12"
                                     InputTransparent="True"
                                     RowDefinitions="*, *"
@@ -117,7 +126,16 @@
                                         LineBreakMode="TailTruncation"
                                         Text="{Binding Name}"
                                         TextColor="{DynamicResource TextPrimary}"
-                                        VerticalOptions="End" />
+                                        VerticalOptions="End">
+                                        <Label.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding IsLocked}"
+                                                TargetType="Label"
+                                                Value="True">
+                                                <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
 
                                     <Label
                                         Grid.Row="1"
@@ -129,50 +147,78 @@
                                         Text="{Binding PackageName}"
                                         VerticalOptions="Start" />
 
-                                    <Border
+                                    <HorizontalStackLayout
                                         Grid.Row="0"
                                         Grid.RowSpan="2"
                                         Grid.Column="2"
-                                        Padding="3,0"
-                                        BackgroundColor="{DynamicResource BgElevated}"
-                                        HeightRequest="24"
                                         HorizontalOptions="End"
                                         InputTransparent="True"
-                                        Stroke="{DynamicResource BorderSubtle}"
-                                        StrokeShape="RoundRectangle 12"
-                                        StrokeThickness="1"
-                                        VerticalOptions="Center"
-                                        WidthRequest="44">
-                                        <Border.Triggers>
-                                            <DataTrigger
-                                                Binding="{Binding IsBypassed}"
-                                                TargetType="Border"
-                                                Value="True">
-                                                <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
-                                                <Setter Property="Stroke" Value="{DynamicResource PrimaryBright}" />
-                                            </DataTrigger>
-                                        </Border.Triggers>
-                                        <Border
-                                            BackgroundColor="{DynamicResource TextMuted}"
-                                            HeightRequest="18"
-                                            HorizontalOptions="Start"
+                                        Spacing="6"
+                                        VerticalOptions="Center">
+                                        <mi:MauiIcon
+                                            Icon="{mi:Fluent Icon=LockClosed16}"
+                                            IconColor="{DynamicResource TextMuted}"
+                                            IconSize="14"
                                             InputTransparent="True"
-                                            StrokeShape="RoundRectangle 9"
-                                            StrokeThickness="0"
-                                            TranslationX="0"
+                                            IsVisible="{Binding IsLocked}"
+                                            VerticalOptions="Center" />
+
+                                        <Border
+                                            Padding="3,0"
+                                            BackgroundColor="{DynamicResource BgElevated}"
+                                            HeightRequest="24"
+                                            HorizontalOptions="End"
+                                            InputTransparent="True"
+                                            Stroke="{DynamicResource BorderSubtle}"
+                                            StrokeShape="RoundRectangle 12"
+                                            StrokeThickness="1"
                                             VerticalOptions="Center"
-                                            WidthRequest="18">
+                                            WidthRequest="44">
                                             <Border.Triggers>
                                                 <DataTrigger
                                                     Binding="{Binding IsBypassed}"
                                                     TargetType="Border"
                                                     Value="True">
-                                                    <Setter Property="TranslationX" Value="18" />
-                                                    <Setter Property="BackgroundColor" Value="#FFFFFF" />
+                                                    <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                                    <Setter Property="Stroke" Value="{DynamicResource PrimaryBright}" />
+                                                </DataTrigger>
+                                                <DataTrigger
+                                                    Binding="{Binding IsLocked}"
+                                                    TargetType="Border"
+                                                    Value="True">
+                                                    <Setter Property="BackgroundColor" Value="{DynamicResource BgSurface}" />
+                                                    <Setter Property="Stroke" Value="{DynamicResource TextMuted}" />
                                                 </DataTrigger>
                                             </Border.Triggers>
+                                            <Border
+                                                BackgroundColor="{DynamicResource TextMuted}"
+                                                HeightRequest="18"
+                                                HorizontalOptions="Start"
+                                                InputTransparent="True"
+                                                StrokeShape="RoundRectangle 9"
+                                                StrokeThickness="0"
+                                                TranslationX="0"
+                                                VerticalOptions="Center"
+                                                WidthRequest="18">
+                                                <Border.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsBypassed}"
+                                                        TargetType="Border"
+                                                        Value="True">
+                                                        <Setter Property="TranslationX" Value="18" />
+                                                        <Setter Property="BackgroundColor" Value="#FFFFFF" />
+                                                    </DataTrigger>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsLocked}"
+                                                        TargetType="Border"
+                                                        Value="True">
+                                                        <Setter Property="TranslationX" Value="18" />
+                                                        <Setter Property="BackgroundColor" Value="{DynamicResource TextMuted}" />
+                                                    </DataTrigger>
+                                                </Border.Triggers>
+                                            </Border>
                                         </Border>
-                                    </Border>
+                                    </HorizontalStackLayout>
                                 </Grid>
                             </Border>
                         </DataTemplate>
@@ -257,17 +303,16 @@
                             x:Name="PresetGovCard"
                             Padding="14,10"
                             BackgroundColor="{DynamicResource BgSurface}"
+                            Opacity="0.58"
                             Stroke="{DynamicResource BorderSubtle}"
                             StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetGovCardTapped" />
-                            </Border.GestureRecognizers>
+                            StrokeThickness="1"
+                            ToolTipProperties.Text="Обязательный обход РФ включён всегда">
                             <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
                                 <mi:MauiIcon
                                     Grid.Column="0"
                                     Icon="{mi:Fluent Icon=BuildingGovernment24}"
-                                    IconColor="{DynamicResource PrimaryBright}"
+                                    IconColor="{DynamicResource TextMuted}"
                                     IconSize="22"
                                     InputTransparent="True"
                                     VerticalOptions="Center" />
@@ -281,7 +326,7 @@
                                         FontSize="14"
                                         InputTransparent="True"
                                         Text="Госуслуги и Гос сервисы РФ"
-                                        TextColor="{DynamicResource TextPrimary}" />
+                                        TextColor="{DynamicResource TextSecondary}" />
                                     <Label
                                         FontSize="11"
                                         InputTransparent="True"
@@ -291,7 +336,8 @@
                                 <Switch
                                     x:Name="PresetGovSwitch"
                                     Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
+                                    IsEnabled="False"
+                                    IsToggled="True"
                                     VerticalOptions="Center" />
                             </Grid>
                         </Border>
@@ -300,17 +346,16 @@
                             x:Name="PresetBanksCard"
                             Padding="14,10"
                             BackgroundColor="{DynamicResource BgSurface}"
+                            Opacity="0.58"
                             Stroke="{DynamicResource BorderSubtle}"
                             StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetBanksCardTapped" />
-                            </Border.GestureRecognizers>
+                            StrokeThickness="1"
+                            ToolTipProperties.Text="Обязательный обход РФ включён всегда">
                             <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
                                 <mi:MauiIcon
                                     Grid.Column="0"
                                     Icon="{mi:Fluent Icon=Payment24}"
-                                    IconColor="{DynamicResource Success}"
+                                    IconColor="{DynamicResource TextMuted}"
                                     IconSize="22"
                                     InputTransparent="True"
                                     VerticalOptions="Center" />
@@ -324,7 +369,7 @@
                                         FontSize="14"
                                         InputTransparent="True"
                                         Text="Банки и Оплата РФ"
-                                        TextColor="{DynamicResource TextPrimary}" />
+                                        TextColor="{DynamicResource TextSecondary}" />
                                     <Label
                                         FontSize="11"
                                         InputTransparent="True"
@@ -334,7 +379,8 @@
                                 <Switch
                                     x:Name="PresetBanksSwitch"
                                     Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
+                                    IsEnabled="False"
+                                    IsToggled="True"
                                     VerticalOptions="Center" />
                             </Grid>
                         </Border>
@@ -343,17 +389,16 @@
                             x:Name="PresetMediaCard"
                             Padding="14,10"
                             BackgroundColor="{DynamicResource BgSurface}"
+                            Opacity="0.58"
                             Stroke="{DynamicResource BorderSubtle}"
                             StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetMediaCardTapped" />
-                            </Border.GestureRecognizers>
+                            StrokeThickness="1"
+                            ToolTipProperties.Text="Обязательный обход РФ включён всегда">
                             <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
                                 <mi:MauiIcon
                                     Grid.Column="0"
                                     Icon="{mi:Fluent Icon=VideoClip24}"
-                                    IconColor="{DynamicResource Accent}"
+                                    IconColor="{DynamicResource TextMuted}"
                                     IconSize="22"
                                     InputTransparent="True"
                                     VerticalOptions="Center" />
@@ -367,7 +412,7 @@
                                         FontSize="14"
                                         InputTransparent="True"
                                         Text="Яндекс, VK и Кинотеатры РФ"
-                                        TextColor="{DynamicResource TextPrimary}" />
+                                        TextColor="{DynamicResource TextSecondary}" />
                                     <Label
                                         FontSize="11"
                                         InputTransparent="True"
@@ -377,7 +422,8 @@
                                 <Switch
                                     x:Name="PresetMediaSwitch"
                                     Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
+                                    IsEnabled="False"
+                                    IsToggled="True"
                                     VerticalOptions="Center" />
                             </Grid>
                         </Border>
@@ -386,17 +432,16 @@
                             x:Name="PresetMarketCard"
                             Padding="14,10"
                             BackgroundColor="{DynamicResource BgSurface}"
+                            Opacity="0.58"
                             Stroke="{DynamicResource BorderSubtle}"
                             StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetMarketCardTapped" />
-                            </Border.GestureRecognizers>
+                            StrokeThickness="1"
+                            ToolTipProperties.Text="Обязательный обход РФ включён всегда">
                             <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
                                 <mi:MauiIcon
                                     Grid.Column="0"
                                     Icon="{mi:Fluent Icon=ShoppingBag24}"
-                                    IconColor="{DynamicResource Warning}"
+                                    IconColor="{DynamicResource TextMuted}"
                                     IconSize="22"
                                     InputTransparent="True"
                                     VerticalOptions="Center" />
@@ -410,7 +455,7 @@
                                         FontSize="14"
                                         InputTransparent="True"
                                         Text="Маркетплейсы и Доставка РФ"
-                                        TextColor="{DynamicResource TextPrimary}" />
+                                        TextColor="{DynamicResource TextSecondary}" />
                                     <Label
                                         FontSize="11"
                                         InputTransparent="True"
@@ -420,7 +465,8 @@
                                 <Switch
                                     x:Name="PresetMarketSwitch"
                                     Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
+                                    IsEnabled="False"
+                                    IsToggled="True"
                                     VerticalOptions="Center" />
                             </Grid>
                         </Border>
@@ -429,17 +475,16 @@
                             x:Name="PresetRuTldsCard"
                             Padding="14,10"
                             BackgroundColor="{DynamicResource BgSurface}"
+                            Opacity="0.58"
                             Stroke="{DynamicResource BorderSubtle}"
                             StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetRuTldsCardTapped" />
-                            </Border.GestureRecognizers>
+                            StrokeThickness="1"
+                            ToolTipProperties.Text="Обязательный обход РФ включён всегда">
                             <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
                                 <mi:MauiIcon
                                     Grid.Column="0"
                                     Icon="{mi:Fluent Icon=Globe24}"
-                                    IconColor="{DynamicResource PrimaryBright}"
+                                    IconColor="{DynamicResource TextMuted}"
                                     IconSize="22"
                                     InputTransparent="True"
                                     VerticalOptions="Center" />
@@ -453,7 +498,7 @@
                                         FontSize="14"
                                         InputTransparent="True"
                                         Text="Все сайты в зонах .RU, .РФ и .SU"
-                                        TextColor="{DynamicResource TextPrimary}" />
+                                        TextColor="{DynamicResource TextSecondary}" />
                                     <Label
                                         FontSize="11"
                                         InputTransparent="True"
@@ -463,7 +508,8 @@
                                 <Switch
                                     x:Name="PresetRuTldsSwitch"
                                     Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
+                                    IsEnabled="False"
+                                    IsToggled="True"
                                     VerticalOptions="Center" />
                             </Grid>
                         </Border>
