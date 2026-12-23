@@ -1365,7 +1365,7 @@ jobs:
 
       - name: "[PAGES] Upload Repository Site Artifact"
         if: steps.pages-check.outputs.enabled == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./pages-site
 
