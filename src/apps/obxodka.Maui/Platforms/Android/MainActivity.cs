@@ -219,10 +219,10 @@ public sealed class MainActivity : MauiAppCompatActivity
                         Preferences.Default.Set("HasRequestedBatteryOpt", true);
 
                         var accepted = await NeoAlert.ShowConfirmAsync(
-                            "Фоновая работа и батарея",
-                            "Для стабильной работы VPN-соединения и защиты от разрывов при выключенном экране необходимо разрешить работу приложения без ограничений расхода батареи.\n\nРазрешить сейчас?",
-                            "Разрешить",
-                            "Позже");
+                            LocalizationService.Get("UiPlat_BatteryTitle", "Background activity & battery"),
+                            LocalizationService.Get("UiPlat_BatteryBody", "To keep VPN stable and prevent drops when the screen is off, allow the app to run without battery restrictions.\n\nAllow now?"),
+                            LocalizationService.Get("UiDlg_Allow", "Allow"),
+                            LocalizationService.Get("UiDlg_Later", "Later"));
 
                         if (accepted && !IsFinishing && !IsDestroyed)
                         {
@@ -291,7 +291,7 @@ public sealed class MainActivity : MauiAppCompatActivity
                 StartActualService(this);
                 break;
             case VpnRequestCode:
-                AndroidVpnService.Orchestrator.ReportError("Пользователь отклонил запрос на подключение");
+                AndroidVpnService.Orchestrator.ReportError(LocalizationService.Get("UiPlat_UserDeclinedVpn", "User declined VPN connection request"));
                 break;
             case VpnCustomRequestCode:
                 CompletePendingVpnPermission(resultCode == Result.Ok);

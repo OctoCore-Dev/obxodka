@@ -78,15 +78,23 @@ public sealed class AndroidAppUpdaterService : IAppUpdaterService
                     {
                         var notes = string.IsNullOrWhiteSpace(updateInfo.ReleaseNotes)
                             ? string.Empty
-                            : $"\n\nЧто нового:\n{updateInfo.ReleaseNotes.Trim()}";
+                            : LocalizationService.Format("UiPlat_WhatNew", "\n\nWhat's new:\n{0}", updateInfo.ReleaseNotes.Trim());
                         if (notes.Length > 450)
                         {
                             notes = notes[..450] + "...";
                         }
 
-                        var msg =
-                            $"В Google Play доступна новая версия v{updateInfo.LatestVersion} (у вас установлена v{updateInfo.CurrentVersion}).{notes}\n\nЖелаете обновить приложение сейчас?";
-                        var update = await NeoAlert.ShowConfirmAsync("Доступно обновление", msg, "Обновить", "Позже");
+                        var msg = LocalizationService.Format(
+                            "UiPlat_UpdateGpBody",
+                            "A new version v{0} is available on Google Play (you have v{1} installed).{2}\n\nDo you want to update now?",
+                            updateInfo.LatestVersion,
+                            updateInfo.CurrentVersion,
+                            notes);
+                        var update = await NeoAlert.ShowConfirmAsync(
+                            LocalizationService.Get("UiPlat_UpdateAvailableTitle", "Update available"),
+                            msg,
+                            LocalizationService.Get("UiDlg_Update", "Update"),
+                            LocalizationService.Get("UiDlg_Later", "Later"));
 
                         if (update)
                         {
@@ -105,8 +113,11 @@ public sealed class AndroidAppUpdaterService : IAppUpdaterService
                 {
                     try
                     {
-                        var msg = $"У вас установлена самая свежая версия (v{updateInfo.CurrentVersion}).";
-                        await NeoAlert.ShowAsync("Обновления", msg);
+                        var msg = LocalizationService.Format(
+                            "UiPlat_UpToDate",
+                            "You have the latest version installed (v{0}).",
+                            updateInfo.CurrentVersion);
+                        await NeoAlert.ShowAsync(LocalizationService.Get("UiPlat_UpdatesTitle", "Updates"), msg);
                     }
                     catch
                     {

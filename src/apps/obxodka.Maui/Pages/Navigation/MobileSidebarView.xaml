@@ -4,7 +4,8 @@
     x:Class="obxodka.Pages.Navigation.MobileSidebarView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons">
+    xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+    xmlns:loc="clr-namespace:obxodka.Helpers">
 
     <Border
         x:Name="MobileBottomBar"
@@ -115,7 +116,7 @@
                         HorizontalTextAlignment="Center"
                         LineBreakMode="TailTruncation"
                         MaxLines="1"
-                        Text="Профиль"
+                        Text="{loc:Translate UiNav_Profile}"
                         TextColor="{DynamicResource TextMuted}"
                         VerticalOptions="Center"
                         VerticalTextAlignment="Center" />
@@ -164,7 +165,7 @@
                         HorizontalTextAlignment="Center"
                         LineBreakMode="TailTruncation"
                         MaxLines="1"
-                        Text="Девайсы"
+                        Text="{loc:Translate UiNav_DevicesShort}"
                         TextColor="{DynamicResource TextMuted}"
                         VerticalOptions="Center"
                         VerticalTextAlignment="Center" />
@@ -213,7 +214,7 @@
                         HorizontalTextAlignment="Center"
                         LineBreakMode="TailTruncation"
                         MaxLines="1"
-                        Text="Туннель"
+                        Text="{loc:Translate UiNav_TunnelShort}"
                         TextColor="{DynamicResource TextMuted}"
                         VerticalOptions="Center"
                         VerticalTextAlignment="Center" />
@@ -262,7 +263,7 @@
                         HorizontalTextAlignment="Center"
                         LineBreakMode="TailTruncation"
                         MaxLines="1"
-                        Text="Опции"
+                        Text="{loc:Translate UiNav_OptionsShort}"
                         TextColor="{DynamicResource TextMuted}"
                         VerticalOptions="Center"
                         VerticalTextAlignment="Center" />

@@ -235,12 +235,13 @@ public sealed partial class OctopusEngine
     {
         if (ring is null || ring.Count == 0)
         {
-            throw new ArgumentException("Список протоколов и серверов пуст.", nameof(ring));
+            throw new ArgumentException(LocalizationService.Get("Vpn_RingEmpty", "The protocol and server list is empty."), nameof(ring));
         }
 
         if (!IsUplinkAvailable)
         {
-            throw new PhysicalNetworkUnavailableException("Отсутствует подключение к сети (Wi-Fi или сетевой кабель отключены).");
+            throw new PhysicalNetworkUnavailableException(
+                LocalizationService.Get("Vpn_PhysNetworkUnavailable", "No network connection (Wi-Fi or network cable disconnected)."));
         }
 
         await EnsureClientCertLoadedAsync().ConfigureAwait(false);
@@ -254,7 +255,8 @@ public sealed partial class OctopusEngine
             ct.ThrowIfCancellationRequested();
             if (!IsUplinkAvailable)
             {
-                throw new PhysicalNetworkUnavailableException("Подключение к физической сети потеряно.");
+                throw new PhysicalNetworkUnavailableException(
+                    LocalizationService.Get("Vpn_PhysNetworkLost", "Physical network connection lost."));
             }
 
             var step = _rotationRing[i];
@@ -360,9 +362,13 @@ public sealed partial class OctopusEngine
 
                     lastException = throughputFailed
                         ? new TimeoutException(
-                            $"Протокол {transport.ProtocolName} ({step.Host}:{step.Port}) ограничен провайдером (зависание после 16 КБ).")
+                            LocalizationService.Format("Vpn_ProtoProviderThrottled16k",
+                                "Protocol {0} ({1}:{2}) is throttled by the ISP (stalled after 16 KB).",
+                                transport.ProtocolName, step.Host, step.Port))
                         : new TimeoutException(
-                            $"Протокол {transport.ProtocolName} ({step.Host}:{step.Port}) не получил ответных пакетов (0 RX).");
+                            LocalizationService.Format("Vpn_ProtoNoResponse0Rx",
+                                "Protocol {0} ({1}:{2}) received no response packets (0 RX).",
+                                transport.ProtocolName, step.Host, step.Port));
                     if (i + 1 < _rotationRing.Count)
                     {
                         EmitStatus(VpnStatusMessages.ProtocolUnavailableSwitching(stepProtocol,
@@ -415,7 +421,8 @@ public sealed partial class OctopusEngine
 
         await DisposeAsync().ConfigureAwait(false);
         throw lastException ??
-              new InvalidOperationException("Не удалось установить двустороннее соединение (0 RX) ни по одному из протоколов.");
+              new InvalidOperationException(
+                  LocalizationService.Get("Vpn_AllProtos0Rx", "Could not establish a two-way connection (0 RX) over any protocol."));
     }
 
     //краткая нормализация ошибки шага кольца для сводной диагностики в телеметрии
@@ -437,12 +444,14 @@ public sealed partial class OctopusEngine
         var session = await AuthManager.LoadSessionAsync().ConfigureAwait(false);
         if (string.IsNullOrEmpty(session.VpnConfig))
         {
-            throw new InvalidOperationException("Сертификат VPN отсутствует. Авторизуйтесь заново.");
+            AppLogger.LogWarning("[VPN] Сертификат VPN отсутствует в сохранённой сессии. Требуется повторная авторизация.");
+            OnCertificateRevoked?.Invoke(LocalizationService.Get("Vpn_CertMissingRelogin", "VPN certificate is missing. Please sign in again."));
+            throw new UnauthorizedAccessException("Missing VPN certificate");
         }
 
-        var certBytes = Convert.FromBase64String(session.VpnConfig);
         try
         {
+            var certBytes = Convert.FromBase64String(session.VpnConfig);
             var loadedCert = X509CertificateLoader.LoadPkcs12(certBytes, AppSecrets.InternalPfxPassword,
                 X509KeyStorageFlags.EphemeralKeySet);
             Interlocked.Exchange(ref _clientCert, loadedCert)?.Dispose();
@@ -450,7 +459,7 @@ public sealed partial class OctopusEngine
         catch (Exception ex) when (ex is CryptographicException or FormatException or PlatformNotSupportedException or ArgumentException)
         {
             AppLogger.LogWarning($"[VPN] Обнаружен устаревший сертификат: {ex.Message}. Требуется повторная авторизация.");
-            OnCertificateRevoked?.Invoke("Обнаружен устаревший сертификат. Пожалуйста, войдите снова.");
+            OnCertificateRevoked?.Invoke(LocalizationService.Get("Vpn_CertOldRelogin", "Outdated certificate detected. Please sign in again."));
             throw new UnauthorizedAccessException("Old certificate", ex);
         }
     }
@@ -585,24 +594,7 @@ public sealed partial class OctopusEngine
             RegisterServerEndpoint(relayIp);
         }
 
-        var session = await AuthManager.LoadSessionAsync().ConfigureAwait(false);
-        if (string.IsNullOrEmpty(session.VpnConfig))
-        {
-            throw new InvalidOperationException("Сертификат VPN отсутствует. Авторизуйтесь заново.");
-        }
-
-        var certBytes = Convert.FromBase64String(session.VpnConfig);
-        try
-        {
-            _clientCert = X509CertificateLoader.LoadPkcs12(certBytes, AppSecrets.InternalPfxPassword,
-                X509KeyStorageFlags.EphemeralKeySet);
-        }
-        catch (Exception ex) when (ex is CryptographicException or FormatException or PlatformNotSupportedException or ArgumentException)
-        {
-            AppLogger.LogWarning($"[VPN] Обнаружен устаревший сертификат: {ex.Message}. Требуется повторная авторизация.");
-            OnCertificateRevoked?.Invoke("Обнаружен устаревший сертификат. Пожалуйста, войдите снова.");
-            throw new UnauthorizedAccessException("Old certificate", ex);
-        }
+        await EnsureClientCertLoadedAsync().ConfigureAwait(false);
 
         var newEngineCts = new CancellationTokenSource();
         var prevEngineCts = Interlocked.Exchange(ref _cts, newEngineCts);
@@ -965,7 +957,8 @@ public sealed partial class OctopusEngine
         var sni = ActiveTargetSni;
         if (string.IsNullOrEmpty(ip))
         {
-            throw new InvalidOperationException("Невозможно переподключиться без предварительно установленного соединения.");
+            throw new InvalidOperationException(
+                LocalizationService.Get("Vpn_ReconnectRequiresPrev", "Cannot reconnect without a previously established connection."));
         }
 
         await ReconnectAsync(ip, port, sni, ct).ConfigureAwait(false);

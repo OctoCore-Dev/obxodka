@@ -1,0 +1,2726 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Acct_ActiveNow" xml:space="preserve">
+    <value>Hozir faol</value>
+  </data>
+  <data name="Acct_AdBlockDisabled" xml:space="preserve">
+    <value>Reklama va trekerlarni filtrlash oʻchirilgan</value>
+  </data>
+  <data name="Acct_AttentionTitle" xml:space="preserve">
+    <value>Diqqat</value>
+  </data>
+  <data name="Acct_ButtonCancel" xml:space="preserve">
+    <value>Bekor qilish</value>
+  </data>
+  <data name="Acct_ButtonConfirmDelete" xml:space="preserve">
+    <value>Ha, oʻchirish</value>
+  </data>
+  <data name="Acct_ButtonConfirmYes" xml:space="preserve">
+    <value>Ha</value>
+  </data>
+  <data name="Acct_ButtonOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Acct_CannotDeleteCurrentDevice" xml:space="preserve">
+    <value>Joriy qurilmani oʻchirib boʻlmaydi.</value>
+  </data>
+  <data name="Acct_ConnectionProblem" xml:space="preserve">
+    <value>Ulanishda muammo.</value>
+  </data>
+  <data name="Acct_DeleteAccountButton" xml:space="preserve">
+    <value>HISOBNI OʻCHIRISH</value>
+  </data>
+  <data name="Acct_DeleteAccountConfirm" xml:space="preserve">
+    <value>Hisobni butunlay oʻchirasizmi? Bu amalni bekor qilib boʻlmaydi.</value>
+  </data>
+  <data name="Acct_DeleteAccountFailed" xml:space="preserve">
+    <value>Hisobni oʻchirib boʻlmadi.</value>
+  </data>
+  <data name="Acct_DeleteAccountSuccess" xml:space="preserve">
+    <value>Hisob muvaffaqiyatli oʻchirildi.</value>
+  </data>
+  <data name="Acct_DeleteDeviceConfirm" xml:space="preserve">
+    <value>Bu qurilmani oʻchirasizmi?</value>
+  </data>
+  <data name="Acct_DeleteDeviceTitle" xml:space="preserve">
+    <value>Oʻchirish</value>
+  </data>
+  <data name="Acct_DeletingProgress" xml:space="preserve">
+    <value>OʻCHIRILMOqda...</value>
+  </data>
+  <data name="Acct_ErrorTitle" xml:space="preserve">
+    <value>Xatolik</value>
+  </data>
+  <data name="Acct_LoadDevicesFailed" xml:space="preserve">
+    <value>Qurilmalar roʻyxatini yuklab boʻlmadi.</value>
+  </data>
+  <data name="Acct_LoginRequired" xml:space="preserve">
+    <value>Avval tizimga kiring.</value>
+  </data>
+  <data name="Acct_NoServerConnection" xml:space="preserve">
+    <value>Server bilan aloqa yoʻq.</value>
+  </data>
+  <data name="Acct_PromoActivateFailed" xml:space="preserve">
+    <value>Kodni faollashtirib boʻlmadi.</value>
+  </data>
+  <data name="Acct_PromoActivatedSuccess" xml:space="preserve">
+    <value>Kod muvaffaqiyatli faollashtirildi!</value>
+  </data>
+  <data name="Acct_ReferralCodePrompt" xml:space="preserve">
+    <value>Promokod yoki doʻstingizning referal kodini kiriting.</value>
+  </data>
+  <data name="Acct_ReferralCopiedMessage" xml:space="preserve">
+    <value>Referal kodingiz {0} buferga nusxalandi.</value>
+  </data>
+  <data name="Acct_ReferralCopiedTitle" xml:space="preserve">
+    <value>Nusxalandi</value>
+  </data>
+  <data name="Acct_RemoveDeviceFailed" xml:space="preserve">
+    <value>Qurilmani oʻchirib boʻlmadi.</value>
+  </data>
+  <data name="Acct_SuccessTitle" xml:space="preserve">
+    <value>Muvaffaqiyat</value>
+  </data>
+  <data name="Api_HttpErrorFmt" xml:space="preserve">
+    <value>Server xatosi {0}: {1}</value>
+  </data>
+  <data name="Api_NoInternet" xml:space="preserve">
+    <value>Internetga ulanish yo'q. Tarmoqni tekshirib qayta urinib ko'ring.</value>
+  </data>
+  <data name="Api_ProfileLoadFailed" xml:space="preserve">
+    <value>Profilni yuklab bo'lmadi</value>
+  </data>
+  <data name="Api_ReachFailed" xml:space="preserve">
+    <value>Server bilan bog'lanib bo'lmadi</value>
+  </data>
+  <data name="Api_SessionExpiredRemoved" xml:space="preserve">
+    <value>Sessiya muddati tugadi yoki qurilma o'chirildi.</value>
+  </data>
+  <data name="Auth_ClipboardEmpty" xml:space="preserve">
+    <value>Bufer boʻsh.</value>
+  </data>
+  <data name="Auth_ClipboardNoCode" xml:space="preserve">
+    <value>Buferda 6 xonali kod topilmadi.</value>
+  </data>
+  <data name="Auth_ClipboardReadFailed" xml:space="preserve">
+    <value>Buferni oʻqib boʻlmadi.</value>
+  </data>
+  <data name="Auth_CodeVerificationFailed" xml:space="preserve">
+    <value>Kodni tekshirib boʻlmadi.</value>
+  </data>
+  <data name="Auth_ConnectionError" xml:space="preserve">
+    <value>Serverga ulanish xatosi.</value>
+  </data>
+  <data name="Auth_EmailRequired" xml:space="preserve">
+    <value>Email koʻrsatilmagan. Orqaga qayting.</value>
+  </data>
+  <data name="Auth_EnterSixDigitCode" xml:space="preserve">
+    <value>6 xonali kodni kiriting.</value>
+  </data>
+  <data name="Auth_EnterValidEmail" xml:space="preserve">
+    <value>Toʻgʻri Email manzilini kiriting.</value>
+  </data>
+  <data name="Auth_GetCodeButton" xml:space="preserve">
+    <value>Kodni olish</value>
+  </data>
+  <data name="Auth_QrDesktopHint" xml:space="preserve">
+    <value>Kamera orqali QR skanerlash Androidda ishlaydi. Kompyuterda 6 xonali koddan foydalaning yoki buferdan havolani joylashtiring.</value>
+  </data>
+  <data name="Auth_QrInvalidPayload" xml:space="preserve">
+    <value>QR-kodda Obxodka VPN avtorizatsiya maʼlumotlari yoʻq.</value>
+  </data>
+  <data name="Auth_QrNoGoogleServicesHint" xml:space="preserve">
+    <value>Qurilmada Google Play xizmatlari yoʻq, shuning uchun kamera bilan QR skanerlash ishlamaydi.
+
+Iltimos, pochtadagi 6 xonali kod orqali kiring.</value>
+  </data>
+  <data name="Auth_QrScanFailed" xml:space="preserve">
+    <value>QR-kodni skanerlab boʻlmadi.</value>
+  </data>
+  <data name="Auth_QrScannerUnavailableTitle" xml:space="preserve">
+    <value>QR skaner mavjud emas</value>
+  </data>
+  <data name="Auth_VerifyCodeButton" xml:space="preserve">
+    <value>Kirish</value>
+  </data>
+  <data name="Cli_AdminRequiredTitle" xml:space="preserve">
+    <value>ADMINISTRATOR RUXSATI KERAK</value>
+  </data>
+  <data name="Cli_AliasCardTitle" xml:space="preserve">
+    <value>DOIMIY ALIAS OBX (POWERSHELL)</value>
+  </data>
+  <data name="Cli_AliasInstalled" xml:space="preserve">
+    <value>'obx' va 'obxodka' taxalluslari PowerShell profiliga qo'shildi.</value>
+  </data>
+  <data name="Cli_AuthFailedFmt" xml:space="preserve">
+    <value>Avtorizatsiya amalga oshmadi: {0}</value>
+  </data>
+  <data name="Cli_AutoInstallLabel" xml:space="preserve">
+    <value>Avto o'rnatish</value>
+  </data>
+  <data name="Cli_BalanceLabel" xml:space="preserve">
+    <value>Balans</value>
+  </data>
+  <data name="Cli_BoolOff" xml:space="preserve">
+    <value>○ o'ch. (false)</value>
+  </data>
+  <data name="Cli_BoolOn" xml:space="preserve">
+    <value>● yoq. (true)</value>
+  </data>
+  <data name="Cli_BypassRuEnabled" xml:space="preserve">
+    <value>bypass-ru = true (majburiy RU aylanib o'tish)</value>
+  </data>
+  <data name="Cli_BypassRuLockedWarn" xml:space="preserve">
+    <value>IP manzillarni bloklanishdan himoya qilish uchun 'bypass-ru' doim yoniq holatda bloklangan.</value>
+  </data>
+  <data name="Cli_BytesUnitFmt" xml:space="preserve">
+    <value>{0} bayt</value>
+  </data>
+  <data name="Cli_CodeSentToFmt" xml:space="preserve">
+    <value>Tasdiqlash kodi {0} ga yuborildi.</value>
+  </data>
+  <data name="Cli_ColAddress" xml:space="preserve">
+    <value>MANZIL</value>
+  </data>
+  <data name="Cli_ColAlias" xml:space="preserve">
+    <value>ALIAS</value>
+  </data>
+  <data name="Cli_ColCommand" xml:space="preserve">
+    <value>BUYRUQ</value>
+  </data>
+  <data name="Cli_ColDescription" xml:space="preserve">
+    <value>TAVSIF</value>
+  </data>
+  <data name="Cli_ColLocation" xml:space="preserve">
+    <value>JOYLASHUV</value>
+  </data>
+  <data name="Cli_ColParam" xml:space="preserve">
+    <value>PARAMETR</value>
+  </data>
+  <data name="Cli_ColPing" xml:space="preserve">
+    <value>PING</value>
+  </data>
+  <data name="Cli_ColRule" xml:space="preserve">
+    <value>QOIDA</value>
+  </data>
+  <data name="Cli_ColStatus" xml:space="preserve">
+    <value>HOLAT</value>
+  </data>
+  <data name="Cli_ColType" xml:space="preserve">
+    <value>TURI</value>
+  </data>
+  <data name="Cli_ColValue" xml:space="preserve">
+    <value>QIYMAT</value>
+  </data>
+  <data name="Cli_CompletionUsage" xml:space="preserve">
+    <value>Qobiqni ko'rsating: obx completion powershell | bash | zsh</value>
+  </data>
+  <data name="Cli_ConfigUsage" xml:space="preserve">
+    <value>Foydalanish: obx config get [key] | obx config set &lt;key&gt; &lt;value&gt;</value>
+  </data>
+  <data name="Cli_ConnectFailedStateFmt" xml:space="preserve">
+    <value>Ulanish o'rnatilmadi (holat: {0}).</value>
+  </data>
+  <data name="Cli_ConnectFlagsLabelFmt" xml:space="preserve">
+    <value>Connect bayroqlari: {0}</value>
+  </data>
+  <data name="Cli_ConnectHintFmt" xml:space="preserve">
+    <value>Ulanish: {0}</value>
+  </data>
+  <data name="Cli_ConnectingToFmt" xml:space="preserve">
+    <value>{0} ({1}:{2}) ga ulanilmoqda...</value>
+  </data>
+  <data name="Cli_ConnectionErrorTitle" xml:space="preserve">
+    <value>ULANISH XATOSI</value>
+  </data>
+  <data name="Cli_DetailsLabel" xml:space="preserve">
+    <value>Tafsilotlar</value>
+  </data>
+  <data name="Cli_DiagCardTitle" xml:space="preserve">
+    <value>OBXODKA DIAGNOSTIKASI</value>
+  </data>
+  <data name="Cli_DiagNoneDetectedCheck" xml:space="preserve">
+    <value>✔ aniqlanmadi</value>
+  </data>
+  <data name="Cli_DiagSpinner" xml:space="preserve">
+    <value>Tarmoq, DNS Anti-Poison va tunnel ruxsatlari diagnostikasi...</value>
+  </data>
+  <data name="Cli_DisconnectAndRestoreHint" xml:space="preserve">
+    <value>Uzish va marshrutlarni tiklash</value>
+  </data>
+  <data name="Cli_DisconnectedRestored" xml:space="preserve">
+    <value>Tunnel uzildi, marshrutlar va DNS tiklandi.</value>
+  </data>
+  <data name="Cli_DisconnectingTunnel" xml:space="preserve">
+    <value>Tunnel uzilmoqda va tizim marshrutlari tiklanmoqda...</value>
+  </data>
+  <data name="Cli_EnterCodePrompt" xml:space="preserve">
+    <value>Xatdagi kodni kiriting: </value>
+  </data>
+  <data name="Cli_EnterEmailHint" xml:space="preserve">
+    <value>Email kiriting (masalan: obx auth --email user@example.com).</value>
+  </data>
+  <data name="Cli_ExpectedBoolFmt" xml:space="preserve">
+    <value>true/false (yoki on/off, 1/0) kutilgan edi, olindi: '{0}'.</value>
+  </data>
+  <data name="Cli_FetchingServers" xml:space="preserve">
+    <value>Serverlar ro'yxati olinmoqda...</value>
+  </data>
+  <data name="Cli_FindingBestServer" xml:space="preserve">
+    <value>Optimal server qidirilmoqda...</value>
+  </data>
+  <data name="Cli_HelpAlias" xml:space="preserve">
+    <value>Doimiy 'obx' aliasini o'rnatish</value>
+  </data>
+  <data name="Cli_HelpCompletion" xml:space="preserve">
+    <value>Qobiq avtoto'ldirish skripti</value>
+  </data>
+  <data name="Cli_HelpConfig" xml:space="preserve">
+    <value>Sozlamalar (lang, kill-switch, adblock...)</value>
+  </data>
+  <data name="Cli_HelpConnect" xml:space="preserve">
+    <value>VPN ga ulanish + jonli TUI</value>
+  </data>
+  <data name="Cli_HelpDiag" xml:space="preserve">
+    <value>Ruxsatlar, DNS va API diagnostikasi</value>
+  </data>
+  <data name="Cli_HelpDisconnect" xml:space="preserve">
+    <value>Faol tunnelni uzish</value>
+  </data>
+  <data name="Cli_HelpLogin" xml:space="preserve">
+    <value>Email orqali kirish</value>
+  </data>
+  <data name="Cli_HelpLogout" xml:space="preserve">
+    <value>Chiqish va tokenlarni tozalash</value>
+  </data>
+  <data name="Cli_HelpServers" xml:space="preserve">
+    <value>Serverlar ro'yxati va ping tekshiruvi</value>
+  </data>
+  <data name="Cli_HelpSplit" xml:space="preserve">
+    <value>Ajratilgan tunnellash qoidalari</value>
+  </data>
+  <data name="Cli_HelpStatus" xml:space="preserve">
+    <value>Tunnel holati va grafiklar</value>
+  </data>
+  <data name="Cli_HelpWhoami" xml:space="preserve">
+    <value>Hisob va vaqt balansini ko'rsatish</value>
+  </data>
+  <data name="Cli_HideLogs" xml:space="preserve">
+    <value>Loglarni yashirish</value>
+  </data>
+  <data name="Cli_HintLinuxSudo" xml:space="preserve">
+    <value>Quyidagicha ishga tushiring: sudo obxodka start (yoki sudo obx start)</value>
+  </data>
+  <data name="Cli_HintWinAdmin" xml:space="preserve">
+    <value>PowerShell ni Administrator sifatida ochib bajaring: obx start</value>
+  </data>
+  <data name="Cli_InvalidCodeShort" xml:space="preserve">
+    <value>noto'g'ri kod</value>
+  </data>
+  <data name="Cli_LoadingProfile" xml:space="preserve">
+    <value>Profil yuklanmoqda...</value>
+  </data>
+  <data name="Cli_LogErrorFmt" xml:space="preserve">
+    <value>XATO: {0}</value>
+  </data>
+  <data name="Cli_LogStateFmt" xml:space="preserve">
+    <value>Holat: {0}</value>
+  </data>
+  <data name="Cli_LoginSuccessFmt" xml:space="preserve">
+    <value>Kirildi: {0}</value>
+  </data>
+  <data name="Cli_LogoutSuccess" xml:space="preserve">
+    <value>Sessiya tozalandi, mahalliy tokenlar o'chirildi.</value>
+  </data>
+  <data name="Cli_ManualLabel" xml:space="preserve">
+    <value>Yoki qo'lda</value>
+  </data>
+  <data name="Cli_NoActiveTunnelInfo" xml:space="preserve">
+    <value>Faol CLI VPN tunneli topilmadi.</value>
+  </data>
+  <data name="Cli_NoActiveTunnelJsonMsg" xml:space="preserve">
+    <value>Faol tunnel topilmadi</value>
+  </data>
+  <data name="Cli_NoAvailableServers" xml:space="preserve">
+    <value>mavjud serverlar yo'q</value>
+  </data>
+  <data name="Cli_NoCodeEntered" xml:space="preserve">
+    <value>Tasdiqlash kodi kiritilmadi.</value>
+  </data>
+  <data name="Cli_NotAuthorizedConnectError" xml:space="preserve">
+    <value>Avtorizatsiya yo'q. Avval bajaring: obx auth</value>
+  </data>
+  <data name="Cli_NotAuthorizedWarn" xml:space="preserve">
+    <value>Avtorizatsiya qilinmagan. Bajarish: obx auth</value>
+  </data>
+  <data name="Cli_PingingServersFmt" xml:space="preserve">
+    <value>{0} ta serverga ping o'lchanmoqda...</value>
+  </data>
+  <data name="Cli_PreflightFailedFmt" xml:space="preserve">
+    <value>Tarmoq tekshiruvi muvaffaqiyatsiz: {0}</value>
+  </data>
+  <data name="Cli_PrivNeedAdmin" xml:space="preserve">
+    <value>Administrator sifatida ishga tushirish talab qilinadi</value>
+  </data>
+  <data name="Cli_PrivNeedSudoTun" xml:space="preserve">
+    <value>sudo (root) va /dev/net/tun talab qilinadi</value>
+  </data>
+  <data name="Cli_ProfileCardTitle" xml:space="preserve">
+    <value>OBXODKA PROFILI</value>
+  </data>
+  <data name="Cli_Protection" xml:space="preserve">
+    <value>Himoya</value>
+  </data>
+  <data name="Cli_Protocol" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="Cli_ReasonLabel" xml:space="preserve">
+    <value>Sabab</value>
+  </data>
+  <data name="Cli_ReloadShellHint" xml:space="preserve">
+    <value>Terminalni qayta oching yoki bajaring: . $PROFILE</value>
+  </data>
+  <data name="Cli_ReloginRequiredFmt" xml:space="preserve">
+    <value>Qayta kirish kerak: {0}</value>
+  </data>
+  <data name="Cli_Rx" xml:space="preserve">
+    <value>Qabul</value>
+  </data>
+  <data name="Cli_SendCodeFailedFmt" xml:space="preserve">
+    <value>Kodni yuborib bo'lmadi: {0}</value>
+  </data>
+  <data name="Cli_SendingCodeFmt" xml:space="preserve">
+    <value>Tasdiqlash kodi {0} manziliga yuborilmoqda...</value>
+  </data>
+  <data name="Cli_Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Cli_ServerNotFoundFmt" xml:space="preserve">
+    <value>'{0}' serveri topilmadi. Ro'yxatni tekshiring: obx servers</value>
+  </data>
+  <data name="Cli_ShowLogs" xml:space="preserve">
+    <value>Loglarni ko'rsatish</value>
+  </data>
+  <data name="Cli_SolutionLabel" xml:space="preserve">
+    <value>Yechim</value>
+  </data>
+  <data name="Cli_SplitAddedFmt" xml:space="preserve">
+    <value>Istisnolarga qo'shildi: {0}</value>
+  </data>
+  <data name="Cli_SplitEmptyInfo" xml:space="preserve">
+    <value>Split-tunnel istisno ro'yxati bo'sh. Qo'shing: obx split add discord.exe</value>
+  </data>
+  <data name="Cli_SplitRemovedFmt" xml:space="preserve">
+    <value>Istisnolardan o'chirildi: {0}</value>
+  </data>
+  <data name="Cli_SplitRuleNotFoundFmt" xml:space="preserve">
+    <value>'{0}' qoidasi topilmadi.</value>
+  </data>
+  <data name="Cli_SplitTypeApp" xml:space="preserve">
+    <value>Ilova</value>
+  </data>
+  <data name="Cli_SplitTypeDomain" xml:space="preserve">
+    <value>Domen / IP</value>
+  </data>
+  <data name="Cli_SplitUsage" xml:space="preserve">
+    <value>Foydalanish: obx split list | add &lt;domain-or-exe&gt; | remove &lt;domain-or-exe&gt;</value>
+  </data>
+  <data name="Cli_StartCmdLabel" xml:space="preserve">
+    <value>Ishga tushirish</value>
+  </data>
+  <data name="Cli_StateLabel" xml:space="preserve">
+    <value>Holat</value>
+  </data>
+  <data name="Cli_StatusCardTitle" xml:space="preserve">
+    <value>OBXODKA HOLATI</value>
+  </data>
+  <data name="Cli_StopSignalFailedFmt" xml:space="preserve">
+    <value>PID {0} ni to'xtatib bo'lmadi: {1}</value>
+  </data>
+  <data name="Cli_StopSignalSentFmt" xml:space="preserve">
+    <value>To'xtatish signali PID {0} ga yuborildi.</value>
+  </data>
+  <data name="Cli_SystemLabel" xml:space="preserve">
+    <value>Tizim</value>
+  </data>
+  <data name="Cli_ThirdPartyVpnFmt" xml:space="preserve">
+    <value>Boshqa VPN aniqlandi: {0}</value>
+  </data>
+  <data name="Cli_TunnelPrivLabel" xml:space="preserve">
+    <value>Tunnel ruxsatlari</value>
+  </data>
+  <data name="Cli_Tx" xml:space="preserve">
+    <value>Uzatish</value>
+  </data>
+  <data name="Cli_UnknownCmdFmt" xml:space="preserve">
+    <value>Noma'lum buyruq: '{0}'. Yordam uchun 'obx --help' bajaring.</value>
+  </data>
+  <data name="Cli_UnknownKeyFmt" xml:space="preserve">
+    <value>Noma'lum kalit '{0}'. Mavjud: protocol, lang, {1}</value>
+  </data>
+  <data name="Cli_UnknownLangFmt" xml:space="preserve">
+    <value>Noma'lum til '{0}'. Mavjud: auto, {1}</value>
+  </data>
+  <data name="Cli_UnknownProtoFmt" xml:space="preserve">
+    <value>Noma'lum protokol '{0}'. Mavjud: auto, stream, ws, xhttp, reality</value>
+  </data>
+  <data name="Cli_Uptime" xml:space="preserve">
+    <value>Ishlash vaqti</value>
+  </data>
+  <data name="Cli_VerifyingSession" xml:space="preserve">
+    <value>Kod tekshirilmoqda va sessiya ochilmoqda...</value>
+  </data>
+  <data name="Cli_VpnConflictsLabel" xml:space="preserve">
+    <value>VPN ziddiyatlari</value>
+  </data>
+  <data name="Cli_ZeroBalanceTopUp" xml:space="preserve">
+    <value>0 s (balansni to'ldiring)</value>
+  </data>
+  <data name="Err_AccountBanned" xml:space="preserve">
+    <value>Hisobingiz bloklangan</value>
+  </data>
+  <data name="Err_AuthFailedPrefix" xml:space="preserve">
+    <value>Kirish xatosi: {0}</value>
+  </data>
+  <data name="Err_BadGateway" xml:space="preserve">
+    <value>Server vaqtincha mavjud emas (502/504). Keyinroq qayta urinib koʻring.</value>
+  </data>
+  <data name="Err_DeviceLimit" xml:space="preserve">
+    <value>Qurilmalar limiti tugadi (maks. 3)</value>
+  </data>
+  <data name="Err_DuplicateDevice" xml:space="preserve">
+    <value>Ushbu qurilmada hisob allaqachon roʻyxatdan oʻtgan. Unga kiring.</value>
+  </data>
+  <data name="Err_EmailTaken" xml:space="preserve">
+    <value>Bu Email allaqachon band.</value>
+  </data>
+  <data name="Err_InternalServer" xml:space="preserve">
+    <value>Ichki server xatosi (500). Keyinroq urinib koʻring.</value>
+  </data>
+  <data name="Err_InvalidCredentials" xml:space="preserve">
+    <value>Email yoki parol notoʻgʻri</value>
+  </data>
+  <data name="Err_NetworkUnreachable" xml:space="preserve">
+    <value>Server bilan aloqa yoʻq. Internetni tekshiring yoki mahalliy VPN/AdGuard-ni oʻchiring.</value>
+  </data>
+  <data name="Err_ServerTryLater" xml:space="preserve">
+    <value>Server xatosi. Keyinroq urinib koʻring.</value>
+  </data>
+  <data name="Err_SslBlocked" xml:space="preserve">
+    <value>Xavfsiz ulanish xatosi. Trafikni bloklayotgan boshqa VPN, AdGuard yoki antivirusni oʻchiring.</value>
+  </data>
+  <data name="Err_Unauthorized" xml:space="preserve">
+    <value>Hisob topilmadi yoki parol notoʻgʻri</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>Kutilmagan xatolik yuz berdi</value>
+  </data>
+  <data name="Err_UnknownRegistration" xml:space="preserve">
+    <value>Nomaʼlum roʻyxatdan oʻtish xatosi</value>
+  </data>
+  <data name="Fmt_DurationHms" xml:space="preserve">
+    <value>{0}s {1:D2}d {2:D2}s</value>
+  </data>
+  <data name="Fmt_DurationMs" xml:space="preserve">
+    <value>{0:D2}d {1:D2}s</value>
+  </data>
+  <data name="Fmt_DurationZero" xml:space="preserve">
+    <value>0s 00d 00s</value>
+  </data>
+  <data name="Lang_SystemAuto" xml:space="preserve">
+    <value>Tizim (Avto)</value>
+  </data>
+  <data name="Loc_City_Almaty" xml:space="preserve">
+    <value>Olmaota</value>
+  </data>
+  <data name="Loc_City_Amsterdam" xml:space="preserve">
+    <value>Amsterdam</value>
+  </data>
+  <data name="Loc_City_Ashburn" xml:space="preserve">
+    <value>Eshbern</value>
+  </data>
+  <data name="Loc_City_Atlanta" xml:space="preserve">
+    <value>Atlanta</value>
+  </data>
+  <data name="Loc_City_Berlin" xml:space="preserve">
+    <value>Berlin</value>
+  </data>
+  <data name="Loc_City_Chicago" xml:space="preserve">
+    <value>Chikago</value>
+  </data>
+  <data name="Loc_City_Copenhagen" xml:space="preserve">
+    <value>Kopengagen</value>
+  </data>
+  <data name="Loc_City_Dallas" xml:space="preserve">
+    <value>Dallas</value>
+  </data>
+  <data name="Loc_City_Dubai" xml:space="preserve">
+    <value>Dubay</value>
+  </data>
+  <data name="Loc_City_Falkenstein" xml:space="preserve">
+    <value>Falkenshteyn</value>
+  </data>
+  <data name="Loc_City_Frankfurt" xml:space="preserve">
+    <value>Frankfurt</value>
+  </data>
+  <data name="Loc_City_Helsinki" xml:space="preserve">
+    <value>Xelsinki</value>
+  </data>
+  <data name="Loc_City_HongKong" xml:space="preserve">
+    <value>Gonkong</value>
+  </data>
+  <data name="Loc_City_Istanbul" xml:space="preserve">
+    <value>Istanbul</value>
+  </data>
+  <data name="Loc_City_London" xml:space="preserve">
+    <value>London</value>
+  </data>
+  <data name="Loc_City_LosAngeles" xml:space="preserve">
+    <value>Los-Anjeles</value>
+  </data>
+  <data name="Loc_City_Madrid" xml:space="preserve">
+    <value>Madrid</value>
+  </data>
+  <data name="Loc_City_Miami" xml:space="preserve">
+    <value>Mayami</value>
+  </data>
+  <data name="Loc_City_Milan" xml:space="preserve">
+    <value>Milan</value>
+  </data>
+  <data name="Loc_City_Montreal" xml:space="preserve">
+    <value>Monreal</value>
+  </data>
+  <data name="Loc_City_Munich" xml:space="preserve">
+    <value>Myunxen</value>
+  </data>
+  <data name="Loc_City_NewJersey" xml:space="preserve">
+    <value>Nyu-Jersi</value>
+  </data>
+  <data name="Loc_City_NewYork" xml:space="preserve">
+    <value>Nyu-York</value>
+  </data>
+  <data name="Loc_City_Nuremberg" xml:space="preserve">
+    <value>Nyurnberg</value>
+  </data>
+  <data name="Loc_City_Osaka" xml:space="preserve">
+    <value>Osaka</value>
+  </data>
+  <data name="Loc_City_Oslo" xml:space="preserve">
+    <value>Oslo</value>
+  </data>
+  <data name="Loc_City_Paris" xml:space="preserve">
+    <value>Parij</value>
+  </data>
+  <data name="Loc_City_Prague" xml:space="preserve">
+    <value>Praga</value>
+  </data>
+  <data name="Loc_City_Riga" xml:space="preserve">
+    <value>Riga</value>
+  </data>
+  <data name="Loc_City_Rome" xml:space="preserve">
+    <value>Rim</value>
+  </data>
+  <data name="Loc_City_SanJose" xml:space="preserve">
+    <value>San-Xose</value>
+  </data>
+  <data name="Loc_City_Seattle" xml:space="preserve">
+    <value>Sietl</value>
+  </data>
+  <data name="Loc_City_Singapore" xml:space="preserve">
+    <value>Singapur</value>
+  </data>
+  <data name="Loc_City_Stockholm" xml:space="preserve">
+    <value>Stokgolm</value>
+  </data>
+  <data name="Loc_City_Tallinn" xml:space="preserve">
+    <value>Tallin</value>
+  </data>
+  <data name="Loc_City_Tashkent" xml:space="preserve">
+    <value>Toshkent</value>
+  </data>
+  <data name="Loc_City_Tokyo" xml:space="preserve">
+    <value>Tokio</value>
+  </data>
+  <data name="Loc_City_Toronto" xml:space="preserve">
+    <value>Toronto</value>
+  </data>
+  <data name="Loc_City_Vienna" xml:space="preserve">
+    <value>Vena</value>
+  </data>
+  <data name="Loc_City_Vilnius" xml:space="preserve">
+    <value>Vilnyus</value>
+  </data>
+  <data name="Loc_City_Warsaw" xml:space="preserve">
+    <value>Varshava</value>
+  </data>
+  <data name="Loc_City_Zurich" xml:space="preserve">
+    <value>Syurix</value>
+  </data>
+  <data name="Loc_Country_AE" xml:space="preserve">
+    <value>BAA</value>
+  </data>
+  <data name="Loc_Country_AT" xml:space="preserve">
+    <value>Avstriya</value>
+  </data>
+  <data name="Loc_Country_CA" xml:space="preserve">
+    <value>Kanada</value>
+  </data>
+  <data name="Loc_Country_CH" xml:space="preserve">
+    <value>Shveytsariya</value>
+  </data>
+  <data name="Loc_Country_CZ" xml:space="preserve">
+    <value>Chexiya</value>
+  </data>
+  <data name="Loc_Country_DE" xml:space="preserve">
+    <value>Germaniya</value>
+  </data>
+  <data name="Loc_Country_DK" xml:space="preserve">
+    <value>Daniya</value>
+  </data>
+  <data name="Loc_Country_EE" xml:space="preserve">
+    <value>Estoniya</value>
+  </data>
+  <data name="Loc_Country_ES" xml:space="preserve">
+    <value>Ispaniya</value>
+  </data>
+  <data name="Loc_Country_FI" xml:space="preserve">
+    <value>Finlandiya</value>
+  </data>
+  <data name="Loc_Country_FR" xml:space="preserve">
+    <value>Fransiya</value>
+  </data>
+  <data name="Loc_Country_GB" xml:space="preserve">
+    <value>Buyuk Britaniya</value>
+  </data>
+  <data name="Loc_Country_HK" xml:space="preserve">
+    <value>Gonkong</value>
+  </data>
+  <data name="Loc_Country_IT" xml:space="preserve">
+    <value>Italiya</value>
+  </data>
+  <data name="Loc_Country_JP" xml:space="preserve">
+    <value>Yaponiya</value>
+  </data>
+  <data name="Loc_Country_KZ" xml:space="preserve">
+    <value>Qozog‘iston</value>
+  </data>
+  <data name="Loc_Country_LT" xml:space="preserve">
+    <value>Litva</value>
+  </data>
+  <data name="Loc_Country_LV" xml:space="preserve">
+    <value>Latviya</value>
+  </data>
+  <data name="Loc_Country_NL" xml:space="preserve">
+    <value>Niderlandiya</value>
+  </data>
+  <data name="Loc_Country_NO" xml:space="preserve">
+    <value>Norvegiya</value>
+  </data>
+  <data name="Loc_Country_PL" xml:space="preserve">
+    <value>Polsha</value>
+  </data>
+  <data name="Loc_Country_SE" xml:space="preserve">
+    <value>Shvetsiya</value>
+  </data>
+  <data name="Loc_Country_SG" xml:space="preserve">
+    <value>Singapur</value>
+  </data>
+  <data name="Loc_Country_TR" xml:space="preserve">
+    <value>Turkiya</value>
+  </data>
+  <data name="Loc_Country_US" xml:space="preserve">
+    <value>AQSH</value>
+  </data>
+  <data name="Loc_Country_UZ" xml:space="preserve">
+    <value>O‘zbekiston</value>
+  </data>
+  <data name="Loc_MirrorsTag" xml:space="preserve">
+    <value>Ko‘zgular</value>
+  </data>
+  <data name="Proto_BadgeAuto" xml:space="preserve">
+    <value>Tanlanmoqda...</value>
+  </data>
+  <data name="Proto_DescReality" xml:space="preserve">
+    <value>TLS dan oldingi SessionID tekshiruvi va qonuniy sayt niqobi bilan toʻgʻridan-toʻgʻri stels protokol.</value>
+  </data>
+  <data name="Proto_DescWs" xml:space="preserve">
+    <value>Qattiq blokirovkalarni chetlab oʻtish uchun CDN ustidagi WebSocket himoyalangan qalqoni.</value>
+  </data>
+  <data name="Proto_DescXhttp" xml:space="preserve">
+    <value>Agressiv filtrlashda barqaror ishlash uchun boʻlingan HTTP transporti (GET/POST).</value>
+  </data>
+  <data name="Proto_ShortAuto" xml:space="preserve">
+    <value>avto</value>
+  </data>
+  <data name="Set_AddExeFailed" xml:space="preserve">
+    <value>.exe faylni qoʻshib boʻlmadi.</value>
+  </data>
+  <data name="Set_ButtonReset" xml:space="preserve">
+    <value>Tiklash</value>
+  </data>
+  <data name="Set_DeleteRuleConfirm" xml:space="preserve">
+    <value>Qoidani oʻchirasizmi?</value>
+  </data>
+  <data name="Set_DeleteRuleTitle" xml:space="preserve">
+    <value>Qoidani oʻchirish</value>
+  </data>
+  <data name="Set_InvalidDomainOrIp" xml:space="preserve">
+    <value>Toʻgʻri domen yoki IP-manzil kiriting.</value>
+  </data>
+  <data name="Set_LoadAppsFailed" xml:space="preserve">
+    <value>Ilovalarni yuklashda xatolik.</value>
+  </data>
+  <data name="Set_ResetRulesConfirm" xml:space="preserve">
+    <value>Ilovalar uchun barcha VPN aylanib oʻtish qoidalarini tiklaysizmi?</value>
+  </data>
+  <data name="Set_ResetRulesTitle" xml:space="preserve">
+    <value>Tiklash</value>
+  </data>
+  <data name="Set_RuleAlreadyExists" xml:space="preserve">
+    <value>Qoida allaqachon mavjud.</value>
+  </data>
+  <data name="Set_SpeedTestBtnStart" xml:space="preserve">
+    <value>TEST</value>
+  </data>
+  <data name="Set_SpeedTestBtnStop" xml:space="preserve">
+    <value>TOʻXTATISH</value>
+  </data>
+  <data name="Set_SpeedTestConnecting" xml:space="preserve">
+    <value>Ulanish va pingni oʻlchash...</value>
+  </data>
+  <data name="Set_SpeedTestFailed" xml:space="preserve">
+    <value>Sinov xatosi (tarmoqni tekshiring)</value>
+  </data>
+  <data name="Set_SpeedTestStarting" xml:space="preserve">
+    <value>Tezlik testini boshlash...</value>
+  </data>
+  <data name="Set_VpnDisconnectRequired" xml:space="preserve">
+    <value>Ilovalar roʻyxatini oʻzgartirish uchun VPN-ni uzing.</value>
+  </data>
+  <data name="Store_PaymentPendingBody" xml:space="preserve">
+    <value>Toʻlov Google Play tomonidan koʻrib chiqilmoqda.</value>
+  </data>
+  <data name="Store_PaymentPendingTitle" xml:space="preserve">
+    <value>Kutilmoqda</value>
+  </data>
+  <data name="Store_PaymentSuccessBody" xml:space="preserve">
+    <value>Toʻlov muvaffaqiyatli amalga oshirildi! Balansingiz toʻldirildi.</value>
+  </data>
+  <data name="Store_PaymentSuccessHours" xml:space="preserve">
+    <value>Toʻlov muvaffaqiyatli! Soatlar balansingizga qoʻshildi.</value>
+  </data>
+  <data name="Store_PaymentSuccessTitle" xml:space="preserve">
+    <value>Muvaffaqiyat</value>
+  </data>
+  <data name="Store_PaymentVerifyError" xml:space="preserve">
+    <value>Soatlarni qoʻshishda server bilan aloqa xatosi. Internet faol ekanligini tekshiring va qayta bosing.</value>
+  </data>
+  <data name="Store_ThemeAppliedSuccess" xml:space="preserve">
+    <value>Mavzu muvaffaqiyatli oʻrnatildi!</value>
+  </data>
+  <data name="Store_ThemeApplyFailed" xml:space="preserve">
+    <value>Mavzuni qoʻllab boʻlmadi.</value>
+  </data>
+  <data name="Store_ThemeDeletedSuccess" xml:space="preserve">
+    <value>Mavzu oʻchirildi.</value>
+  </data>
+  <data name="Store_ThemeResetConfirm" xml:space="preserve">
+    <value>Mavzuni standart holatga qaytarasizmi?</value>
+  </data>
+  <data name="UiAuth_BrandTitle" xml:space="preserve">
+    <value>OBXODKA</value>
+  </data>
+  <data name="UiAuth_ChangeEmail" xml:space="preserve">
+    <value>Emailni oʻzgartirish</value>
+  </data>
+  <data name="UiAuth_CodeHintAndroid" xml:space="preserve">
+    <value>Xatdagi yoki saytdagi QR-oynadagi 6 xonali kodni kiriting.</value>
+  </data>
+  <data name="UiAuth_CodeHintDefault" xml:space="preserve">
+    <value>Email manzilingizga yuborilgan 6 xonali kodni kiriting.</value>
+  </data>
+  <data name="UiAuth_CodePlaceholder" xml:space="preserve">
+    <value>6 xonali kod</value>
+  </data>
+  <data name="UiAuth_CodeSentTarget" xml:space="preserve">
+    <value>Kod {0} ga yuborildi.
+Xatdagi 6 xonali kodni kiriting:</value>
+  </data>
+  <data name="UiAuth_ConnFailTitle" xml:space="preserve">
+    <value>Ulanish xatosi</value>
+  </data>
+  <data name="UiAuth_EmailPlaceholder" xml:space="preserve">
+    <value>Sizning Email</value>
+  </data>
+  <data name="UiAuth_InvalidEmailTitle" xml:space="preserve">
+    <value>Notoʻgʻri Email</value>
+  </data>
+  <data name="UiAuth_PasteCodeBtn" xml:space="preserve">
+    <value>Buferdan kodni joylash</value>
+  </data>
+  <data name="UiAuth_ScanQrBtn" xml:space="preserve">
+    <value>Saytdagi QR-kodni skanerlash</value>
+  </data>
+  <data name="UiAuth_SendErrorTitle" xml:space="preserve">
+    <value>Yuborish xatosi</value>
+  </data>
+  <data name="UiAuth_SpamHint" xml:space="preserve">
+    <value>Kod pochtangizga yuborildi, «Spam» jildini tekshiring.
+Rasmiy hisob: no-reply.obxodkavpn@gmail.com</value>
+  </data>
+  <data name="UiAuth_Subtitle" xml:space="preserve">
+    <value>Parolsiz tezkor kirish va roʻyxatdan oʻtish. Bir klik — va siz himoyadasiz.</value>
+  </data>
+  <data name="UiAuth_TypoBody" xml:space="preserve">
+    <value>Manzilda xatolik aniqlandi:
+{0}
+
+Balki buni nazarda tutdingiz:
+{1}?
+
+Manzil tuzatilsinmi?</value>
+  </data>
+  <data name="UiAuth_TypoTitle" xml:space="preserve">
+    <value>Xato boʻlishi mumkin</value>
+  </data>
+  <data name="UiAv_AccountLabel" xml:space="preserve">
+    <value>Hisob</value>
+  </data>
+  <data name="UiAv_AdBlockDesc" xml:space="preserve">
+    <value>Reklama va trekerlarni DNS paketlar darajasida filtrlash</value>
+  </data>
+  <data name="UiAv_AddBtn" xml:space="preserve">
+    <value>Qo'shish</value>
+  </data>
+  <data name="UiAv_AuthCodeSentFmt" xml:space="preserve">
+    <value>Kod {0} manziliga yuborildi. Pochtani tekshiring.</value>
+  </data>
+  <data name="UiAv_AuthEnterCode" xml:space="preserve">
+    <value>Xatdagi kodni kiriting.</value>
+  </data>
+  <data name="UiAv_AuthEnterEmail" xml:space="preserve">
+    <value>To'g'ri elektron pochta manzilini kiriting.</value>
+  </data>
+  <data name="UiAv_AuthInvalidCode" xml:space="preserve">
+    <value>Tasdiqlash kodi noto'g'ri.</value>
+  </data>
+  <data name="UiAv_AuthSendFailed" xml:space="preserve">
+    <value>Kodni yuborib bo'lmadi.</value>
+  </data>
+  <data name="UiAv_AuthSendingCode" xml:space="preserve">
+    <value>Tasdiqlash kodi yuborilmoqda...</value>
+  </data>
+  <data name="UiAv_AuthVerifyingCode" xml:space="preserve">
+    <value>Kod tekshirilmoqda...</value>
+  </data>
+  <data name="UiAv_AutoRecommended" xml:space="preserve">
+    <value>Avto (Tavsiya etiladi)</value>
+  </data>
+  <data name="UiAv_AutoRecommendedDesc" xml:space="preserve">
+    <value>Blokirovkalarda aqlli tanlash va transportni tezkor almashtirish</value>
+  </data>
+  <data name="UiAv_AutoReconnectDesc" xml:space="preserve">
+    <value>Tarmoq o'zgarganda sessiyani avtomatik tiklash</value>
+  </data>
+  <data name="UiAv_BalanceDaysFmt" xml:space="preserve">
+    <value>{0} k {1} s</value>
+  </data>
+  <data name="UiAv_BalanceHoursFmt" xml:space="preserve">
+    <value>{0:F1} s</value>
+  </data>
+  <data name="UiAv_BalanceTimeLabel" xml:space="preserve">
+    <value>Vaqt balansi</value>
+  </data>
+  <data name="UiAv_BlockIpv6Desc" xml:space="preserve">
+    <value>Tugunda IPv6 marshrutlash bo'lmasa, IPv6 trafikni o'chirish</value>
+  </data>
+  <data name="UiAv_BlockIpv6Title" xml:space="preserve">
+    <value>IPv6 sizib chiqishini bloklash</value>
+  </data>
+  <data name="UiAv_ClientVersionLabel" xml:space="preserve">
+    <value>Mijoz versiyasi</value>
+  </data>
+  <data name="UiAv_ConnectionProtocol" xml:space="preserve">
+    <value>Ulanish protokoli</value>
+  </data>
+  <data name="UiAv_DeleteDeviceFailed" xml:space="preserve">
+    <value>Qurilmani o'chirib bo'lmadi: {0}</value>
+  </data>
+  <data name="UiAv_DeviceRemoved" xml:space="preserve">
+    <value>Qurilma hisobdan o'chirildi.</value>
+  </data>
+  <data name="UiAv_DiagApiFail" xml:space="preserve">
+    <value>✖ Mavjud emas</value>
+  </data>
+  <data name="UiAv_DiagApiOk" xml:space="preserve">
+    <value>✔ Mavjud ({0} ms)</value>
+  </data>
+  <data name="UiAv_DiagConflictLine" xml:space="preserve">
+    <value>VPN ziddiyatlari: {0}</value>
+  </data>
+  <data name="UiAv_DiagConflictNone" xml:space="preserve">
+    <value>aniqlanmadi</value>
+  </data>
+  <data name="UiAv_DiagDnsUnresolved" xml:space="preserve">
+    <value>aniqlab bo'lmadi</value>
+  </data>
+  <data name="UiAv_DiagHeader" xml:space="preserve">
+    <value>Tarmoq va TUN ruxsatlari diagnostikasi</value>
+  </data>
+  <data name="UiAv_DiagInitialHint" xml:space="preserve">
+    <value>Ruxsatlar, DNS va API ni tekshirish uchun «Diagnostikani ishga tushirish» tugmasini bosing.</value>
+  </data>
+  <data name="UiAv_DiagMtuLine" xml:space="preserve">
+    <value>Smart MTU: {0} bayt</value>
+  </data>
+  <data name="UiAv_DiagOsLine" xml:space="preserve">
+    <value>OT: {0}</value>
+  </data>
+  <data name="UiAv_DiagPrivFail" xml:space="preserve">
+    <value>✖ Ruxsat yo'q</value>
+  </data>
+  <data name="UiAv_DiagRunning" xml:space="preserve">
+    <value>Ruxsatlar, DNS Anti-Poison va API mavjudligi tekshirilmoqda...</value>
+  </data>
+  <data name="UiAv_DiagTunLine" xml:space="preserve">
+    <value>Tunnel ruxsatlari: {0} ({1})</value>
+  </data>
+  <data name="UiAv_ErrorShort" xml:space="preserve">
+    <value>xato</value>
+  </data>
+  <data name="UiAv_ForceWsDesc" xml:space="preserve">
+    <value>Qattiq H2 filtrlashli tarmoqlarda WSS transportidan foydalanish</value>
+  </data>
+  <data name="UiAv_ForceWsTitle" xml:space="preserve">
+    <value>Majburiy WebSocket</value>
+  </data>
+  <data name="UiAv_KillSwitchDesc" xml:space="preserve">
+    <value>Aloqa uzilganda tunneldan tashqari trafikni bloklash</value>
+  </data>
+  <data name="UiAv_ListEmpty" xml:space="preserve">
+    <value>ro'yxat bo'sh</value>
+  </data>
+  <data name="UiAv_LoadDevicesFailed" xml:space="preserve">
+    <value>Qurilmalarni yuklab bo'lmadi: {0}</value>
+  </data>
+  <data name="UiAv_LoadServersFailed" xml:space="preserve">
+    <value>Serverlarni yuklab bo'lmadi: {0}</value>
+  </data>
+  <data name="UiAv_NetErrorShort" xml:space="preserve">
+    <value>tarmoq xatosi</value>
+  </data>
+  <data name="UiAv_NoServers" xml:space="preserve">
+    <value>Mavjud serverlar yo'q. Internet ulanishini tekshiring.</value>
+  </data>
+  <data name="UiAv_PrivLinuxRoot" xml:space="preserve">
+    <value>Linux marshrutlarini sozlash uchun root huquqlari kerak (sudo yoki pkexec orqali ishga tushiring).</value>
+  </data>
+  <data name="UiAv_PrivOsUnsupported" xml:space="preserve">
+    <value>OT qo'llab-quvvatlanmaydi.</value>
+  </data>
+  <data name="UiAv_PrivWinAdmin" xml:space="preserve">
+    <value>Administrator (Wintun)</value>
+  </data>
+  <data name="UiAv_PrivWinNeedAdmin" xml:space="preserve">
+    <value>Windows da Wintun ni ishga tushirish uchun ilovani administrator sifatida oching.</value>
+  </data>
+  <data name="UiAv_ReferralCodeLabel" xml:space="preserve">
+    <value>Taklif kodi</value>
+  </data>
+  <data name="UiAv_RunDiagBtn" xml:space="preserve">
+    <value>Diagnostikani ishga tushirish</value>
+  </data>
+  <data name="UiAv_SelectServerEllipsis" xml:space="preserve">
+    <value>Serverni tanlash...</value>
+  </data>
+  <data name="UiAv_SessionEndedFmt" xml:space="preserve">
+    <value>Sessiya tugadi: {0}</value>
+  </data>
+  <data name="UiAv_SplitDesc" xml:space="preserve">
+    <value>Trafiki VPN ni chetlab to'g'ridan-to'g'ri o'tadigan domenlar, IP yoki dasturlar.</value>
+  </data>
+  <data name="UiAv_SplitPlaceholder" xml:space="preserve">
+    <value>Masalan: gosuslugi.ru yoki discord.exe</value>
+  </data>
+  <data name="UiAv_TelemetryDesc" xml:space="preserve">
+    <value>Barqarorlikni oshirish uchun faqat jiddiy ulanish xatolarini yuborish</value>
+  </data>
+  <data name="UiAv_TelemetryTitle" xml:space="preserve">
+    <value>Anonim xato telemetriyasi</value>
+  </data>
+  <data name="UiAv_ThirdPartyVpnWarn" xml:space="preserve">
+    <value>Ogohlantirish: boshqa VPN aniqlandi ({0}).</value>
+  </data>
+  <data name="UiAv_ToggleOff" xml:space="preserve">
+    <value>O'ch.</value>
+  </data>
+  <data name="UiAv_ToggleOn" xml:space="preserve">
+    <value>Yoq.</value>
+  </data>
+  <data name="UiAv_TunNotSupported" xml:space="preserve">
+    <value>Joriy OT TUN ulanishini qo'llab-quvvatlamaydi.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectDesc" xml:space="preserve">
+    <value>Tarmoq oʻzgarganda ulanishni tiklaydi.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectTitle" xml:space="preserve">
+    <value>Avto-qayta ulanish</value>
+  </data>
+  <data name="UiCfg_AutoUpper" xml:space="preserve">
+    <value>AVTO</value>
+  </data>
+  <data name="UiCfg_BadgeActive" xml:space="preserve">
+    <value>FAOL</value>
+  </data>
+  <data name="UiCfg_BadgeProbing" xml:space="preserve">
+    <value>TANLASH</value>
+  </data>
+  <data name="UiCfg_BadgeSelected" xml:space="preserve">
+    <value>TANLANGAN</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyDesc" xml:space="preserve">
+    <value>Majburiy WebSocket CDN rejimi.</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyTitle" xml:space="preserve">
+    <value>Faqat Cloudflare orqali</value>
+  </data>
+  <data name="UiCfg_DefaultCardDesc" xml:space="preserve">
+    <value>Minimal kechikish va DPI aylanib oʻtishga ega himoyalangan dupleks oqim.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyDesc" xml:space="preserve">
+    <value>IPv6 va Teredo sizib chiqishini bloklaydi.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyTitle" xml:space="preserve">
+    <value>Faqat IPv4 rejimi</value>
+  </data>
+  <data name="UiCfg_KillSwitchDesc" xml:space="preserve">
+    <value>Aloqa uzilganda trafikni bloklaydi.</value>
+  </data>
+  <data name="UiCfg_KillSwitchTitle" xml:space="preserve">
+    <value>Kill Switch (Himoya)</value>
+  </data>
+  <data name="UiCfg_LanguageDesc" xml:space="preserve">
+    <value>Tizim tiliga avtomatik moslashadi yoki qoʻlda tanlang.</value>
+  </data>
+  <data name="UiCfg_LanguageTitle" xml:space="preserve">
+    <value>Interfeys tili</value>
+  </data>
+  <data name="UiCfg_LockBanner" xml:space="preserve">
+    <value>VPN faol — tarmoq parametrlarini oʻzgartirish uchun uni oʻchiring.</value>
+  </data>
+  <data name="UiCfg_LockProtoTooltip" xml:space="preserve">
+    <value>Protokolni oʻzgartirish uchun VPN ni oʻchiring</value>
+  </data>
+  <data name="UiCfg_LockTooltipShort" xml:space="preserve">
+    <value>Oʻzgartirish uchun VPN ni oʻchiring</value>
+  </data>
+  <data name="UiCfg_ProtoAutoDesc" xml:space="preserve">
+    <value>Aqlli tizim eng yaxshi transportni tanlaydi va bloklanganda darhol almashtiradi.</value>
+  </data>
+  <data name="UiCfg_ProtoAutoModeTitle" xml:space="preserve">
+    <value>Avto • Aqlli tanlov</value>
+  </data>
+  <data name="UiCfg_ProtoAutoStar" xml:space="preserve">
+    <value>Avto ★</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTitle" xml:space="preserve">
+    <value>Avtomatik tanlash (Tavsiya etiladi)</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTooltip" xml:space="preserve">
+    <value>Avtomatik tanlash — bloklanganda barcha transportlarni aqlli almashtirish.</value>
+  </data>
+  <data name="UiCfg_ProtoHeader" xml:space="preserve">
+    <value>PROTOKOL VA TRANSPORT</value>
+  </data>
+  <data name="UiCfg_ProtoHintAuto" xml:space="preserve">
+    <value>Avtomatik tanlash (tavsiya etiladi): {0}. Qoʻlda tanlash uchun quyidagi protokolni bosing.</value>
+  </data>
+  <data name="UiCfg_ProtoHintLocked" xml:space="preserve">
+    <value>{0} protokoli tanlandi. Aqlli almashtirish uchun «Avto»ni bosing.</value>
+  </data>
+  <data name="UiCfg_ReliabilityHeader" xml:space="preserve">
+    <value>ISHONCHLILIK VA XAVFSIZLIK</value>
+  </data>
+  <data name="UiCfg_RuBypassDesc" xml:space="preserve">
+    <value>.ru domenlari va RU xizmatlari IP ni himoyalash uchun doim VPN siz ishlaydi.</value>
+  </data>
+  <data name="UiCfg_RuBypassTitle" xml:space="preserve">
+    <value>Toʻliq RU aylanib oʻtish</value>
+  </data>
+  <data name="UiCfg_RuBypassTooltip" xml:space="preserve">
+    <value>Majburiy RU aylanib oʻtish doim yoqilgan</value>
+  </data>
+  <data name="UiCfg_SpeedFinal" xml:space="preserve">
+    <value>{0:F1} Mbit/s ({1:F1} MB/s){2} (Maks: {3:F1} Mbit/s)</value>
+  </data>
+  <data name="UiCfg_SpeedLive" xml:space="preserve">
+    <value>{0:F1} Mbit/s ({1:F1} MB/s) [{2}s]</value>
+  </data>
+  <data name="UiCfg_SpeedTestDesc" xml:space="preserve">
+    <value>Tezlik va pingni oʻlchash.</value>
+  </data>
+  <data name="UiCfg_SpeedTestTitle" xml:space="preserve">
+    <value>Tarmoq tezligi testi</value>
+  </data>
+  <data name="UiCfg_StartupDesc" xml:space="preserve">
+    <value>Tizimga kirganda avtomatik ishga tushirish.</value>
+  </data>
+  <data name="UiCfg_StartupTitle" xml:space="preserve">
+    <value>Windows bilan ishga tushirish</value>
+  </data>
+  <data name="UiCfg_Subtitle" xml:space="preserve">
+    <value>Blokirovkadan himoya va obfuskatsiyaga ega avtomatik aylanma transport tizimi.</value>
+  </data>
+  <data name="UiCfg_ThemesDesc" xml:space="preserve">
+    <value>Mavzular katalogi va uslublar.</value>
+  </data>
+  <data name="UiCfg_ThemesTitle" xml:space="preserve">
+    <value>Bezak mavzulari</value>
+  </data>
+  <data name="UiCfg_TimezoneDesc" xml:space="preserve">
+    <value>Windows vaqt mintaqasini VPN davlatiga moslaydi va uzilganda qaytaradi.</value>
+  </data>
+  <data name="UiCfg_TimezoneTitle" xml:space="preserve">
+    <value>Server vaqt mintaqasi</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyActive" xml:space="preserve">
+    <value>Samsung Bixby orqali ovozli boshqaruv faol.</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyCmds" xml:space="preserve">
+    <value>• «Obxodka VPN ni yoq»
+• «Obxodka VPN ni oʻchir»
+• «Obxodka holatini tekshir»
+• Bixby Routines: «VPN yoqish» / «VPN oʻchirish» yorliqlari</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintActive" xml:space="preserve">
+    <value>«Hi, Bixby» deng yoki Bixby Routines ga Obxodka amalini qoʻshing:</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintOff" xml:space="preserve">
+    <value>«Hi, Bixby» deb buyruqlardan birini ayting:</value>
+  </data>
+  <data name="UiCfg_VoiceDesc" xml:space="preserve">
+    <value>Ilovani ochmasdan VPN ni ovoz bilan boshqarish.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiActive" xml:space="preserve">
+    <value>Google Gemini orqali ovozli boshqaruv faol.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiCmds" xml:space="preserve">
+    <value>• «Obxodka VPN ni yoq» / «Obxodka ni ula»
+• «Obxodka VPN ni oʻchir» / «Obxodka ni uz»
+• «Obxodka holatini tekshir»</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiHint" xml:space="preserve">
+    <value>Gemini orqali VPN ni boshqaring. «Ok Google» deb buyruqlardan birini ayting:</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfigured" xml:space="preserve">
+    <value>Qurilmangizda ovozli yordamchi sozlanmagan.</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfiguredShort" xml:space="preserve">
+    <value>Sozlanmagan</value>
+  </data>
+  <data name="UiCfg_VoiceOpenAndroidBtn" xml:space="preserve">
+    <value>Android yordamchi sozlamalarini ochish</value>
+  </data>
+  <data name="UiCfg_VoiceSayPrompt" xml:space="preserve">
+    <value>«Ok Google» deb quyidagi buyruqlardan birini ayting:</value>
+  </data>
+  <data name="UiCfg_VoiceSettingsOff" xml:space="preserve">
+    <value>Ovozli boshqaruv Obxodka sozlamalarida oʻchirilgan.</value>
+  </data>
+  <data name="UiCfg_VoiceTitle" xml:space="preserve">
+    <value>Ovozli yordamchi</value>
+  </data>
+  <data name="UiDel_ItemDevices" xml:space="preserve">
+    <value>Barcha ulangan qurilmalar (HWID)</value>
+  </data>
+  <data name="UiDel_ItemKeys" xml:space="preserve">
+    <value>Shaxsiy shifrlash kalitlari va tokenlar</value>
+  </data>
+  <data name="UiDel_ItemSubs" xml:space="preserve">
+    <value>Barcha faol obunalar va qolgan vaqt</value>
+  </data>
+  <data name="UiDel_Title" xml:space="preserve">
+    <value>HISOBNI OʻCHIRISH</value>
+  </data>
+  <data name="UiDel_Warning" xml:space="preserve">
+    <value>Bu amalni bekor qilib boʻlmaydi. Profilingizdagi barcha maʼlumotlar butunlay oʻchiriladi:</value>
+  </data>
+  <data name="UiDev_ActiveAt" xml:space="preserve">
+    <value>Faol: {0}</value>
+  </data>
+  <data name="UiDev_CurrentDevice" xml:space="preserve">
+    <value>Joriy qurilma</value>
+  </data>
+  <data name="UiDlg_Accept" xml:space="preserve">
+    <value>Qabul qilish</value>
+  </data>
+  <data name="UiDlg_Allow" xml:space="preserve">
+    <value>Ruxsat berish</value>
+  </data>
+  <data name="UiDlg_Back" xml:space="preserve">
+    <value>Orqaga</value>
+  </data>
+  <data name="UiDlg_CancelUpper" xml:space="preserve">
+    <value>BEKOR QILISH</value>
+  </data>
+  <data name="UiDlg_Continue" xml:space="preserve">
+    <value>Davom etish</value>
+  </data>
+  <data name="UiDlg_Delete" xml:space="preserve">
+    <value>Oʻchirish</value>
+  </data>
+  <data name="UiDlg_DeleteUpper" xml:space="preserve">
+    <value>OʻCHIRISH</value>
+  </data>
+  <data name="UiDlg_DoneReady" xml:space="preserve">
+    <value>Tayyor</value>
+  </data>
+  <data name="UiDlg_Fix" xml:space="preserve">
+    <value>Tuzatish</value>
+  </data>
+  <data name="UiDlg_GotIt" xml:space="preserve">
+    <value>Tushunarli</value>
+  </data>
+  <data name="UiDlg_Later" xml:space="preserve">
+    <value>Keyinroq</value>
+  </data>
+  <data name="UiDlg_NoConnection" xml:space="preserve">
+    <value>Ulanmagan</value>
+  </data>
+  <data name="UiDlg_OpenSettings" xml:space="preserve">
+    <value>Sozlamalarni ochish</value>
+  </data>
+  <data name="UiDlg_Refresh" xml:space="preserve">
+    <value>Yangilash</value>
+  </data>
+  <data name="UiDlg_Update" xml:space="preserve">
+    <value>Yangilash</value>
+  </data>
+  <data name="UiMain_ApplyingTheme" xml:space="preserve">
+    <value>Mavzu qoʻllanmoqda...</value>
+  </data>
+  <data name="UiMain_ConfiguringVisuals" xml:space="preserve">
+    <value>Tashqi koʻrinish sozlanmoqda</value>
+  </data>
+  <data name="UiMain_ResettingTheme" xml:space="preserve">
+    <value>Mavzu asl holiga qaytarilmoqda...</value>
+  </data>
+  <data name="UiMain_RestoringSystemLook" xml:space="preserve">
+    <value>Tizim koʻrinishiga qaytilmoqda</value>
+  </data>
+  <data name="UiNav_Config" xml:space="preserve">
+    <value>Konfiguratsiya</value>
+  </data>
+  <data name="UiNav_Devices" xml:space="preserve">
+    <value>Qurilmalar</value>
+  </data>
+  <data name="UiNav_DevicesShort" xml:space="preserve">
+    <value>Qurilmalar</value>
+  </data>
+  <data name="UiNav_Logout" xml:space="preserve">
+    <value>Chiqish</value>
+  </data>
+  <data name="UiNav_LogoutConfirm" xml:space="preserve">
+    <value>Hisobdan chiqilsinmi?</value>
+  </data>
+  <data name="UiNav_LogoutTitle" xml:space="preserve">
+    <value>Chiqish</value>
+  </data>
+  <data name="UiNav_OptionsShort" xml:space="preserve">
+    <value>Tanlovlar</value>
+  </data>
+  <data name="UiNav_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="UiNav_ReportBug" xml:space="preserve">
+    <value>Xato haqida xabar</value>
+  </data>
+  <data name="UiNav_Reviews" xml:space="preserve">
+    <value>Sharhlar</value>
+  </data>
+  <data name="UiNav_Settings" xml:space="preserve">
+    <value>Sozlamalar</value>
+  </data>
+  <data name="UiNav_Split" xml:space="preserve">
+    <value>Ajratish</value>
+  </data>
+  <data name="UiNav_StatusOffline" xml:space="preserve">
+    <value>Uzilgan</value>
+  </data>
+  <data name="UiNav_TunnelShort" xml:space="preserve">
+    <value>Tunnel</value>
+  </data>
+  <data name="UiPay_AmountRangeFx" xml:space="preserve">
+    <value>Toʻldirish summasi {0}{1} dan {0}{2} gacha boʻlishi kerak.</value>
+  </data>
+  <data name="UiPay_AmountRangeRub" xml:space="preserve">
+    <value>Toʻldirish summasi {0} ₽ dan {1:N0} ₽ gacha boʻlishi kerak.</value>
+  </data>
+  <data name="UiPay_BadgeHoursBonus" xml:space="preserve">
+    <value>+{0}s BONUS</value>
+  </data>
+  <data name="UiPay_BadgeNoBonus" xml:space="preserve">
+    <value>BONUSSIZ</value>
+  </data>
+  <data name="UiPay_BadgePctBonus" xml:space="preserve">
+    <value>+{0}% BONUS</value>
+  </data>
+  <data name="UiPay_BadgeZeroBonus" xml:space="preserve">
+    <value>0% BONUS</value>
+  </data>
+  <data name="UiPay_BuyGooglePlayTemplate" xml:space="preserve">
+    <value>{0} ga sotib olish (Google Play)</value>
+  </data>
+  <data name="UiPay_BuySimpleTemplate" xml:space="preserve">
+    <value>{0} ga sotib olish</value>
+  </data>
+  <data name="UiPay_BuyTemplate" xml:space="preserve">
+    <value>{0} ga sotib olish ({1})</value>
+  </data>
+  <data name="UiPay_CheckBtn" xml:space="preserve">
+    <value>Tekshirish</value>
+  </data>
+  <data name="UiPay_CheckTitle" xml:space="preserve">
+    <value>Toʻlovni tekshirish</value>
+  </data>
+  <data name="UiPay_CheckingBtn" xml:space="preserve">
+    <value>Tekshirilmoqda...</value>
+  </data>
+  <data name="UiPay_ConstructorSubEur" xml:space="preserve">
+    <value>5 € dan 100 € gacha. Yevropa va MDH kartalari hamda PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorSubRu" xml:space="preserve">
+    <value>50 ₽ dan 10 000 ₽ gacha. 300 ₽ dan +140% gacha bonus soat</value>
+  </data>
+  <data name="UiPay_ConstructorSubUsd" xml:space="preserve">
+    <value>$5 dan $100 gacha. Xalqaro kartalar (Visa, MC) va PayPal qoʻllab-quvvatlanadi</value>
+  </data>
+  <data name="UiPay_ConstructorTitle" xml:space="preserve">
+    <value>TARIF KONSTRUKTORI — OʻZ SUMMANGIZ</value>
+  </data>
+  <data name="UiPay_CreditFxBase" xml:space="preserve">
+    <value>Qoʻshiladi: {0} soat (1 birlik = 100s)</value>
+  </data>
+  <data name="UiPay_CreditRubBase" xml:space="preserve">
+    <value>Qoʻshiladi: {0} soat (1 ₽ = 1 soat)</value>
+  </data>
+  <data name="UiPay_CreditWithBonus" xml:space="preserve">
+    <value>Hisobga qoʻshiladi: {0} soat ({1}s asosiy + {2}s bonus)</value>
+  </data>
+  <data name="UiPay_DefaultSubtitle" xml:space="preserve">
+    <value>Tezlik cheklovisiz qulay soatlar paketini tanlang</value>
+  </data>
+  <data name="UiPay_DescMaxGlobal" xml:space="preserve">
+    <value>Oila va barcha qurilmalar uchun maksimal paket (5 tagacha).</value>
+  </data>
+  <data name="UiPay_DescMaxRu" xml:space="preserve">
+    <value>Barcha qurilmalaringiz uchun maksimal foyda (bir vaqtda 5 tagacha).</value>
+  </data>
+  <data name="UiPay_DescOptimalGlobal" xml:space="preserve">
+    <value>Striming, YouTube 4K va oʻyinlar uchun eng mashhur tarif.</value>
+  </data>
+  <data name="UiPay_DescOptimalRu" xml:space="preserve">
+    <value>Bir necha oy faol striming va oʻyinlar uchun ideal.</value>
+  </data>
+  <data name="UiPay_DescStarter" xml:space="preserve">
+    <value>Tanishish va kundalik foydalanish uchun ajoyib tanlov.</value>
+  </data>
+  <data name="UiPay_DescStarterEur" xml:space="preserve">
+    <value>Yevropa / xorijiy karta yoki PayPal. Cheklovlarsiz.</value>
+  </data>
+  <data name="UiPay_DescStarterGlobal" xml:space="preserve">
+    <value>Xalqaro bank kartalari yoki PayPal. Cheklovlarsiz.</value>
+  </data>
+  <data name="UiPay_GpBasicSub" xml:space="preserve">
+    <value>250s asosiy + 10s bonus</value>
+  </data>
+  <data name="UiPay_GpBasicTitle" xml:space="preserve">
+    <value>Asosiy — 260 soat (+4%)</value>
+  </data>
+  <data name="UiPay_GpConnectError" xml:space="preserve">
+    <value>Google Play Billing ga ulanib boʻlmadi. Google Play xizmatlari faol va hisobga kirilganligini tekshiring.</value>
+  </data>
+  <data name="UiPay_GpMiniSub" xml:space="preserve">
+    <value>Ortiqcha xarajatsiz oson boshlash</value>
+  </data>
+  <data name="UiPay_GpMiniTitle" xml:space="preserve">
+    <value>Mini — 100 soat</value>
+  </data>
+  <data name="UiPay_GpProSub" xml:space="preserve">
+    <value>2000s asosiy + 2700s bonus</value>
+  </data>
+  <data name="UiPay_GpProTitle" xml:space="preserve">
+    <value>Pro — 4700 soat (+135%)</value>
+  </data>
+  <data name="UiPay_GpUltraSub" xml:space="preserve">
+    <value>5000s asosiy + 7000s bonus</value>
+  </data>
+  <data name="UiPay_GpUltraTitle" xml:space="preserve">
+    <value>Ultra — 12 000 soat (+140%)</value>
+  </data>
+  <data name="UiPay_Hit120" xml:space="preserve">
+    <value>XIT +120%</value>
+  </data>
+  <data name="UiPay_Hit50" xml:space="preserve">
+    <value>XIT +50%</value>
+  </data>
+  <data name="UiPay_HoursWithBonus" xml:space="preserve">
+    <value>{0} soat (+{1}s bonus)</value>
+  </data>
+  <data name="UiPay_InfoEur" xml:space="preserve">
+    <value>PayPal hamda Yevropa, Qozogʻiston, Oʻzbekiston, Armaniston, Gruziya va sanksiyalanmagan Belarus banklarining Visa/Mastercard kartalari qoʻllab-quvvatlanadi (xalqaro EUR toʻlovlari yoqilgan boʻlishi kerak).</value>
+  </data>
+  <data name="UiPay_InfoRu" xml:space="preserve">
+    <value>SBP orqali toʻlovda bank ilovasiga toʻgʻridan-toʻgʻri havola ochiladi. Karta tekshiruvi 2–15 daqiqa davom etishi mumkin; vaqt avtomatik qoʻshiladi.</value>
+  </data>
+  <data name="UiPay_InfoTitle" xml:space="preserve">
+    <value>Toʻlovlarni hisobga olish haqida maʼlumot</value>
+  </data>
+  <data name="UiPay_InfoUsd" xml:space="preserve">
+    <value>PayPal hamda Yevropa, Qozogʻiston, Oʻzbekiston, Armaniston, Gruziya va sanksiyalanmagan Belarus banklarining Visa/Mastercard kartalari qoʻllab-quvvatlanadi (xalqaro USD toʻlovlari yoqilgan boʻlishi kerak).</value>
+  </data>
+  <data name="UiPay_InvoiceOpenedFmt" xml:space="preserve">
+    <value>{0} ({1}) hisobi brauzerda ochildi. Toʻlovdan keyin balans avtomatik yangilanadi.</value>
+  </data>
+  <data name="UiPay_LinkGenFailed" xml:space="preserve">
+    <value>Lava.top toʻlov havolasini yaratib boʻlmadi.</value>
+  </data>
+  <data name="UiPay_MaxVip22" xml:space="preserve">
+    <value>MAKSIMUM (VIP x2.2)</value>
+  </data>
+  <data name="UiPay_MaxVip235" xml:space="preserve">
+    <value>MAKSIMUM (VIP x2.35)</value>
+  </data>
+  <data name="UiPay_MethodCardShort" xml:space="preserve">
+    <value>Karta</value>
+  </data>
+  <data name="UiPay_MethodGlobalCardBtn" xml:space="preserve">
+    <value>💳 Xalqaro karta</value>
+  </data>
+  <data name="UiPay_MethodRuCardBtn" xml:space="preserve">
+    <value>💳 RF kartasi</value>
+  </data>
+  <data name="UiPay_MethodRuCardShort" xml:space="preserve">
+    <value>RF kartasi</value>
+  </data>
+  <data name="UiPay_MethodSbpBtn" xml:space="preserve">
+    <value>⚡ SBP (QR / bank)</value>
+  </data>
+  <data name="UiPay_MethodSbpShort" xml:space="preserve">
+    <value>SBP</value>
+  </data>
+  <data name="UiPay_MethodsHintEur" xml:space="preserve">
+    <value>Toʻlov usullari: Yevropa va MDH kartasi (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintGlobal" xml:space="preserve">
+    <value>Toʻlov usullari: Xalqaro karta (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintRu" xml:space="preserve">
+    <value>Toʻlov usullari: SBP (QR / bank) • Bank kartalari (Mir, Visa, MC)</value>
+  </data>
+  <data name="UiPay_MoreGooglePlaySub" xml:space="preserve">
+    <value>100 dan 12 000 soatgacha — narx sizning valyutangizda</value>
+  </data>
+  <data name="UiPay_MoreGooglePlayTitle" xml:space="preserve">
+    <value>KOʻPROQ VARIANTLAR (GOOGLE PLAY)</value>
+  </data>
+  <data name="UiPay_OpenPayError" xml:space="preserve">
+    <value>Toʻlov sahifasini ochishda kutilmagan xatolik yuz berdi.</value>
+  </data>
+  <data name="UiPay_Optimal" xml:space="preserve">
+    <value>OPTIMAL</value>
+  </data>
+  <data name="UiPay_PayBtnTemplate" xml:space="preserve">
+    <value>{0} toʻlash ({1})</value>
+  </data>
+  <data name="UiPay_PendingDesc" xml:space="preserve">
+    <value>Toʻlov bankka yuborildi. «Qayta ishlanmoqda» holati boʻlsa, soatlar kliringdan soʻng avtomatik qoʻshiladi (2–15 daq).</value>
+  </data>
+  <data name="UiPay_PendingTitle" xml:space="preserve">
+    <value>Toʻlov tasdiqlanishi kutilmoqda...</value>
+  </data>
+  <data name="UiPay_PresetChipTemplate" xml:space="preserve">
+    <value>{0} ({1}s)</value>
+  </data>
+  <data name="UiPay_PurchaseErrorFmt" xml:space="preserve">
+    <value>Xarid xatosi: {0}</value>
+  </data>
+  <data name="UiPay_Starter" xml:space="preserve">
+    <value>BOSHLANGʻICH</value>
+  </data>
+  <data name="UiPay_StarterBonus50" xml:space="preserve">
+    <value>BOSHLANGʻICH (+50%)</value>
+  </data>
+  <data name="UiPay_StillProcessing" xml:space="preserve">
+    <value>Toʻlov hali shlyuz tomonidan koʻrib chiqilmoqda. Tasdiqlangach, soatlar darhol balansga tushadi.</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalEur" xml:space="preserve">
+    <value>Yevropa va jahon toʻlovi: Visa/MC kartalari va PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalUsd" xml:space="preserve">
+    <value>Xalqaro toʻlov (MDH va dunyo): Visa/MC kartalari va PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGooglePlay" xml:space="preserve">
+    <value>Google Play orqali toʻlov — VPN oʻchiq boʻlganda soatlar kuymaydi</value>
+  </data>
+  <data name="UiPay_SubtitleRu" xml:space="preserve">
+    <value>SBP va bank kartalari orqali toʻlov — VPN oʻchiq boʻlganda soatlar kuymaydi</value>
+  </data>
+  <data name="UiPay_Title" xml:space="preserve">
+    <value>TARIF REJALARI</value>
+  </data>
+  <data name="UiPay_UnexpectedPayError" xml:space="preserve">
+    <value>Toʻlov vaqtida kutilmagan xatolik yuz berdi.</value>
+  </data>
+  <data name="UiPlat_AllFilesFilter" xml:space="preserve">
+    <value>Barcha fayllar (*.*)</value>
+  </data>
+  <data name="UiPlat_BatteryBody" xml:space="preserve">
+    <value>Ekran oʻchiq boʻlganda VPN barqaror ishlashi uchun batareya cheklovlarisiz ishlashga ruxsat bering.
+
+Hozir ruxsat berilsinmi?</value>
+  </data>
+  <data name="UiPlat_BatteryTitle" xml:space="preserve">
+    <value>Fon ishi va batareya</value>
+  </data>
+  <data name="UiPlat_CertFoundDetails" xml:space="preserve">
+    <value>'{0}' da topildi. Bosh iz: {1}</value>
+  </data>
+  <data name="UiPlat_CertStoreMachine" xml:space="preserve">
+    <value>Kompyuter ombori</value>
+  </data>
+  <data name="UiPlat_CertStoreUser" xml:space="preserve">
+    <value>Foydalanuvchi ombori</value>
+  </data>
+  <data name="UiPlat_CertSystemStoreAndroid" xml:space="preserve">
+    <value>Android tizim omborida aniqlandi</value>
+  </data>
+  <data name="UiPlat_CertTrustedStore" xml:space="preserve">
+    <value>Ishonchli markazlarda aniqlandi</value>
+  </data>
+  <data name="UiPlat_CertUserStoreAndroid" xml:space="preserve">
+    <value>'Foydalanuvchi sertifikatlari' boʻlimiga oʻrnatilgan</value>
+  </data>
+  <data name="UiPlat_EnableBtn" xml:space="preserve">
+    <value>Yoqish</value>
+  </data>
+  <data name="UiPlat_ExeFilter" xml:space="preserve">
+    <value>Ishga tushiriladigan fayllar (*.exe)</value>
+  </data>
+  <data name="UiPlat_HolidayMessage" xml:space="preserve">
+    <value>Yangi yilingiz bilan! Bayram mavzusini yoqasizmi?</value>
+  </data>
+  <data name="UiPlat_HolidayTitle" xml:space="preserve">
+    <value>Yangi yilingiz bilan!</value>
+  </data>
+  <data name="UiPlat_NotifChannelDesc" xml:space="preserve">
+    <value>Ulanish holatini koʻrsatadi</value>
+  </data>
+  <data name="UiPlat_PickExeTitle" xml:space="preserve">
+    <value>VPN ni chetlab oʻtadigan (.exe) faylni tanlang</value>
+  </data>
+  <data name="UiPlat_QrNoActivity" xml:space="preserve">
+    <value>Skanerni ishga tushirish uchun ilova oynasi mavjud emas.</value>
+  </data>
+  <data name="UiPlat_QrPlayDownloading" xml:space="preserve">
+    <value>Skaner moduli Google Play dan yuklanmoqda. Bir daqiqadan soʻng urinib koʻring.</value>
+  </data>
+  <data name="UiPlat_QrStartError" xml:space="preserve">
+    <value>QR-kod skanerini ishga tushirishda xatolik.</value>
+  </data>
+  <data name="UiPlat_SecBadSha" xml:space="preserve">
+    <value>Yuklangan yangilanish tekshiruv summasi rasmiy relizga mos kelmaydi. Xavfsizlik uchun bloklandi.</value>
+  </data>
+  <data name="UiPlat_SecBadSig" xml:space="preserve">
+    <value>Oʻrnatuvchining raqamli imzosi yoʻq yoki buzilgan. Yangilanish bloklandi.</value>
+  </data>
+  <data name="UiPlat_SecMissingSha" xml:space="preserve">
+    <value>Reliz maʼlumotlarida majburiy SHA-256 tekshiruv summasi yoʻq. Yangilanish bloklandi.</value>
+  </data>
+  <data name="UiPlat_SecurityErrorTitle" xml:space="preserve">
+    <value>Xavfsizlik xatosi</value>
+  </data>
+  <data name="UiPlat_SystemVpnFailed" xml:space="preserve">
+    <value>Tizim VPN xizmatini ishga tushirib boʻlmadi.</value>
+  </data>
+  <data name="UiPlat_TileConnected" xml:space="preserve">
+    <value>Ulangan</value>
+  </data>
+  <data name="UiPlat_TileDisconnected" xml:space="preserve">
+    <value>Uzilgan</value>
+  </data>
+  <data name="UiPlat_TunAllocFailed" xml:space="preserve">
+    <value>Android tizimi TUN interfeys deskriptorini ajrata olmadi.</value>
+  </data>
+  <data name="UiPlat_TunInitError" xml:space="preserve">
+    <value>TUN ishga tushirish xatosi: {0}</value>
+  </data>
+  <data name="UiPlat_TunRevoked" xml:space="preserve">
+    <value>VPN ruxsati bekor qilingan yoki boshqa ilova tomonidan band.</value>
+  </data>
+  <data name="UiPlat_UpToDate" xml:space="preserve">
+    <value>Sizda eng soʻnggi versiya oʻrnatilgan (v{0}).</value>
+  </data>
+  <data name="UiPlat_UpToDateSource" xml:space="preserve">
+    <value>Sizda eng soʻnggi v{0} versiyasi ({1}).</value>
+  </data>
+  <data name="UiPlat_UpdateAvailableTitle" xml:space="preserve">
+    <value>Yangilanish mavjud</value>
+  </data>
+  <data name="UiPlat_UpdateDirectBody" xml:space="preserve">
+    <value>Obxodka ning yangi v{0} versiyasi mavjud (sizda v{1}).{2}
+
+Hozir yuklab oʻrnatilsinmi?</value>
+  </data>
+  <data name="UiPlat_UpdateDirectTitle" xml:space="preserve">
+    <value>Obxodka yangilanishi</value>
+  </data>
+  <data name="UiPlat_UpdateGpBody" xml:space="preserve">
+    <value>Google Play da yangi v{0} versiyasi mavjud (sizda v{1}).{2}
+
+Hozir yangilansinmi?</value>
+  </data>
+  <data name="UiPlat_UpdateMsStoreBody" xml:space="preserve">
+    <value>Microsoft Store da yangi v{0} versiyasi mavjud (sizda v{1}).{2}
+
+Microsoft Store sahifasi ochilsinmi?</value>
+  </data>
+  <data name="UiPlat_UpdatesTitle" xml:space="preserve">
+    <value>Yangilanishlar</value>
+  </data>
+  <data name="UiPlat_UserDeclinedVpn" xml:space="preserve">
+    <value>Foydalanuvchi ulanish soʻrovini rad etdi</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyConnecting" xml:space="preserve">
+    <value>Obxodka VPN allaqachon ulanmoqda</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyOff" xml:space="preserve">
+    <value>Obxodka VPN allaqachon oʻchiq</value>
+  </data>
+  <data name="UiPlat_VoiceConnectingNow" xml:space="preserve">
+    <value>Obxodka VPN hozir ulanmoqda</value>
+  </data>
+  <data name="UiPlat_VoiceDisconnectingNow" xml:space="preserve">
+    <value>Obxodka VPN uzilmoqda</value>
+  </data>
+  <data name="UiPlat_VoiceOff" xml:space="preserve">
+    <value>Ovozli boshqaruv Obxodka sozlamalarida oʻchirilgan</value>
+  </data>
+  <data name="UiPlat_VoiceTurnedOff" xml:space="preserve">
+    <value>Obxodka VPN oʻchirildi</value>
+  </data>
+  <data name="UiPlat_VoiceTurningOnBg" xml:space="preserve">
+    <value>Obxodka VPN fonda yoqilmoqda</value>
+  </data>
+  <data name="UiPlat_VoiceUnknownCmd" xml:space="preserve">
+    <value>Obxodka uchun nomaʼlum buyruq</value>
+  </data>
+  <data name="UiPlat_VoiceWorking" xml:space="preserve">
+    <value>Obxodka VPN ishlayapti</value>
+  </data>
+  <data name="UiPlat_VoiceWorkingLocation" xml:space="preserve">
+    <value>Obxodka VPN ishlayapti ({0})</value>
+  </data>
+  <data name="UiPlat_WhatNew" xml:space="preserve">
+    <value>
+
+Yangiliklar:
+{0}</value>
+  </data>
+  <data name="UiPlat_WinNotifLostBody" xml:space="preserve">
+    <value>Server bilan aloqa uzildi. Qayta ulanishni xohlaysizmi?</value>
+  </data>
+  <data name="UiPlat_WinNotifLostTitle" xml:space="preserve">
+    <value>Kutilmagan uzilish</value>
+  </data>
+  <data name="UiPlat_WinNotifReconnect" xml:space="preserve">
+    <value>Qayta ulanish</value>
+  </data>
+  <data name="UiProf_AccountMgmt" xml:space="preserve">
+    <value>HISOBNI BOSHQARISH</value>
+  </data>
+  <data name="UiProf_ActivateBtn" xml:space="preserve">
+    <value>Faollashtirish</value>
+  </data>
+  <data name="UiProf_AdBlockActiveRules" xml:space="preserve">
+    <value>L3 filtrlash faol (faol qoidalar: {0:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockActiveStats" xml:space="preserve">
+    <value>L3 filtrlash faol ({0:N0} qoida, bloklandi: {1:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockDesc" xml:space="preserve">
+    <value>L3 reklama va trekerlarni filtrlash</value>
+  </data>
+  <data name="UiProf_AdBlockTitle" xml:space="preserve">
+    <value>Reklamani bloklash</value>
+  </data>
+  <data name="UiProf_BalanceHeader" xml:space="preserve">
+    <value>BALANS</value>
+  </data>
+  <data name="UiProf_BankProcessingHint" xml:space="preserve">
+    <value>Toʻlovdan soʻng bank tasdiqlashi 2–15 daqiqa davom etadi. Soatlar avtomatik qoʻshiladi.</value>
+  </data>
+  <data name="UiProf_DeleteAccount" xml:space="preserve">
+    <value>Hisobni oʻchirish</value>
+  </data>
+  <data name="UiProf_GoogleAccount" xml:space="preserve">
+    <value>GOOGLE HISOBI</value>
+  </data>
+  <data name="UiProf_LockVpnHint" xml:space="preserve">
+    <value>Ushbu sozlamani faqat VPN oʻchiq boʻlganda oʻzgartirish mumkin.</value>
+  </data>
+  <data name="UiProf_PrivacyHeader" xml:space="preserve">
+    <value>MAXFIYLIK VA FILTRLASH</value>
+  </data>
+  <data name="UiProf_PromoDesc" xml:space="preserve">
+    <value>Promokodni faollashtiring yoki doʻstingizni taklif qiling (+24 soat bonus)</value>
+  </data>
+  <data name="UiProf_PromoPlaceholder" xml:space="preserve">
+    <value>Promokod yoki doʻst kodini kiriting...</value>
+  </data>
+  <data name="UiProf_PromoTitle" xml:space="preserve">
+    <value>Promokod va referal dasturi</value>
+  </data>
+  <data name="UiProf_ProviderAccount" xml:space="preserve">
+    <value>{0} HISOBI</value>
+  </data>
+  <data name="UiProf_SignOutAccount" xml:space="preserve">
+    <value>Hisobdan chiqish</value>
+  </data>
+  <data name="UiProf_SubHeader" xml:space="preserve">
+    <value>OBUNA</value>
+  </data>
+  <data name="UiProf_TelemetryDesc" xml:space="preserve">
+    <value>Anonim xatolik statistikasini yuborish</value>
+  </data>
+  <data name="UiProf_TelemetryTitle" xml:space="preserve">
+    <value>Telemetriya</value>
+  </data>
+  <data name="UiProf_TopUpBtn" xml:space="preserve">
+    <value>Toʻldirish</value>
+  </data>
+  <data name="UiProf_UntilDate" xml:space="preserve">
+    <value>{0} gacha</value>
+  </data>
+  <data name="UiProf_ZeroBalance" xml:space="preserve">
+    <value>0s 00d</value>
+  </data>
+  <data name="UiProf_ZeroBalanceSec" xml:space="preserve">
+    <value>0s 00d 00s</value>
+  </data>
+  <data name="UiSplit_ActiveAppsCount" xml:space="preserve">
+    <value>{0} ilova</value>
+  </data>
+  <data name="UiSplit_ActiveBadge" xml:space="preserve">
+    <value>Faol</value>
+  </data>
+  <data name="UiSplit_ActiveBypassHeader" xml:space="preserve">
+    <value>CHETLAB OʻTILGANLAR (TEZ OʻCHIRISH)</value>
+  </data>
+  <data name="UiSplit_ActiveRoutesHeader" xml:space="preserve">
+    <value>FAOL VPN SIZ YOʻNALISHLAR</value>
+  </data>
+  <data name="UiSplit_AddUpper" xml:space="preserve">
+    <value>QOʻSHISH</value>
+  </data>
+  <data name="UiSplit_CannotExcludeApp" xml:space="preserve">
+    <value>Obxodka ilovasini istisnolar roʻyxatiga qoʻshib boʻlmaydi.</value>
+  </data>
+  <data name="UiSplit_CannotExcludeDomain" xml:space="preserve">
+    <value>Obxodka domenlari yoki resurslarini istisnolar roʻyxatiga qoʻshib boʻlmaydi.</value>
+  </data>
+  <data name="UiSplit_CustomDomainsHeader" xml:space="preserve">
+    <value>VPN SIZ OCHILADIGAN MAXSUS DOMEN VA IP LAR</value>
+  </data>
+  <data name="UiSplit_DomainPlaceholder" xml:space="preserve">
+    <value>Domen (mybank.ru) yoki IP (1.2.3.4) kiriting...</value>
+  </data>
+  <data name="UiSplit_EmptyCustomDomains" xml:space="preserve">
+    <value>Hozircha maxsus domenlar yoki IP manzillar yoʻq.</value>
+  </data>
+  <data name="UiSplit_FilterAll" xml:space="preserve">
+    <value>Barchasi</value>
+  </data>
+  <data name="UiSplit_FilterAllCount" xml:space="preserve">
+    <value>Barchasi ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedCount" xml:space="preserve">
+    <value>Chetlab oʻtilgan ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedEmpty" xml:space="preserve">
+    <value>Chetlab oʻtilgan (0)</value>
+  </data>
+  <data name="UiSplit_InvalidDomainHint" xml:space="preserve">
+    <value>Toʻgʻri domen (masalan, mybank.ru) yoki IPv4 kiriting.</value>
+  </data>
+  <data name="UiSplit_LockBanner" xml:space="preserve">
+    <value>VPN faol — ajratish qoidalarini oʻzgartirish uchun uni oʻchiring.</value>
+  </data>
+  <data name="UiSplit_MoreChips" xml:space="preserve">
+    <value>+{0} yana</value>
+  </data>
+  <data name="UiSplit_RefreshUpper" xml:space="preserve">
+    <value>YANGILASH</value>
+  </data>
+  <data name="UiSplit_RoutesCount" xml:space="preserve">
+    <value>{0} yoʻnalish</value>
+  </data>
+  <data name="UiSplit_RoutesHint" xml:space="preserve">
+    <value>VPN ulanganda va tanlangan sayt yoki ilovalar ochilganda yoʻnalishlar avtomatik paydo boʻladi.</value>
+  </data>
+  <data name="UiSplit_RoutesWaiting" xml:space="preserve">
+    <value>Trafik kutilmoqda: tanlangan sayt yoki ilovaga kirilganda yoʻnalishlar darhol qoʻshiladi.</value>
+  </data>
+  <data name="UiSplit_RuCatsHeader" xml:space="preserve">
+    <value>RU XIZMAT TOIFALARI (VPN SIZ)</value>
+  </data>
+  <data name="UiSplit_RuFullAlwaysOn" xml:space="preserve">
+    <value>Toʻliq RU aylanib oʻtish (doim yoqilgan)</value>
+  </data>
+  <data name="UiSplit_RuSubnetsDefault" xml:space="preserve">
+    <value>ru_subnets.bin (7 416 RU tarmoqlari) • .RU, .РФ, .SU va .YANDEX</value>
+  </data>
+  <data name="UiSplit_RuSubnetsSynced" xml:space="preserve">
+    <value>ru_subnets.bin (7 416 RU tarmoq) • .RU/.РФ/.SU • +{0} category-ru domenlari</value>
+  </data>
+  <data name="UiSplit_SearchPlaceholder" xml:space="preserve">
+    <value>Nom yoki .exe / paket boʻyicha qidirish...</value>
+  </data>
+  <data name="UiSplit_SmartBrowserDesc" xml:space="preserve">
+    <value>Tanlangan xizmat va domenlar VPN ni oʻchirmasdan toʻgʻridan-toʻgʻri ochiladi.</value>
+  </data>
+  <data name="UiSplit_SmartBrowserTitle" xml:space="preserve">
+    <value>Brauzer ichidagi aqlli yoʻnaltirish</value>
+  </data>
+  <data name="UiSplit_TabApps" xml:space="preserve">
+    <value>Ilovalar (.exe)</value>
+  </data>
+  <data name="UiSplit_TabSites" xml:space="preserve">
+    <value>Saytlar va RU xizmatlari</value>
+  </data>
+  <data name="UiSplit_TabSitesCount" xml:space="preserve">
+    <value>Saytlar va RU xizmatlari ({0})</value>
+  </data>
+  <data name="UiSplit_Title" xml:space="preserve">
+    <value>Trafikni ajratish</value>
+  </data>
+  <data name="UiTheme_ActiveBadge" xml:space="preserve">
+    <value>Faol</value>
+  </data>
+  <data name="UiTheme_AlreadyActive" xml:space="preserve">
+    <value>Mavzu allaqachon faol</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveDesc" xml:space="preserve">
+    <value>Oyna kichraytirilganda video va effektlarni toʻxtatmaslik</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveTitle" xml:space="preserve">
+    <value>Effekt va videoni doim faol saqlash</value>
+  </data>
+  <data name="UiTheme_AmbientDesc" xml:space="preserve">
+    <value>Oyna ochiq boʻlganda mavzu muhiti ovozi</value>
+  </data>
+  <data name="UiTheme_AmbientTitle" xml:space="preserve">
+    <value>Mavzu fon musiqasi</value>
+  </data>
+  <data name="UiTheme_ApplyShort" xml:space="preserve">
+    <value>Qoʻllash</value>
+  </data>
+  <data name="UiTheme_ApplyTheme" xml:space="preserve">
+    <value>Mavzuni qoʻllash</value>
+  </data>
+  <data name="UiTheme_AuthorFmt" xml:space="preserve">
+    <value>Muallif: {0}</value>
+  </data>
+  <data name="UiTheme_BadgeFrame" xml:space="preserve">
+    <value>Ramka</value>
+  </data>
+  <data name="UiTheme_BadgeParticles" xml:space="preserve">
+    <value>Zarrachalar</value>
+  </data>
+  <data name="UiTheme_BadgeShaders" xml:space="preserve">
+    <value>Sheyderlar</value>
+  </data>
+  <data name="UiTheme_BadgeSounds" xml:space="preserve">
+    <value>Tovushlar</value>
+  </data>
+  <data name="UiTheme_CardOpacityDesc" xml:space="preserve">
+    <value>Mavzu fonini koʻrish uchun interfeys shaffofligini sozlash</value>
+  </data>
+  <data name="UiTheme_CardOpacityTitle" xml:space="preserve">
+    <value>Kartalar shaffofligi</value>
+  </data>
+  <data name="UiTheme_CatalogErrFmt" xml:space="preserve">
+    <value>Mavzular katalogini yuklash xatosi: {0}</value>
+  </data>
+  <data name="UiTheme_CatalogUnavailable" xml:space="preserve">
+    <value>Mavzular katalogi vaqtincha mavjud emas yoki boʻsh.</value>
+  </data>
+  <data name="UiTheme_ClickDesc" xml:space="preserve">
+    <value>Tugma va oʻzgartirgich bosish ovozlari</value>
+  </data>
+  <data name="UiTheme_ClickTitle" xml:space="preserve">
+    <value>Bosish tovushlari</value>
+  </data>
+  <data name="UiTheme_Community" xml:space="preserve">
+    <value>Hamjamiyat</value>
+  </data>
+  <data name="UiTheme_CustomDescFallback" xml:space="preserve">
+    <value>Maxsus Obxodka bezak mavzusi.</value>
+  </data>
+  <data name="UiTheme_DeleteConfirm" xml:space="preserve">
+    <value>'{0}' mavzusini qurilmangizdan oʻchirmoqchimisiz?</value>
+  </data>
+  <data name="UiTheme_DeleteFailed" xml:space="preserve">
+    <value>Mavzuni oʻchirib boʻlmadi.</value>
+  </data>
+  <data name="UiTheme_DeleteTip" xml:space="preserve">
+    <value>Mavzuni oʻchirish</value>
+  </data>
+  <data name="UiTheme_DeleteTitle" xml:space="preserve">
+    <value>Mavzuni oʻchirish</value>
+  </data>
+  <data name="UiTheme_Download" xml:space="preserve">
+    <value>Yuklab olish</value>
+  </data>
+  <data name="UiTheme_DownloadAndApply" xml:space="preserve">
+    <value>Yuklab olib qoʻllash</value>
+  </data>
+  <data name="UiTheme_DownloadErrStatus" xml:space="preserve">
+    <value>Mavzuni yuklash xatosi: {0}</value>
+  </data>
+  <data name="UiTheme_DownloadErrTitle" xml:space="preserve">
+    <value>Mavzuni yuklash xatosi</value>
+  </data>
+  <data name="UiTheme_DownloadErrorStatus" xml:space="preserve">
+    <value>Yuklash xatosi</value>
+  </data>
+  <data name="UiTheme_DownloadFailedFallback" xml:space="preserve">
+    <value>Mavzuni yuklab boʻlmadi.</value>
+  </data>
+  <data name="UiTheme_Downloading" xml:space="preserve">
+    <value>Yuklanmoqda...</value>
+  </data>
+  <data name="UiTheme_DownloadingPct" xml:space="preserve">
+    <value>Yuklanmoqda {0}%</value>
+  </data>
+  <data name="UiTheme_EmptyFilters" xml:space="preserve">
+    <value>Tanlangan filtrlar boʻyicha hech narsa topilmadi.</value>
+  </data>
+  <data name="UiTheme_EmptyInstalled" xml:space="preserve">
+    <value>Sizda hali oʻrnatilgan mavzular yoʻq.
+Mavzularni tanlash uchun «Hamjamiyat» boʻlimiga oʻting!</value>
+  </data>
+  <data name="UiTheme_ExceptionFmt" xml:space="preserve">
+    <value>Istisno: {0}</value>
+  </data>
+  <data name="UiTheme_FilterAnim" xml:space="preserve">
+    <value>Animatsiya</value>
+  </data>
+  <data name="UiTheme_FilterSound" xml:space="preserve">
+    <value>Ovoz</value>
+  </data>
+  <data name="UiTheme_FilterVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="UiTheme_FramesDesc" xml:space="preserve">
+    <value>Ekran ramkasi, burchak bezaklari va kartalar ramkasi</value>
+  </data>
+  <data name="UiTheme_FramesTitle" xml:space="preserve">
+    <value>Bezakli ramkalar</value>
+  </data>
+  <data name="UiTheme_GlowDesc" xml:space="preserve">
+    <value>Neon aura va kvant kristall yorqinligini sozlash</value>
+  </data>
+  <data name="UiTheme_GlowTitle" xml:space="preserve">
+    <value>Neon yorugʻligi intensivligi</value>
+  </data>
+  <data name="UiTheme_Installed" xml:space="preserve">
+    <value>Oʻrnatilgan</value>
+  </data>
+  <data name="UiTheme_InstalledCount" xml:space="preserve">
+    <value>Oʻrnatilgan ({0})</value>
+  </data>
+  <data name="UiTheme_Official" xml:space="preserve">
+    <value>Rasmiy</value>
+  </data>
+  <data name="UiTheme_OfficialTip" xml:space="preserve">
+    <value>OctoCore jamoasining rasmiy tekshirilgan mavzusi</value>
+  </data>
+  <data name="UiTheme_ParallaxDesc" xml:space="preserve">
+    <value>Orqa fon rasmining sichqoncha kursorini kuzatishi</value>
+  </data>
+  <data name="UiTheme_ParallaxTitle" xml:space="preserve">
+    <value>Parallaks va fon harakati</value>
+  </data>
+  <data name="UiTheme_ParticlesDesc" xml:space="preserve">
+    <value>Animatsion zarrachalar (sakura barglari, qor uchqunlari, yulduzlar)</value>
+  </data>
+  <data name="UiTheme_ParticlesTitle" xml:space="preserve">
+    <value>Jonli animatsiya va zarrachalar</value>
+  </data>
+  <data name="UiTheme_PreviewAnimBtn" xml:space="preserve">
+    <value>Animatsiyali tugma</value>
+  </data>
+  <data name="UiTheme_PreviewShaders" xml:space="preserve">
+    <value>Ekran sheyderlari</value>
+  </data>
+  <data name="UiTheme_PreviewSoundPack" xml:space="preserve">
+    <value>Tovush toʻplami</value>
+  </data>
+  <data name="UiTheme_PreviewTip" xml:space="preserve">
+    <value>Mavzuni koʻrib chiqish</value>
+  </data>
+  <data name="UiTheme_PreviewVideoBg" xml:space="preserve">
+    <value>Video fon</value>
+  </data>
+  <data name="UiTheme_ReportSent" xml:space="preserve">
+    <value>'{0}' mavzusi boʻyicha shikoyat moderatsiyaga yuborildi. Hamjamiyat xavfsizligi uchun rahmat!</value>
+  </data>
+  <data name="UiTheme_ReportTip" xml:space="preserve">
+    <value>Mavzu ustidan shikoyat</value>
+  </data>
+  <data name="UiTheme_ReportTitle" xml:space="preserve">
+    <value>Mavzu boʻyicha shikoyat</value>
+  </data>
+  <data name="UiTheme_Reset" xml:space="preserve">
+    <value>Mavzuni tiklash</value>
+  </data>
+  <data name="UiTheme_SearchPlaceholder" xml:space="preserve">
+    <value>Mavzularni qidirish (sakura, neon, cyberpunk, dark)...</value>
+  </data>
+  <data name="UiTheme_SeasonalDesc" xml:space="preserve">
+    <value>Qishki qor, bayram belgilari va sana boʻyicha bayram mavzusi</value>
+  </data>
+  <data name="UiTheme_SeasonalTitle" xml:space="preserve">
+    <value>Mavsumiy effektlar va belgilar</value>
+  </data>
+  <data name="UiTheme_SfxDesc" xml:space="preserve">
+    <value>Bosish va tunnelga ulanish ovozlarini chalish</value>
+  </data>
+  <data name="UiTheme_SfxTitle" xml:space="preserve">
+    <value>Mavzu ovoz effektlari</value>
+  </data>
+  <data name="UiTheme_SfxVolTitle" xml:space="preserve">
+    <value>Ovoz effektlari balandligi</value>
+  </data>
+  <data name="UiTheme_Subtitle" xml:space="preserve">
+    <value>Ilova bezagi va jonli mavzular</value>
+  </data>
+  <data name="UiTheme_SyncGitHubTip" xml:space="preserve">
+    <value>GitHub bilan sinxronlash</value>
+  </data>
+  <data name="UiTheme_UnknownDownloadErr" xml:space="preserve">
+    <value>Nomaʼlum yuklash xatosi</value>
+  </data>
+  <data name="UiTheme_UnknownUpdateErr" xml:space="preserve">
+    <value>Yangilashda nomaʼlum xatolik</value>
+  </data>
+  <data name="UiTheme_UpdateAvailTip" xml:space="preserve">
+    <value>v{0} versiyasiga yangilanish mavjud</value>
+  </data>
+  <data name="UiTheme_UpdateBtnFmt" xml:space="preserve">
+    <value>Yangilash (v{0})</value>
+  </data>
+  <data name="UiTheme_UpdateErrStatus" xml:space="preserve">
+    <value>Mavzuni yangilash xatosi: {0}</value>
+  </data>
+  <data name="UiTheme_UpdateErrTitle" xml:space="preserve">
+    <value>Mavzuni yangilash xatosi</value>
+  </data>
+  <data name="UiTheme_UpdateTitle" xml:space="preserve">
+    <value>Mavzuni yangilash</value>
+  </data>
+  <data name="UiTheme_Updated" xml:space="preserve">
+    <value>'{0}' mavzusi v{1} ga yangilandi!</value>
+  </data>
+  <data name="UiTheme_UpdatedApplied" xml:space="preserve">
+    <value>'{0}' mavzusi v{1} ga yangilandi va qoʻllandi!</value>
+  </data>
+  <data name="UiTheme_Updating" xml:space="preserve">
+    <value>Yangilanmoqda...</value>
+  </data>
+  <data name="UiTheme_UpdatingPct" xml:space="preserve">
+    <value>Yangilanmoqda {0}%</value>
+  </data>
+  <data name="UiTheme_VideoDesc" xml:space="preserve">
+    <value>Rasm oʻrniga fonda jonli video ijro etish</value>
+  </data>
+  <data name="UiTheme_VideoTitle" xml:space="preserve">
+    <value>Mavzu video foni</value>
+  </data>
+  <data name="UiVpn_AssistantDisabledConfirm" xml:space="preserve">
+    <value>Google Gemini va Samsung Bixby orqali ovozli boshqaruv hozirda ilova sozlamalarida o'chirilgan.
+
+Obxodka sozlamalarini ochishni xohlaysizmi?</value>
+  </data>
+  <data name="UiVpn_CannotConnect" xml:space="preserve">
+    <value>Server bilan aloqa oʻrnatib boʻlmadi.</value>
+  </data>
+  <data name="UiVpn_CertHowToAndroid" xml:space="preserve">
+    <value>Qanday oʻchirish:
+1. Sozlamalarda «Ishonchli sertifikatlar» boʻlimini oching.
+2. «Foydalanuvchi» yorligʻiga oʻting.
+3. Sertifikatni tanlab, «Oʻchirish»ni bosing.</value>
+  </data>
+  <data name="UiVpn_CertHowToWindows" xml:space="preserve">
+    <value>Qanday oʻchirish:
+1. Ochilgan «certmgr» oynasida «Ishonchli ildiz sertifikat markazlari» -&gt; «Sertifikatlar»ni oching.
+2. Sertifikatni topib, oʻng tugma -&gt; «Oʻchirish»ni bosing.</value>
+  </data>
+  <data name="UiVpn_CertMissingRelogin" xml:space="preserve">
+    <value>VPN sertifikati topilmadi. Qaytadan kiring.</value>
+  </data>
+  <data name="UiVpn_CertVerifyFailed" xml:space="preserve">
+    <value>Server xavfsizlik sertifikatini tekshirish xatosi. Serverlar roʻyxatini yangilang.</value>
+  </data>
+  <data name="UiVpn_ConnTimeout" xml:space="preserve">
+    <value>Serverga ulanib boʻlmadi (kutish vaqti tugadi).
+
+Mumkin sabablar:
+• Provayder tomonidan TLS blokirovkasi
+• Beqaror internet
+
+Qayta urinib koʻring.</value>
+  </data>
+  <data name="UiVpn_CopiedBadge" xml:space="preserve">
+    <value>{0} nusxalandi!</value>
+  </data>
+  <data name="UiVpn_Counting" xml:space="preserve">
+    <value>Hisoblanmoqda...</value>
+  </data>
+  <data name="UiVpn_DisclosureBody" xml:space="preserve">
+    <value>Obxodka ilovasi trafikni himoyalash va shifrlangan tunnel yaratish uchun Android VpnService xizmatidan foydalanadi.
+
+• Tashriflar tarixi, tarmoq loglari va shaxsiy maʼlumotlar saqlanmaydi.
+• Barcha maʼlumotlar shifrlangan holda uzatiladi.
+
+Tarmoqni himoyalash uchun VPN ulanishiga rozimisiz?</value>
+  </data>
+  <data name="UiVpn_DisclosureTitle" xml:space="preserve">
+    <value>VPN himoyasi va foydalanish</value>
+  </data>
+  <data name="UiVpn_Download" xml:space="preserve">
+    <value>Olindi</value>
+  </data>
+  <data name="UiVpn_Duration" xml:space="preserve">
+    <value>Vaqt</value>
+  </data>
+  <data name="UiVpn_GenericToggleError" xml:space="preserve">
+    <value>Ulanish yoki uzilish vaqtida xatolik yuz berdi</value>
+  </data>
+  <data name="UiVpn_KeyExpired" xml:space="preserve">
+    <value>Kalit muddati tugagan yoki qurilma ruxsat etilmagan. Qayta kiring.</value>
+  </data>
+  <data name="UiVpn_LimitTitle" xml:space="preserve">
+    <value>Cheklov</value>
+  </data>
+  <data name="UiVpn_LogSavedHint" xml:space="preserve">
+    <value>
+
+Batafsil jurnal bu yerga saqlandi:
+{0}</value>
+  </data>
+  <data name="UiVpn_LoginRequiredAssistantBody" xml:space="preserve">
+    <value>Tezkor sozlamalar yoki ovoz orqali VPN yoqish uchun Obxodka hisobiga kiring.</value>
+  </data>
+  <data name="UiVpn_LoginRequiredTitle" xml:space="preserve">
+    <value>Kirish talab qilinadi</value>
+  </data>
+  <data name="UiVpn_MitmBody" xml:space="preserve">
+    <value>Qurilmangizga begona ildiz sertifikati oʻrnatilgan:
+«{0}»
+
+DIQQAT: VPN dan tashqarida ushbu sertifikat HTTPS trafikingizni ochish va parollarni ushlash imkonini beradi.
+
+{1}
+
+Oʻchirish uchun sozlamalar ochilsinmi?</value>
+  </data>
+  <data name="UiVpn_MitmTitle" xml:space="preserve">
+    <value>Trafikni ushlovchi sertifikat aniqlandi!</value>
+  </data>
+  <data name="UiVpn_NetFailureTitle" xml:space="preserve">
+    <value>Tarmoq xatosi</value>
+  </data>
+  <data name="UiVpn_NoAvailableTime" xml:space="preserve">
+    <value>Mavjud vaqt yoʻq.</value>
+  </data>
+  <data name="UiVpn_NoInternetBody" xml:space="preserve">
+    <value>Qurilma tarmoqqa ulangan, lekin internetga chiqish yoʻq.
+
+Tarif balansi tugagan, Wi-Fi avtorizatsiyasi kerak yoki provayderda nosozlik boʻlishi mumkin.
+
+Ulanishni tekshiring va qayta urinib koʻring.</value>
+  </data>
+  <data name="UiVpn_NoInternetTitle" xml:space="preserve">
+    <value>Internetga kirish yoʻq</value>
+  </data>
+  <data name="UiVpn_NoNetworkBody" xml:space="preserve">
+    <value>Qurilmada internet yoʻq (Wi-Fi yoki tarmoq kabeli uzilgan).
+
+Tarmoqqa ulanishni tekshiring va qayta urinib koʻring.</value>
+  </data>
+  <data name="UiVpn_NoNetworkBodyMobile" xml:space="preserve">
+    <value>Tarmoqqa ulanish yoʻq (Wi-Fi yoki mobil tarmoq oʻchiq).
+
+Internetga kirishni tekshirib, qayta urinib koʻring.</value>
+  </data>
+  <data name="UiVpn_NoNetworkTitle" xml:space="preserve">
+    <value>Tarmoqqa ulanish yoʻq</value>
+  </data>
+  <data name="UiVpn_RefreshServers" xml:space="preserve">
+    <value>Roʻyxatni yangilash</value>
+  </data>
+  <data name="UiVpn_SelectServerFallback" xml:space="preserve">
+    <value>Serverni tanlang</value>
+  </data>
+  <data name="UiVpn_ServerListEmpty" xml:space="preserve">
+    <value>Serverlar roʻyxati boʻsh</value>
+  </data>
+  <data name="UiVpn_ServerListFailedRetry" xml:space="preserve">
+    <value>Serverlar roʻyxatini olib boʻlmadi. Internetni tekshirib, BOSHLASH tugmasini bosing.</value>
+  </data>
+  <data name="UiVpn_ServerNotFound" xml:space="preserve">
+    <value>Server topilmadi. Qurilmangiz internetga ulanganini tekshiring.</value>
+  </data>
+  <data name="UiVpn_ServerOnline" xml:space="preserve">
+    <value>Onlayn</value>
+  </data>
+  <data name="UiVpn_ServerSelect" xml:space="preserve">
+    <value>Serverni tanlash</value>
+  </data>
+  <data name="UiVpn_ServerSelectPrompt" xml:space="preserve">
+    <value>Ulanish uchun eng yaxshi hududni tanlang:</value>
+  </data>
+  <data name="UiVpn_SessionExpiredRelogin" xml:space="preserve">
+    <value>Sessiya tugadi. Qaytadan kiring.</value>
+  </data>
+  <data name="UiVpn_SwitchServerFailed" xml:space="preserve">
+    <value>Serverni almashtirib boʻlmadi: {0}</value>
+  </data>
+  <data name="UiVpn_SwitchServerTitle" xml:space="preserve">
+    <value>Serverni almashtirish</value>
+  </data>
+  <data name="UiVpn_Switching" xml:space="preserve">
+    <value>Almashtirilmoqda...</value>
+  </data>
+  <data name="UiVpn_SwitchingServer" xml:space="preserve">
+    <value>Server almashtirilmoqda...</value>
+  </data>
+  <data name="UiVpn_TapToRefresh" xml:space="preserve">
+    <value>Yangilash uchun bosing</value>
+  </data>
+  <data name="UiVpn_TempUnavailable" xml:space="preserve">
+    <value>Server vaqtincha mavjud emas yoki aloqa uzildi.
+
+Internetni tekshiring va qayta urinib koʻring.</value>
+  </data>
+  <data name="UiVpn_ThirdPartyPrompt" xml:space="preserve">
+    <value>Boshqa VPN aniqlandi ({0}).
+
+Agar uni oʻchirgan boʻlsangiz, Obxodka qolgan adapterni tozalab ulanadi.
+
+Davom etilsinmi?</value>
+  </data>
+  <data name="UiVpn_ThirdPartyTitle" xml:space="preserve">
+    <value>Boshqa VPN</value>
+  </data>
+  <data name="UiVpn_TimeExpiredBody" xml:space="preserve">
+    <value>Hisobingizdagi vaqt tugadi.
+
+VPN ni qayta yoqish uchun balansni toʻldiring.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredShort" xml:space="preserve">
+    <value>Tarif vaqti tugadi. Balansni toʻldiring.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredTitle" xml:space="preserve">
+    <value>Vaqt tugadi</value>
+  </data>
+  <data name="UiVpn_TopUpBalanceBtn" xml:space="preserve">
+    <value>Balansni toʻldirish</value>
+  </data>
+  <data name="UiVpn_Traffic" xml:space="preserve">
+    <value>Trafik</value>
+  </data>
+  <data name="UiVpn_Upload" xml:space="preserve">
+    <value>Yuborildi</value>
+  </data>
+  <data name="Vpn_AllProtos0Rx" xml:space="preserve">
+    <value>Birorta ham protokol orqali ikki tomonlama ulanish o'rnatilmadi (0 RX).</value>
+  </data>
+  <data name="Vpn_ApplyingNetworkSettings" xml:space="preserve">
+    <value>Tarmoq sozlamalari qoʻllanmoqda...</value>
+  </data>
+  <data name="Vpn_BuildingRoute" xml:space="preserve">
+    <value>{0} orqali yoʻnalish tuzilmoqda...</value>
+  </data>
+  <data name="Vpn_CertMissingRelogin" xml:space="preserve">
+    <value>VPN sertifikati topilmadi. Iltimos, qayta kiring.</value>
+  </data>
+  <data name="Vpn_CertOldRelogin" xml:space="preserve">
+    <value>Eskirgan sertifikat aniqlandi. Iltimos, qayta kiring.</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedDuplex" xml:space="preserve">
+    <value>Aloqa tasdiqlandi (yuborildi {0} B, olindi {1} B)! Faollashtirilmoqda...</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedSecureDuplex" xml:space="preserve">
+    <value>Aloqa tasdiqlandi (yuborildi {0} B, olindi {1} B)! Himoyalangan ulanish oʻrnatildi.</value>
+  </data>
+  <data name="Vpn_CheckingChannelDuplex" xml:space="preserve">
+    <value>Kanal tekshirilmoqda (yuborish va qabul qilish)...</value>
+  </data>
+  <data name="Vpn_CheckingInternetAndDns" xml:space="preserve">
+    <value>Internet va DNS tekshirilmoqda...</value>
+  </data>
+  <data name="Vpn_CheckingTunnelReadiness" xml:space="preserve">
+    <value>Tunnel tayyorligi tekshirilmoqda (TX/RX)...</value>
+  </data>
+  <data name="Vpn_CleaningOldSettings" xml:space="preserve">
+    <value>Eski tarmoq sozlamalari tozalanmoqda...</value>
+  </data>
+  <data name="Vpn_ConnectAction" xml:space="preserve">
+    <value>ULASH</value>
+  </data>
+  <data name="Vpn_ConnectErrorFmt" xml:space="preserve">
+    <value>Ulanish xatosi: {0}</value>
+  </data>
+  <data name="Vpn_Connected" xml:space="preserve">
+    <value>Onlayn</value>
+  </data>
+  <data name="Vpn_Connecting" xml:space="preserve">
+    <value>Ulanmoqda...</value>
+  </data>
+  <data name="Vpn_ConnectingToNode" xml:space="preserve">
+    <value>{0}:{1} ga ulanilmoqda...</value>
+  </data>
+  <data name="Vpn_ConnectingToServer" xml:space="preserve">
+    <value>{0}:{1} serveriga ulanilmoqda...</value>
+  </data>
+  <data name="Vpn_ConnectingViaCloudflareShield" xml:space="preserve">
+    <value>Cloudflare Shield orqali ulanilmoqda (bulutli niqoblash)...</value>
+  </data>
+  <data name="Vpn_ConnectingViaVoileStream" xml:space="preserve">
+    <value>Koʻp nurli Voile Stream orqali ulanilmoqda (toʻgʻridan-toʻgʻri kanal)...</value>
+  </data>
+  <data name="Vpn_ConnectingWithProtocol" xml:space="preserve">
+    <value>{0}:{1} ({2}) ga ulanilmoqda...</value>
+  </data>
+  <data name="Vpn_ConnectionFailed" xml:space="preserve">
+    <value>Xato: {0}</value>
+  </data>
+  <data name="Vpn_ConnectionRestored" xml:space="preserve">
+    <value>[SMART CONNECT] Ulanish tiklandi!</value>
+  </data>
+  <data name="Vpn_ConnectionRestoredTls" xml:space="preserve">
+    <value>[SMART CONNECT] Ulanish TCP/TLS orqali tiklandi!</value>
+  </data>
+  <data name="Vpn_DefaultConnectionError" xml:space="preserve">
+    <value>Ulanish xatosi</value>
+  </data>
+  <data name="Vpn_DisconnectAction" xml:space="preserve">
+    <value>UZISH</value>
+  </data>
+  <data name="Vpn_Disconnected" xml:space="preserve">
+    <value>Oflayn</value>
+  </data>
+  <data name="Vpn_Disconnecting" xml:space="preserve">
+    <value>Uzilmoqda...</value>
+  </data>
+  <data name="Vpn_DisconnectingVpn" xml:space="preserve">
+    <value>VPN uzilmoqda...</value>
+  </data>
+  <data name="Vpn_DnsFailureDetected" xml:space="preserve">
+    <value>Tizim DNS xatosi aniqlandi. Serverlar avtomatik tiklanmoqda...</value>
+  </data>
+  <data name="Vpn_DnsRestoredSuccessfully" xml:space="preserve">
+    <value>Tizim DNS muvaffaqiyatli tiklandi (Yandex / Cloudflare).</value>
+  </data>
+  <data name="Vpn_DomainRoute" xml:space="preserve">
+    <value>[DOMAINS] Yoʻnaltirish: {0}</value>
+  </data>
+  <data name="Vpn_DownlinkChecking" xml:space="preserve">
+    <value>Server bilan aloqa tekshirilmoqda (qabul qilindi {0} B)...</value>
+  </data>
+  <data name="Vpn_DownlinkCheckingDuplex" xml:space="preserve">
+    <value>Kanal tekshirilmoqda (yuborildi {0} B, olindi {1} B)...</value>
+  </data>
+  <data name="Vpn_DownlinkVerified" xml:space="preserve">
+    <value>Aloqa tasdiqlandi (olindi {0} B)! Faollashtirilmoqda...</value>
+  </data>
+  <data name="Vpn_DownlinkVerifiedSecure" xml:space="preserve">
+    <value>Aloqa tasdiqlandi (olindi {0} B)! Himoyalangan ulanish oʻrnatildi.</value>
+  </data>
+  <data name="Vpn_EnablingDnsProtection" xml:space="preserve">
+    <value>DNS sizib chiqishidan himoya yoqilmoqda...</value>
+  </data>
+  <data name="Vpn_HandshakeTimeout" xml:space="preserve">
+    <value>Ulanish taymauti: {0}:{1} serveri TLS handshake-ga javob bermadi.</value>
+  </data>
+  <data name="Vpn_InitializingAdapter" xml:space="preserve">
+    <value>Adapter ishga tushirilmoqda ({0})...</value>
+  </data>
+  <data name="Vpn_InitializingWintunAdapter" xml:space="preserve">
+    <value>Wintun virtual adapteri ishga tushirilmoqda...</value>
+  </data>
+  <data name="Vpn_InternetAndDnsHealthy" xml:space="preserve">
+    <value>Internet va tizim DNS barqaror ishlamoqda.</value>
+  </data>
+  <data name="Vpn_InvalidServerIp" xml:space="preserve">
+    <value>Serverdan noto'g'ri IP-manzil olindi.</value>
+  </data>
+  <data name="Vpn_IpAcquiring" xml:space="preserve">
+    <value>Olinmoqda...</value>
+  </data>
+  <data name="Vpn_IpAssigned" xml:space="preserve">
+    <value>Olingan IP: {0}</value>
+  </data>
+  <data name="Vpn_IpNotAssigned" xml:space="preserve">
+    <value>Tayinlanmagan</value>
+  </data>
+  <data name="Vpn_KillSwitchBlockingReconnectFailed" xml:space="preserve">
+    <value>Aloqani tiklab bo'lmadi. Kill Switch IP sizib chiqishini bloklayapti. Uzish uchun Stop ni bosing.</value>
+  </data>
+  <data name="Vpn_MainNodeUnavailableDirectly" xml:space="preserve">
+    <value>Asosiy tugunga toʻgʻridan-toʻgʻri ulanib boʻlmadi, zaxira yoʻllar sinalmoqda...</value>
+  </data>
+  <data name="Vpn_MtuHoleFound" xml:space="preserve">
+    <value>MTU oynasi topildi: {0} B</value>
+  </data>
+  <data name="Vpn_MtuHoleFoundWithPing" xml:space="preserve">
+    <value>MTU oynasi topildi: {0} B (ping {1} ms)</value>
+  </data>
+  <data name="Vpn_MtuLocked" xml:space="preserve">
+    <value>MTU belgilandi: {0} B</value>
+  </data>
+  <data name="Vpn_MtuSyncingWithServer" xml:space="preserve">
+    <value>MTU server bilan sinxronlanmoqda ({0} B)...</value>
+  </data>
+  <data name="Vpn_NoIncomingTraffic" xml:space="preserve">
+    <value>Serverdan kiruvchi trafik yoʻq (0 RX). Qayta ulanish ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_NoRoutesAvailable" xml:space="preserve">
+    <value>Ulanish uchun mavjud marshrut yoki protokollar yo'q.</value>
+  </data>
+  <data name="Vpn_NodeUnavailableTryingBackup" xml:space="preserve">
+    <value>{0} serveri mavjud emas yoki trafik yoʻq. Zaxira tugun sinalmoqda...</value>
+  </data>
+  <data name="Vpn_PacketBlockDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Paket uzatish blokirovkasi aniqlandi. Avtomatik almashish...</value>
+  </data>
+  <data name="Vpn_PacketLossDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Paket yoʻqotilishi aniqlandi. Yoʻnalish tiklanmoqda...</value>
+  </data>
+  <data name="Vpn_PermissionDenied" xml:space="preserve">
+    <value>VPN ruxsati berilmadi</value>
+  </data>
+  <data name="Vpn_PhysNetDownRoutesReset" xml:space="preserve">
+    <value>Jismoniy tarmoq uzildi. Marshrutlar tiklandi.</value>
+  </data>
+  <data name="Vpn_PhysNetDownWaiting" xml:space="preserve">
+    <value>Jismoniy tarmoq uzildi. Ulanish kutilmoqda...</value>
+  </data>
+  <data name="Vpn_PhysNetRestoredConnecting" xml:space="preserve">
+    <value>Tarmoq tiklandi. Tugunga ulanilmoqda...</value>
+  </data>
+  <data name="Vpn_PhysNetworkLost" xml:space="preserve">
+    <value>Jismoniy tarmoqqa ulanish uzildi.</value>
+  </data>
+  <data name="Vpn_PhysNetworkUnavailable" xml:space="preserve">
+    <value>Tarmoqqa ulanish yo'q (Wi-Fi yoki tarmoq kabeli uzilgan).</value>
+  </data>
+  <data name="Vpn_PingReceived" xml:space="preserve">
+    <value>Ping qabul qilindi (RTT={0} ms)</value>
+  </data>
+  <data name="Vpn_PleaseWait" xml:space="preserve">
+    <value>KUTING</value>
+  </data>
+  <data name="Vpn_ProbingDuplex" xml:space="preserve">
+    <value>MTU sinovi (#{2}, {0}-&gt;{1} B): yuborildi {3} B, qabul {4} B...</value>
+  </data>
+  <data name="Vpn_ProbingMtuHole" xml:space="preserve">
+    <value>MTU tekshirilmoqda (urinish #{2}: {0} -&gt; {1} B)...</value>
+  </data>
+  <data name="Vpn_Protected" xml:space="preserve">
+    <value>Himoyalangan</value>
+  </data>
+  <data name="Vpn_ProtectedConnectionActive" xml:space="preserve">
+    <value>Himoyalangan ulanish faol.</value>
+  </data>
+  <data name="Vpn_ProtoNoResponse0Rx" xml:space="preserve">
+    <value>{0} protokoli ({1}:{2}) javob paketlarini olmadi (0 RX).</value>
+  </data>
+  <data name="Vpn_ProtoNotRegistered" xml:space="preserve">
+    <value>'{0}' transport protokoli konveyerda ro'yxatdan o'tmagan.</value>
+  </data>
+  <data name="Vpn_ProtoProviderThrottled16k" xml:space="preserve">
+    <value>{0} protokoli ({1}:{2}) provayder tomonidan cheklangan (16 KB dan keyin qotib qoldi).</value>
+  </data>
+  <data name="Vpn_ProtocolSwitched" xml:space="preserve">
+    <value>{0} protokoliga oʻtildi.</value>
+  </data>
+  <data name="Vpn_ProtocolUnavailableSwitching" xml:space="preserve">
+    <value>{0} dan javob yoʻq (0 RX). {1} ga oʻtilmoqda...</value>
+  </data>
+  <data name="Vpn_ReconnectAfterRoamFailed" xml:space="preserve">
+    <value>Tarmoq o'zgargandan keyin ulanishni tiklab bo'lmadi.</value>
+  </data>
+  <data name="Vpn_ReconnectRequiresPrev" xml:space="preserve">
+    <value>Avval o'rnatilgan ulanishsiz qayta ulanib bo'lmaydi.</value>
+  </data>
+  <data name="Vpn_ReconnectingAttempt" xml:space="preserve">
+    <value>Qayta ulanilmoqda ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_RedirectingTraffic" xml:space="preserve">
+    <value>Trafik tunnelga yoʻnaltirilmoqda...</value>
+  </data>
+  <data name="Vpn_ResolvingFastestNode" xml:space="preserve">
+    <value>Eng tezkor tugun qidirilmoqda (Happy Eyeballs)...</value>
+  </data>
+  <data name="Vpn_RestoringNetworkSettings" xml:space="preserve">
+    <value>Tarmoq sozlamalari va DNS tiklanmoqda...</value>
+  </data>
+  <data name="Vpn_Retry" xml:space="preserve">
+    <value>QAYTA URINISH</value>
+  </data>
+  <data name="Vpn_RingEmpty" xml:space="preserve">
+    <value>Protokollar va serverlar ro'yxati bo'sh.</value>
+  </data>
+  <data name="Vpn_RotatingProtocol" xml:space="preserve">
+    <value>Protokol {0} ga qayta ulanmoqda...</value>
+  </data>
+  <data name="Vpn_RxResponseTimeout" xml:space="preserve">
+    <value>Server soʻrovlarga javob bermayapti ({0} B yuborildi, 0 B olindi).</value>
+  </data>
+  <data name="Vpn_ScanningMtuHole" xml:space="preserve">
+    <value>MTU oynasi qidirilmoqda ({0} -&gt; {1} B, qadam {2})...</value>
+  </data>
+  <data name="Vpn_ServerLinkLost" xml:space="preserve">
+    <value>Server bilan aloqa uzildi.</value>
+  </data>
+  <data name="Vpn_ServerLinkLostReconnectFailed" xml:space="preserve">
+    <value>Server bilan aloqa uzildi. Ulanishni tiklab bo'lmadi.</value>
+  </data>
+  <data name="Vpn_ServerUnavailableTryingBackup" xml:space="preserve">
+    <value>{0} serveri mavjud emas yoki trafik yoʻq. Zaxira server sinalmoqda...</value>
+  </data>
+  <data name="Vpn_SessionCancelled" xml:space="preserve">
+    <value>Sessiya bekor qilindi.</value>
+  </data>
+  <data name="Vpn_StartAction" xml:space="preserve">
+    <value>BOSHLASH</value>
+  </data>
+  <data name="Vpn_StartingAdapter" xml:space="preserve">
+    <value>Adapter ishga tushirilmoqda ({0})...</value>
+  </data>
+  <data name="Vpn_StopAction" xml:space="preserve">
+    <value>TOʻXTATISH</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupNodeSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Yangi tugunga muvaffaqiyatli oʻtildi!</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupServerSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Yangi serverga muvaffaqiyatli oʻtildi!</value>
+  </data>
+  <data name="Vpn_SwitchingToAutonomousDns" xml:space="preserve">
+    <value>Obxodka avtonom himoyalangan DNS ga oʻtmoqda.</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupNode" xml:space="preserve">
+    <value>[SMART CONNECT] Zaxira tugunga oʻtilmoqda: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupServer" xml:space="preserve">
+    <value>[SMART CONNECT] Zaxira serverga oʻtilmoqda: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToCloudflareShield" xml:space="preserve">
+    <value>[FAILOVER] Toʻgʻridan-toʻgʻri kanal mavjud emas. Cloudflare Shield himoyasiga oʻtilmoqda...</value>
+  </data>
+  <data name="Vpn_SwitchingToDirectStream" xml:space="preserve">
+    <value>[FAILOVER] Bulutli qalqon mavjud emas. Toʻgʻridan-toʻgʻri Voile Stream ga oʻtilmoqda...</value>
+  </data>
+  <data name="Vpn_TestingMtuCandidate" xml:space="preserve">
+    <value>MTU tekshirilmoqda: {0} B...</value>
+  </data>
+  <data name="Vpn_ThirdPartyVpnWarning" xml:space="preserve">
+    <value>[DIQQAT] Faol boshqa VPN aniqlandi: '{0}'. Iltimos, uni oʻchiring!</value>
+  </data>
+  <data name="Vpn_TryingProtocol" xml:space="preserve">
+    <value>{0} orqali ulanilmoqda ({1}/{2})...</value>
+  </data>
+  <data name="Vpn_TxTransmissionFailed" xml:space="preserve">
+    <value>Chiquvchi uzatish xatosi (TX=0). Soket yoki mahalliy xavfsizlik devorini tekshiring.</value>
+  </data>
+  <data name="Vpn_VpnDisconnectedSystem" xml:space="preserve">
+    <value>[SYSTEM] VPN uzildi.</value>
+  </data>
+  <data name="WinPre_NoInternetAccess" xml:space="preserve">
+    <value>Internetga kirish yo'q: kompyuter hech bir tarmoq tuguniga ulana olmayapti.
+
+Tez-tez uchraydigan sabablar:
+• Avval ishlatilgan boshqa VPN ning Kill Switch funksiyasi chiquvchi trafikni bloklayapti.
+• Tarmoq kabeli yoki Wi-Fi uzilgan.
+
+Tarmoq ulanishini tekshiring va qayta urinib ko'ring.</value>
+  </data>
+  <data name="WinPre_NoPhysicalNet" xml:space="preserve">
+    <value>Tarmoqqa ulanish yo'q (Wi-Fi yoki tarmoq kabeli uzilgan).
+
+Jismoniy tarmoq ulanishini tekshiring va qayta urinib ko'ring.</value>
+  </data>
+</root>

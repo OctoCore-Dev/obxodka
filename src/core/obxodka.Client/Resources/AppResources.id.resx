@@ -1,0 +1,2726 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Acct_ActiveNow" xml:space="preserve">
+    <value>Aktif sekarang</value>
+  </data>
+  <data name="Acct_AdBlockDisabled" xml:space="preserve">
+    <value>Penyaringan iklan dan pelacak dinonaktifkan</value>
+  </data>
+  <data name="Acct_AttentionTitle" xml:space="preserve">
+    <value>Perhatian</value>
+  </data>
+  <data name="Acct_ButtonCancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Acct_ButtonConfirmDelete" xml:space="preserve">
+    <value>Ya, hapus</value>
+  </data>
+  <data name="Acct_ButtonConfirmYes" xml:space="preserve">
+    <value>Ya</value>
+  </data>
+  <data name="Acct_ButtonOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Acct_CannotDeleteCurrentDevice" xml:space="preserve">
+    <value>Tidak dapat menghapus perangkat saat ini.</value>
+  </data>
+  <data name="Acct_ConnectionProblem" xml:space="preserve">
+    <value>Masalah koneksi.</value>
+  </data>
+  <data name="Acct_DeleteAccountButton" xml:space="preserve">
+    <value>HAPUS AKUN</value>
+  </data>
+  <data name="Acct_DeleteAccountConfirm" xml:space="preserve">
+    <value>Hapus akun secara permanen? Tindakan ini tidak dapat dibatalkan.</value>
+  </data>
+  <data name="Acct_DeleteAccountFailed" xml:space="preserve">
+    <value>Gagal menghapus akun.</value>
+  </data>
+  <data name="Acct_DeleteAccountSuccess" xml:space="preserve">
+    <value>Akun berhasil dihapus.</value>
+  </data>
+  <data name="Acct_DeleteDeviceConfirm" xml:space="preserve">
+    <value>Hapus perangkat ini?</value>
+  </data>
+  <data name="Acct_DeleteDeviceTitle" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="Acct_DeletingProgress" xml:space="preserve">
+    <value>MENGHAPUS...</value>
+  </data>
+  <data name="Acct_ErrorTitle" xml:space="preserve">
+    <value>Kesalahan</value>
+  </data>
+  <data name="Acct_LoadDevicesFailed" xml:space="preserve">
+    <value>Gagal memuat daftar perangkat.</value>
+  </data>
+  <data name="Acct_LoginRequired" xml:space="preserve">
+    <value>Masuk terlebih dahulu.</value>
+  </data>
+  <data name="Acct_NoServerConnection" xml:space="preserve">
+    <value>Tidak ada koneksi ke server.</value>
+  </data>
+  <data name="Acct_PromoActivateFailed" xml:space="preserve">
+    <value>Gagal mengaktifkan kode.</value>
+  </data>
+  <data name="Acct_PromoActivatedSuccess" xml:space="preserve">
+    <value>Kode berhasil diaktifkan!</value>
+  </data>
+  <data name="Acct_ReferralCodePrompt" xml:space="preserve">
+    <value>Masukkan kode promo atau kode referral teman.</value>
+  </data>
+  <data name="Acct_ReferralCopiedMessage" xml:space="preserve">
+    <value>Kode referral Anda {0} telah disalin ke papan klip.</value>
+  </data>
+  <data name="Acct_ReferralCopiedTitle" xml:space="preserve">
+    <value>Disalin</value>
+  </data>
+  <data name="Acct_RemoveDeviceFailed" xml:space="preserve">
+    <value>Gagal menghapus perangkat.</value>
+  </data>
+  <data name="Acct_SuccessTitle" xml:space="preserve">
+    <value>Berhasil</value>
+  </data>
+  <data name="Api_HttpErrorFmt" xml:space="preserve">
+    <value>Kesalahan server {0}: {1}</value>
+  </data>
+  <data name="Api_NoInternet" xml:space="preserve">
+    <value>Tidak ada koneksi internet. Periksa jaringan Anda dan coba lagi.</value>
+  </data>
+  <data name="Api_ProfileLoadFailed" xml:space="preserve">
+    <value>Gagal memuat profil</value>
+  </data>
+  <data name="Api_ReachFailed" xml:space="preserve">
+    <value>Tidak dapat menghubungi server</value>
+  </data>
+  <data name="Api_SessionExpiredRemoved" xml:space="preserve">
+    <value>Sesi berakhir atau perangkat telah dihapus.</value>
+  </data>
+  <data name="Auth_ClipboardEmpty" xml:space="preserve">
+    <value>Papan klip kosong.</value>
+  </data>
+  <data name="Auth_ClipboardNoCode" xml:space="preserve">
+    <value>Kode 6 digit tidak ditemukan di papan klip.</value>
+  </data>
+  <data name="Auth_ClipboardReadFailed" xml:space="preserve">
+    <value>Gagal membaca papan klip.</value>
+  </data>
+  <data name="Auth_CodeVerificationFailed" xml:space="preserve">
+    <value>Gagal memverifikasi kode.</value>
+  </data>
+  <data name="Auth_ConnectionError" xml:space="preserve">
+    <value>Kesalahan koneksi server.</value>
+  </data>
+  <data name="Auth_EmailRequired" xml:space="preserve">
+    <value>Email belum diisi. Kembali.</value>
+  </data>
+  <data name="Auth_EnterSixDigitCode" xml:space="preserve">
+    <value>Masukkan kode 6 digit.</value>
+  </data>
+  <data name="Auth_EnterValidEmail" xml:space="preserve">
+    <value>Masukkan alamat email yang valid.</value>
+  </data>
+  <data name="Auth_GetCodeButton" xml:space="preserve">
+    <value>Dapatkan kode</value>
+  </data>
+  <data name="Auth_QrDesktopHint" xml:space="preserve">
+    <value>Pemindaian QR kamera didukung di Android. Di PC, gunakan kode 6 digit atau tempel tautan.</value>
+  </data>
+  <data name="Auth_QrInvalidPayload" xml:space="preserve">
+    <value>Kode QR tidak berisi data masuk Obxodka VPN.</value>
+  </data>
+  <data name="Auth_QrNoGoogleServicesHint" xml:space="preserve">
+    <value>Layanan Google Play tidak tersedia di perangkat ini, pemindaian QR kamera tidak dapat digunakan.
+
+Silakan masuk menggunakan kode 6 digit email.</value>
+  </data>
+  <data name="Auth_QrScanFailed" xml:space="preserve">
+    <value>Gagal memindai kode QR.</value>
+  </data>
+  <data name="Auth_QrScannerUnavailableTitle" xml:space="preserve">
+    <value>Pemindai QR tidak tersedia</value>
+  </data>
+  <data name="Auth_VerifyCodeButton" xml:space="preserve">
+    <value>Masuk</value>
+  </data>
+  <data name="Cli_AdminRequiredTitle" xml:space="preserve">
+    <value>HAK ADMINISTRATOR DIPERLUKAN</value>
+  </data>
+  <data name="Cli_AliasCardTitle" xml:space="preserve">
+    <value>ALIAS PERMANEN OBX (POWERSHELL)</value>
+  </data>
+  <data name="Cli_AliasInstalled" xml:space="preserve">
+    <value>Alias 'obx' dan 'obxodka' ditambahkan ke profil PowerShell.</value>
+  </data>
+  <data name="Cli_AuthFailedFmt" xml:space="preserve">
+    <value>Otorisasi gagal: {0}</value>
+  </data>
+  <data name="Cli_AutoInstallLabel" xml:space="preserve">
+    <value>Instal otomatis</value>
+  </data>
+  <data name="Cli_BalanceLabel" xml:space="preserve">
+    <value>Saldo</value>
+  </data>
+  <data name="Cli_BoolOff" xml:space="preserve">
+    <value>○ nonaktif (false)</value>
+  </data>
+  <data name="Cli_BoolOn" xml:space="preserve">
+    <value>● aktif (true)</value>
+  </data>
+  <data name="Cli_BypassRuEnabled" xml:space="preserve">
+    <value>bypass-ru = true (bypass RU wajib)</value>
+  </data>
+  <data name="Cli_BypassRuLockedWarn" xml:space="preserve">
+    <value>'bypass-ru' dikunci aktif untuk melindungi alamat IP dari pemblokiran.</value>
+  </data>
+  <data name="Cli_BytesUnitFmt" xml:space="preserve">
+    <value>{0} byte</value>
+  </data>
+  <data name="Cli_CodeSentToFmt" xml:space="preserve">
+    <value>Kode verifikasi dikirim ke {0}.</value>
+  </data>
+  <data name="Cli_ColAddress" xml:space="preserve">
+    <value>ALAMAT</value>
+  </data>
+  <data name="Cli_ColAlias" xml:space="preserve">
+    <value>ALIAS</value>
+  </data>
+  <data name="Cli_ColCommand" xml:space="preserve">
+    <value>PERINTAH</value>
+  </data>
+  <data name="Cli_ColDescription" xml:space="preserve">
+    <value>DESKRIPSI</value>
+  </data>
+  <data name="Cli_ColLocation" xml:space="preserve">
+    <value>LOKASI</value>
+  </data>
+  <data name="Cli_ColParam" xml:space="preserve">
+    <value>PARAMETER</value>
+  </data>
+  <data name="Cli_ColPing" xml:space="preserve">
+    <value>PING</value>
+  </data>
+  <data name="Cli_ColRule" xml:space="preserve">
+    <value>ATURAN</value>
+  </data>
+  <data name="Cli_ColStatus" xml:space="preserve">
+    <value>STATUS</value>
+  </data>
+  <data name="Cli_ColType" xml:space="preserve">
+    <value>TIPE</value>
+  </data>
+  <data name="Cli_ColValue" xml:space="preserve">
+    <value>NILAI</value>
+  </data>
+  <data name="Cli_CompletionUsage" xml:space="preserve">
+    <value>Tentukan shell: obx completion powershell | bash | zsh</value>
+  </data>
+  <data name="Cli_ConfigUsage" xml:space="preserve">
+    <value>Penggunaan: obx config get [key] | obx config set &lt;key&gt; &lt;value&gt;</value>
+  </data>
+  <data name="Cli_ConnectFailedStateFmt" xml:space="preserve">
+    <value>Gagal membangun koneksi (status: {0}).</value>
+  </data>
+  <data name="Cli_ConnectFlagsLabelFmt" xml:space="preserve">
+    <value>Opsi connect: {0}</value>
+  </data>
+  <data name="Cli_ConnectHintFmt" xml:space="preserve">
+    <value>Sambungkan: {0}</value>
+  </data>
+  <data name="Cli_ConnectingToFmt" xml:space="preserve">
+    <value>Menghubungkan ke {0} ({1}:{2})...</value>
+  </data>
+  <data name="Cli_ConnectionErrorTitle" xml:space="preserve">
+    <value>KESALAHAN KONEKSI</value>
+  </data>
+  <data name="Cli_DetailsLabel" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="Cli_DiagCardTitle" xml:space="preserve">
+    <value>DIAGNOSTIK OBXODKA</value>
+  </data>
+  <data name="Cli_DiagNoneDetectedCheck" xml:space="preserve">
+    <value>✔ tidak ada</value>
+  </data>
+  <data name="Cli_DiagSpinner" xml:space="preserve">
+    <value>Mendiagnosis jaringan, DNS Anti-Poison, dan izin terowongan...</value>
+  </data>
+  <data name="Cli_DisconnectAndRestoreHint" xml:space="preserve">
+    <value>Putuskan dan pulihkan rute</value>
+  </data>
+  <data name="Cli_DisconnectedRestored" xml:space="preserve">
+    <value>Terowongan terputus, rute dan DNS dipulihkan.</value>
+  </data>
+  <data name="Cli_DisconnectingTunnel" xml:space="preserve">
+    <value>Memutus terowongan dan mengembalikan rute sistem...</value>
+  </data>
+  <data name="Cli_EnterCodePrompt" xml:space="preserve">
+    <value>Masukkan kode dari email: </value>
+  </data>
+  <data name="Cli_EnterEmailHint" xml:space="preserve">
+    <value>Masukkan email (mis.: obx auth --email user@example.com).</value>
+  </data>
+  <data name="Cli_ExpectedBoolFmt" xml:space="preserve">
+    <value>Diharapkan true/false (atau on/off, 1/0), diterima: '{0}'.</value>
+  </data>
+  <data name="Cli_FetchingServers" xml:space="preserve">
+    <value>Mengambil daftar server...</value>
+  </data>
+  <data name="Cli_FindingBestServer" xml:space="preserve">
+    <value>Mencari server optimal...</value>
+  </data>
+  <data name="Cli_HelpAlias" xml:space="preserve">
+    <value>Pasang alias permanen 'obx'</value>
+  </data>
+  <data name="Cli_HelpCompletion" xml:space="preserve">
+    <value>Skrip pelengkap otomatis shell</value>
+  </data>
+  <data name="Cli_HelpConfig" xml:space="preserve">
+    <value>Pengaturan (lang, kill-switch, adblock...)</value>
+  </data>
+  <data name="Cli_HelpConnect" xml:space="preserve">
+    <value>Hubungkan ke VPN + TUI langsung</value>
+  </data>
+  <data name="Cli_HelpDiag" xml:space="preserve">
+    <value>Diagnostik izin, DNS &amp; API</value>
+  </data>
+  <data name="Cli_HelpDisconnect" xml:space="preserve">
+    <value>Putuskan terowongan aktif</value>
+  </data>
+  <data name="Cli_HelpLogin" xml:space="preserve">
+    <value>Masuk melalui email</value>
+  </data>
+  <data name="Cli_HelpLogout" xml:space="preserve">
+    <value>Keluar dan hapus token</value>
+  </data>
+  <data name="Cli_HelpServers" xml:space="preserve">
+    <value>Daftar server dan uji ping</value>
+  </data>
+  <data name="Cli_HelpSplit" xml:space="preserve">
+    <value>Aturan split-tunneling</value>
+  </data>
+  <data name="Cli_HelpStatus" xml:space="preserve">
+    <value>Status terowongan &amp; grafik</value>
+  </data>
+  <data name="Cli_HelpWhoami" xml:space="preserve">
+    <value>Tampilkan akun &amp; saldo waktu</value>
+  </data>
+  <data name="Cli_HideLogs" xml:space="preserve">
+    <value>Sembunyikan log</value>
+  </data>
+  <data name="Cli_HintLinuxSudo" xml:space="preserve">
+    <value>Jalankan dengan: sudo obxodka start (atau sudo obx start)</value>
+  </data>
+  <data name="Cli_HintWinAdmin" xml:space="preserve">
+    <value>Buka PowerShell sebagai Administrator dan jalankan: obx start</value>
+  </data>
+  <data name="Cli_InvalidCodeShort" xml:space="preserve">
+    <value>kode tidak valid</value>
+  </data>
+  <data name="Cli_LoadingProfile" xml:space="preserve">
+    <value>Memuat profil...</value>
+  </data>
+  <data name="Cli_LogErrorFmt" xml:space="preserve">
+    <value>KESALAHAN: {0}</value>
+  </data>
+  <data name="Cli_LogStateFmt" xml:space="preserve">
+    <value>Status: {0}</value>
+  </data>
+  <data name="Cli_LoginSuccessFmt" xml:space="preserve">
+    <value>Masuk sebagai: {0}</value>
+  </data>
+  <data name="Cli_LogoutSuccess" xml:space="preserve">
+    <value>Sesi dibersihkan, token lokal dihapus.</value>
+  </data>
+  <data name="Cli_ManualLabel" xml:space="preserve">
+    <value>Atau manual</value>
+  </data>
+  <data name="Cli_NoActiveTunnelInfo" xml:space="preserve">
+    <value>Tidak ada terowongan VPN CLI yang aktif.</value>
+  </data>
+  <data name="Cli_NoActiveTunnelJsonMsg" xml:space="preserve">
+    <value>Tidak ada terowongan aktif</value>
+  </data>
+  <data name="Cli_NoAvailableServers" xml:space="preserve">
+    <value>tidak ada server tersedia</value>
+  </data>
+  <data name="Cli_NoCodeEntered" xml:space="preserve">
+    <value>Kode verifikasi belum dimasukkan.</value>
+  </data>
+  <data name="Cli_NotAuthorizedConnectError" xml:space="preserve">
+    <value>Belum masuk. Jalankan dulu: obx auth</value>
+  </data>
+  <data name="Cli_NotAuthorizedWarn" xml:space="preserve">
+    <value>Belum masuk. Jalankan: obx auth</value>
+  </data>
+  <data name="Cli_PingingServersFmt" xml:space="preserve">
+    <value>Mengukur ping ke {0} server...</value>
+  </data>
+  <data name="Cli_PreflightFailedFmt" xml:space="preserve">
+    <value>Pemeriksaan jaringan gagal: {0}</value>
+  </data>
+  <data name="Cli_PrivNeedAdmin" xml:space="preserve">
+    <value>Diperlukan menjalankan sebagai administrator</value>
+  </data>
+  <data name="Cli_PrivNeedSudoTun" xml:space="preserve">
+    <value>Memerlukan sudo (root) dan /dev/net/tun</value>
+  </data>
+  <data name="Cli_ProfileCardTitle" xml:space="preserve">
+    <value>PROFIL OBXODKA</value>
+  </data>
+  <data name="Cli_Protection" xml:space="preserve">
+    <value>Proteksi</value>
+  </data>
+  <data name="Cli_Protocol" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="Cli_ReasonLabel" xml:space="preserve">
+    <value>Alasan</value>
+  </data>
+  <data name="Cli_ReloadShellHint" xml:space="preserve">
+    <value>Buka ulang terminal atau jalankan: . $PROFILE</value>
+  </data>
+  <data name="Cli_ReloginRequiredFmt" xml:space="preserve">
+    <value>Perlu masuk ulang: {0}</value>
+  </data>
+  <data name="Cli_Rx" xml:space="preserve">
+    <value>Unduh</value>
+  </data>
+  <data name="Cli_SendCodeFailedFmt" xml:space="preserve">
+    <value>Gagal mengirim kode: {0}</value>
+  </data>
+  <data name="Cli_SendingCodeFmt" xml:space="preserve">
+    <value>Mengirim kode verifikasi ke {0}...</value>
+  </data>
+  <data name="Cli_Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Cli_ServerNotFoundFmt" xml:space="preserve">
+    <value>Server '{0}' tidak ditemukan. Periksa daftar: obx servers</value>
+  </data>
+  <data name="Cli_ShowLogs" xml:space="preserve">
+    <value>Tampilkan log</value>
+  </data>
+  <data name="Cli_SolutionLabel" xml:space="preserve">
+    <value>Solusi</value>
+  </data>
+  <data name="Cli_SplitAddedFmt" xml:space="preserve">
+    <value>Ditambahkan ke pengecualian: {0}</value>
+  </data>
+  <data name="Cli_SplitEmptyInfo" xml:space="preserve">
+    <value>Daftar pengecualian split-tunnel kosong. Tambah: obx split add discord.exe</value>
+  </data>
+  <data name="Cli_SplitRemovedFmt" xml:space="preserve">
+    <value>Dihapus dari pengecualian: {0}</value>
+  </data>
+  <data name="Cli_SplitRuleNotFoundFmt" xml:space="preserve">
+    <value>Aturan '{0}' tidak ditemukan.</value>
+  </data>
+  <data name="Cli_SplitTypeApp" xml:space="preserve">
+    <value>Aplikasi</value>
+  </data>
+  <data name="Cli_SplitTypeDomain" xml:space="preserve">
+    <value>Domain / IP</value>
+  </data>
+  <data name="Cli_SplitUsage" xml:space="preserve">
+    <value>Penggunaan: obx split list | add &lt;domain-or-exe&gt; | remove &lt;domain-or-exe&gt;</value>
+  </data>
+  <data name="Cli_StartCmdLabel" xml:space="preserve">
+    <value>Mulai</value>
+  </data>
+  <data name="Cli_StateLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Cli_StatusCardTitle" xml:space="preserve">
+    <value>STATUS OBXODKA</value>
+  </data>
+  <data name="Cli_StopSignalFailedFmt" xml:space="preserve">
+    <value>Gagal menghentikan PID {0}: {1}</value>
+  </data>
+  <data name="Cli_StopSignalSentFmt" xml:space="preserve">
+    <value>Sinyal berhenti dikirim ke PID {0}.</value>
+  </data>
+  <data name="Cli_SystemLabel" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Cli_ThirdPartyVpnFmt" xml:space="preserve">
+    <value>VPN pihak ketiga terdeteksi: {0}</value>
+  </data>
+  <data name="Cli_TunnelPrivLabel" xml:space="preserve">
+    <value>Izin terowongan</value>
+  </data>
+  <data name="Cli_Tx" xml:space="preserve">
+    <value>Unggah</value>
+  </data>
+  <data name="Cli_UnknownCmdFmt" xml:space="preserve">
+    <value>Perintah tidak dikenal: '{0}'. Jalankan 'obx --help' untuk bantuan.</value>
+  </data>
+  <data name="Cli_UnknownKeyFmt" xml:space="preserve">
+    <value>Kunci tidak dikenal '{0}'. Tersedia: protocol, lang, {1}</value>
+  </data>
+  <data name="Cli_UnknownLangFmt" xml:space="preserve">
+    <value>Bahasa tidak dikenal '{0}'. Tersedia: auto, {1}</value>
+  </data>
+  <data name="Cli_UnknownProtoFmt" xml:space="preserve">
+    <value>Protokol tidak dikenal '{0}'. Tersedia: auto, stream, ws, xhttp, reality</value>
+  </data>
+  <data name="Cli_Uptime" xml:space="preserve">
+    <value>Waktu aktif</value>
+  </data>
+  <data name="Cli_VerifyingSession" xml:space="preserve">
+    <value>Memverifikasi kode dan membuat sesi...</value>
+  </data>
+  <data name="Cli_VpnConflictsLabel" xml:space="preserve">
+    <value>Konflik VPN</value>
+  </data>
+  <data name="Cli_ZeroBalanceTopUp" xml:space="preserve">
+    <value>0 j (isi saldo)</value>
+  </data>
+  <data name="Err_AccountBanned" xml:space="preserve">
+    <value>Akun Anda diblokir</value>
+  </data>
+  <data name="Err_AuthFailedPrefix" xml:space="preserve">
+    <value>Kesalahan masuk: {0}</value>
+  </data>
+  <data name="Err_BadGateway" xml:space="preserve">
+    <value>Server sementara tidak tersedia (502/504). Silakan coba lagi nanti.</value>
+  </data>
+  <data name="Err_DeviceLimit" xml:space="preserve">
+    <value>Batas perangkat tercapai (maks. 3)</value>
+  </data>
+  <data name="Err_DuplicateDevice" xml:space="preserve">
+    <value>Akun sudah terdaftar di perangkat ini. Silakan masuk.</value>
+  </data>
+  <data name="Err_EmailTaken" xml:space="preserve">
+    <value>Email ini sudah digunakan.</value>
+  </data>
+  <data name="Err_InternalServer" xml:space="preserve">
+    <value>Kesalahan server internal (500). Coba lagi nanti.</value>
+  </data>
+  <data name="Err_InvalidCredentials" xml:space="preserve">
+    <value>Email atau kata sandi salah</value>
+  </data>
+  <data name="Err_NetworkUnreachable" xml:space="preserve">
+    <value>Tidak ada koneksi server. Periksa internet Anda atau nonaktifkan VPN/AdGuard lokal.</value>
+  </data>
+  <data name="Err_ServerTryLater" xml:space="preserve">
+    <value>Kesalahan server. Coba lagi nanti.</value>
+  </data>
+  <data name="Err_SslBlocked" xml:space="preserve">
+    <value>Kesalahan koneksi aman. Nonaktifkan VPN lain, AdGuard, atau antivirus yang memblokir lalu lintas.</value>
+  </data>
+  <data name="Err_Unauthorized" xml:space="preserve">
+    <value>Akun tidak ditemukan atau kata sandi salah</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>Terjadi kesalahan tak terduga</value>
+  </data>
+  <data name="Err_UnknownRegistration" xml:space="preserve">
+    <value>Kesalahan pendaftaran tidak diketahui</value>
+  </data>
+  <data name="Fmt_DurationHms" xml:space="preserve">
+    <value>{0}j {1:D2}m {2:D2}d</value>
+  </data>
+  <data name="Fmt_DurationMs" xml:space="preserve">
+    <value>{0:D2}m {1:D2}d</value>
+  </data>
+  <data name="Fmt_DurationZero" xml:space="preserve">
+    <value>0j 00m 00d</value>
+  </data>
+  <data name="Lang_SystemAuto" xml:space="preserve">
+    <value>Sistem (Otomatis)</value>
+  </data>
+  <data name="Loc_City_Almaty" xml:space="preserve">
+    <value>Almaty</value>
+  </data>
+  <data name="Loc_City_Amsterdam" xml:space="preserve">
+    <value>Amsterdam</value>
+  </data>
+  <data name="Loc_City_Ashburn" xml:space="preserve">
+    <value>Ashburn</value>
+  </data>
+  <data name="Loc_City_Atlanta" xml:space="preserve">
+    <value>Atlanta</value>
+  </data>
+  <data name="Loc_City_Berlin" xml:space="preserve">
+    <value>Berlin</value>
+  </data>
+  <data name="Loc_City_Chicago" xml:space="preserve">
+    <value>Chicago</value>
+  </data>
+  <data name="Loc_City_Copenhagen" xml:space="preserve">
+    <value>Kopenhagen</value>
+  </data>
+  <data name="Loc_City_Dallas" xml:space="preserve">
+    <value>Dallas</value>
+  </data>
+  <data name="Loc_City_Dubai" xml:space="preserve">
+    <value>Dubai</value>
+  </data>
+  <data name="Loc_City_Falkenstein" xml:space="preserve">
+    <value>Falkenstein</value>
+  </data>
+  <data name="Loc_City_Frankfurt" xml:space="preserve">
+    <value>Frankfurt</value>
+  </data>
+  <data name="Loc_City_Helsinki" xml:space="preserve">
+    <value>Helsinki</value>
+  </data>
+  <data name="Loc_City_HongKong" xml:space="preserve">
+    <value>Hong Kong</value>
+  </data>
+  <data name="Loc_City_Istanbul" xml:space="preserve">
+    <value>Istanbul</value>
+  </data>
+  <data name="Loc_City_London" xml:space="preserve">
+    <value>London</value>
+  </data>
+  <data name="Loc_City_LosAngeles" xml:space="preserve">
+    <value>Los Angeles</value>
+  </data>
+  <data name="Loc_City_Madrid" xml:space="preserve">
+    <value>Madrid</value>
+  </data>
+  <data name="Loc_City_Miami" xml:space="preserve">
+    <value>Miami</value>
+  </data>
+  <data name="Loc_City_Milan" xml:space="preserve">
+    <value>Milan</value>
+  </data>
+  <data name="Loc_City_Montreal" xml:space="preserve">
+    <value>Montreal</value>
+  </data>
+  <data name="Loc_City_Munich" xml:space="preserve">
+    <value>Munich</value>
+  </data>
+  <data name="Loc_City_NewJersey" xml:space="preserve">
+    <value>New Jersey</value>
+  </data>
+  <data name="Loc_City_NewYork" xml:space="preserve">
+    <value>New York</value>
+  </data>
+  <data name="Loc_City_Nuremberg" xml:space="preserve">
+    <value>Nuremberg</value>
+  </data>
+  <data name="Loc_City_Osaka" xml:space="preserve">
+    <value>Osaka</value>
+  </data>
+  <data name="Loc_City_Oslo" xml:space="preserve">
+    <value>Oslo</value>
+  </data>
+  <data name="Loc_City_Paris" xml:space="preserve">
+    <value>Paris</value>
+  </data>
+  <data name="Loc_City_Prague" xml:space="preserve">
+    <value>Praha</value>
+  </data>
+  <data name="Loc_City_Riga" xml:space="preserve">
+    <value>Riga</value>
+  </data>
+  <data name="Loc_City_Rome" xml:space="preserve">
+    <value>Roma</value>
+  </data>
+  <data name="Loc_City_SanJose" xml:space="preserve">
+    <value>San Jose</value>
+  </data>
+  <data name="Loc_City_Seattle" xml:space="preserve">
+    <value>Seattle</value>
+  </data>
+  <data name="Loc_City_Singapore" xml:space="preserve">
+    <value>Singapura</value>
+  </data>
+  <data name="Loc_City_Stockholm" xml:space="preserve">
+    <value>Stockholm</value>
+  </data>
+  <data name="Loc_City_Tallinn" xml:space="preserve">
+    <value>Tallinn</value>
+  </data>
+  <data name="Loc_City_Tashkent" xml:space="preserve">
+    <value>Tashkent</value>
+  </data>
+  <data name="Loc_City_Tokyo" xml:space="preserve">
+    <value>Tokyo</value>
+  </data>
+  <data name="Loc_City_Toronto" xml:space="preserve">
+    <value>Toronto</value>
+  </data>
+  <data name="Loc_City_Vienna" xml:space="preserve">
+    <value>Wina</value>
+  </data>
+  <data name="Loc_City_Vilnius" xml:space="preserve">
+    <value>Vilnius</value>
+  </data>
+  <data name="Loc_City_Warsaw" xml:space="preserve">
+    <value>Warsawa</value>
+  </data>
+  <data name="Loc_City_Zurich" xml:space="preserve">
+    <value>Zurich</value>
+  </data>
+  <data name="Loc_Country_AE" xml:space="preserve">
+    <value>UEA</value>
+  </data>
+  <data name="Loc_Country_AT" xml:space="preserve">
+    <value>Austria</value>
+  </data>
+  <data name="Loc_Country_CA" xml:space="preserve">
+    <value>Kanada</value>
+  </data>
+  <data name="Loc_Country_CH" xml:space="preserve">
+    <value>Swiss</value>
+  </data>
+  <data name="Loc_Country_CZ" xml:space="preserve">
+    <value>Ceko</value>
+  </data>
+  <data name="Loc_Country_DE" xml:space="preserve">
+    <value>Jerman</value>
+  </data>
+  <data name="Loc_Country_DK" xml:space="preserve">
+    <value>Denmark</value>
+  </data>
+  <data name="Loc_Country_EE" xml:space="preserve">
+    <value>Estonia</value>
+  </data>
+  <data name="Loc_Country_ES" xml:space="preserve">
+    <value>Spanyol</value>
+  </data>
+  <data name="Loc_Country_FI" xml:space="preserve">
+    <value>Finlandia</value>
+  </data>
+  <data name="Loc_Country_FR" xml:space="preserve">
+    <value>Prancis</value>
+  </data>
+  <data name="Loc_Country_GB" xml:space="preserve">
+    <value>Britania Raya</value>
+  </data>
+  <data name="Loc_Country_HK" xml:space="preserve">
+    <value>Hong Kong</value>
+  </data>
+  <data name="Loc_Country_IT" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+  <data name="Loc_Country_JP" xml:space="preserve">
+    <value>Jepang</value>
+  </data>
+  <data name="Loc_Country_KZ" xml:space="preserve">
+    <value>Kazakhstan</value>
+  </data>
+  <data name="Loc_Country_LT" xml:space="preserve">
+    <value>Lituania</value>
+  </data>
+  <data name="Loc_Country_LV" xml:space="preserve">
+    <value>Latvia</value>
+  </data>
+  <data name="Loc_Country_NL" xml:space="preserve">
+    <value>Belanda</value>
+  </data>
+  <data name="Loc_Country_NO" xml:space="preserve">
+    <value>Norwegia</value>
+  </data>
+  <data name="Loc_Country_PL" xml:space="preserve">
+    <value>Polandia</value>
+  </data>
+  <data name="Loc_Country_SE" xml:space="preserve">
+    <value>Swedia</value>
+  </data>
+  <data name="Loc_Country_SG" xml:space="preserve">
+    <value>Singapura</value>
+  </data>
+  <data name="Loc_Country_TR" xml:space="preserve">
+    <value>Turki</value>
+  </data>
+  <data name="Loc_Country_US" xml:space="preserve">
+    <value>Amerika Serikat</value>
+  </data>
+  <data name="Loc_Country_UZ" xml:space="preserve">
+    <value>Uzbekistan</value>
+  </data>
+  <data name="Loc_MirrorsTag" xml:space="preserve">
+    <value>Cermin</value>
+  </data>
+  <data name="Proto_BadgeAuto" xml:space="preserve">
+    <value>Memilih...</value>
+  </data>
+  <data name="Proto_DescReality" xml:space="preserve">
+    <value>Protokol stealth langsung dengan autentikasi SessionID pra-TLS dan kamuflase situs.</value>
+  </data>
+  <data name="Proto_DescWs" xml:space="preserve">
+    <value>Perisai cloud terenkripsi melalui WebSocket di atas CDN untuk menembus blokir ketat.</value>
+  </data>
+  <data name="Proto_DescXhttp" xml:space="preserve">
+    <value>Transpor HTTP terpisah (GET/POST) yang tangguh terhadap DPI agresif.</value>
+  </data>
+  <data name="Proto_ShortAuto" xml:space="preserve">
+    <value>otomatis</value>
+  </data>
+  <data name="Set_AddExeFailed" xml:space="preserve">
+    <value>Gagal menambahkan file .exe.</value>
+  </data>
+  <data name="Set_ButtonReset" xml:space="preserve">
+    <value>Setel ulang</value>
+  </data>
+  <data name="Set_DeleteRuleConfirm" xml:space="preserve">
+    <value>Hapus aturan?</value>
+  </data>
+  <data name="Set_DeleteRuleTitle" xml:space="preserve">
+    <value>Hapus aturan</value>
+  </data>
+  <data name="Set_InvalidDomainOrIp" xml:space="preserve">
+    <value>Masukkan domain atau alamat IP yang valid.</value>
+  </data>
+  <data name="Set_LoadAppsFailed" xml:space="preserve">
+    <value>Gagal memuat daftar aplikasi.</value>
+  </data>
+  <data name="Set_ResetRulesConfirm" xml:space="preserve">
+    <value>Setel ulang semua aturan bypass VPN untuk aplikasi?</value>
+  </data>
+  <data name="Set_ResetRulesTitle" xml:space="preserve">
+    <value>Atur Ulang</value>
+  </data>
+  <data name="Set_RuleAlreadyExists" xml:space="preserve">
+    <value>Aturan sudah ada.</value>
+  </data>
+  <data name="Set_SpeedTestBtnStart" xml:space="preserve">
+    <value>TES</value>
+  </data>
+  <data name="Set_SpeedTestBtnStop" xml:space="preserve">
+    <value>HENTI</value>
+  </data>
+  <data name="Set_SpeedTestConnecting" xml:space="preserve">
+    <value>Menghubungkan dan mengukur ping...</value>
+  </data>
+  <data name="Set_SpeedTestFailed" xml:space="preserve">
+    <value>Tes gagal (periksa jaringan)</value>
+  </data>
+  <data name="Set_SpeedTestStarting" xml:space="preserve">
+    <value>Memulai uji kecepatan...</value>
+  </data>
+  <data name="Set_VpnDisconnectRequired" xml:space="preserve">
+    <value>Putuskan VPN untuk mengubah daftar aplikasi.</value>
+  </data>
+  <data name="Store_PaymentPendingBody" xml:space="preserve">
+    <value>Pembayaran sedang diproses oleh Google Play.</value>
+  </data>
+  <data name="Store_PaymentPendingTitle" xml:space="preserve">
+    <value>Tertunda</value>
+  </data>
+  <data name="Store_PaymentSuccessBody" xml:space="preserve">
+    <value>Pembayaran berhasil! Saldo Anda telah ditambahkan.</value>
+  </data>
+  <data name="Store_PaymentSuccessHours" xml:space="preserve">
+    <value>Pembayaran berhasil! Jam telah ditambahkan ke saldo Anda.</value>
+  </data>
+  <data name="Store_PaymentSuccessTitle" xml:space="preserve">
+    <value>Berhasil</value>
+  </data>
+  <data name="Store_PaymentVerifyError" xml:space="preserve">
+    <value>Kesalahan server saat menambahkan jam. Pastikan internet aktif dan coba lagi.</value>
+  </data>
+  <data name="Store_ThemeAppliedSuccess" xml:space="preserve">
+    <value>Tema berhasil diterapkan!</value>
+  </data>
+  <data name="Store_ThemeApplyFailed" xml:space="preserve">
+    <value>Gagal menerapkan tema.</value>
+  </data>
+  <data name="Store_ThemeDeletedSuccess" xml:space="preserve">
+    <value>Tema dihapus.</value>
+  </data>
+  <data name="Store_ThemeResetConfirm" xml:space="preserve">
+    <value>Setel ulang tema ke default?</value>
+  </data>
+  <data name="UiAuth_BrandTitle" xml:space="preserve">
+    <value>OBXODKA</value>
+  </data>
+  <data name="UiAuth_ChangeEmail" xml:space="preserve">
+    <value>Ubah Email</value>
+  </data>
+  <data name="UiAuth_CodeHintAndroid" xml:space="preserve">
+    <value>Masukkan kode 6 digit dari email atau jendela QR di situs.</value>
+  </data>
+  <data name="UiAuth_CodeHintDefault" xml:space="preserve">
+    <value>Masukkan kode 6 digit yang dikirim ke Email Anda.</value>
+  </data>
+  <data name="UiAuth_CodePlaceholder" xml:space="preserve">
+    <value>Kode 6 digit</value>
+  </data>
+  <data name="UiAuth_CodeSentTarget" xml:space="preserve">
+    <value>Kode dikirim ke {0}.
+Masukkan kode 6 digit dari email:</value>
+  </data>
+  <data name="UiAuth_ConnFailTitle" xml:space="preserve">
+    <value>Kegagalan koneksi</value>
+  </data>
+  <data name="UiAuth_EmailPlaceholder" xml:space="preserve">
+    <value>Email Anda</value>
+  </data>
+  <data name="UiAuth_InvalidEmailTitle" xml:space="preserve">
+    <value>Email tidak valid</value>
+  </data>
+  <data name="UiAuth_PasteCodeBtn" xml:space="preserve">
+    <value>Tempel kode dari papan klip</value>
+  </data>
+  <data name="UiAuth_ScanQrBtn" xml:space="preserve">
+    <value>Pindai kode QR dari situs</value>
+  </data>
+  <data name="UiAuth_SendErrorTitle" xml:space="preserve">
+    <value>Kesalahan pengiriman</value>
+  </data>
+  <data name="UiAuth_SpamHint" xml:space="preserve">
+    <value>Kode dikirim ke email Anda, periksa folder Spam.
+Akun resmi: no-reply.obxodkavpn@gmail.com</value>
+  </data>
+  <data name="UiAuth_Subtitle" xml:space="preserve">
+    <value>Masuk dan daftar cepat tanpa kata sandi. Satu klik — Anda terlindungi.</value>
+  </data>
+  <data name="UiAuth_TypoBody" xml:space="preserve">
+    <value>Kesalahan ditemukan pada alamat:
+{0}
+
+Maksud Anda:
+{1}?
+
+Perbaiki alamat?</value>
+  </data>
+  <data name="UiAuth_TypoTitle" xml:space="preserve">
+    <value>Kemungkinan salah ketik</value>
+  </data>
+  <data name="UiAv_AccountLabel" xml:space="preserve">
+    <value>Akun</value>
+  </data>
+  <data name="UiAv_AdBlockDesc" xml:space="preserve">
+    <value>Saring iklan dan pelacak pada tingkat paket DNS</value>
+  </data>
+  <data name="UiAv_AddBtn" xml:space="preserve">
+    <value>Tambah</value>
+  </data>
+  <data name="UiAv_AuthCodeSentFmt" xml:space="preserve">
+    <value>Kode dikirim ke {0}. Periksa email Anda.</value>
+  </data>
+  <data name="UiAv_AuthEnterCode" xml:space="preserve">
+    <value>Masukkan kode dari email.</value>
+  </data>
+  <data name="UiAv_AuthEnterEmail" xml:space="preserve">
+    <value>Masukkan alamat email yang valid.</value>
+  </data>
+  <data name="UiAv_AuthInvalidCode" xml:space="preserve">
+    <value>Kode verifikasi tidak valid.</value>
+  </data>
+  <data name="UiAv_AuthSendFailed" xml:space="preserve">
+    <value>Gagal mengirim kode.</value>
+  </data>
+  <data name="UiAv_AuthSendingCode" xml:space="preserve">
+    <value>Mengirim kode verifikasi...</value>
+  </data>
+  <data name="UiAv_AuthVerifyingCode" xml:space="preserve">
+    <value>Memverifikasi kode...</value>
+  </data>
+  <data name="UiAv_AutoRecommended" xml:space="preserve">
+    <value>Otomatis (Disarankan)</value>
+  </data>
+  <data name="UiAv_AutoRecommendedDesc" xml:space="preserve">
+    <value>Pemilihan cerdas dan rotasi transport instan saat diblokir</value>
+  </data>
+  <data name="UiAv_AutoReconnectDesc" xml:space="preserve">
+    <value>Pulihkan sesi secara otomatis saat jaringan berubah</value>
+  </data>
+  <data name="UiAv_BalanceDaysFmt" xml:space="preserve">
+    <value>{0} hr {1} j</value>
+  </data>
+  <data name="UiAv_BalanceHoursFmt" xml:space="preserve">
+    <value>{0:F1} j</value>
+  </data>
+  <data name="UiAv_BalanceTimeLabel" xml:space="preserve">
+    <value>Saldo waktu</value>
+  </data>
+  <data name="UiAv_BlockIpv6Desc" xml:space="preserve">
+    <value>Nonaktifkan lalu lintas IPv6 jika node tidak memiliki perutean IPv6</value>
+  </data>
+  <data name="UiAv_BlockIpv6Title" xml:space="preserve">
+    <value>Perlindungan kebocoran IPv6</value>
+  </data>
+  <data name="UiAv_ClientVersionLabel" xml:space="preserve">
+    <value>Versi klien</value>
+  </data>
+  <data name="UiAv_ConnectionProtocol" xml:space="preserve">
+    <value>Protokol koneksi</value>
+  </data>
+  <data name="UiAv_DeleteDeviceFailed" xml:space="preserve">
+    <value>Gagal menghapus perangkat: {0}</value>
+  </data>
+  <data name="UiAv_DeviceRemoved" xml:space="preserve">
+    <value>Perangkat dihapus dari akun.</value>
+  </data>
+  <data name="UiAv_DiagApiFail" xml:space="preserve">
+    <value>✖ Tidak terjangkau</value>
+  </data>
+  <data name="UiAv_DiagApiOk" xml:space="preserve">
+    <value>✔ Terjangkau ({0} ms)</value>
+  </data>
+  <data name="UiAv_DiagConflictLine" xml:space="preserve">
+    <value>Konflik VPN: {0}</value>
+  </data>
+  <data name="UiAv_DiagConflictNone" xml:space="preserve">
+    <value>tidak terdeteksi</value>
+  </data>
+  <data name="UiAv_DiagDnsUnresolved" xml:space="preserve">
+    <value>gagal menyelesaikan</value>
+  </data>
+  <data name="UiAv_DiagHeader" xml:space="preserve">
+    <value>Diagnostik jaringan &amp; hak TUN</value>
+  </data>
+  <data name="UiAv_DiagInitialHint" xml:space="preserve">
+    <value>Klik "Jalankan diagnostik" untuk memeriksa izin, DNS, dan API.</value>
+  </data>
+  <data name="UiAv_DiagMtuLine" xml:space="preserve">
+    <value>Smart MTU: {0} byte</value>
+  </data>
+  <data name="UiAv_DiagOsLine" xml:space="preserve">
+    <value>OS: {0}</value>
+  </data>
+  <data name="UiAv_DiagPrivFail" xml:space="preserve">
+    <value>✖ Tidak ada izin</value>
+  </data>
+  <data name="UiAv_DiagRunning" xml:space="preserve">
+    <value>Memeriksa izin, DNS Anti-Poison, dan ketersediaan API...</value>
+  </data>
+  <data name="UiAv_DiagTunLine" xml:space="preserve">
+    <value>Izin terowongan: {0} ({1})</value>
+  </data>
+  <data name="UiAv_ErrorShort" xml:space="preserve">
+    <value>kesalahan</value>
+  </data>
+  <data name="UiAv_ForceWsDesc" xml:space="preserve">
+    <value>Gunakan transport WSS pada jaringan dengan pemfilteran H2 ketat</value>
+  </data>
+  <data name="UiAv_ForceWsTitle" xml:space="preserve">
+    <value>Paksa WebSocket</value>
+  </data>
+  <data name="UiAv_KillSwitchDesc" xml:space="preserve">
+    <value>Blokir lalu lintas di luar terowongan jika koneksi terputus</value>
+  </data>
+  <data name="UiAv_ListEmpty" xml:space="preserve">
+    <value>daftar kosong</value>
+  </data>
+  <data name="UiAv_LoadDevicesFailed" xml:space="preserve">
+    <value>Gagal memuat perangkat: {0}</value>
+  </data>
+  <data name="UiAv_LoadServersFailed" xml:space="preserve">
+    <value>Gagal memuat server: {0}</value>
+  </data>
+  <data name="UiAv_NetErrorShort" xml:space="preserve">
+    <value>kesalahan jaringan</value>
+  </data>
+  <data name="UiAv_NoServers" xml:space="preserve">
+    <value>Tidak ada server yang tersedia. Periksa koneksi internet Anda.</value>
+  </data>
+  <data name="UiAv_PrivLinuxRoot" xml:space="preserve">
+    <value>Hak akses root diperlukan untuk mengatur rute Linux (jalankan via sudo atau pkexec).</value>
+  </data>
+  <data name="UiAv_PrivOsUnsupported" xml:space="preserve">
+    <value>OS tidak didukung.</value>
+  </data>
+  <data name="UiAv_PrivWinAdmin" xml:space="preserve">
+    <value>Administrator (Wintun)</value>
+  </data>
+  <data name="UiAv_PrivWinNeedAdmin" xml:space="preserve">
+    <value>Untuk menjalankan Wintun di Windows, jalankan aplikasi sebagai administrator.</value>
+  </data>
+  <data name="UiAv_ReferralCodeLabel" xml:space="preserve">
+    <value>Kode referral</value>
+  </data>
+  <data name="UiAv_RunDiagBtn" xml:space="preserve">
+    <value>Jalankan diagnostik</value>
+  </data>
+  <data name="UiAv_SelectServerEllipsis" xml:space="preserve">
+    <value>Pilih server...</value>
+  </data>
+  <data name="UiAv_SessionEndedFmt" xml:space="preserve">
+    <value>Sesi berakhir: {0}</value>
+  </data>
+  <data name="UiAv_SplitDesc" xml:space="preserve">
+    <value>Domain, IP, atau file executable yang lalu lintasnya langsung melewati VPN.</value>
+  </data>
+  <data name="UiAv_SplitPlaceholder" xml:space="preserve">
+    <value>Misal: gosuslugi.ru atau discord.exe</value>
+  </data>
+  <data name="UiAv_TelemetryDesc" xml:space="preserve">
+    <value>Kirim hanya kesalahan koneksi kritis untuk meningkatkan stabilitas</value>
+  </data>
+  <data name="UiAv_TelemetryTitle" xml:space="preserve">
+    <value>Telemetri kesalahan anonim</value>
+  </data>
+  <data name="UiAv_ThirdPartyVpnWarn" xml:space="preserve">
+    <value>Peringatan: VPN pihak ketiga terdeteksi ({0}).</value>
+  </data>
+  <data name="UiAv_ToggleOff" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="UiAv_ToggleOn" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="UiAv_TunNotSupported" xml:space="preserve">
+    <value>OS saat ini tidak mendukung koneksi TUN.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectDesc" xml:space="preserve">
+    <value>Memulihkan koneksi saat jaringan berubah.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectTitle" xml:space="preserve">
+    <value>Hubungkan ulang otomatis</value>
+  </data>
+  <data name="UiCfg_AutoUpper" xml:space="preserve">
+    <value>AUTO</value>
+  </data>
+  <data name="UiCfg_BadgeActive" xml:space="preserve">
+    <value>AKTIF</value>
+  </data>
+  <data name="UiCfg_BadgeProbing" xml:space="preserve">
+    <value>MEMILIH</value>
+  </data>
+  <data name="UiCfg_BadgeSelected" xml:space="preserve">
+    <value>DIPILIH</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyDesc" xml:space="preserve">
+    <value>Paksa mode WebSocket CDN.</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyTitle" xml:space="preserve">
+    <value>Hanya melalui Cloudflare</value>
+  </data>
+  <data name="UiCfg_DefaultCardDesc" xml:space="preserve">
+    <value>Aliran dupleks terlindungi multi-jalur dengan latensi minimal dan bypass DPI.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyDesc" xml:space="preserve">
+    <value>Memblokir kebocoran IPv6 dan Teredo.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyTitle" xml:space="preserve">
+    <value>Mode hanya IPv4</value>
+  </data>
+  <data name="UiCfg_KillSwitchDesc" xml:space="preserve">
+    <value>Memblokir lalu lintas saat koneksi terputus.</value>
+  </data>
+  <data name="UiCfg_KillSwitchTitle" xml:space="preserve">
+    <value>Kill Switch (Perlindungan)</value>
+  </data>
+  <data name="UiCfg_LanguageDesc" xml:space="preserve">
+    <value>Mengikuti bahasa sistem otomatis atau pilih manual.</value>
+  </data>
+  <data name="UiCfg_LanguageTitle" xml:space="preserve">
+    <value>Bahasa antarmuka</value>
+  </data>
+  <data name="UiCfg_LockBanner" xml:space="preserve">
+    <value>VPN aktif — putuskan untuk mengubah parameter jaringan.</value>
+  </data>
+  <data name="UiCfg_LockProtoTooltip" xml:space="preserve">
+    <value>Putuskan VPN untuk mengganti protokol</value>
+  </data>
+  <data name="UiCfg_LockTooltipShort" xml:space="preserve">
+    <value>Putuskan VPN untuk mengubah</value>
+  </data>
+  <data name="UiCfg_ProtoAutoDesc" xml:space="preserve">
+    <value>Pipeline cerdas memilih transpor terbaik dan beralih seketika saat diblokir.</value>
+  </data>
+  <data name="UiCfg_ProtoAutoModeTitle" xml:space="preserve">
+    <value>Otomatis • Pemilihan cerdas</value>
+  </data>
+  <data name="UiCfg_ProtoAutoStar" xml:space="preserve">
+    <value>Otomatis ★</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTitle" xml:space="preserve">
+    <value>Pilihan otomatis (Disarankan)</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTooltip" xml:space="preserve">
+    <value>Pilihan otomatis (disarankan) — rotasi cerdas semua transpor saat diblokir.</value>
+  </data>
+  <data name="UiCfg_ProtoHeader" xml:space="preserve">
+    <value>PROTOKOL &amp; TRANSPOR</value>
+  </data>
+  <data name="UiCfg_ProtoHintAuto" xml:space="preserve">
+    <value>Pemilihan otomatis (disarankan): {0}. Ketuk protokol di bawah untuk memilih manual.</value>
+  </data>
+  <data name="UiCfg_ProtoHintLocked" xml:space="preserve">
+    <value>Protokol {0} dikunci. Ketuk Auto untuk rotasi cerdas.</value>
+  </data>
+  <data name="UiCfg_ReliabilityHeader" xml:space="preserve">
+    <value>KEANDALAN &amp; KEAMANAN</value>
+  </data>
+  <data name="UiCfg_RuBypassDesc" xml:space="preserve">
+    <value>Domain .ru dan layanan RU selalu melewati VPN untuk melindungi IP.</value>
+  </data>
+  <data name="UiCfg_RuBypassTitle" xml:space="preserve">
+    <value>Bypass RU penuh</value>
+  </data>
+  <data name="UiCfg_RuBypassTooltip" xml:space="preserve">
+    <value>Bypass RU wajib selalu aktif</value>
+  </data>
+  <data name="UiCfg_SpeedFinal" xml:space="preserve">
+    <value>{0:F1} Mbps ({1:F1} MB/s){2} (Puncak: {3:F1} Mbps)</value>
+  </data>
+  <data name="UiCfg_SpeedLive" xml:space="preserve">
+    <value>{0:F1} Mbps ({1:F1} MB/s) [{2}d]</value>
+  </data>
+  <data name="UiCfg_SpeedTestDesc" xml:space="preserve">
+    <value>Ukur kecepatan dan ping.</value>
+  </data>
+  <data name="UiCfg_SpeedTestTitle" xml:space="preserve">
+    <value>Uji kecepatan jaringan</value>
+  </data>
+  <data name="UiCfg_StartupDesc" xml:space="preserve">
+    <value>Buka otomatis saat masuk ke sistem.</value>
+  </data>
+  <data name="UiCfg_StartupTitle" xml:space="preserve">
+    <value>Jalankan saat Windows mulai</value>
+  </data>
+  <data name="UiCfg_Subtitle" xml:space="preserve">
+    <value>Jalur transpor rotasi otomatis dengan obfuskasi dan perlindungan anti-blokir.</value>
+  </data>
+  <data name="UiCfg_ThemesDesc" xml:space="preserve">
+    <value>Katalog tema dan gaya.</value>
+  </data>
+  <data name="UiCfg_ThemesTitle" xml:space="preserve">
+    <value>Tema tampilan</value>
+  </data>
+  <data name="UiCfg_TimezoneDesc" xml:space="preserve">
+    <value>Menyesuaikan zona waktu Windows ke negara VPN dan mengembalikannya saat putus.</value>
+  </data>
+  <data name="UiCfg_TimezoneTitle" xml:space="preserve">
+    <value>Zona waktu server</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyActive" xml:space="preserve">
+    <value>Kontrol suara aktif melalui Samsung Bixby.</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyCmds" xml:space="preserve">
+    <value>• "Nyalakan VPN di Obxodka"
+• "Matikan VPN di Obxodka"
+• "Cek status Obxodka"
+• Bixby Routines: pintasan "Aktifkan VPN" / "Nonaktifkan VPN"</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintActive" xml:space="preserve">
+    <value>Ucapkan "Hi, Bixby" atau tambahkan di Bixby Routines:</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintOff" xml:space="preserve">
+    <value>Ucapkan "Hi, Bixby" dan salah satu perintah:</value>
+  </data>
+  <data name="UiCfg_VoiceDesc" xml:space="preserve">
+    <value>Kontrol VPN dengan suara tanpa membuka aplikasi.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiActive" xml:space="preserve">
+    <value>Kontrol suara aktif melalui Google Gemini.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiCmds" xml:space="preserve">
+    <value>• "Nyalakan VPN di Obxodka"
+• "Matikan VPN di Obxodka"
+• "Periksa status Obxodka"</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiHint" xml:space="preserve">
+    <value>Kontrol VPN dengan Gemini. Ucapkan "Ok Google" dan perintah:</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfigured" xml:space="preserve">
+    <value>Tidak ada asisten suara yang dikonfigurasi.</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfiguredShort" xml:space="preserve">
+    <value>Belum dikonfigurasi</value>
+  </data>
+  <data name="UiCfg_VoiceOpenAndroidBtn" xml:space="preserve">
+    <value>Buka pengaturan asisten Android</value>
+  </data>
+  <data name="UiCfg_VoiceSayPrompt" xml:space="preserve">
+    <value>Ucapkan "Ok Google" dan salah satu perintah:</value>
+  </data>
+  <data name="UiCfg_VoiceSettingsOff" xml:space="preserve">
+    <value>Kontrol suara dinonaktifkan di pengaturan.</value>
+  </data>
+  <data name="UiCfg_VoiceTitle" xml:space="preserve">
+    <value>Asisten suara</value>
+  </data>
+  <data name="UiDel_ItemDevices" xml:space="preserve">
+    <value>Semua perangkat tertaut (HWID)</value>
+  </data>
+  <data name="UiDel_ItemKeys" xml:space="preserve">
+    <value>Kunci enkripsi pribadi dan token</value>
+  </data>
+  <data name="UiDel_ItemSubs" xml:space="preserve">
+    <value>Semua langganan aktif dan sisa masa berlaku</value>
+  </data>
+  <data name="UiDel_Title" xml:space="preserve">
+    <value>HAPUS AKUN</value>
+  </data>
+  <data name="UiDel_Warning" xml:space="preserve">
+    <value>Tindakan ini tidak dapat dibatalkan. Semua data profil Anda akan dihapus permanen:</value>
+  </data>
+  <data name="UiDev_ActiveAt" xml:space="preserve">
+    <value>Aktif: {0}</value>
+  </data>
+  <data name="UiDev_CurrentDevice" xml:space="preserve">
+    <value>Perangkat saat ini</value>
+  </data>
+  <data name="UiDlg_Accept" xml:space="preserve">
+    <value>Terima</value>
+  </data>
+  <data name="UiDlg_Allow" xml:space="preserve">
+    <value>Izinkan</value>
+  </data>
+  <data name="UiDlg_Back" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="UiDlg_CancelUpper" xml:space="preserve">
+    <value>BATAL</value>
+  </data>
+  <data name="UiDlg_Continue" xml:space="preserve">
+    <value>Lanjutkan</value>
+  </data>
+  <data name="UiDlg_Delete" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="UiDlg_DeleteUpper" xml:space="preserve">
+    <value>HAPUS</value>
+  </data>
+  <data name="UiDlg_DoneReady" xml:space="preserve">
+    <value>Siap</value>
+  </data>
+  <data name="UiDlg_Fix" xml:space="preserve">
+    <value>Perbaiki</value>
+  </data>
+  <data name="UiDlg_GotIt" xml:space="preserve">
+    <value>Mengerti</value>
+  </data>
+  <data name="UiDlg_Later" xml:space="preserve">
+    <value>Nanti</value>
+  </data>
+  <data name="UiDlg_NoConnection" xml:space="preserve">
+    <value>Tidak terhubung</value>
+  </data>
+  <data name="UiDlg_OpenSettings" xml:space="preserve">
+    <value>Buka pengaturan</value>
+  </data>
+  <data name="UiDlg_Refresh" xml:space="preserve">
+    <value>Segarkan</value>
+  </data>
+  <data name="UiDlg_Update" xml:space="preserve">
+    <value>Perbarui</value>
+  </data>
+  <data name="UiMain_ApplyingTheme" xml:space="preserve">
+    <value>Menerapkan tema...</value>
+  </data>
+  <data name="UiMain_ConfiguringVisuals" xml:space="preserve">
+    <value>Mengatur tampilan visual</value>
+  </data>
+  <data name="UiMain_ResettingTheme" xml:space="preserve">
+    <value>Mengatur ulang tema...</value>
+  </data>
+  <data name="UiMain_RestoringSystemLook" xml:space="preserve">
+    <value>Mengembalikan tampilan sistem</value>
+  </data>
+  <data name="UiNav_Config" xml:space="preserve">
+    <value>Konfigurasi</value>
+  </data>
+  <data name="UiNav_Devices" xml:space="preserve">
+    <value>Perangkat</value>
+  </data>
+  <data name="UiNav_DevicesShort" xml:space="preserve">
+    <value>Perangkat</value>
+  </data>
+  <data name="UiNav_Logout" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="UiNav_LogoutConfirm" xml:space="preserve">
+    <value>Keluar dari akun Anda?</value>
+  </data>
+  <data name="UiNav_LogoutTitle" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="UiNav_OptionsShort" xml:space="preserve">
+    <value>Opsi</value>
+  </data>
+  <data name="UiNav_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="UiNav_ReportBug" xml:space="preserve">
+    <value>Laporkan bug</value>
+  </data>
+  <data name="UiNav_Reviews" xml:space="preserve">
+    <value>Ulasan</value>
+  </data>
+  <data name="UiNav_Settings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="UiNav_Split" xml:space="preserve">
+    <value>Split Tunnel</value>
+  </data>
+  <data name="UiNav_StatusOffline" xml:space="preserve">
+    <value>Terputus</value>
+  </data>
+  <data name="UiNav_TunnelShort" xml:space="preserve">
+    <value>Terowongan</value>
+  </data>
+  <data name="UiPay_AmountRangeFx" xml:space="preserve">
+    <value>Jumlah isi ulang harus antara {0}{1} dan {0}{2}.</value>
+  </data>
+  <data name="UiPay_AmountRangeRub" xml:space="preserve">
+    <value>Jumlah isi ulang harus antara {0} ₽ dan {1:N0} ₽.</value>
+  </data>
+  <data name="UiPay_BadgeHoursBonus" xml:space="preserve">
+    <value>+{0}j BONUS</value>
+  </data>
+  <data name="UiPay_BadgeNoBonus" xml:space="preserve">
+    <value>TANPA BONUS</value>
+  </data>
+  <data name="UiPay_BadgePctBonus" xml:space="preserve">
+    <value>+{0}% BONUS</value>
+  </data>
+  <data name="UiPay_BadgeZeroBonus" xml:space="preserve">
+    <value>0% BONUS</value>
+  </data>
+  <data name="UiPay_BuyGooglePlayTemplate" xml:space="preserve">
+    <value>Beli seharga {0} (Google Play)</value>
+  </data>
+  <data name="UiPay_BuySimpleTemplate" xml:space="preserve">
+    <value>Beli seharga {0}</value>
+  </data>
+  <data name="UiPay_BuyTemplate" xml:space="preserve">
+    <value>Beli seharga {0} ({1})</value>
+  </data>
+  <data name="UiPay_CheckBtn" xml:space="preserve">
+    <value>Periksa</value>
+  </data>
+  <data name="UiPay_CheckTitle" xml:space="preserve">
+    <value>Pemeriksaan pembayaran</value>
+  </data>
+  <data name="UiPay_CheckingBtn" xml:space="preserve">
+    <value>Memeriksa...</value>
+  </data>
+  <data name="UiPay_ConstructorSubEur" xml:space="preserve">
+    <value>Dari 5 € hingga 100 €. Mendukung kartu Eropa/CIS dan PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorSubRu" xml:space="preserve">
+    <value>Dari 50 ₽ hingga 10.000 ₽. Bonus hingga +140% jam mulai 300 ₽</value>
+  </data>
+  <data name="UiPay_ConstructorSubUsd" xml:space="preserve">
+    <value>Dari $5 hingga $100. Mendukung kartu global (Visa, MC) dan PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorTitle" xml:space="preserve">
+    <value>KALKULATOR TARIF — JUMLAH KUSTOM</value>
+  </data>
+  <data name="UiPay_CreditFxBase" xml:space="preserve">
+    <value>Kredit: {0} jam (1 unit = 100j)</value>
+  </data>
+  <data name="UiPay_CreditRubBase" xml:space="preserve">
+    <value>Kredit: {0} jam (1 ₽ = 1 jam)</value>
+  </data>
+  <data name="UiPay_CreditWithBonus" xml:space="preserve">
+    <value>Kredit: {0} jam ({1}j dasar + {2}j bonus)</value>
+  </data>
+  <data name="UiPay_DefaultSubtitle" xml:space="preserve">
+    <value>Pilih paket jam yang sesuai tanpa batas kecepatan</value>
+  </data>
+  <data name="UiPay_DescMaxGlobal" xml:space="preserve">
+    <value>Paket maksimal untuk keluarga dan semua perangkat (hingga 5 sekaligus).</value>
+  </data>
+  <data name="UiPay_DescMaxRu" xml:space="preserve">
+    <value>Nilai maksimal untuk semua perangkat Anda (hingga 5 sekaligus).</value>
+  </data>
+  <data name="UiPay_DescOptimalGlobal" xml:space="preserve">
+    <value>Paket terpopuler untuk streaming, YouTube 4K, dan gaming.</value>
+  </data>
+  <data name="UiPay_DescOptimalRu" xml:space="preserve">
+    <value>Ideal untuk beberapa bulan streaming dan gaming aktif.</value>
+  </data>
+  <data name="UiPay_DescStarter" xml:space="preserve">
+    <value>Pilihan tepat untuk memulai dan penggunaan sehari-hari.</value>
+  </data>
+  <data name="UiPay_DescStarterEur" xml:space="preserve">
+    <value>Kartu Eropa / asing atau PayPal. Tanpa batas.</value>
+  </data>
+  <data name="UiPay_DescStarterGlobal" xml:space="preserve">
+    <value>Kartu bank internasional atau PayPal. Tanpa batas.</value>
+  </data>
+  <data name="UiPay_GpBasicSub" xml:space="preserve">
+    <value>250j dasar + 10j bonus</value>
+  </data>
+  <data name="UiPay_GpBasicTitle" xml:space="preserve">
+    <value>Dasar — 260 jam (+4%)</value>
+  </data>
+  <data name="UiPay_GpConnectError" xml:space="preserve">
+    <value>Tidak dapat terhubung ke Google Play Billing. Pastikan Layanan Google Play aktif.</value>
+  </data>
+  <data name="UiPay_GpMiniSub" xml:space="preserve">
+    <value>Mulai mudah tanpa biaya berlebih</value>
+  </data>
+  <data name="UiPay_GpMiniTitle" xml:space="preserve">
+    <value>Mini — 100 jam</value>
+  </data>
+  <data name="UiPay_GpProSub" xml:space="preserve">
+    <value>2000j dasar + 2700j bonus</value>
+  </data>
+  <data name="UiPay_GpProTitle" xml:space="preserve">
+    <value>Pro — 4.700 jam (+135%)</value>
+  </data>
+  <data name="UiPay_GpUltraSub" xml:space="preserve">
+    <value>5000j dasar + 7000j bonus</value>
+  </data>
+  <data name="UiPay_GpUltraTitle" xml:space="preserve">
+    <value>Ultra — 12.000 jam (+140%)</value>
+  </data>
+  <data name="UiPay_Hit120" xml:space="preserve">
+    <value>TERLARIS +120%</value>
+  </data>
+  <data name="UiPay_Hit50" xml:space="preserve">
+    <value>TERLARIS +50%</value>
+  </data>
+  <data name="UiPay_HoursWithBonus" xml:space="preserve">
+    <value>{0} jam (bonus +{1}j)</value>
+  </data>
+  <data name="UiPay_InfoEur" xml:space="preserve">
+    <value>Mendukung PayPal serta kartu Visa/Mastercard dari Eropa, Kazakhstan, Uzbekistan, Armenia, Georgia (pembayaran EUR internasional harus aktif).</value>
+  </data>
+  <data name="UiPay_InfoRu" xml:space="preserve">
+    <value>SBP membuka tautan langsung ke aplikasi bank. Verifikasi kartu memakan waktu 2–15 menit; jam ditambahkan otomatis.</value>
+  </data>
+  <data name="UiPay_InfoTitle" xml:space="preserve">
+    <value>Informasi pengkreditan pembayaran</value>
+  </data>
+  <data name="UiPay_InfoUsd" xml:space="preserve">
+    <value>Mendukung PayPal serta kartu Visa/Mastercard dari Eropa, Kazakhstan, Uzbekistan, Armenia, Georgia (pembayaran USD internasional harus aktif).</value>
+  </data>
+  <data name="UiPay_InvoiceOpenedFmt" xml:space="preserve">
+    <value>Tagihan {0} ({1}) dibuka di browser. Saldo diperbarui otomatis setelah pembayaran.</value>
+  </data>
+  <data name="UiPay_LinkGenFailed" xml:space="preserve">
+    <value>Gagal membuat tautan pembayaran Lava.top.</value>
+  </data>
+  <data name="UiPay_MaxVip22" xml:space="preserve">
+    <value>MAKSIMUM (VIP x2.2)</value>
+  </data>
+  <data name="UiPay_MaxVip235" xml:space="preserve">
+    <value>MAKSIMUM (VIP x2.35)</value>
+  </data>
+  <data name="UiPay_MethodCardShort" xml:space="preserve">
+    <value>Kartu</value>
+  </data>
+  <data name="UiPay_MethodGlobalCardBtn" xml:space="preserve">
+    <value>💳 Kartu internasional</value>
+  </data>
+  <data name="UiPay_MethodRuCardBtn" xml:space="preserve">
+    <value>💳 Kartu RF</value>
+  </data>
+  <data name="UiPay_MethodRuCardShort" xml:space="preserve">
+    <value>Kartu RF</value>
+  </data>
+  <data name="UiPay_MethodSbpBtn" xml:space="preserve">
+    <value>⚡ SBP (QR / Bank)</value>
+  </data>
+  <data name="UiPay_MethodSbpShort" xml:space="preserve">
+    <value>SBP</value>
+  </data>
+  <data name="UiPay_MethodsHintEur" xml:space="preserve">
+    <value>Metode: Kartu Eropa &amp; CIS (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintGlobal" xml:space="preserve">
+    <value>Metode: Kartu internasional (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintRu" xml:space="preserve">
+    <value>Metode: SBP (QR / bank) • Kartu bank (Mir, Visa, MC)</value>
+  </data>
+  <data name="UiPay_MoreGooglePlaySub" xml:space="preserve">
+    <value>Dari 100 hingga 12.000 jam — harga otomatis dalam mata uang Anda</value>
+  </data>
+  <data name="UiPay_MoreGooglePlayTitle" xml:space="preserve">
+    <value>OPSI LAINNYA (GOOGLE PLAY)</value>
+  </data>
+  <data name="UiPay_OpenPayError" xml:space="preserve">
+    <value>Kesalahan tak terduga saat membuka halaman pembayaran.</value>
+  </data>
+  <data name="UiPay_Optimal" xml:space="preserve">
+    <value>OPTIMAL</value>
+  </data>
+  <data name="UiPay_PayBtnTemplate" xml:space="preserve">
+    <value>Bayar {0} ({1})</value>
+  </data>
+  <data name="UiPay_PendingDesc" xml:space="preserve">
+    <value>Pembayaran dikirim ke bank. Jika berstatus 'Diproses', jam akan masuk otomatis setelah kliring (2–15 mnt).</value>
+  </data>
+  <data name="UiPay_PendingTitle" xml:space="preserve">
+    <value>Menunggu konfirmasi pembayaran...</value>
+  </data>
+  <data name="UiPay_PresetChipTemplate" xml:space="preserve">
+    <value>{0} ({1}j)</value>
+  </data>
+  <data name="UiPay_PurchaseErrorFmt" xml:space="preserve">
+    <value>Kesalahan pembelian: {0}</value>
+  </data>
+  <data name="UiPay_Starter" xml:space="preserve">
+    <value>PEMULA</value>
+  </data>
+  <data name="UiPay_StarterBonus50" xml:space="preserve">
+    <value>PEMULA (+50%)</value>
+  </data>
+  <data name="UiPay_StillProcessing" xml:space="preserve">
+    <value>Pembayaran masih diproses. Jam akan langsung masuk ke saldo setelah dikonfirmasi.</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalEur" xml:space="preserve">
+    <value>Pembayaran internasional (Eropa &amp; dunia): Visa/MC dan PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalUsd" xml:space="preserve">
+    <value>Pembayaran internasional: kartu Visa/Mastercard dan PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGooglePlay" xml:space="preserve">
+    <value>Pembayaran Google Play — jam tidak hangus saat VPN mati</value>
+  </data>
+  <data name="UiPay_SubtitleRu" xml:space="preserve">
+    <value>Pembayaran SBP &amp; kartu — jam tidak hangus saat VPN mati</value>
+  </data>
+  <data name="UiPay_Title" xml:space="preserve">
+    <value>PAKET HARGA</value>
+  </data>
+  <data name="UiPay_UnexpectedPayError" xml:space="preserve">
+    <value>Terjadi kesalahan tak terduga saat pembayaran.</value>
+  </data>
+  <data name="UiPlat_AllFilesFilter" xml:space="preserve">
+    <value>Semua file (*.*)</value>
+  </data>
+  <data name="UiPlat_BatteryBody" xml:space="preserve">
+    <value>Agar koneksi VPN stabil saat layar mati, izinkan aplikasi berjalan tanpa pembatasan baterai.
+
+Izinkan sekarang?</value>
+  </data>
+  <data name="UiPlat_BatteryTitle" xml:space="preserve">
+    <value>Latar belakang &amp; Baterai</value>
+  </data>
+  <data name="UiPlat_CertFoundDetails" xml:space="preserve">
+    <value>Ditemukan di '{0}'. Sidik jari: {1}</value>
+  </data>
+  <data name="UiPlat_CertStoreMachine" xml:space="preserve">
+    <value>Penyimpanan komputer</value>
+  </data>
+  <data name="UiPlat_CertStoreUser" xml:space="preserve">
+    <value>Penyimpanan pengguna</value>
+  </data>
+  <data name="UiPlat_CertSystemStoreAndroid" xml:space="preserve">
+    <value>Ditemukan di penyimpanan sistem Android</value>
+  </data>
+  <data name="UiPlat_CertTrustedStore" xml:space="preserve">
+    <value>Ditemukan di otoritas tepercaya</value>
+  </data>
+  <data name="UiPlat_CertUserStoreAndroid" xml:space="preserve">
+    <value>Terpasang di 'Sertifikat pengguna'</value>
+  </data>
+  <data name="UiPlat_EnableBtn" xml:space="preserve">
+    <value>Aktifkan</value>
+  </data>
+  <data name="UiPlat_ExeFilter" xml:space="preserve">
+    <value>File eksekusi (*.exe)</value>
+  </data>
+  <data name="UiPlat_HolidayMessage" xml:space="preserve">
+    <value>Selamat Hari Raya! Aktifkan tema perayaan?</value>
+  </data>
+  <data name="UiPlat_HolidayTitle" xml:space="preserve">
+    <value>Selamat Hari Raya!</value>
+  </data>
+  <data name="UiPlat_NotifChannelDesc" xml:space="preserve">
+    <value>Menampilkan status koneksi</value>
+  </data>
+  <data name="UiPlat_PickExeTitle" xml:space="preserve">
+    <value>Pilih file (.exe) untuk melewati VPN</value>
+  </data>
+  <data name="UiPlat_QrNoActivity" xml:space="preserve">
+    <value>Jendela aplikasi tidak tersedia untuk meluncurkan pemindai.</value>
+  </data>
+  <data name="UiPlat_QrPlayDownloading" xml:space="preserve">
+    <value>Modul pemindai sedang diunduh dari Google Play. Coba lagi sebentar lagi.</value>
+  </data>
+  <data name="UiPlat_QrStartError" xml:space="preserve">
+    <value>Gagal meluncurkan pemindai kode QR.</value>
+  </data>
+  <data name="UiPlat_SecBadSha" xml:space="preserve">
+    <value>Checksum unduhan tidak cocok dengan rilis resmi. Peluncuran diblokir.</value>
+  </data>
+  <data name="UiPlat_SecBadSig" xml:space="preserve">
+    <value>Tanda tangan digital pemasang tidak ada atau rusak. Pembaruan diblokir.</value>
+  </data>
+  <data name="UiPlat_SecMissingSha" xml:space="preserve">
+    <value>Metadata rilis tidak memiliki checksum SHA-256 wajib. Pembaruan diblokir.</value>
+  </data>
+  <data name="UiPlat_SecurityErrorTitle" xml:space="preserve">
+    <value>Kesalahan keamanan</value>
+  </data>
+  <data name="UiPlat_SystemVpnFailed" xml:space="preserve">
+    <value>Gagal memulai layanan VPN sistem.</value>
+  </data>
+  <data name="UiPlat_TileConnected" xml:space="preserve">
+    <value>Terhubung</value>
+  </data>
+  <data name="UiPlat_TileDisconnected" xml:space="preserve">
+    <value>Terputus</value>
+  </data>
+  <data name="UiPlat_TunAllocFailed" xml:space="preserve">
+    <value>Android gagal mengalokasikan deskriptor antarmuka TUN.</value>
+  </data>
+  <data name="UiPlat_TunInitError" xml:space="preserve">
+    <value>Kesalahan inisialisasi TUN: {0}</value>
+  </data>
+  <data name="UiPlat_TunRevoked" xml:space="preserve">
+    <value>Izin VPN dicabut sistem atau sedang dipakai aplikasi lain.</value>
+  </data>
+  <data name="UiPlat_UpToDate" xml:space="preserve">
+    <value>Anda sudah menggunakan versi terbaru (v{0}).</value>
+  </data>
+  <data name="UiPlat_UpToDateSource" xml:space="preserve">
+    <value>Anda sudah memiliki versi terbaru v{0} ({1}).</value>
+  </data>
+  <data name="UiPlat_UpdateAvailableTitle" xml:space="preserve">
+    <value>Pembaruan tersedia</value>
+  </data>
+  <data name="UiPlat_UpdateDirectBody" xml:space="preserve">
+    <value>Versi baru Obxodka v{0} tersedia (Anda punya v{1}).{2}
+
+Unduh dan pasang sekarang?</value>
+  </data>
+  <data name="UiPlat_UpdateDirectTitle" xml:space="preserve">
+    <value>Pembaruan Obxodka</value>
+  </data>
+  <data name="UiPlat_UpdateGpBody" xml:space="preserve">
+    <value>Versi baru v{0} tersedia di Google Play (Anda punya v{1}).{2}
+
+Perbarui sekarang?</value>
+  </data>
+  <data name="UiPlat_UpdateMsStoreBody" xml:space="preserve">
+    <value>Versi baru v{0} tersedia di Microsoft Store (Anda punya v{1}).{2}
+
+Buka halaman Microsoft Store?</value>
+  </data>
+  <data name="UiPlat_UpdatesTitle" xml:space="preserve">
+    <value>Pembaruan</value>
+  </data>
+  <data name="UiPlat_UserDeclinedVpn" xml:space="preserve">
+    <value>Pengguna menolak permintaan koneksi</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyConnecting" xml:space="preserve">
+    <value>Obxodka VPN sedang menghubungkan</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyOff" xml:space="preserve">
+    <value>Obxodka VPN sudah mati</value>
+  </data>
+  <data name="UiPlat_VoiceConnectingNow" xml:space="preserve">
+    <value>Obxodka VPN sedang menyambung</value>
+  </data>
+  <data name="UiPlat_VoiceDisconnectingNow" xml:space="preserve">
+    <value>Obxodka VPN sedang memutus</value>
+  </data>
+  <data name="UiPlat_VoiceOff" xml:space="preserve">
+    <value>Kontrol suara dinonaktifkan di pengaturan Obxodka</value>
+  </data>
+  <data name="UiPlat_VoiceTurnedOff" xml:space="preserve">
+    <value>Obxodka VPN dimatikan</value>
+  </data>
+  <data name="UiPlat_VoiceTurningOnBg" xml:space="preserve">
+    <value>Menyalakan Obxodka VPN di latar belakang</value>
+  </data>
+  <data name="UiPlat_VoiceUnknownCmd" xml:space="preserve">
+    <value>Perintah tidak dikenal untuk Obxodka</value>
+  </data>
+  <data name="UiPlat_VoiceWorking" xml:space="preserve">
+    <value>Obxodka VPN sedang berjalan</value>
+  </data>
+  <data name="UiPlat_VoiceWorkingLocation" xml:space="preserve">
+    <value>Obxodka VPN sedang berjalan ({0})</value>
+  </data>
+  <data name="UiPlat_WhatNew" xml:space="preserve">
+    <value>
+
+Yang baru:
+{0}</value>
+  </data>
+  <data name="UiPlat_WinNotifLostBody" xml:space="preserve">
+    <value>Koneksi ke server terputus. Ingin menghubungkan ulang?</value>
+  </data>
+  <data name="UiPlat_WinNotifLostTitle" xml:space="preserve">
+    <value>Terputus tiba-tiba</value>
+  </data>
+  <data name="UiPlat_WinNotifReconnect" xml:space="preserve">
+    <value>Hubungkan ulang</value>
+  </data>
+  <data name="UiProf_AccountMgmt" xml:space="preserve">
+    <value>PENGELOLAAN AKUN</value>
+  </data>
+  <data name="UiProf_ActivateBtn" xml:space="preserve">
+    <value>Aktifkan</value>
+  </data>
+  <data name="UiProf_AdBlockActiveRules" xml:space="preserve">
+    <value>Filter L3 aktif (aturan aktif: {0:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockActiveStats" xml:space="preserve">
+    <value>Filter L3 aktif ({0:N0} aturan, diblokir: {1:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockDesc" xml:space="preserve">
+    <value>Penyaringan iklan dan pelacak L3</value>
+  </data>
+  <data name="UiProf_AdBlockTitle" xml:space="preserve">
+    <value>Pemblokiran iklan</value>
+  </data>
+  <data name="UiProf_BalanceHeader" xml:space="preserve">
+    <value>SALDO</value>
+  </data>
+  <data name="UiProf_BankProcessingHint" xml:space="preserve">
+    <value>Pemrosesan bank memakan waktu 2–15 menit. Jam akan ditambahkan otomatis.</value>
+  </data>
+  <data name="UiProf_DeleteAccount" xml:space="preserve">
+    <value>Hapus akun</value>
+  </data>
+  <data name="UiProf_GoogleAccount" xml:space="preserve">
+    <value>AKUN GOOGLE</value>
+  </data>
+  <data name="UiProf_LockVpnHint" xml:space="preserve">
+    <value>Pengaturan ini hanya dapat diubah saat VPN mati.</value>
+  </data>
+  <data name="UiProf_PrivacyHeader" xml:space="preserve">
+    <value>PRIVASI &amp; FILTER</value>
+  </data>
+  <data name="UiProf_PromoDesc" xml:space="preserve">
+    <value>Aktifkan kode promo atau undang teman (bonus +24 jam)</value>
+  </data>
+  <data name="UiProf_PromoPlaceholder" xml:space="preserve">
+    <value>Masukkan kode promo atau teman...</value>
+  </data>
+  <data name="UiProf_PromoTitle" xml:space="preserve">
+    <value>Kode promo &amp; program referal</value>
+  </data>
+  <data name="UiProf_ProviderAccount" xml:space="preserve">
+    <value>AKUN {0}</value>
+  </data>
+  <data name="UiProf_SignOutAccount" xml:space="preserve">
+    <value>Keluar dari akun</value>
+  </data>
+  <data name="UiProf_SubHeader" xml:space="preserve">
+    <value>LANGGANAN</value>
+  </data>
+  <data name="UiProf_TelemetryDesc" xml:space="preserve">
+    <value>Kirim statistik kesalahan anonim</value>
+  </data>
+  <data name="UiProf_TelemetryTitle" xml:space="preserve">
+    <value>Telemetri</value>
+  </data>
+  <data name="UiProf_TopUpBtn" xml:space="preserve">
+    <value>Isi ulang</value>
+  </data>
+  <data name="UiProf_UntilDate" xml:space="preserve">
+    <value>hingga {0}</value>
+  </data>
+  <data name="UiProf_ZeroBalance" xml:space="preserve">
+    <value>0j 00m</value>
+  </data>
+  <data name="UiProf_ZeroBalanceSec" xml:space="preserve">
+    <value>0j 00m 00d</value>
+  </data>
+  <data name="UiSplit_ActiveAppsCount" xml:space="preserve">
+    <value>{0} apl.</value>
+  </data>
+  <data name="UiSplit_ActiveBadge" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="UiSplit_ActiveBypassHeader" xml:space="preserve">
+    <value>APLIKASI DILEWATI (NONAKTIF CEPAT)</value>
+  </data>
+  <data name="UiSplit_ActiveRoutesHeader" xml:space="preserve">
+    <value>RUTE BYPASS VPN AKTIF</value>
+  </data>
+  <data name="UiSplit_AddUpper" xml:space="preserve">
+    <value>TAMBAH</value>
+  </data>
+  <data name="UiSplit_CannotExcludeApp" xml:space="preserve">
+    <value>Tidak dapat menambahkan aplikasi Obxodka ke pengecualian.</value>
+  </data>
+  <data name="UiSplit_CannotExcludeDomain" xml:space="preserve">
+    <value>Tidak dapat menambahkan domain atau sumber daya Obxodka ke pengecualian.</value>
+  </data>
+  <data name="UiSplit_CustomDomainsHeader" xml:space="preserve">
+    <value>DOMAIN &amp; IP KUSTOM YANG MELEWATI VPN</value>
+  </data>
+  <data name="UiSplit_DomainPlaceholder" xml:space="preserve">
+    <value>Masukkan domain (mybank.ru) atau IP (1.2.3.4)...</value>
+  </data>
+  <data name="UiSplit_EmptyCustomDomains" xml:space="preserve">
+    <value>Belum ada domain atau alamat IP kustom.</value>
+  </data>
+  <data name="UiSplit_FilterAll" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="UiSplit_FilterAllCount" xml:space="preserve">
+    <value>Semua ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedCount" xml:space="preserve">
+    <value>Dilewati ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedEmpty" xml:space="preserve">
+    <value>Dilewati (0)</value>
+  </data>
+  <data name="UiSplit_InvalidDomainHint" xml:space="preserve">
+    <value>Masukkan domain valid (mis. mybank.ru) atau IPv4.</value>
+  </data>
+  <data name="UiSplit_LockBanner" xml:space="preserve">
+    <value>VPN aktif — putuskan untuk mengubah aturan split tunnel.</value>
+  </data>
+  <data name="UiSplit_MoreChips" xml:space="preserve">
+    <value>+{0} lagi</value>
+  </data>
+  <data name="UiSplit_RefreshUpper" xml:space="preserve">
+    <value>SEGARAN</value>
+  </data>
+  <data name="UiSplit_RoutesCount" xml:space="preserve">
+    <value>{0} rute</value>
+  </data>
+  <data name="UiSplit_RoutesHint" xml:space="preserve">
+    <value>Rute akan muncul otomatis saat VPN terhubung dan situs atau aplikasi dibuka.</value>
+  </data>
+  <data name="UiSplit_RoutesWaiting" xml:space="preserve">
+    <value>Menunggu lalu lintas: rute langsung ditambahkan saat membuka situs atau aplikasi terpilih.</value>
+  </data>
+  <data name="UiSplit_RuCatsHeader" xml:space="preserve">
+    <value>KATEGORI LAYANAN RU (LEWATI VPN)</value>
+  </data>
+  <data name="UiSplit_RuFullAlwaysOn" xml:space="preserve">
+    <value>Bypass RU penuh (selalu aktif)</value>
+  </data>
+  <data name="UiSplit_RuSubnetsDefault" xml:space="preserve">
+    <value>ru_subnets.bin (7.416 subnet RU) • semua domain .RU, .РФ, .SU &amp; .YANDEX</value>
+  </data>
+  <data name="UiSplit_RuSubnetsSynced" xml:space="preserve">
+    <value>ru_subnets.bin (7.416 subnet RU) • .RU/.РФ/.SU • +{0} domain category-ru</value>
+  </data>
+  <data name="UiSplit_SearchPlaceholder" xml:space="preserve">
+    <value>Cari nama atau .exe / paket...</value>
+  </data>
+  <data name="UiSplit_SmartBrowserDesc" xml:space="preserve">
+    <value>Layanan dan domain terpilih terbuka langsung tanpa mematikan VPN.</value>
+  </data>
+  <data name="UiSplit_SmartBrowserTitle" xml:space="preserve">
+    <value>Perutean pintar di dalam browser</value>
+  </data>
+  <data name="UiSplit_TabApps" xml:space="preserve">
+    <value>Aplikasi (.exe)</value>
+  </data>
+  <data name="UiSplit_TabSites" xml:space="preserve">
+    <value>Situs &amp; Layanan RU</value>
+  </data>
+  <data name="UiSplit_TabSitesCount" xml:space="preserve">
+    <value>Situs &amp; Layanan RU ({0})</value>
+  </data>
+  <data name="UiSplit_Title" xml:space="preserve">
+    <value>Pemisahan lalu lintas</value>
+  </data>
+  <data name="UiTheme_ActiveBadge" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="UiTheme_AlreadyActive" xml:space="preserve">
+    <value>Tema sudah aktif</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveDesc" xml:space="preserve">
+    <value>Jangan jeda video dan efek saat jendela kehilangan fokus</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveTitle" xml:space="preserve">
+    <value>Selalu aktifkan efek &amp; video</value>
+  </data>
+  <data name="UiTheme_AmbientDesc" xml:space="preserve">
+    <value>Atmosfer tema berulang saat jendela terbuka</value>
+  </data>
+  <data name="UiTheme_AmbientTitle" xml:space="preserve">
+    <value>Suara latar tema</value>
+  </data>
+  <data name="UiTheme_ApplyShort" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="UiTheme_ApplyTheme" xml:space="preserve">
+    <value>Terapkan tema</value>
+  </data>
+  <data name="UiTheme_AuthorFmt" xml:space="preserve">
+    <value>Pembuat: {0}</value>
+  </data>
+  <data name="UiTheme_BadgeFrame" xml:space="preserve">
+    <value>Bingkai</value>
+  </data>
+  <data name="UiTheme_BadgeParticles" xml:space="preserve">
+    <value>Partikel</value>
+  </data>
+  <data name="UiTheme_BadgeShaders" xml:space="preserve">
+    <value>Shader</value>
+  </data>
+  <data name="UiTheme_BadgeSounds" xml:space="preserve">
+    <value>Suara</value>
+  </data>
+  <data name="UiTheme_CardOpacityDesc" xml:space="preserve">
+    <value>Atur opasitas UI agar latar belakang tema terlihat</value>
+  </data>
+  <data name="UiTheme_CardOpacityTitle" xml:space="preserve">
+    <value>Transparansi kartu</value>
+  </data>
+  <data name="UiTheme_CatalogErrFmt" xml:space="preserve">
+    <value>Gagal memuat katalog tema: {0}</value>
+  </data>
+  <data name="UiTheme_CatalogUnavailable" xml:space="preserve">
+    <value>Katalog tema sementara tidak tersedia atau kosong.</value>
+  </data>
+  <data name="UiTheme_ClickDesc" xml:space="preserve">
+    <value>Umpan balik audio pada tombol dan sakelar</value>
+  </data>
+  <data name="UiTheme_ClickTitle" xml:space="preserve">
+    <value>Suara klik</value>
+  </data>
+  <data name="UiTheme_Community" xml:space="preserve">
+    <value>Komunitas</value>
+  </data>
+  <data name="UiTheme_CustomDescFallback" xml:space="preserve">
+    <value>Tema tampilan kustom Obxodka.</value>
+  </data>
+  <data name="UiTheme_DeleteConfirm" xml:space="preserve">
+    <value>Yakin ingin menghapus tema '{0}' dari perangkat?</value>
+  </data>
+  <data name="UiTheme_DeleteFailed" xml:space="preserve">
+    <value>Gagal menghapus tema.</value>
+  </data>
+  <data name="UiTheme_DeleteTip" xml:space="preserve">
+    <value>Hapus tema</value>
+  </data>
+  <data name="UiTheme_DeleteTitle" xml:space="preserve">
+    <value>Hapus tema</value>
+  </data>
+  <data name="UiTheme_Download" xml:space="preserve">
+    <value>Unduh</value>
+  </data>
+  <data name="UiTheme_DownloadAndApply" xml:space="preserve">
+    <value>Unduh dan terapkan</value>
+  </data>
+  <data name="UiTheme_DownloadErrStatus" xml:space="preserve">
+    <value>Kesalahan unduhan tema: {0}</value>
+  </data>
+  <data name="UiTheme_DownloadErrTitle" xml:space="preserve">
+    <value>Kesalahan unduh tema</value>
+  </data>
+  <data name="UiTheme_DownloadErrorStatus" xml:space="preserve">
+    <value>Gagal mengunduh</value>
+  </data>
+  <data name="UiTheme_DownloadFailedFallback" xml:space="preserve">
+    <value>Gagal mengunduh tema.</value>
+  </data>
+  <data name="UiTheme_Downloading" xml:space="preserve">
+    <value>Mengunduh...</value>
+  </data>
+  <data name="UiTheme_DownloadingPct" xml:space="preserve">
+    <value>Mengunduh {0}%</value>
+  </data>
+  <data name="UiTheme_EmptyFilters" xml:space="preserve">
+    <value>Tidak ditemukan hasil untuk filter yang dipilih.</value>
+  </data>
+  <data name="UiTheme_EmptyInstalled" xml:space="preserve">
+    <value>Anda belum memiliki tema terpasang.
+Buka tab 'Komunitas' untuk memilih dan mengunduh tema!</value>
+  </data>
+  <data name="UiTheme_ExceptionFmt" xml:space="preserve">
+    <value>Pengecualian: {0}</value>
+  </data>
+  <data name="UiTheme_FilterAnim" xml:space="preserve">
+    <value>Animasi</value>
+  </data>
+  <data name="UiTheme_FilterSound" xml:space="preserve">
+    <value>Suara</value>
+  </data>
+  <data name="UiTheme_FilterVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="UiTheme_FramesDesc" xml:space="preserve">
+    <value>Bingkai layar, aksen sudut, dan bingkai kartu</value>
+  </data>
+  <data name="UiTheme_FramesTitle" xml:space="preserve">
+    <value>Bingkai dekoratif</value>
+  </data>
+  <data name="UiTheme_GlowDesc" xml:space="preserve">
+    <value>Atur kecerahan aura neon dan kristal kuantum</value>
+  </data>
+  <data name="UiTheme_GlowTitle" xml:space="preserve">
+    <value>Intensitas cahaya neon</value>
+  </data>
+  <data name="UiTheme_Installed" xml:space="preserve">
+    <value>Terpasang</value>
+  </data>
+  <data name="UiTheme_InstalledCount" xml:space="preserve">
+    <value>Terpasang ({0})</value>
+  </data>
+  <data name="UiTheme_Official" xml:space="preserve">
+    <value>Resmi</value>
+  </data>
+  <data name="UiTheme_OfficialTip" xml:space="preserve">
+    <value>Tema resmi terverifikasi dari tim pengembang OctoCore</value>
+  </data>
+  <data name="UiTheme_ParallaxDesc" xml:space="preserve">
+    <value>Pergeseran halus gambar latar mengikuti kursor</value>
+  </data>
+  <data name="UiTheme_ParallaxTitle" xml:space="preserve">
+    <value>Paralaks &amp; gerakan wallpaper</value>
+  </data>
+  <data name="UiTheme_ParticlesDesc" xml:space="preserve">
+    <value>Partikel animasi (kelopak sakura, salju, bintang)</value>
+  </data>
+  <data name="UiTheme_ParticlesTitle" xml:space="preserve">
+    <value>Animasi hidup &amp; partikel</value>
+  </data>
+  <data name="UiTheme_PreviewAnimBtn" xml:space="preserve">
+    <value>Tombol animasi</value>
+  </data>
+  <data name="UiTheme_PreviewShaders" xml:space="preserve">
+    <value>Shader layar</value>
+  </data>
+  <data name="UiTheme_PreviewSoundPack" xml:space="preserve">
+    <value>Paket suara</value>
+  </data>
+  <data name="UiTheme_PreviewTip" xml:space="preserve">
+    <value>Pratinjau tema</value>
+  </data>
+  <data name="UiTheme_PreviewVideoBg" xml:space="preserve">
+    <value>Latar video</value>
+  </data>
+  <data name="UiTheme_ReportSent" xml:space="preserve">
+    <value>Laporan untuk tema '{0}' telah dikirim untuk moderasi. Terima kasih telah menjaga komunitas tetap aman!</value>
+  </data>
+  <data name="UiTheme_ReportTip" xml:space="preserve">
+    <value>Laporkan tema</value>
+  </data>
+  <data name="UiTheme_ReportTitle" xml:space="preserve">
+    <value>Laporan tema</value>
+  </data>
+  <data name="UiTheme_Reset" xml:space="preserve">
+    <value>Atur ulang tema</value>
+  </data>
+  <data name="UiTheme_SearchPlaceholder" xml:space="preserve">
+    <value>Cari tema (sakura, neon, cyberpunk, dark)...</value>
+  </data>
+  <data name="UiTheme_SeasonalDesc" xml:space="preserve">
+    <value>Salju musim dingin, ikon liburan, dan tema perayaan sesuai tanggal</value>
+  </data>
+  <data name="UiTheme_SeasonalTitle" xml:space="preserve">
+    <value>Efek musiman &amp; ikon</value>
+  </data>
+  <data name="UiTheme_SfxDesc" xml:space="preserve">
+    <value>Putar suara klik dan koneksi terowongan</value>
+  </data>
+  <data name="UiTheme_SfxTitle" xml:space="preserve">
+    <value>Efek suara tema</value>
+  </data>
+  <data name="UiTheme_SfxVolTitle" xml:space="preserve">
+    <value>Volume efek suara</value>
+  </data>
+  <data name="UiTheme_Subtitle" xml:space="preserve">
+    <value>Kustomisasi aplikasi dan tema hidup</value>
+  </data>
+  <data name="UiTheme_SyncGitHubTip" xml:space="preserve">
+    <value>Sinkronkan dengan GitHub</value>
+  </data>
+  <data name="UiTheme_UnknownDownloadErr" xml:space="preserve">
+    <value>Kesalahan unduhan tidak diketahui</value>
+  </data>
+  <data name="UiTheme_UnknownUpdateErr" xml:space="preserve">
+    <value>Kesalahan pembaruan tidak diketahui</value>
+  </data>
+  <data name="UiTheme_UpdateAvailTip" xml:space="preserve">
+    <value>Pembaruan tersedia ke v{0}</value>
+  </data>
+  <data name="UiTheme_UpdateBtnFmt" xml:space="preserve">
+    <value>Perbarui (v{0})</value>
+  </data>
+  <data name="UiTheme_UpdateErrStatus" xml:space="preserve">
+    <value>Kesalahan pembaruan tema: {0}</value>
+  </data>
+  <data name="UiTheme_UpdateErrTitle" xml:space="preserve">
+    <value>Kesalahan perbarui tema</value>
+  </data>
+  <data name="UiTheme_UpdateTitle" xml:space="preserve">
+    <value>Pembaruan tema</value>
+  </data>
+  <data name="UiTheme_Updated" xml:space="preserve">
+    <value>Tema '{0}' berhasil diperbarui ke v{1}!</value>
+  </data>
+  <data name="UiTheme_UpdatedApplied" xml:space="preserve">
+    <value>Tema '{0}' telah diperbarui ke v{1} dan diterapkan!</value>
+  </data>
+  <data name="UiTheme_Updating" xml:space="preserve">
+    <value>Memperbarui...</value>
+  </data>
+  <data name="UiTheme_UpdatingPct" xml:space="preserve">
+    <value>Memperbarui {0}%</value>
+  </data>
+  <data name="UiTheme_VideoDesc" xml:space="preserve">
+    <value>Putar klip video di latar belakang sebagai ganti gambar</value>
+  </data>
+  <data name="UiTheme_VideoTitle" xml:space="preserve">
+    <value>Latar belakang video tema</value>
+  </data>
+  <data name="UiVpn_AssistantDisabledConfirm" xml:space="preserve">
+    <value>Kontrol suara melalui Google Gemini dan Samsung Bixby saat ini dinonaktifkan di pengaturan aplikasi.
+
+Buka pengaturan Obxodka?</value>
+  </data>
+  <data name="UiVpn_CannotConnect" xml:space="preserve">
+    <value>Tidak dapat terhubung ke server.</value>
+  </data>
+  <data name="UiVpn_CertHowToAndroid" xml:space="preserve">
+    <value>Cara menghapus:
+1. Di pengaturan, buka 'Kredensial tepercaya'.
+2. Buka tab 'Pengguna'.
+3. Ketuk sertifikat lalu pilih 'Hapus'.</value>
+  </data>
+  <data name="UiVpn_CertHowToWindows" xml:space="preserve">
+    <value>Cara menghapus:
+1. Di jendela 'certmgr', buka 'Trusted Root Certification Authorities' -&gt; 'Certificates'.
+2. Klik kanan sertifikat -&gt; 'Delete'.</value>
+  </data>
+  <data name="UiVpn_CertMissingRelogin" xml:space="preserve">
+    <value>Sertifikat VPN tidak ada. Silakan masuk kembali.</value>
+  </data>
+  <data name="UiVpn_CertVerifyFailed" xml:space="preserve">
+    <value>Verifikasi sertifikat keamanan server gagal. Segarkan daftar server.</value>
+  </data>
+  <data name="UiVpn_ConnTimeout" xml:space="preserve">
+    <value>Tidak dapat terhubung ke server (waktu habis).
+
+Kemungkinan penyebab:
+• Pemblokiran TLS/protokol oleh ISP
+• Internet tidak stabil
+
+Silakan coba lagi.</value>
+  </data>
+  <data name="UiVpn_CopiedBadge" xml:space="preserve">
+    <value>{0} disalin!</value>
+  </data>
+  <data name="UiVpn_Counting" xml:space="preserve">
+    <value>Menghitung...</value>
+  </data>
+  <data name="UiVpn_DisclosureBody" xml:space="preserve">
+    <value>Obxodka menggunakan Android VpnService untuk membuat terowongan terenkripsi guna melindungi lalu lintas Anda.
+
+• Kami tidak menyimpan riwayat penjelajahan, log jaringan, atau data pribadi.
+• Semua data dikirim dalam bentuk terenkripsi.
+
+Apakah Anda setuju menggunakan koneksi VPN?</value>
+  </data>
+  <data name="UiVpn_DisclosureTitle" xml:space="preserve">
+    <value>Privasi &amp; Penggunaan VPN</value>
+  </data>
+  <data name="UiVpn_Download" xml:space="preserve">
+    <value>Diterima</value>
+  </data>
+  <data name="UiVpn_Duration" xml:space="preserve">
+    <value>Waktu</value>
+  </data>
+  <data name="UiVpn_GenericToggleError" xml:space="preserve">
+    <value>Terjadi kesalahan saat menyambungkan atau memutus</value>
+  </data>
+  <data name="UiVpn_KeyExpired" xml:space="preserve">
+    <value>Kunci kedaluwarsa atau perangkat tidak diotorisasi. Silakan masuk kembali.</value>
+  </data>
+  <data name="UiVpn_LimitTitle" xml:space="preserve">
+    <value>Batas</value>
+  </data>
+  <data name="UiVpn_LogSavedHint" xml:space="preserve">
+    <value>
+
+Log terperinci disimpan di:
+{0}</value>
+  </data>
+  <data name="UiVpn_LoginRequiredAssistantBody" xml:space="preserve">
+    <value>Masuk ke akun Obxodka untuk menyalakan VPN dari Pengaturan Cepat atau perintah suara.</value>
+  </data>
+  <data name="UiVpn_LoginRequiredTitle" xml:space="preserve">
+    <value>Perlu masuk</value>
+  </data>
+  <data name="UiVpn_MitmBody" xml:space="preserve">
+    <value>Sertifikat root pihak ketiga terpasang di perangkat:
+"{0}"
+
+PERINGATAN: Di luar VPN, sertifikat ini memungkinkan dekripsi lalu lintas HTTPS.
+
+{1}
+
+Buka pengaturan untuk menghapusnya?</value>
+  </data>
+  <data name="UiVpn_MitmTitle" xml:space="preserve">
+    <value>Sertifikat intersepsi terdeteksi!</value>
+  </data>
+  <data name="UiVpn_NetFailureTitle" xml:space="preserve">
+    <value>Kegagalan jaringan</value>
+  </data>
+  <data name="UiVpn_NoAvailableTime" xml:space="preserve">
+    <value>Tidak ada sisa waktu.</value>
+  </data>
+  <data name="UiVpn_NoInternetBody" xml:space="preserve">
+    <value>Perangkat terhubung ke jaringan, tetapi tidak ada akses internet.
+
+Mungkin kuota habis, perlu login Wi-Fi, atau gangguan operator.
+
+Periksa koneksi lalu coba lagi.</value>
+  </data>
+  <data name="UiVpn_NoInternetTitle" xml:space="preserve">
+    <value>Tidak ada akses internet</value>
+  </data>
+  <data name="UiVpn_NoNetworkBody" xml:space="preserve">
+    <value>Tidak ada akses internet pada perangkat (Wi-Fi atau kabel terputus).
+
+Periksa koneksi jaringan Anda lalu coba lagi.</value>
+  </data>
+  <data name="UiVpn_NoNetworkBodyMobile" xml:space="preserve">
+    <value>Tidak ada koneksi jaringan (Wi-Fi dan data seluler mati).
+
+Periksa akses internet lalu coba lagi.</value>
+  </data>
+  <data name="UiVpn_NoNetworkTitle" xml:space="preserve">
+    <value>Tidak ada koneksi jaringan</value>
+  </data>
+  <data name="UiVpn_RefreshServers" xml:space="preserve">
+    <value>Segarkan daftar</value>
+  </data>
+  <data name="UiVpn_SelectServerFallback" xml:space="preserve">
+    <value>Pilih server</value>
+  </data>
+  <data name="UiVpn_ServerListEmpty" xml:space="preserve">
+    <value>Daftar server kosong</value>
+  </data>
+  <data name="UiVpn_ServerListFailedRetry" xml:space="preserve">
+    <value>Gagal mengambil daftar server. Periksa internet lalu tekan MULAI.</value>
+  </data>
+  <data name="UiVpn_ServerNotFound" xml:space="preserve">
+    <value>Server tidak ditemukan. Periksa koneksi internet perangkat Anda.</value>
+  </data>
+  <data name="UiVpn_ServerOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="UiVpn_ServerSelect" xml:space="preserve">
+    <value>Pilih server</value>
+  </data>
+  <data name="UiVpn_ServerSelectPrompt" xml:space="preserve">
+    <value>Pilih lokasi terbaik untuk terhubung:</value>
+  </data>
+  <data name="UiVpn_SessionExpiredRelogin" xml:space="preserve">
+    <value>Sesi berakhir. Silakan masuk kembali.</value>
+  </data>
+  <data name="UiVpn_SwitchServerFailed" xml:space="preserve">
+    <value>Gagal mengganti server: {0}</value>
+  </data>
+  <data name="UiVpn_SwitchServerTitle" xml:space="preserve">
+    <value>Ganti server</value>
+  </data>
+  <data name="UiVpn_Switching" xml:space="preserve">
+    <value>Beralih...</value>
+  </data>
+  <data name="UiVpn_SwitchingServer" xml:space="preserve">
+    <value>Mengganti server...</value>
+  </data>
+  <data name="UiVpn_TapToRefresh" xml:space="preserve">
+    <value>Ketuk untuk menyegarkan</value>
+  </data>
+  <data name="UiVpn_TempUnavailable" xml:space="preserve">
+    <value>Server sementara tidak tersedia atau koneksi terputus.
+
+Periksa koneksi internet Anda atau coba lagi.</value>
+  </data>
+  <data name="UiVpn_ThirdPartyPrompt" xml:space="preserve">
+    <value>VPN pihak ketiga terdeteksi ({0}).
+
+Jika sudah dimatikan, Obxodka akan membersihkan adaptor tersisa dan terhubung.
+
+Lanjutkan?</value>
+  </data>
+  <data name="UiVpn_ThirdPartyTitle" xml:space="preserve">
+    <value>VPN pihak ketiga</value>
+  </data>
+  <data name="UiVpn_TimeExpiredBody" xml:space="preserve">
+    <value>Waktu saldo Anda telah habis.
+
+Isi ulang saldo untuk mengaktifkan VPN kembali.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredShort" xml:space="preserve">
+    <value>Waktu paket Anda telah berakhir. Harap isi ulang.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredTitle" xml:space="preserve">
+    <value>Waktu habis</value>
+  </data>
+  <data name="UiVpn_TopUpBalanceBtn" xml:space="preserve">
+    <value>Isi ulang saldo</value>
+  </data>
+  <data name="UiVpn_Traffic" xml:space="preserve">
+    <value>Lalu lintas</value>
+  </data>
+  <data name="UiVpn_Upload" xml:space="preserve">
+    <value>Terkirim</value>
+  </data>
+  <data name="Vpn_AllProtos0Rx" xml:space="preserve">
+    <value>Tidak dapat membangun koneksi dua arah (0 RX) melalui protokol apa pun.</value>
+  </data>
+  <data name="Vpn_ApplyingNetworkSettings" xml:space="preserve">
+    <value>Menerapkan pengaturan jaringan...</value>
+  </data>
+  <data name="Vpn_BuildingRoute" xml:space="preserve">
+    <value>Membangun rute melalui {0}...</value>
+  </data>
+  <data name="Vpn_CertMissingRelogin" xml:space="preserve">
+    <value>Sertifikat VPN tidak ditemukan. Silakan masuk lagi.</value>
+  </data>
+  <data name="Vpn_CertOldRelogin" xml:space="preserve">
+    <value>Sertifikat kedaluwarsa terdeteksi. Silakan masuk lagi.</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedDuplex" xml:space="preserve">
+    <value>Koneksi terverifikasi (terkirim {0} B, diterima {1} B)! Mengaktifkan...</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedSecureDuplex" xml:space="preserve">
+    <value>Koneksi terverifikasi (terkirim {0} B, diterima {1} B)! Koneksi aman terhubung.</value>
+  </data>
+  <data name="Vpn_CheckingChannelDuplex" xml:space="preserve">
+    <value>Memeriksa saluran (kirim dan terima)...</value>
+  </data>
+  <data name="Vpn_CheckingInternetAndDns" xml:space="preserve">
+    <value>Memeriksa akses internet dan DNS...</value>
+  </data>
+  <data name="Vpn_CheckingTunnelReadiness" xml:space="preserve">
+    <value>Memeriksa kesiapan terowongan (TX/RX)...</value>
+  </data>
+  <data name="Vpn_CleaningOldSettings" xml:space="preserve">
+    <value>Membersihkan pengaturan jaringan lama...</value>
+  </data>
+  <data name="Vpn_ConnectAction" xml:space="preserve">
+    <value>HUBUNGKAN</value>
+  </data>
+  <data name="Vpn_ConnectErrorFmt" xml:space="preserve">
+    <value>Kesalahan koneksi: {0}</value>
+  </data>
+  <data name="Vpn_Connected" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Vpn_Connecting" xml:space="preserve">
+    <value>Menghubungkan...</value>
+  </data>
+  <data name="Vpn_ConnectingToNode" xml:space="preserve">
+    <value>Menghubungkan ke {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingToServer" xml:space="preserve">
+    <value>Menghubungkan ke server {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingViaCloudflareShield" xml:space="preserve">
+    <value>Menghubungkan melalui Cloudflare Shield (kamuflase cloud)...</value>
+  </data>
+  <data name="Vpn_ConnectingViaVoileStream" xml:space="preserve">
+    <value>Menghubungkan melalui Voile Stream (saluran langsung)...</value>
+  </data>
+  <data name="Vpn_ConnectingWithProtocol" xml:space="preserve">
+    <value>Menghubungkan ke {0}:{1} ({2})...</value>
+  </data>
+  <data name="Vpn_ConnectionFailed" xml:space="preserve">
+    <value>Kesalahan: {0}</value>
+  </data>
+  <data name="Vpn_ConnectionRestored" xml:space="preserve">
+    <value>[SMART CONNECT] Koneksi dipulihkan!</value>
+  </data>
+  <data name="Vpn_ConnectionRestoredTls" xml:space="preserve">
+    <value>[SMART CONNECT] Koneksi dipulihkan melalui TCP/TLS!</value>
+  </data>
+  <data name="Vpn_DefaultConnectionError" xml:space="preserve">
+    <value>Kesalahan koneksi</value>
+  </data>
+  <data name="Vpn_DisconnectAction" xml:space="preserve">
+    <value>PUTUSKAN</value>
+  </data>
+  <data name="Vpn_Disconnected" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Vpn_Disconnecting" xml:space="preserve">
+    <value>Memutuskan...</value>
+  </data>
+  <data name="Vpn_DisconnectingVpn" xml:space="preserve">
+    <value>Memutuskan VPN...</value>
+  </data>
+  <data name="Vpn_DnsFailureDetected" xml:space="preserve">
+    <value>Kegagalan DNS sistem terdeteksi. Memulihkan server otomatis...</value>
+  </data>
+  <data name="Vpn_DnsRestoredSuccessfully" xml:space="preserve">
+    <value>DNS sistem berhasil dipulihkan (Yandex / Cloudflare).</value>
+  </data>
+  <data name="Vpn_DomainRoute" xml:space="preserve">
+    <value>[DOMAINS] Perutean melalui: {0}</value>
+  </data>
+  <data name="Vpn_DownlinkChecking" xml:space="preserve">
+    <value>Memeriksa koneksi server (diterima {0} B)...</value>
+  </data>
+  <data name="Vpn_DownlinkCheckingDuplex" xml:space="preserve">
+    <value>Memeriksa saluran (terkirim {0} B, diterima {1} B)...</value>
+  </data>
+  <data name="Vpn_DownlinkVerified" xml:space="preserve">
+    <value>Koneksi terverifikasi (diterima {0} B)! Mengaktifkan...</value>
+  </data>
+  <data name="Vpn_DownlinkVerifiedSecure" xml:space="preserve">
+    <value>Koneksi terverifikasi (diterima {0} B)! Koneksi aman terhubung.</value>
+  </data>
+  <data name="Vpn_EnablingDnsProtection" xml:space="preserve">
+    <value>Mengaktifkan perlindungan kebocoran DNS...</value>
+  </data>
+  <data name="Vpn_HandshakeTimeout" xml:space="preserve">
+    <value>Waktu koneksi habis: server {0}:{1} tidak merespons jabat tangan TLS.</value>
+  </data>
+  <data name="Vpn_InitializingAdapter" xml:space="preserve">
+    <value>Menginisialisasi adaptor ({0})...</value>
+  </data>
+  <data name="Vpn_InitializingWintunAdapter" xml:space="preserve">
+    <value>Menginisialisasi adaptor virtual Wintun...</value>
+  </data>
+  <data name="Vpn_InternetAndDnsHealthy" xml:space="preserve">
+    <value>Internet dan DNS sistem normal.</value>
+  </data>
+  <data name="Vpn_InvalidServerIp" xml:space="preserve">
+    <value>Alamat IP yang diterima dari server tidak valid.</value>
+  </data>
+  <data name="Vpn_IpAcquiring" xml:space="preserve">
+    <value>Memperoleh...</value>
+  </data>
+  <data name="Vpn_IpAssigned" xml:space="preserve">
+    <value>IP diperoleh: {0}</value>
+  </data>
+  <data name="Vpn_IpNotAssigned" xml:space="preserve">
+    <value>Belum ditetapkan</value>
+  </data>
+  <data name="Vpn_KillSwitchBlockingReconnectFailed" xml:space="preserve">
+    <value>Gagal memulihkan koneksi. Kill Switch memblokir kebocoran IP. Tekan Berhenti untuk memutuskan.</value>
+  </data>
+  <data name="Vpn_MainNodeUnavailableDirectly" xml:space="preserve">
+    <value>Node utama tidak dapat dijangkau langsung, mencoba rute cadangan...</value>
+  </data>
+  <data name="Vpn_MtuHoleFound" xml:space="preserve">
+    <value>Celah MTU ditemukan: {0} B</value>
+  </data>
+  <data name="Vpn_MtuHoleFoundWithPing" xml:space="preserve">
+    <value>Celah MTU ditemukan: {0} B (ping {1} ms)</value>
+  </data>
+  <data name="Vpn_MtuLocked" xml:space="preserve">
+    <value>MTU dikunci: {0} B</value>
+  </data>
+  <data name="Vpn_MtuSyncingWithServer" xml:space="preserve">
+    <value>Menyinkronkan MTU dengan server ({0} B)...</value>
+  </data>
+  <data name="Vpn_NoIncomingTraffic" xml:space="preserve">
+    <value>Tidak ada lalu lintas masuk dari server (0 RX). Menghubungkan ulang ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_NoRoutesAvailable" xml:space="preserve">
+    <value>Tidak ada rute atau protokol yang tersedia untuk terhubung.</value>
+  </data>
+  <data name="Vpn_NodeUnavailableTryingBackup" xml:space="preserve">
+    <value>Server {0} tidak tersedia atau tidak ada lalu lintas. Mencoba node cadangan...</value>
+  </data>
+  <data name="Vpn_PacketBlockDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Pemblokiran paket terdeteksi. Beralih otomatis...</value>
+  </data>
+  <data name="Vpn_PacketLossDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Kehilangan paket terdeteksi. Mencoba memulihkan rute...</value>
+  </data>
+  <data name="Vpn_PermissionDenied" xml:space="preserve">
+    <value>Izin VPN tidak diberikan</value>
+  </data>
+  <data name="Vpn_PhysNetDownRoutesReset" xml:space="preserve">
+    <value>Jaringan fisik terputus. Rute direset.</value>
+  </data>
+  <data name="Vpn_PhysNetDownWaiting" xml:space="preserve">
+    <value>Jaringan fisik terputus. Menunggu koneksi...</value>
+  </data>
+  <data name="Vpn_PhysNetRestoredConnecting" xml:space="preserve">
+    <value>Jaringan pulih. Menghubungkan ke node...</value>
+  </data>
+  <data name="Vpn_PhysNetworkLost" xml:space="preserve">
+    <value>Koneksi jaringan fisik terputus.</value>
+  </data>
+  <data name="Vpn_PhysNetworkUnavailable" xml:space="preserve">
+    <value>Tidak ada koneksi jaringan (Wi-Fi atau kabel jaringan terputus).</value>
+  </data>
+  <data name="Vpn_PingReceived" xml:space="preserve">
+    <value>Ping diterima (RTT={0} ms)</value>
+  </data>
+  <data name="Vpn_PleaseWait" xml:space="preserve">
+    <value>TUNGGU</value>
+  </data>
+  <data name="Vpn_ProbingDuplex" xml:space="preserve">
+    <value>Menguji MTU (#{2}, {0}-&gt;{1} B): kirim {3} B, terima {4} B...</value>
+  </data>
+  <data name="Vpn_ProbingMtuHole" xml:space="preserve">
+    <value>Menguji MTU (tahap #{2}: {0} -&gt; {1} B)...</value>
+  </data>
+  <data name="Vpn_Protected" xml:space="preserve">
+    <value>Terlindungi</value>
+  </data>
+  <data name="Vpn_ProtectedConnectionActive" xml:space="preserve">
+    <value>Koneksi terlindungi aktif.</value>
+  </data>
+  <data name="Vpn_ProtoNoResponse0Rx" xml:space="preserve">
+    <value>Protokol {0} ({1}:{2}) tidak menerima paket balasan (0 RX).</value>
+  </data>
+  <data name="Vpn_ProtoNotRegistered" xml:space="preserve">
+    <value>Protokol transportasi '{0}' tidak terdaftar di pipeline.</value>
+  </data>
+  <data name="Vpn_ProtoProviderThrottled16k" xml:space="preserve">
+    <value>Protokol {0} ({1}:{2}) dibatasi oleh ISP (macet setelah 16 KB).</value>
+  </data>
+  <data name="Vpn_ProtocolSwitched" xml:space="preserve">
+    <value>Beralih ke protokol {0}.</value>
+  </data>
+  <data name="Vpn_ProtocolUnavailableSwitching" xml:space="preserve">
+    <value>Tidak ada respons dari {0} (0 RX). Beralih ke {1}...</value>
+  </data>
+  <data name="Vpn_ReconnectAfterRoamFailed" xml:space="preserve">
+    <value>Gagal memulihkan koneksi setelah perubahan jaringan.</value>
+  </data>
+  <data name="Vpn_ReconnectRequiresPrev" xml:space="preserve">
+    <value>Tidak dapat menyambung kembali tanpa koneksi yang sebelumnya terhubung.</value>
+  </data>
+  <data name="Vpn_ReconnectingAttempt" xml:space="preserve">
+    <value>Menghubungkan ulang ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_RedirectingTraffic" xml:space="preserve">
+    <value>Mengarahkan lalu lintas ke terowongan...</value>
+  </data>
+  <data name="Vpn_ResolvingFastestNode" xml:space="preserve">
+    <value>Mencari node tercepat (Happy Eyeballs)...</value>
+  </data>
+  <data name="Vpn_RestoringNetworkSettings" xml:space="preserve">
+    <value>Memulihkan pengaturan jaringan dan DNS...</value>
+  </data>
+  <data name="Vpn_Retry" xml:space="preserve">
+    <value>COBA LAGI</value>
+  </data>
+  <data name="Vpn_RingEmpty" xml:space="preserve">
+    <value>Daftar protokol dan server kosong.</value>
+  </data>
+  <data name="Vpn_RotatingProtocol" xml:space="preserve">
+    <value>Menghubungkan ulang protokol ke {0}...</value>
+  </data>
+  <data name="Vpn_RxResponseTimeout" xml:space="preserve">
+    <value>Server tidak merespons permintaan (terkirim {0} B, diterima 0 B).</value>
+  </data>
+  <data name="Vpn_ScanningMtuHole" xml:space="preserve">
+    <value>Memindai celah MTU ({0} -&gt; {1} B, langkah {2})...</value>
+  </data>
+  <data name="Vpn_ServerLinkLost" xml:space="preserve">
+    <value>Koneksi ke server terputus.</value>
+  </data>
+  <data name="Vpn_ServerLinkLostReconnectFailed" xml:space="preserve">
+    <value>Koneksi ke server terputus. Gagal memulihkan koneksi.</value>
+  </data>
+  <data name="Vpn_ServerUnavailableTryingBackup" xml:space="preserve">
+    <value>Server {0} tidak tersedia atau tidak ada lalu lintas. Mencoba server cadangan...</value>
+  </data>
+  <data name="Vpn_SessionCancelled" xml:space="preserve">
+    <value>Sesi dibatalkan.</value>
+  </data>
+  <data name="Vpn_StartAction" xml:space="preserve">
+    <value>MULAI</value>
+  </data>
+  <data name="Vpn_StartingAdapter" xml:space="preserve">
+    <value>Memulai adaptor ({0})...</value>
+  </data>
+  <data name="Vpn_StopAction" xml:space="preserve">
+    <value>BERHENTI</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupNodeSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Berhasil beralih ke node baru!</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupServerSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Berhasil beralih ke server baru!</value>
+  </data>
+  <data name="Vpn_SwitchingToAutonomousDns" xml:space="preserve">
+    <value>Obxodka beralih ke DNS terlindungi otonom.</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupNode" xml:space="preserve">
+    <value>[SMART CONNECT] Beralih ke node cadangan: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupServer" xml:space="preserve">
+    <value>[SMART CONNECT] Beralih ke server cadangan: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToCloudflareShield" xml:space="preserve">
+    <value>[FAILOVER] Saluran langsung tidak tersedia. Beralih ke Cloudflare Shield...</value>
+  </data>
+  <data name="Vpn_SwitchingToDirectStream" xml:space="preserve">
+    <value>[FAILOVER] Perisai cloud tidak tersedia. Beralih ke Voile Stream langsung...</value>
+  </data>
+  <data name="Vpn_TestingMtuCandidate" xml:space="preserve">
+    <value>Menguji MTU: {0} B...</value>
+  </data>
+  <data name="Vpn_ThirdPartyVpnWarning" xml:space="preserve">
+    <value>[PERINGATAN] VPN pihak ketiga aktif terdeteksi: '{0}'. Harap matikan!</value>
+  </data>
+  <data name="Vpn_TryingProtocol" xml:space="preserve">
+    <value>Menghubungkan via {0} ({1}/{2})...</value>
+  </data>
+  <data name="Vpn_TxTransmissionFailed" xml:space="preserve">
+    <value>Transmisi keluar gagal (TX=0). Periksa soket atau firewall lokal.</value>
+  </data>
+  <data name="Vpn_VpnDisconnectedSystem" xml:space="preserve">
+    <value>[SYSTEM] VPN terputus.</value>
+  </data>
+  <data name="WinPre_NoInternetAccess" xml:space="preserve">
+    <value>Tidak ada akses internet: komputer tidak dapat terhubung ke node jaringan mana pun.
+
+Penyebab umum:
+• Kill Switch dari VPN lain yang digunakan sebelumnya memblokir lalu lintas keluar.
+• Kabel jaringan atau Wi-Fi terputus.
+
+Periksa koneksi Anda dan coba lagi.</value>
+  </data>
+  <data name="WinPre_NoPhysicalNet" xml:space="preserve">
+    <value>Tidak ada koneksi jaringan (Wi-Fi atau kabel jaringan terputus).
+
+Periksa koneksi jaringan fisik Anda dan coba lagi.</value>
+  </data>
+</root>

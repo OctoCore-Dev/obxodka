@@ -43,6 +43,7 @@ public sealed partial class ThemeStoreView
 
         var mainLayout = new Grid
         {
+            HorizontalOptions = LayoutOptions.Fill,
             ColumnDefinitions =
             [
                 new ColumnDefinition(GridLength.Auto),
@@ -55,6 +56,7 @@ public sealed partial class ThemeStoreView
         {
             WidthRequest = 56,
             HeightRequest = 56,
+            VerticalOptions = LayoutOptions.Start,
             Aspect = Aspect.AspectFill,
             Clip = new RoundRectangleGeometry
             {
@@ -68,9 +70,20 @@ public sealed partial class ThemeStoreView
         iconImage.GestureRecognizers.Add(tapPreviewIcon);
         mainLayout.Add(iconImage, 0);
 
-        var contentStack = new VerticalStackLayout
+        //используем Grid вместо VerticalStackLayout внутри Star-колонки, чтобы текст и FlexLayout переносились строго по ширине карточки на WinUI
+        var contentGrid = new Grid
         {
-            Spacing = 5
+            HorizontalOptions = LayoutOptions.Fill,
+            ColumnDefinitions = [new ColumnDefinition(GridLength.Star)],
+            RowDefinitions =
+            [
+                new RowDefinition(GridLength.Auto),
+                new RowDefinition(GridLength.Auto),
+                new RowDefinition(GridLength.Auto),
+                new RowDefinition(GridLength.Auto),
+                new RowDefinition(GridLength.Auto)
+            ],
+            RowSpacing = 5
         };
 
         var headerLayout = new FlexLayout
@@ -78,7 +91,8 @@ public sealed partial class ThemeStoreView
             Direction = FlexDirection.Row,
             Wrap = FlexWrap.Wrap,
             AlignItems = FlexAlignItems.Center,
-            JustifyContent = FlexJustify.Start
+            JustifyContent = FlexJustify.Start,
+            HorizontalOptions = LayoutOptions.Fill
         };
         var titleLabel = new Label
         {
@@ -102,9 +116,9 @@ public sealed partial class ThemeStoreView
         versionLabel.SetDynamicResource(Label.FontFamilyProperty, "AppFontMedium");
         versionLabel.SetDynamicResource(Label.TextColorProperty, "TextMuted");
         headerLayout.Add(versionLabel);
-        contentStack.Add(headerLayout);
+        contentGrid.Add(headerLayout, 0, 0);
 
-        contentStack.Add(CreateAuthorBadgeView(model.Author));
+        contentGrid.Add(CreateAuthorBadgeView(model.Author), 0, 1);
 
         if (!string.IsNullOrWhiteSpace(model.Description))
         {
@@ -112,11 +126,12 @@ public sealed partial class ThemeStoreView
             {
                 Text = model.Description,
                 FontSize = 12,
-                MaxLines = 2,
-                LineBreakMode = LineBreakMode.TailTruncation
+                MaxLines = 3,
+                LineBreakMode = LineBreakMode.WordWrap,
+                HorizontalOptions = LayoutOptions.Fill
             };
             descLabel.SetDynamicResource(Label.TextColorProperty, "TextSecondary");
-            contentStack.Add(descLabel);
+            contentGrid.Add(descLabel, 0, 2);
         }
 
         var badgesLayout = new FlexLayout
@@ -125,41 +140,42 @@ public sealed partial class ThemeStoreView
             Wrap = FlexWrap.Wrap,
             AlignItems = FlexAlignItems.Center,
             JustifyContent = FlexJustify.Start,
+            HorizontalOptions = LayoutOptions.Fill,
             Margin = new Thickness(0, 2, 0, 0)
         };
         if (model.HasVideoBackground)
         {
-            badgesLayout.Add(CreateBadge("Видео", FluentIcons.Video24, Color.FromArgb("#253B82F6"), Color.FromArgb("#60A5FA")));
+            badgesLayout.Add(CreateBadge(LocalizationService.Get("UiTheme_FilterVideo", "Video"), FluentIcons.Video24, Color.FromArgb("#253B82F6"), Color.FromArgb("#60A5FA")));
         }
 
         if (model.HasAnimatedButton)
         {
-            badgesLayout.Add(CreateBadge("Анимация", FluentIcons.PlayCircle24, Color.FromArgb("#2510B981"), Color.FromArgb("#34D399")));
+            badgesLayout.Add(CreateBadge(LocalizationService.Get("UiTheme_FilterAnim", "Animation"), FluentIcons.PlayCircle24, Color.FromArgb("#2510B981"), Color.FromArgb("#34D399")));
         }
 
         if (model.HasSounds)
         {
-            badgesLayout.Add(CreateBadge("Звуки", FluentIcons.Speaker224, Color.FromArgb("#25A855F7"), Color.FromArgb("#C084FC")));
+            badgesLayout.Add(CreateBadge(LocalizationService.Get("UiTheme_BadgeSounds", "Sounds"), FluentIcons.Speaker224, Color.FromArgb("#25A855F7"), Color.FromArgb("#C084FC")));
         }
 
         if (model.HasParticles)
         {
-            badgesLayout.Add(CreateBadge("Частицы", FluentIcons.Sparkle24, Color.FromArgb("#25EC4899"), Color.FromArgb("#F472B6")));
+            badgesLayout.Add(CreateBadge(LocalizationService.Get("UiTheme_BadgeParticles", "Particles"), FluentIcons.Sparkle24, Color.FromArgb("#25EC4899"), Color.FromArgb("#F472B6")));
         }
 
         if (model.HasScreenOverlay || model.HasReactiveVfx)
         {
-            badgesLayout.Add(CreateBadge("Шейдеры", FluentIcons.Flash24, Color.FromArgb("#25F59E0B"), Color.FromArgb("#FBBF24")));
+            badgesLayout.Add(CreateBadge(LocalizationService.Get("UiTheme_BadgeShaders", "Shaders"), FluentIcons.Flash24, Color.FromArgb("#25F59E0B"), Color.FromArgb("#FBBF24")));
         }
 
         if (model.HasFrames)
         {
-            badgesLayout.Add(CreateBadge("Рамка", FluentIcons.Image24, Color.FromArgb("#2506B6D4"), Color.FromArgb("#22D3EE")));
+            badgesLayout.Add(CreateBadge(LocalizationService.Get("UiTheme_BadgeFrame", "Frame"), FluentIcons.Image24, Color.FromArgb("#2506B6D4"), Color.FromArgb("#22D3EE")));
         }
 
         if (badgesLayout.Children.Count > 0)
         {
-            contentStack.Add(badgesLayout);
+            contentGrid.Add(badgesLayout, 0, 3);
         }
 
         var actionLayout = new FlexLayout
@@ -168,11 +184,12 @@ public sealed partial class ThemeStoreView
             Wrap = FlexWrap.Wrap,
             AlignItems = FlexAlignItems.Center,
             JustifyContent = FlexJustify.Start,
+            HorizontalOptions = LayoutOptions.Fill,
             Margin = new Thickness(0, 4, 0, 0)
         };
         PopulateActionLayout(actionLayout, model);
-        contentStack.Add(actionLayout);
-        mainLayout.Add(contentStack, 1);
+        contentGrid.Add(actionLayout, 0, 4);
+        mainLayout.Add(contentGrid, 1);
         cardBorder.Content = mainLayout;
 
         return (cardBorder, actionLayout, iconImage);
@@ -183,7 +200,7 @@ public sealed partial class ThemeStoreView
         if (model.IsActive)
         {
             var (btnActive, _) = CreateActionPill(
-                "Активна",
+                LocalizationService.Get("UiTheme_ActiveBadge", "Active"),
                 FluentIcons.Checkmark24,
                 16,
                 "Success",
@@ -202,7 +219,7 @@ public sealed partial class ThemeStoreView
         else if (model.IsInstalled)
         {
             var (btnApply, _) = CreateActionPill(
-                "Применить",
+                LocalizationService.Get("UiTheme_ApplyShort", "Apply"),
                 FluentIcons.Play24,
                 15,
                 "Primary",
@@ -237,8 +254,10 @@ public sealed partial class ThemeStoreView
             var curProg = 0.0;
             var isDownloading = _themeManager?.IsThemeDownloading(model.Id, out curProg) == true;
             var initialText = isDownloading
-                ? curProg > 0 ? $"Загрузка {(int)Math.Round(curProg * 100)}%" : "Загрузка..."
-                : "Скачать";
+                ? curProg > 0
+                    ? LocalizationService.Format("UiTheme_DownloadingPct", "Downloading {0}%", (int)Math.Round(curProg * 100))
+                    : LocalizationService.Get("UiTheme_Downloading", "Downloading...")
+                : LocalizationService.Get("UiTheme_Download", "Download");
 
             var (btnDownload, downloadLabel) = CreateActionPill(
                 initialText,
@@ -258,7 +277,7 @@ public sealed partial class ThemeStoreView
             {
                 ThemeAudioService.PlayClick();
                 await btnDownload.BounceClickAsync();
-                downloadLabel.Text = "Загрузка...";
+                downloadLabel.Text = LocalizationService.Get("UiTheme_Downloading", "Downloading...");
                 btnDownload.IsEnabled = false;
                 btnDownload.Opacity = 0.7;
                 LabelStatus.IsVisible = false;
@@ -271,22 +290,22 @@ public sealed partial class ThemeStoreView
                         return;
                     }
 
-                    downloadLabel.Text = "Ошибка";
+                    downloadLabel.Text = AccountMessages.ErrorTitle;
                     btnDownload.IsEnabled = true;
                     btnDownload.Opacity = 1.0;
-                    var err = _themeManager?.LastError ?? "Неизвестная ошибка загрузки";
-                    LabelStatus.Text = $"Ошибка загрузки темы: {err}";
+                    var err = _themeManager?.LastError ?? LocalizationService.Get("UiTheme_UnknownDownloadErr", "Unknown download error");
+                    LabelStatus.Text = LocalizationService.Format("UiTheme_DownloadErrStatus", "Theme download error: {0}", err);
                     LabelStatus.IsVisible = true;
-                    await NeoAlert.ShowAsync("Ошибка загрузки темы", err);
+                    await NeoAlert.ShowAsync(LocalizationService.Get("UiTheme_DownloadErrTitle", "Theme download error"), err);
                 }
                 catch (Exception ex)
                 {
-                    downloadLabel.Text = "Ошибка";
+                    downloadLabel.Text = AccountMessages.ErrorTitle;
                     btnDownload.IsEnabled = true;
                     btnDownload.Opacity = 1.0;
-                    LabelStatus.Text = $"Исключение: {ex.Message}";
+                    LabelStatus.Text = LocalizationService.Format("UiTheme_ExceptionFmt", "Error: {0}", ex.Message);
                     LabelStatus.IsVisible = true;
-                    await NeoAlert.ShowAsync("Ошибка загрузки темы", ex.Message);
+                    await NeoAlert.ShowAsync(LocalizationService.Get("UiTheme_DownloadErrTitle", "Theme download error"), ex.Message);
                 }
             });
             actionLayout.Add(btnDownload);
@@ -295,7 +314,7 @@ public sealed partial class ThemeStoreView
         actionLayout.Add(CreateIconSquareButton(
             FluentIcons.Eye24,
             GetAppColor("TextSecondary", Color.FromArgb("#A0A0B0")),
-            "Предпросмотр темы",
+            LocalizationService.Get("UiTheme_PreviewTip", "Preview theme"),
             () =>
             {
                 OpenThemePreviewModal(model);
@@ -305,7 +324,7 @@ public sealed partial class ThemeStoreView
         if (model.IsInstalled)
         {
             var (btnDelete, _) = CreateActionPill(
-                "Удалить",
+                LocalizationService.Get("UiDlg_Delete", "Delete"),
                 FluentIcons.Delete24,
                 16,
                 null,
@@ -314,15 +333,15 @@ public sealed partial class ThemeStoreView
                 Color.FromArgb("#EF4444"),
                 "AppFontMedium",
                 12);
-            ToolTipProperties.SetText(btnDelete, "Удалить тему");
+            ToolTipProperties.SetText(btnDelete, LocalizationService.Get("UiTheme_DeleteTip", "Delete theme"));
             AttachTapAction(btnDelete, async () =>
             {
                 ThemeAudioService.PlayClick();
                 await btnDelete.BounceClickAsync();
                 var confirm = await NeoAlert.ShowConfirmAsync(
-                    "Удаление темы",
-                    $"Вы уверены, что хотите удалить тему '{model.Name}' с устройства?",
-                    "Удалить");
+                    LocalizationService.Get("UiTheme_DeleteTitle", "Delete theme"),
+                    LocalizationService.Format("UiTheme_DeleteConfirm", "Are you sure you want to delete theme '{0}' from your device?", model.Name),
+                    LocalizationService.Get("UiDlg_Delete", "Delete"));
 
                 if (!confirm || _themeManager is null)
                 {
@@ -331,7 +350,7 @@ public sealed partial class ThemeStoreView
 
                 if (!_themeManager.DeleteTheme(model.Id))
                 {
-                    await NeoAlert.ShowAsync("Ошибка", "Не удалось удалить тему.");
+                    await NeoAlert.ShowAsync(AccountMessages.ErrorTitle, LocalizationService.Get("UiTheme_DeleteFailed", "Failed to delete theme."));
                 }
 
                 await RefreshInstalledThemesCacheAsync();
@@ -346,11 +365,11 @@ public sealed partial class ThemeStoreView
             actionLayout.Add(CreateIconSquareButton(
                 FluentIcons.Flag24,
                 GetAppColor("TextMuted", Color.FromArgb("#A0A0B0")),
-                "Пожаловаться на тему",
+                LocalizationService.Get("UiTheme_ReportTip", "Report theme"),
                 () => NeoAlert.ShowAsync(
-                    "Жалоба на тему",
-                    $"Жалоба на тему '{model.Name}' отправлена на модерацию. Спасибо за помощь в поддержании чистоты и безопасности сообщества!",
-                    "ОК")));
+                    LocalizationService.Get("UiTheme_ReportTitle", "Report theme"),
+                    LocalizationService.Format("UiTheme_ReportSent", "Report for theme '{0}' has been sent for moderation. Thank you for helping keep the community safe!", model.Name),
+                    AccountMessages.ButtonOk)));
         }
     }
 
@@ -493,31 +512,35 @@ public sealed partial class ThemeStoreView
         {
             var lbl = new Label
             {
-                Text = $"Автор: {author}",
+                Text = LocalizationService.Format("UiTheme_AuthorFmt", "Author: {0}", author),
                 FontSize = 12
             };
             lbl.SetDynamicResource(Label.TextColorProperty, "TextSecondary");
             return lbl;
         }
 
-        var layout = new HorizontalStackLayout
+        var layout = new FlexLayout
         {
-            Spacing = 6,
-            VerticalOptions = LayoutOptions.Center
+            Direction = FlexDirection.Row,
+            Wrap = FlexWrap.Wrap,
+            AlignItems = FlexAlignItems.Center,
+            JustifyContent = FlexJustify.Start,
+            HorizontalOptions = LayoutOptions.Fill
         };
 
         var authorLbl = new Label
         {
-            Text = $"Автор: {author}",
+            Text = LocalizationService.Format("UiTheme_AuthorFmt", "Author: {0}", author),
             FontSize = 12,
-            VerticalOptions = LayoutOptions.Center
+            Margin = new Thickness(0, 0, 6, 0),
+            VerticalTextAlignment = TextAlignment.Center
         };
         authorLbl.SetDynamicResource(Label.TextColorProperty, "TextSecondary");
         layout.Add(authorLbl);
 
         var officialLabel = new Label
         {
-            Text = "Официальная",
+            Text = LocalizationService.Get("UiTheme_Official", "Official"),
             FontSize = 10,
             TextColor = Color.FromArgb("#93C5FD"),
             VerticalOptions = LayoutOptions.Center
@@ -553,7 +576,7 @@ public sealed partial class ThemeStoreView
             }
         };
 
-        ToolTipProperties.SetText(verifiedBadge, "Официальная проверенная тема команды разработчиков OctoCore");
+        ToolTipProperties.SetText(verifiedBadge, LocalizationService.Get("UiTheme_OfficialTip", "Official verified theme by the OctoCore dev team"));
         layout.Add(verifiedBadge);
 
         return layout;
@@ -607,8 +630,10 @@ public sealed partial class ThemeStoreView
         var curProg = 0.0;
         var isDownloading = _themeManager?.IsThemeDownloading(themeId, out curProg) == true;
         var text = isDownloading
-            ? curProg > 0 ? $"Обновление {(int)Math.Round(curProg * 100)}%" : "Обновление..."
-            : $"Обновить (v{targetVersion})";
+            ? curProg > 0
+                ? LocalizationService.Format("UiTheme_UpdatingPct", "Updating {0}%", (int)Math.Round(curProg * 100))
+                : LocalizationService.Get("UiTheme_Updating", "Updating...")
+            : LocalizationService.Format("UiTheme_UpdateBtnFmt", "Update (v{0})", targetVersion);
 
         var (btnUpdate, updateLabel) = CreateActionPill(
             text,
@@ -622,13 +647,13 @@ public sealed partial class ThemeStoreView
         btnUpdate.IsEnabled = !isDownloading;
         btnUpdate.Opacity = isDownloading ? 0.7 : 1.0;
         _activeDownloadLabels[themeId] = updateLabel;
-        ToolTipProperties.SetText(btnUpdate, $"Доступно обновление до версии v{targetVersion}");
+        ToolTipProperties.SetText(btnUpdate, LocalizationService.Format("UiTheme_UpdateAvailTip", "Update available to v{0}", targetVersion));
 
         AttachTapAction(btnUpdate, async () =>
         {
             ThemeAudioService.PlayClick();
             await btnUpdate.BounceClickAsync();
-            updateLabel.Text = "Обновление...";
+            updateLabel.Text = LocalizationService.Get("UiTheme_Updating", "Updating...");
             btnUpdate.IsEnabled = false;
             btnUpdate.Opacity = 0.7;
             LabelStatus.IsVisible = false;
@@ -639,29 +664,29 @@ public sealed partial class ThemeStoreView
                 if (ok)
                 {
                     var msg = isActive || _themeManager?.ActiveTheme?.Id == themeId
-                        ? $"Тема '{themeName}' успешно обновлена до версии v{targetVersion} и применена!"
-                        : $"Тема '{themeName}' успешно обновлена до версии v{targetVersion}!";
-                    await NeoAlert.ShowAsync("Обновление темы", msg);
+                        ? LocalizationService.Format("UiTheme_UpdatedApplied", "Theme '{0}' updated to v{1} and applied!", themeName, targetVersion)
+                        : LocalizationService.Format("UiTheme_Updated", "Theme '{0}' updated to v{1}!", themeName, targetVersion);
+                    await NeoAlert.ShowAsync(LocalizationService.Get("UiTheme_UpdateTitle", "Theme update"), msg);
                 }
                 else
                 {
-                    updateLabel.Text = "Ошибка";
+                    updateLabel.Text = AccountMessages.ErrorTitle;
                     btnUpdate.IsEnabled = true;
                     btnUpdate.Opacity = 1.0;
-                    var err = _themeManager?.LastError ?? "Неизвестная ошибка при обновлении";
-                    LabelStatus.Text = $"Ошибка обновления темы: {err}";
+                    var err = _themeManager?.LastError ?? LocalizationService.Get("UiTheme_UnknownUpdateErr", "Unknown update error");
+                    LabelStatus.Text = LocalizationService.Format("UiTheme_UpdateErrStatus", "Theme update error: {0}", err);
                     LabelStatus.IsVisible = true;
-                    await NeoAlert.ShowAsync("Ошибка обновления темы", err);
+                    await NeoAlert.ShowAsync(LocalizationService.Get("UiTheme_UpdateErrTitle", "Theme update error"), err);
                 }
             }
             catch (Exception ex)
             {
-                updateLabel.Text = "Ошибка";
+                updateLabel.Text = AccountMessages.ErrorTitle;
                 btnUpdate.IsEnabled = true;
                 btnUpdate.Opacity = 1.0;
-                LabelStatus.Text = $"Исключение: {ex.Message}";
+                LabelStatus.Text = LocalizationService.Format("UiTheme_ExceptionFmt", "Error: {0}", ex.Message);
                 LabelStatus.IsVisible = true;
-                await NeoAlert.ShowAsync("Ошибка обновления темы", ex.Message);
+                await NeoAlert.ShowAsync(LocalizationService.Get("UiTheme_UpdateErrTitle", "Theme update error"), ex.Message);
             }
         });
 

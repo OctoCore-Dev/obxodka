@@ -96,6 +96,11 @@ public sealed class TelemetryFilterTests
 
     [Theory]
     [InlineData("[ANDROID] [ERROR] [VPN-ORCHESTRATOR FATAL] Connection pipeline failed: Отсутствует подключение к сети (Wi-Fi или сетевой кабель отключены).")]
+    [InlineData("[ANDROID] [ERROR] [VPN-ORCHESTRATOR FATAL] Connection pipeline failed: No network connection (Wi-Fi or network cable disconnected).")]
+    [InlineData("[ANDROID] [WARN] Physical network connection lost.")]
+    [InlineData("HTTP error: Too many requests, please retry later.")]
+    [InlineData("[ANDROID] [ERROR] [VPN-ORCHESTRATOR FATAL] Connection pipeline failed: VPN certificate is missing. Please sign in again.")]
+    [InlineData("[ANDROID] [ERROR] [VPN-ORCHESTRATOR FATAL] Connection pipeline failed: Сертификат VPN отсутствует. Авторизуйтесь заново.")]
     [InlineData("[ANDROID] [ERROR] [API DIRECT DPI ERROR] GET 70.34.201.253 (obxodka.one): OperationCanceled (70.34.201.253:443)")]
     [InlineData("[ANDROID] [ERROR] [API DIRECT DPI ERROR] GET 70.34.201.253 (obxodka.one): net_http_ssl_connection_failed")]
     [InlineData("[ANDROID] [ERROR] [TCP FAIL] Socket failed to connect to 70.34.201.253:8443 after 19ms: Network is unreachable")]

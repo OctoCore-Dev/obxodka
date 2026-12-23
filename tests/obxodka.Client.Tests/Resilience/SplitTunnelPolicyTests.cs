@@ -1,3 +1,5 @@
+using obxodka.Client.Models;
+
 namespace obxodka.Client.Tests.Resilience;
 
 [Trait("Category", "Unit")]
@@ -44,28 +46,35 @@ public class SplitTunnelPolicyTests
     }
 
     [Fact]
-    public void SplitTunnelPolicyMatchesRuPresetsAndSubdomains()
+    public void SplitTunnelPolicyMatchesRuPresetsAndSubdomainsAndCannotBeDisabled()
     {
         var policy = new SplitTunnelPolicy
         {
-            BypassRuGov = true,
-            BypassRuBanks = true,
+            Enabled = false,
+            BypassRuGov = false,
+            BypassRuBanks = false,
             BypassRuMedia = false,
-            BypassRuMarketplaces = true,
+            BypassRuMarketplaces = false,
             BypassAllRuTlds = false
         };
+
+        Assert.True(policy.Enabled);
+        Assert.True(policy.BypassRuGov);
+        Assert.True(policy.BypassRuBanks);
+        Assert.True(policy.BypassRuMedia);
+        Assert.True(policy.BypassRuMarketplaces);
+        Assert.True(policy.BypassAllRuTlds);
 
         Assert.True(policy.IsDomainBypassed("gosuslugi.ru"));
         Assert.True(policy.IsDomainBypassed("esia.gosuslugi.ru"));
         Assert.True(policy.IsDomainBypassed("online.sberbank.ru"));
         Assert.True(policy.IsDomainBypassed("api.tbank.ru"));
         Assert.True(policy.IsDomainBypassed("www.ozon.ru"));
-        Assert.False(policy.IsDomainBypassed("kinopoisk.ru"));
-        Assert.False(policy.IsDomainBypassed("youtube.com"));
-
-        policy.BypassAllRuTlds = true;
+        Assert.True(policy.IsDomainBypassed("kinopoisk.ru"));
         Assert.True(policy.IsDomainBypassed("any-random-site.ru"));
         Assert.True(policy.IsDomainBypassed("portal.xn--p1ai"));
+        Assert.True(policy.IsDomainBypassed("cloud.yandex"));
+        Assert.False(policy.IsDomainBypassed("youtube.com"));
         Assert.False(policy.IsDomainBypassed("discord.com"));
     }
 
@@ -123,39 +132,37 @@ public class SplitTunnelPolicyTests
     }
 
     [Fact]
-    public void SplitTunnelPolicy_MatchesExpandedRussianPresets()
+    public void SplitTunnelRuleManager_ParsesCategoryRuAndSyncedDomainsBypassNonRuAliases()
     {
-        var policy = new SplitTunnelPolicy
-        {
-            BypassRuGov = true,
-            BypassRuBanks = true,
-            BypassRuMedia = true,
-            BypassRuMarketplaces = true,
-            BypassAllRuTlds = false
-        };
+        var parsed = SplitTunnelRuleManager.ParseCategoryRuLines(
+        [
+            "# MetaCubeX category-ru sample",
+            "+.vk.com",
+            "full:emias.info",
+            "domain:habr.com",
+            "sub.gosuslugi.ru",
+            "+.yandex",
+            "mvideo.edna.io"
+        ]);
 
-        // Гос-сервисы
+        Assert.Contains("vk.com", parsed);
+        Assert.Contains("emias.info", parsed);
+        Assert.Contains("habr.com", parsed);
+        Assert.Contains("mvideo.edna.io", parsed);
+        //зоны .ru и .yandex обрабатываются напрямую на уровне tld без дублирования в списке
+        Assert.DoesNotContain("sub.gosuslugi.ru", parsed);
+        Assert.DoesNotContain("yandex", parsed);
+
+        var policy = new SplitTunnelPolicy();
+        policy.SetSyncedRuDomains(parsed);
+
+        Assert.True(policy.IsDomainBypassed("vk.com"));
+        Assert.True(policy.IsDomainBypassed("id.vk.com"));
         Assert.True(policy.IsDomainBypassed("emias.info"));
-        Assert.True(policy.IsDomainBypassed("nalog.gov.ru"));
-        Assert.True(policy.IsDomainBypassed("crpt.ru"));
-        Assert.True(policy.IsDomainBypassed("cbr.ru"));
-
-        // Банки
-        Assert.True(policy.IsDomainBypassed("pochtabank.ru"));
-        Assert.True(policy.IsDomainBypassed("mkb.ru"));
-        Assert.True(policy.IsDomainBypassed("uralsib.ru"));
-        Assert.True(policy.IsDomainBypassed("sbp.nspk.ru"));
-
-        // Медиа
         Assert.True(policy.IsDomainBypassed("habr.com"));
+        Assert.True(policy.IsDomainBypassed("nalog.gov.ru"));
         Assert.True(policy.IsDomainBypassed("2gis.ru"));
-        Assert.True(policy.IsDomainBypassed("vkvideo.ru"));
-        Assert.True(policy.IsDomainBypassed("rutube.ru"));
-
-        // Маркетплейсы
-        Assert.True(policy.IsDomainBypassed("market.yandex.ru"));
-        Assert.True(policy.IsDomainBypassed("megamarket.ru"));
-        Assert.True(policy.IsDomainBypassed("dns-shop.ru"));
+        Assert.False(policy.IsDomainBypassed("youtube.com"));
     }
 
     [Fact]
@@ -192,5 +199,45 @@ public class SplitTunnelPolicyTests
         Assert.False(policy.IsDomainBypassed("speed.cloudflare.com"));
         Assert.False(policy.IsDomainBypassed("whoer.net"));
         Assert.False(policy.IsDomainBypassed("browserleaks.com"));
+    }
+
+    [Fact]
+    public void MandatoryRuApps_AlwaysIdentifiedAndEnforcedWithoutLockingBrowsers()
+    {
+        Assert.True(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("ru.yandex.taxi"));
+        Assert.True(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("ru.yandex.searchplugin"));
+        Assert.True(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("ru.sberbankmobile"));
+        Assert.True(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("com.vkontakte.android"));
+        Assert.True(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("ru.yandex.music"));
+
+        Assert.False(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("com.yandex.browser"));
+        Assert.False(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("ru.yandex.browser"));
+        Assert.False(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("com.android.chrome"));
+        Assert.False(SplitTunnelPolicy.IsMandatoryRuAndroidPackage("com.octocore.obxodka"));
+
+        Assert.True(SplitTunnelPolicy.IsMandatoryRuWindowsApp("YandexMusic.exe"));
+        Assert.True(SplitTunnelPolicy.IsMandatoryRuWindowsApp("Яндекс Музыка.exe", @"C:\Users\User\AppData\Local\Programs\YandexMusic\Яндекс Музыка.exe", "Яндекс Музыка"));
+        Assert.True(SplitTunnelPolicy.IsMandatoryRuWindowsApp("VKMessenger.exe"));
+        Assert.False(SplitTunnelPolicy.IsMandatoryRuWindowsApp("browser.exe"));
+        Assert.False(SplitTunnelPolicy.IsMandatoryRuWindowsApp("chrome.exe"));
+
+        var policy = new SplitTunnelPolicy();
+        policy.SetBypassedExecutables([]);
+        Assert.True(policy.IsProcessBypassed("YandexMusic.exe", null));
+        Assert.True(policy.IsProcessBypassed("Яндекс Музыка.exe", @"C:\Users\User\AppData\Local\Programs\YandexMusic\Яндекс Музыка.exe"));
+        Assert.False(policy.IsProcessBypassed("chrome.exe", null));
+    }
+
+    [Fact]
+    public void AppInfoItem_WhenLocked_CannotBeUnbypassed()
+    {
+        var item = new AppInfoItem("Яндекс Go", "ru.yandex.taxi", isBypassed: true, isLocked: true);
+
+        Assert.True(item.IsLocked);
+        Assert.True(item.IsBypassed);
+        Assert.False(item.CanToggle);
+
+        item.IsBypassed = false;
+        Assert.True(item.IsBypassed);
     }
 }

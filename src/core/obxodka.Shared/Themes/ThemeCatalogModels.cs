@@ -41,6 +41,8 @@ public sealed class ThemeCatalogItem
 
     [JsonPropertyName("features")] public ThemeFeatures Features { get; set; } = new();
 
+    [JsonPropertyName("i18n")] public Dictionary<string, ThemeLocaleEntry>? I18n { get; set; }
+
     [JsonPropertyName("updatedAt")] public string? UpdatedAt { get; set; }
 }
 

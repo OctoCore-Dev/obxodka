@@ -4,7 +4,8 @@
     x:Class="obxodka.Pages.Account.DeleteAccountView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons">
+    xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+    xmlns:loc="clr-namespace:obxodka.Helpers">
 
     <Grid
         x:Name="RootDeleteGrid"
@@ -31,7 +32,7 @@
                     FontFamily="{DynamicResource AppFontTitle}"
                     FontSize="20"
                     HorizontalOptions="Center"
-                    Text="УДАЛЕНИЕ АККАУНТА"
+                    Text="{loc:Translate UiDel_Title}"
                     TextColor="{DynamicResource Error}" />
 
                 <Label
@@ -39,7 +40,7 @@
                     HorizontalTextAlignment="Center"
                     LineBreakMode="WordWrap"
                     Style="{StaticResource LabelMuted}"
-                    Text="Это действие необратимо. Будут безвозвратно стёрты все данные вашего профиля:" />
+                    Text="{loc:Translate UiDel_Warning}" />
 
                 <VerticalStackLayout Margin="8,4,8,4" Spacing="8">
                     <Grid ColumnDefinitions="Auto, *" ColumnSpacing="8">
@@ -51,7 +52,7 @@
                             Grid.Column="1"
                             FontSize="13"
                             Style="{StaticResource LabelMuted}"
-                            Text="Все активные подписки и дни действия" />
+                            Text="{loc:Translate UiDel_ItemSubs}" />
                     </Grid>
                     <Grid ColumnDefinitions="Auto, *" ColumnSpacing="8">
                         <Label
@@ -62,7 +63,7 @@
                             Grid.Column="1"
                             FontSize="13"
                             Style="{StaticResource LabelMuted}"
-                            Text="Персональные ключи шифрования и токены" />
+                            Text="{loc:Translate UiDel_ItemKeys}" />
                     </Grid>
                     <Grid ColumnDefinitions="Auto, *" ColumnSpacing="8">
                         <Label
@@ -73,7 +74,7 @@
                             Grid.Column="1"
                             FontSize="13"
                             Style="{StaticResource LabelMuted}"
-                            Text="Все привязанные устройства (HWID)" />
+                            Text="{loc:Translate UiDel_ItemDevices}" />
                     </Grid>
                 </VerticalStackLayout>
 
@@ -91,14 +92,14 @@
                         Grid.Column="0"
                         Clicked="OnCancelDeleteClicked"
                         Style="{StaticResource BtnSecondary}"
-                        Text="ОТМЕНА" />
+                        Text="{loc:Translate UiDlg_CancelUpper}" />
 
                     <Button
                         x:Name="DeleteAccountButton"
                         Grid.Column="1"
                         Clicked="OnConfirmDeleteClickedAsync"
                         Style="{StaticResource BtnDanger}"
-                        Text="УДАЛИТЬ" />
+                        Text="{loc:Translate UiDlg_DeleteUpper}" />
                 </Grid>
             </VerticalStackLayout>
         </Border>

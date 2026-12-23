@@ -5,17 +5,19 @@ public class AppInfoItem : INotifyPropertyChanged
 {
     private string? _iconPath;
     private bool _isBypassed;
+    private bool _isLocked;
     private string _name = string.Empty;
     private string _packageName = string.Empty;
 
     public AppInfoItem() { }
 
-    public AppInfoItem(string name, string packageName, bool isBypassed = false, string? iconPath = null)
+    public AppInfoItem(string name, string packageName, bool isBypassed = false, string? iconPath = null, bool isLocked = false)
     {
         _name = name;
         _packageName = packageName;
-        _isBypassed = isBypassed;
+        _isBypassed = isBypassed || isLocked;
         _iconPath = iconPath;
+        _isLocked = isLocked;
     }
 
     //название приложения
@@ -52,13 +54,38 @@ public class AppInfoItem : INotifyPropertyChanged
         get => _isBypassed;
         set
         {
-            if (_isBypassed != value)
+            var next = value || _isLocked;
+            if (_isBypassed != next)
             {
-                _isBypassed = value;
+                _isBypassed = next;
                 OnPropertyChanged();
             }
         }
     }
+
+    //признак обязательного системного обхода рф, который нельзя отключить вручную
+    public bool IsLocked
+    {
+        get => _isLocked;
+        set
+        {
+            if (_isLocked != value)
+            {
+                _isLocked = value;
+                if (value && !_isBypassed)
+                {
+                    _isBypassed = true;
+                    OnPropertyChanged(nameof(IsBypassed));
+                }
+
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(CanToggle));
+            }
+        }
+    }
+
+    //доступность переключения приложения пользователем
+    public bool CanToggle => !_isLocked;
 
     //путь к иконке приложения
     public string? IconPath

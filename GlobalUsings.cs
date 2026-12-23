@@ -42,6 +42,7 @@ global using obxodka.Shared.Logging;
 global using obxodka.Shared.MtuEngine;
 global using obxodka.Shared.Stealth;
 global using obxodka.Shared.Stealth.ClientHello;
+global using System.Resources;
 #endif
 
 #if OBXODKA_PLATFORM_LINUX
@@ -84,6 +85,7 @@ global using obxodka.Shared.Seasonal;
 #if OBXODKA_CLI
 global using System.Net.NetworkInformation;
 global using System.Runtime.InteropServices;
+global using obxodka.Client.Localization;
 global using obxodka.Client.Models;
 global using obxodka.Client.Platforms;
 global using obxodka.Config;
@@ -110,6 +112,7 @@ global using Avalonia.Media;
 global using Avalonia.Threading;
 global using CommunityToolkit.Mvvm.ComponentModel;
 global using CommunityToolkit.Mvvm.Input;
+global using obxodka.Client.Localization;
 global using obxodka.Client.Models;
 global using obxodka.Client.Platforms;
 global using obxodka.Config;

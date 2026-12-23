@@ -4,7 +4,8 @@
     x:Class="obxodka.Pages.Settings.ConfigurationView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons">
+    xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+    xmlns:loc="clr-namespace:obxodka.Helpers">
 
     <Grid
         x:Name="RootLayoutGrid"
@@ -32,7 +33,7 @@
                     <Label
                         Margin="0,0,12,4"
                         Style="{StaticResource PageHeaderTitle}"
-                        Text="Конфигурация" />
+                        Text="{loc:Translate UiNav_Config}" />
                     <Border
                         Margin="0,0,0,4"
                         Style="{StaticResource BadgePill}">
@@ -52,7 +53,7 @@
                     FontSize="13"
                     LineBreakMode="WordWrap"
                     Style="{StaticResource LabelMuted}"
-                    Text="Автоматический круговой конвейер транспортов с обфускацией и защитой от блокировок." />
+                    Text="{loc:Translate UiCfg_Subtitle}" />
 
                 <Grid
                     x:Name="ProtocolHeaderGrid"
@@ -61,7 +62,7 @@
                     ColumnDefinitions="*">
                     <Label
                         Style="{StaticResource SectionTitle}"
-                        Text="ПРОТОКОЛ И ТРАНСПОРТ" />
+                        Text="{loc:Translate UiCfg_ProtoHeader}" />
                 </Grid>
 
                 <Border
@@ -103,7 +104,7 @@
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Многолучевой защищённый дуплексный поток с минимальной задержкой и обходом DPI." />
+                                    Text="{loc:Translate UiCfg_DefaultCardDesc}" />
                             </VerticalStackLayout>
                             <Border
                                 x:Name="ActiveProtocolBadgeBorder"
@@ -118,7 +119,7 @@
                                     x:Name="ActiveProtocolBadgeLabel"
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="10"
-                                    Text="АВТО"
+                                    Text="{loc:Translate UiCfg_AutoUpper}"
                                     TextColor="{DynamicResource Success}" />
                             </Border>
                         </Grid>
@@ -140,7 +141,7 @@
                     ColumnDefinitions="*">
                     <Label
                         Style="{StaticResource SectionTitle}"
-                        Text="НАДЁЖНОСТЬ И БЕЗОПАСНОСТЬ" />
+                        Text="{loc:Translate UiCfg_ReliabilityHeader}" />
                 </Grid>
 
                 <Border
@@ -160,7 +161,7 @@
                             Grid.Column="1"
                             FontSize="12"
                             LineBreakMode="WordWrap"
-                            Text="VPN активен — отключите его для изменения сетевых параметров."
+                            Text="{loc:Translate UiCfg_LockBanner}"
                             TextColor="{DynamicResource Error}"
                             VerticalOptions="Center" />
                     </Grid>
@@ -208,13 +209,13 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Авто-переподключение" />
+                                    Text="{loc:Translate UiCfg_AutoReconnectTitle}" />
                                 <Label
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Восстанавливает при смене сети." />
+                                    Text="{loc:Translate UiCfg_AutoReconnectDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="AutoReconnectToggle"
@@ -250,13 +251,13 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Kill Switch (Защита)" />
+                                    Text="{loc:Translate UiCfg_KillSwitchTitle}" />
                                 <Label
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Блокирует трафик при обрыве." />
+                                    Text="{loc:Translate UiCfg_KillSwitchDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="KillSwitchToggle"
@@ -290,13 +291,13 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Только через Cloudflare" />
+                                    Text="{loc:Translate UiCfg_CloudflareOnlyTitle}" />
                                 <Label
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Принудительный WebSocket CDN." />
+                                    Text="{loc:Translate UiCfg_CloudflareOnlyDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="ForceCloudflareToggle"
@@ -330,13 +331,13 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Режим только IPv4" />
+                                    Text="{loc:Translate UiCfg_Ipv4OnlyTitle}" />
                                 <Label
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Блокирует IPv6 и утечки Teredo." />
+                                    Text="{loc:Translate UiCfg_Ipv4OnlyDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="BlockIpv6Toggle"
@@ -353,14 +354,17 @@
                         Grid.Column="0"
                         Padding="16,14"
                         IsVisible="{OnPlatform WinUI=True,
+                                               Android=True,
                                                Default=False}"
                         MinimumHeightRequest="66"
-                        Style="{StaticResource SettingsRowCard}">
+                        Opacity="0.58"
+                        Style="{StaticResource SettingsRowCard}"
+                        ToolTipProperties.Text="{loc:Translate UiCfg_RuBypassTooltip}">
                         <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
                             <mi:MauiIcon
                                 Grid.Column="0"
                                 Icon="{mi:Fluent Icon=Globe24}"
-                                IconColor="{DynamicResource Success}"
+                                IconColor="{DynamicResource TextMuted}"
                                 IconSize="22"
                                 VerticalOptions="Center" />
                             <VerticalStackLayout
@@ -372,20 +376,30 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Полный обход РФ" />
+                                    Text="{loc:Translate UiCfg_RuBypassTitle}"
+                                    TextColor="{DynamicResource TextSecondary}" />
                                 <Label
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Пускать домены .ru и РФ-сервисы мимо VPN (Split Tunnel)." />
+                                    Text="{loc:Translate UiCfg_RuBypassDesc}" />
                             </VerticalStackLayout>
-                            <Switch
-                                x:Name="RuAutoBypassToggle"
+                            <HorizontalStackLayout
                                 Grid.Column="2"
-                                IsToggled="True"
-                                Toggled="OnRuAutoBypassToggled"
-                                VerticalOptions="Center" />
+                                Spacing="6"
+                                VerticalOptions="Center">
+                                <mi:MauiIcon
+                                    Icon="{mi:Fluent Icon=LockClosed16}"
+                                    IconColor="{DynamicResource TextMuted}"
+                                    IconSize="14"
+                                    VerticalOptions="Center" />
+                                <Switch
+                                    x:Name="RuAutoBypassToggle"
+                                    IsEnabled="False"
+                                    IsToggled="True"
+                                    VerticalOptions="Center" />
+                            </HorizontalStackLayout>
                         </Grid>
                     </Border>
 
@@ -414,13 +428,13 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Часовой пояс сервера" />
+                                    Text="{loc:Translate UiCfg_TimezoneTitle}" />
                                 <Label
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Подстраивает пояс Windows под страну VPN и возвращает при отключении." />
+                                    Text="{loc:Translate UiCfg_TimezoneDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="SyncTimeZoneToggle"
@@ -456,13 +470,13 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Запуск со стартом Windows" />
+                                    Text="{loc:Translate UiCfg_StartupTitle}" />
                                 <Label
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Автоматический запуск при входе в систему." />
+                                    Text="{loc:Translate UiCfg_StartupDesc}" />
                             </VerticalStackLayout>
                             <Switch
                                 x:Name="RunOnStartupToggle"
@@ -499,7 +513,7 @@
                                             FontSize="{OnIdiom Desktop=13.5,
                                                                Default=15}"
                                             LineBreakMode="TailTruncation"
-                                            Text="Голосовой помощник"
+                                            Text="{loc:Translate UiCfg_VoiceTitle}"
                                             VerticalOptions="Center" />
                                         <Border
                                             x:Name="VoiceAssistantBadgeBorder"
@@ -523,7 +537,7 @@
                                                            Default=12}"
                                         LineBreakMode="WordWrap"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Управление VPN голосом без открытия приложения." />
+                                        Text="{loc:Translate UiCfg_VoiceDesc}" />
                                 </VerticalStackLayout>
                                 <Switch
                                     x:Name="VoiceAssistantToggle"
@@ -546,7 +560,7 @@
                                         FontSize="12"
                                         LineBreakMode="WordWrap"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Скажите «Окей, Гугл» и одну из команд:" />
+                                        Text="{loc:Translate UiCfg_VoiceSayPrompt}" />
                                     <Label
                                         x:Name="VoiceAssistantCommandsLabel"
                                         FontSize="12.5"
@@ -577,7 +591,7 @@
                                     <Label
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="12.5"
-                                        Text="Открыть настройки ассистента Android"
+                                        Text="{loc:Translate UiCfg_VoiceOpenAndroidBtn}"
                                         TextColor="{DynamicResource Primary}"
                                         VerticalOptions="Center" />
                                 </HorizontalStackLayout>
@@ -609,14 +623,14 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Тест скорости сети" />
+                                    Text="{loc:Translate UiCfg_SpeedTestTitle}" />
                                 <Label
                                     x:Name="SpeedTestResultLabel"
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Замер скорости и отклика." />
+                                    Text="{loc:Translate UiCfg_SpeedTestDesc}" />
                             </VerticalStackLayout>
                             <Border
                                 x:Name="SpeedTestBtnBorder"
@@ -634,7 +648,7 @@
                                     x:Name="SpeedTestBtnText"
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="11.5"
-                                    Text="ТЕСТ"
+                                    Text="{loc:Translate Set_SpeedTestBtnStart}"
                                     TextColor="{DynamicResource Primary}"
                                     VerticalOptions="Center" />
                             </Border>
@@ -667,13 +681,13 @@
                                     FontSize="{OnIdiom Desktop=13.5,
                                                        Default=15}"
                                     LineBreakMode="TailTruncation"
-                                    Text="Темы оформления" />
+                                    Text="{loc:Translate UiCfg_ThemesTitle}" />
                                 <Label
                                     FontSize="{OnIdiom Desktop=11.5,
                                                        Default=12}"
                                     LineBreakMode="WordWrap"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Каталог тем и стили." />
+                                    Text="{loc:Translate UiCfg_ThemesDesc}" />
                             </VerticalStackLayout>
                             <mi:MauiIcon
                                 Grid.Column="2"

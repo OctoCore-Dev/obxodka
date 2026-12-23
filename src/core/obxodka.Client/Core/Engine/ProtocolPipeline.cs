@@ -212,7 +212,7 @@ public static class ProtocolPipelineRegistry
         if (string.IsNullOrWhiteSpace(protocolName) ||
             string.Equals(protocolName, "AUTO", StringComparison.OrdinalIgnoreCase))
         {
-            return "Подбор...";
+            return LocalizationService.Get("Proto_BadgeAuto", "Selecting...");
         }
 
         if (TryFindFactoryByProtocolName(protocolName, out var customFactory) &&
@@ -238,7 +238,7 @@ public static class ProtocolPipelineRegistry
         ArgumentNullException.ThrowIfNull(step);
         var transport = s_factories.TryGetValue(step.Kind, out var factory)
             ? factory.CreateTransport(step, preferredAssignedIp)
-            : throw new NotSupportedException($"Транспортный протокол '{step.Kind}' не зарегистрирован в конвейере.");
+            : throw new NotSupportedException(LocalizationService.Format("Vpn_ProtoNotRegistered", "Transport protocol '{0}' is not registered in the pipeline.", step.Kind));
         transport.ProtectSockets(OctopusEngine.Current.ProtectSocket);
         return transport;
     }
@@ -251,7 +251,9 @@ internal sealed class ObxodkaWebSocketProtocolFactory : ITransportProtocolFactor
     public string FriendlyName => "WebSocket (Cloudflare)";
     public string ShortTag => "WebSocket";
     public string TransportSummary => "WSS CDN 443";
-    public string Description => "Защищённый облачный щит через WebSocket поверх CDN для обхода жёстких блокировок.";
+    public string Description => LocalizationService.Get(
+        "Proto_DescWs",
+        "Protected cloud shield over WebSocket/CDN to bypass strict censorship.");
     public int Order => 1;
 
     public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>
@@ -265,7 +267,9 @@ internal sealed class ObxodkaXhttpProtocolFactory : ITransportProtocolFactory
     public string FriendlyName => "XHTTP (Split-HTTP)";
     public string ShortTag => "XHTTP";
     public string TransportSummary => "Split-HTTP 443";
-    public string Description => "Разделённый HTTP-транспорт (GET/POST) для устойчивой работы при агрессивной фильтрации.";
+    public string Description => LocalizationService.Get(
+        "Proto_DescXhttp",
+        "Split HTTP transport (GET/POST) resilient against aggressive DPI.");
     public int Order => 2;
 
     public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>
@@ -279,20 +283,23 @@ internal sealed class ObxodkaRealityProtocolFactory : ITransportProtocolFactory
     public string FriendlyName => "Obxodka Reality";
     public string ShortTag => "Reality";
     public string TransportSummary => "TLS 1.3 Reality 443";
-    public string Description => "Прямой стелс-протокол с проверкой SessionID до TLS и маскировкой под легальный сайт.";
+    public string Description => LocalizationService.Get(
+        "Proto_DescReality",
+        "Direct stealth protocol with pre-TLS SessionID auth and website camouflage.");
     public int Order => 0;
 
     public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>
         new ObxodkaRealityTransport(step.Port, step.TargetSni, preferredAssignedIp);
 }
 
-//учет заблокированных edge ip cdn (например 188.114.96.1) для мгновенной ротации к другим адресам
+//учет заблокированных edge ip cdn и их /24 подсетей для мгновенной ротации к другим адресам
 internal static class EdgeEndpointHealth
 {
     private static readonly ConcurrentDictionary<string, long> s_unhealthyUntilTicks = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<uint, long> s_unhealthyPrefix24UntilTicks = new();
     private static int s_rotationCounter;
 
-    public static void MarkUnhealthy(string? ipAddress, int cooldownSeconds = 120)
+    public static void MarkUnhealthy(string? ipAddress, int cooldownSeconds = 120, bool penalizeSubnet = false)
     {
         if (string.IsNullOrWhiteSpace(ipAddress) || !IPAddress.TryParse(ipAddress, out var ip) || IPAddress.IsLoopback(ip))
         {
@@ -301,13 +308,47 @@ internal static class EdgeEndpointHealth
 
         var until = Stopwatch.GetTimestamp() + Stopwatch.Frequency * cooldownSeconds;
         s_unhealthyUntilTicks[ip.ToString()] = until;
+
+        if (penalizeSubnet && TryGetPrefix24(ip, out var prefix24))
+        {
+            s_unhealthyPrefix24UntilTicks[prefix24] = until;
+        }
+
+        if (penalizeSubnet)
+        {
+            CleanEdgeScanner.InvalidateCacheForIp(ip);
+        }
     }
 
-    public static void ClearAll() => s_unhealthyUntilTicks.Clear();
+    public static void ClearAll()
+    {
+        s_unhealthyUntilTicks.Clear();
+        s_unhealthyPrefix24UntilTicks.Clear();
+    }
 
     public static bool IsUnhealthy(string ipAddress)
     {
-        if (!s_unhealthyUntilTicks.TryGetValue(ipAddress, out var until))
+        if (s_unhealthyUntilTicks.TryGetValue(ipAddress, out var until))
+        {
+            if (Stopwatch.GetTimestamp() < until)
+            {
+                return true;
+            }
+
+            _ = s_unhealthyUntilTicks.TryRemove(ipAddress, out _);
+        }
+
+        return IPAddress.TryParse(ipAddress, out var ip) && IsPrefixPenalized(ip);
+    }
+
+    public static bool IsPrefixPenalized(IPAddress ip)
+    {
+        if (!TryGetPrefix24(ip, out var prefix24))
+        {
+            return false;
+        }
+
+        if (!s_unhealthyPrefix24UntilTicks.TryGetValue(prefix24, out var until))
         {
             return false;
         }
@@ -317,8 +358,32 @@ internal static class EdgeEndpointHealth
             return true;
         }
 
-        _ = s_unhealthyUntilTicks.TryRemove(ipAddress, out _);
+        _ = s_unhealthyPrefix24UntilTicks.TryRemove(prefix24, out _);
         return false;
+    }
+
+    private static bool TryGetPrefix24(IPAddress ip, out uint prefix24)
+    {
+        if (ip.IsIPv4MappedToIPv6)
+        {
+            ip = ip.MapToIPv4();
+        }
+
+        if (ip.AddressFamily != AddressFamily.InterNetwork)
+        {
+            prefix24 = 0;
+            return false;
+        }
+
+        Span<byte> bytes = stackalloc byte[4];
+        if (!ip.TryWriteBytes(bytes, out _))
+        {
+            prefix24 = 0;
+            return false;
+        }
+
+        prefix24 = ((uint)bytes[0] << 16) | ((uint)bytes[1] << 8) | bytes[2];
+        return true;
     }
 
     public static IPAddress[] FilterAndRotate(IPAddress[] addresses)

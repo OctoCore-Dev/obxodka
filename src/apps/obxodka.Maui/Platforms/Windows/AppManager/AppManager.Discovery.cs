@@ -15,9 +15,21 @@ public sealed partial class AppManager
             if (_cachedApps is { Count: > 0 })
             {
                 _ = _cachedApps.RemoveAll(a => IsSelfOrProtectedApp(a.PackageName, a.PackageName, a.Name));
+                var foundNewMandatory = false;
                 foreach (var app in _cachedApps)
                 {
-                    app.IsBypassed = bypassed.Contains(app.PackageName);
+                    var isLocked = SplitTunnelPolicy.IsMandatoryRuWindowsApp(app.PackageName, null, app.Name);
+                    app.IsLocked = isLocked;
+                    app.IsBypassed = isLocked || bypassed.Contains(app.PackageName);
+                    if (isLocked && s_discoveredMandatoryExes.TryAdd(app.PackageName, string.Empty))
+                    {
+                        foundNewMandatory = true;
+                    }
+                }
+
+                if (foundNewMandatory)
+                {
+                    SyncPolicyFromPreferences();
                 }
 
                 return [.. _cachedApps];
@@ -57,11 +69,18 @@ public sealed partial class AppManager
                 var cachedIconPath = GetCachedIconPath(exePath, iconsDir);
                 var hasCachedIcon = File.Exists(cachedIconPath);
 
+                var isLocked = SplitTunnelPolicy.IsMandatoryRuWindowsApp(exeName, exePath, friendlyName);
+                if (isLocked)
+                {
+                    _ = s_discoveredMandatoryExes.TryAdd(exeName, exePath);
+                }
+
                 var item = new AppInfoItem(
                     friendlyName,
                     exeName,
-                    bypassed.Contains(exeName) || bypassed.Contains(exePath),
-                    hasCachedIcon ? cachedIconPath : null);
+                    isLocked || bypassed.Contains(exeName) || bypassed.Contains(exePath),
+                    hasCachedIcon ? cachedIconPath : null,
+                    isLocked);
 
                 if (!hasCachedIcon)
                 {
@@ -71,7 +90,14 @@ public sealed partial class AppManager
                 apps.Add(item);
             }
 
-            _cachedApps = [.. apps.OrderByDescending(a => a.IsBypassed).ThenBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase)];
+            _cachedApps = [.. apps.OrderByDescending(a => a.IsBypassed)
+                .ThenByDescending(a => a.IsLocked)
+                .ThenBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase)];
+
+            if (!s_discoveredMandatoryExes.IsEmpty)
+            {
+                SyncPolicyFromPreferences();
+            }
 
             //фоновая асинхронная подгрузка иконок без зависания ui
             if (pendingIcons.Count > 0)

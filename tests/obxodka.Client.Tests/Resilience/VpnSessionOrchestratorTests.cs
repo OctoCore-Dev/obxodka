@@ -43,6 +43,7 @@ public sealed class VpnSessionOrchestratorTests : IDisposable
     [Fact]
     public async Task StartVpnAsync_WhenPermissionDenied_ReportsErrorAndStopsCleanly()
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         _adapterMock.Setup(a => a.PreparePermissionsAndStartServiceAsync(It.IsAny<CancellationToken>())).ReturnsAsync(false);
 
         using var orchestrator = new VpnSessionOrchestrator(_adapterMock.Object, OctopusEngine.Current, false);
@@ -203,5 +204,90 @@ public sealed class VpnSessionOrchestratorTests : IDisposable
 
         Assert.Equal(AppVpnState.Disconnected, orchestrator.CurrentState);
         Assert.Empty(logsAfterStop);
+    }
+
+    [Fact]
+    public void AuthManager_HasValidVpnCredentials_RequiresLoginJwtAndCert()
+    {
+        Assert.False(AuthManager.HasValidVpnCredentials(null));
+        Assert.False(AuthManager.HasValidVpnCredentials(new UserSession
+        {
+            IsLoggedIn = false,
+            JwtToken = "jwt",
+            VpnConfig = "cert"
+        }));
+        Assert.False(AuthManager.HasValidVpnCredentials(new UserSession
+        {
+            IsLoggedIn = true,
+            JwtToken = "jwt",
+            VpnConfig = string.Empty
+        }));
+        Assert.False(AuthManager.HasValidVpnCredentials(new UserSession
+        {
+            IsLoggedIn = true,
+            JwtToken = string.Empty,
+            VpnConfig = "cert"
+        }));
+        Assert.True(AuthManager.HasValidVpnCredentials(new UserSession
+        {
+            IsLoggedIn = true,
+            JwtToken = "jwt",
+            VpnConfig = "cert"
+        }));
+    }
+
+    [Fact]
+    public async Task StartVpnAsync_WhenVpnCertificateMissing_TriggersForceLogoutAndResetsToDisconnectedAsync()
+    {
+        using var _ = LocalizationService.UseCultureScope("ru");
+        await AuthManager.ClearSessionAsync();
+        await AuthManager.SaveSessionAsync(new UserSession
+        {
+            Email = "user@example.com",
+            IsLoggedIn = true,
+            JwtToken = "valid-jwt-without-cert",
+            VpnConfig = string.Empty
+        });
+
+        using var orchestrator = new VpnSessionOrchestrator(_adapterMock.Object, OctopusEngine.Current, false);
+        string? forceLogoutReason = null;
+        string? capturedError = null;
+        orchestrator.OnForceLogoutRequested += reason => forceLogoutReason = reason;
+        orchestrator.OnErrorOccurred += msg => capturedError = msg;
+
+        try
+        {
+            await orchestrator.StartVpnAsync("127.0.0.1", 443);
+
+            Assert.Equal(AppVpnState.Disconnected, orchestrator.CurrentState);
+            Assert.NotNull(forceLogoutReason);
+            Assert.Contains("Сертификат VPN отсутствует", forceLogoutReason, StringComparison.Ordinal);
+            Assert.Null(capturedError);
+        }
+        finally
+        {
+            await AuthManager.ClearSessionAsync();
+        }
+    }
+
+    [Fact]
+    public async Task StartVpnAsync_WhenPostHandshakeTimeoutOccurs_PreservesSpecificErrorMessageAsync()
+    {
+        using var _ = LocalizationService.UseCultureScope("ru");
+        const string freezeMessage = "Протокол OBXODKA-REALITY (70.34.201.253:443) ограничен провайдером (зависание после 16 КБ).";
+        _adapterMock
+            .Setup(a => a.CleanupBeforeConnectAsync(It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new TimeoutException(freezeMessage));
+
+        using var orchestrator = new VpnSessionOrchestrator(_adapterMock.Object, OctopusEngine.Current, false);
+        string? capturedError = null;
+        orchestrator.OnErrorOccurred += msg => capturedError = msg;
+
+        await orchestrator.StartVpnAsync("70.34.201.253", 443);
+
+        Assert.Equal(AppVpnState.Error, orchestrator.CurrentState);
+        Assert.NotNull(capturedError);
+        Assert.Contains(freezeMessage, capturedError, StringComparison.Ordinal);
+        Assert.DoesNotContain("не ответил на TLS хэндшейк", capturedError, StringComparison.Ordinal);
     }
 }

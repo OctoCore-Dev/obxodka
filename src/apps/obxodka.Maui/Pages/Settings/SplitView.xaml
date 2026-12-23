@@ -7,6 +7,7 @@
     xmlns:m="clr-namespace:obxodka.Client.Models;assembly=obxodka.Client"
     xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
     xmlns:settings="clr-namespace:obxodka.Pages.Settings"
+    xmlns:loc="clr-namespace:obxodka.Helpers"
     x:Name="ThisView">
 
     <Grid
@@ -63,11 +64,20 @@
                                                          iOS='RoundRectangle 14',
                                                          Default='RoundRectangle 8'}"
                                 StrokeThickness="{DynamicResource CardBorderThickness}">
+                                <Border.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding IsLocked}"
+                                        TargetType="Border"
+                                        Value="True">
+                                        <Setter Property="Opacity" Value="0.58" />
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource BgElevated}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnAppRowTapped" />
                                 </Border.GestureRecognizers>
                                 <Grid
-                                    ColumnDefinitions="38, *, 46"
+                                    ColumnDefinitions="38, *, Auto"
                                     ColumnSpacing="12"
                                     InputTransparent="True"
                                     RowDefinitions="*, *"
@@ -117,7 +127,16 @@
                                         LineBreakMode="TailTruncation"
                                         Text="{Binding Name}"
                                         TextColor="{DynamicResource TextPrimary}"
-                                        VerticalOptions="End" />
+                                        VerticalOptions="End">
+                                        <Label.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding IsLocked}"
+                                                TargetType="Label"
+                                                Value="True">
+                                                <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
 
                                     <Label
                                         Grid.Row="1"
@@ -129,50 +148,80 @@
                                         Text="{Binding PackageName}"
                                         VerticalOptions="Start" />
 
-                                    <Border
+                                    <HorizontalStackLayout
                                         Grid.Row="0"
                                         Grid.RowSpan="2"
                                         Grid.Column="2"
-                                        Padding="3,0"
-                                        BackgroundColor="{DynamicResource BgElevated}"
-                                        HeightRequest="24"
                                         HorizontalOptions="End"
                                         InputTransparent="True"
-                                        Stroke="{DynamicResource BorderSubtle}"
-                                        StrokeShape="RoundRectangle 12"
-                                        StrokeThickness="1"
-                                        VerticalOptions="Center"
-                                        WidthRequest="44">
-                                        <Border.Triggers>
-                                            <DataTrigger
-                                                Binding="{Binding IsBypassed}"
-                                                TargetType="Border"
-                                                Value="True">
-                                                <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
-                                                <Setter Property="Stroke" Value="{DynamicResource PrimaryBright}" />
-                                            </DataTrigger>
-                                        </Border.Triggers>
-                                        <Border
-                                            BackgroundColor="{DynamicResource TextMuted}"
-                                            HeightRequest="18"
-                                            HorizontalOptions="Start"
+                                        Spacing="6"
+                                        VerticalOptions="Center">
+                                        <mi:MauiIcon
+                                            Icon="{mi:Fluent Icon=LockClosed16}"
+                                            IconColor="{DynamicResource TextMuted}"
+                                            IconSize="14"
                                             InputTransparent="True"
-                                            StrokeShape="RoundRectangle 9"
-                                            StrokeThickness="0"
-                                            TranslationX="0"
+                                            IsVisible="{Binding IsLocked}"
+                                            VerticalOptions="Center" />
+
+                                        <Border
+                                            Padding="3,0"
+                                            BackgroundColor="{DynamicResource BgElevated}"
+                                            HeightRequest="24"
+                                            HorizontalOptions="End"
+                                            InputTransparent="True"
+                                            Stroke="{DynamicResource BorderSubtle}"
+                                            StrokeShape="RoundRectangle 12"
+                                            StrokeThickness="1"
                                             VerticalOptions="Center"
-                                            WidthRequest="18">
+                                            WidthRequest="44">
                                             <Border.Triggers>
+                                                <MultiTrigger TargetType="Border">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsBypassed}" Value="True" />
+                                                        <BindingCondition Binding="{Binding IsLocked}" Value="False" />
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                                    <Setter Property="Stroke" Value="{DynamicResource PrimaryBright}" />
+                                                </MultiTrigger>
                                                 <DataTrigger
-                                                    Binding="{Binding IsBypassed}"
+                                                    Binding="{Binding IsLocked}"
                                                     TargetType="Border"
                                                     Value="True">
-                                                    <Setter Property="TranslationX" Value="18" />
-                                                    <Setter Property="BackgroundColor" Value="#FFFFFF" />
+                                                    <Setter Property="BackgroundColor" Value="{DynamicResource BgSurface}" />
+                                                    <Setter Property="Stroke" Value="{DynamicResource TextMuted}" />
                                                 </DataTrigger>
                                             </Border.Triggers>
+                                            <Border
+                                                BackgroundColor="{DynamicResource TextMuted}"
+                                                HeightRequest="18"
+                                                HorizontalOptions="Start"
+                                                InputTransparent="True"
+                                                StrokeShape="RoundRectangle 9"
+                                                StrokeThickness="0"
+                                                TranslationX="0"
+                                                VerticalOptions="Center"
+                                                WidthRequest="18">
+                                                <Border.Triggers>
+                                                    <MultiTrigger TargetType="Border">
+                                                        <MultiTrigger.Conditions>
+                                                            <BindingCondition Binding="{Binding IsBypassed}" Value="True" />
+                                                            <BindingCondition Binding="{Binding IsLocked}" Value="False" />
+                                                        </MultiTrigger.Conditions>
+                                                        <Setter Property="TranslationX" Value="18" />
+                                                        <Setter Property="BackgroundColor" Value="#FFFFFF" />
+                                                    </MultiTrigger>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsLocked}"
+                                                        TargetType="Border"
+                                                        Value="True">
+                                                        <Setter Property="TranslationX" Value="18" />
+                                                        <Setter Property="BackgroundColor" Value="{DynamicResource TextMuted}" />
+                                                    </DataTrigger>
+                                                </Border.Triggers>
+                                            </Border>
                                         </Border>
-                                    </Border>
+                                    </HorizontalStackLayout>
                                 </Grid>
                             </Border>
                         </DataTemplate>
@@ -221,12 +270,12 @@
                                     <Label
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="13"
-                                        Text="Умная маршрутизация внутри браузера"
+                                        Text="{loc:Translate UiSplit_SmartBrowserTitle}"
                                         TextColor="{DynamicResource TextPrimary}" />
                                     <Label
                                         FontSize="11"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Выбранные российские сервисы и домены открываются напрямую через вашего провайдера без отключения VPN." />
+                                        Text="{loc:Translate UiSplit_SmartBrowserDesc}" />
                                 </VerticalStackLayout>
                                 <Border
                                     Grid.Column="2"
@@ -240,7 +289,7 @@
                                         x:Name="ActiveDynamicRoutesLabel"
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="11"
-                                        Text="Активно"
+                                        Text="{loc:Translate UiSplit_ActiveBadge}"
                                         TextColor="{DynamicResource PrimaryBright}" />
                                 </Border>
                             </Grid>
@@ -250,196 +299,23 @@
                             Margin="4,4,0,0"
                             FontFamily="{DynamicResource AppFontBold}"
                             FontSize="11"
-                            Text="КАТЕГОРИИ СЕРВИСОВ РФ (В ОБХОД VPN)"
+                            Text="{loc:Translate UiSplit_RuCatsHeader}"
                             TextColor="{DynamicResource Primary}" />
 
                         <Border
-                            x:Name="PresetGovCard"
-                            Padding="14,10"
+                            x:Name="SitesRuAutoCard"
+                            Padding="14,12"
                             BackgroundColor="{DynamicResource BgSurface}"
+                            Opacity="0.68"
                             Stroke="{DynamicResource BorderSubtle}"
                             StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetGovCardTapped" />
-                            </Border.GestureRecognizers>
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
-                                <mi:MauiIcon
-                                    Grid.Column="0"
-                                    Icon="{mi:Fluent Icon=BuildingGovernment24}"
-                                    IconColor="{DynamicResource PrimaryBright}"
-                                    IconSize="22"
-                                    InputTransparent="True"
-                                    VerticalOptions="Center" />
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    InputTransparent="True"
-                                    Spacing="2"
-                                    VerticalOptions="Center">
-                                    <Label
-                                        FontFamily="{DynamicResource AppFontBold}"
-                                        FontSize="14"
-                                        InputTransparent="True"
-                                        Text="Госуслуги и Гос сервисы РФ"
-                                        TextColor="{DynamicResource TextPrimary}" />
-                                    <Label
-                                        FontSize="11"
-                                        InputTransparent="True"
-                                        Style="{StaticResource LabelMuted}"
-                                        Text="gosuslugi.ru, mos.ru, nalog.ru, pochta.ru, rzd.ru, ЕМИАС" />
-                                </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetGovSwitch"
-                                    Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
-                                    VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-
-                        <Border
-                            x:Name="PresetBanksCard"
-                            Padding="14,10"
-                            BackgroundColor="{DynamicResource BgSurface}"
-                            Stroke="{DynamicResource BorderSubtle}"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetBanksCardTapped" />
-                            </Border.GestureRecognizers>
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
-                                <mi:MauiIcon
-                                    Grid.Column="0"
-                                    Icon="{mi:Fluent Icon=Payment24}"
-                                    IconColor="{DynamicResource Success}"
-                                    IconSize="22"
-                                    InputTransparent="True"
-                                    VerticalOptions="Center" />
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    InputTransparent="True"
-                                    Spacing="2"
-                                    VerticalOptions="Center">
-                                    <Label
-                                        FontFamily="{DynamicResource AppFontBold}"
-                                        FontSize="14"
-                                        InputTransparent="True"
-                                        Text="Банки и Оплата РФ"
-                                        TextColor="{DynamicResource TextPrimary}" />
-                                    <Label
-                                        FontSize="11"
-                                        InputTransparent="True"
-                                        Style="{StaticResource LabelMuted}"
-                                        Text="СберБанк, Т-Банк, ВТБ, Альфа-Банк, СБП, Мир Pay, ЮMoney" />
-                                </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetBanksSwitch"
-                                    Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
-                                    VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-
-                        <Border
-                            x:Name="PresetMediaCard"
-                            Padding="14,10"
-                            BackgroundColor="{DynamicResource BgSurface}"
-                            Stroke="{DynamicResource BorderSubtle}"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetMediaCardTapped" />
-                            </Border.GestureRecognizers>
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
-                                <mi:MauiIcon
-                                    Grid.Column="0"
-                                    Icon="{mi:Fluent Icon=VideoClip24}"
-                                    IconColor="{DynamicResource Accent}"
-                                    IconSize="22"
-                                    InputTransparent="True"
-                                    VerticalOptions="Center" />
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    InputTransparent="True"
-                                    Spacing="2"
-                                    VerticalOptions="Center">
-                                    <Label
-                                        FontFamily="{DynamicResource AppFontBold}"
-                                        FontSize="14"
-                                        InputTransparent="True"
-                                        Text="Яндекс, VK и Кинотеатры РФ"
-                                        TextColor="{DynamicResource TextPrimary}" />
-                                    <Label
-                                        FontSize="11"
-                                        InputTransparent="True"
-                                        Style="{StaticResource LabelMuted}"
-                                        Text="Яндекс, Кинопоиск, VK, Дзен, Rutube, Okko, Иви, Mail.ru, 2ГИС" />
-                                </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetMediaSwitch"
-                                    Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
-                                    VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-
-                        <Border
-                            x:Name="PresetMarketCard"
-                            Padding="14,10"
-                            BackgroundColor="{DynamicResource BgSurface}"
-                            Stroke="{DynamicResource BorderSubtle}"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetMarketCardTapped" />
-                            </Border.GestureRecognizers>
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
-                                <mi:MauiIcon
-                                    Grid.Column="0"
-                                    Icon="{mi:Fluent Icon=ShoppingBag24}"
-                                    IconColor="{DynamicResource Warning}"
-                                    IconSize="22"
-                                    InputTransparent="True"
-                                    VerticalOptions="Center" />
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    InputTransparent="True"
-                                    Spacing="2"
-                                    VerticalOptions="Center">
-                                    <Label
-                                        FontFamily="{DynamicResource AppFontBold}"
-                                        FontSize="14"
-                                        InputTransparent="True"
-                                        Text="Маркетплейсы и Доставка РФ"
-                                        TextColor="{DynamicResource TextPrimary}" />
-                                    <Label
-                                        FontSize="11"
-                                        InputTransparent="True"
-                                        Style="{StaticResource LabelMuted}"
-                                        Text="Ozon, Wildberries, Авито, DNS, Ситилинк, Купер, Самокат, СДЭК" />
-                                </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetMarketSwitch"
-                                    Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
-                                    VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-
-                        <Border
-                            x:Name="PresetRuTldsCard"
-                            Padding="14,10"
-                            BackgroundColor="{DynamicResource BgSurface}"
-                            Stroke="{DynamicResource BorderSubtle}"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPresetRuTldsCardTapped" />
-                            </Border.GestureRecognizers>
+                            StrokeThickness="1"
+                            ToolTipProperties.Text="{loc:Translate UiCfg_RuBypassTooltip}">
                             <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
                                 <mi:MauiIcon
                                     Grid.Column="0"
                                     Icon="{mi:Fluent Icon=Globe24}"
-                                    IconColor="{DynamicResource PrimaryBright}"
+                                    IconColor="{DynamicResource TextMuted}"
                                     IconSize="22"
                                     InputTransparent="True"
                                     VerticalOptions="Center" />
@@ -452,19 +328,31 @@
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="14"
                                         InputTransparent="True"
-                                        Text="Все сайты в зонах .RU, .РФ и .SU"
-                                        TextColor="{DynamicResource TextPrimary}" />
+                                        Text="{loc:Translate UiSplit_RuFullAlwaysOn}"
+                                        TextColor="{DynamicResource TextSecondary}" />
                                     <Label
+                                        x:Name="RuAutoBypassSummaryLabel"
                                         FontSize="11"
                                         InputTransparent="True"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Автоматически направлять любые российские домены напрямую мимо VPN" />
+                                        Text="{loc:Translate UiSplit_RuSubnetsDefault}" />
                                 </VerticalStackLayout>
-                                <Switch
-                                    x:Name="PresetRuTldsSwitch"
+                                <HorizontalStackLayout
                                     Grid.Column="2"
-                                    Toggled="OnPresetSwitchToggled"
-                                    VerticalOptions="Center" />
+                                    InputTransparent="True"
+                                    Spacing="6"
+                                    VerticalOptions="Center">
+                                    <mi:MauiIcon
+                                        Icon="{mi:Fluent Icon=LockClosed16}"
+                                        IconColor="{DynamicResource TextMuted}"
+                                        IconSize="14"
+                                        InputTransparent="True"
+                                        VerticalOptions="Center" />
+                                    <Switch
+                                        IsEnabled="False"
+                                        IsToggled="True"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
                             </Grid>
                         </Border>
 
@@ -472,7 +360,7 @@
                             Margin="4,8,0,0"
                             FontFamily="{DynamicResource AppFontBold}"
                             FontSize="11"
-                            Text="СВОИ ДОМЕНЫ И IP-АДРЕСА В ОБХОД VPN"
+                            Text="{loc:Translate UiSplit_CustomDomainsHeader}"
                             TextColor="{DynamicResource Primary}" />
 
                         <Border
@@ -492,7 +380,7 @@
                                             x:Name="CustomRuleEntry"
                                             Completed="OnAddCustomRuleClicked"
                                             FontSize="13"
-                                            Placeholder="Введите домен (mybank.ru) или IP (1.2.3.4)..." />
+                                            Placeholder="{loc:Translate UiSplit_DomainPlaceholder}" />
                                     </Border>
 
                                     <Border
@@ -518,7 +406,7 @@
                                                 FontFamily="{DynamicResource AppFontBold}"
                                                 FontSize="12"
                                                 InputTransparent="True"
-                                                Text="ДОБАВИТЬ"
+                                                Text="{loc:Translate UiSplit_AddUpper}"
                                                 TextColor="{DynamicResource TextOnPrimary}"
                                                 VerticalOptions="Center" />
                                         </HorizontalStackLayout>
@@ -529,7 +417,7 @@
                                     x:Name="CustomRulesEmptyLabel"
                                     FontSize="11"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Пока нет пользовательских доменов или IP-адресов." />
+                                    Text="{loc:Translate UiSplit_EmptyCustomDomains}" />
 
                                 <FlexLayout
                                     x:Name="CustomRulesFlexLayout"
@@ -546,7 +434,7 @@
                                 Grid.Column="0"
                                 FontFamily="{DynamicResource AppFontBold}"
                                 FontSize="11"
-                                Text="АКТИВНЫЕ МАРШРУТЫ В ОБХОД VPN"
+                                Text="{loc:Translate UiSplit_ActiveRoutesHeader}"
                                 TextColor="{DynamicResource Primary}"
                                 VerticalOptions="Center" />
                             <Border
@@ -574,7 +462,7 @@
                                         FontFamily="{DynamicResource AppFontBold}"
                                         FontSize="10"
                                         InputTransparent="True"
-                                        Text="ОБНОВИТЬ"
+                                        Text="{loc:Translate UiSplit_RefreshUpper}"
                                         TextColor="{DynamicResource TextSecondary}"
                                         VerticalOptions="Center" />
                                 </HorizontalStackLayout>
@@ -593,7 +481,7 @@
                                     x:Name="ActiveRoutesEmptyLabel"
                                     FontSize="11"
                                     Style="{StaticResource LabelMuted}"
-                                    Text="Маршруты появятся автоматически при подключении VPN и открытии выбранных сайтов или приложений." />
+                                    Text="{loc:Translate UiSplit_RoutesHint}" />
 
                                 <FlexLayout
                                     x:Name="ActiveRoutesFlexLayout"
@@ -686,7 +574,7 @@
                     <Label
                         HorizontalOptions="Start"
                         Style="{StaticResource PageHeaderTitle}"
-                        Text="Разделение трафика" />
+                        Text="{loc:Translate UiSplit_Title}" />
 
                     <Grid
                         x:Name="ModeTabsGrid"
@@ -719,7 +607,7 @@
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="12"
                                     InputTransparent="True"
-                                    Text="Приложения (.exe)"
+                                    Text="{loc:Translate UiSplit_TabApps}"
                                     TextColor="{DynamicResource PrimaryBright}"
                                     VerticalOptions="Center" />
                             </HorizontalStackLayout>
@@ -751,7 +639,7 @@
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="12"
                                     InputTransparent="True"
-                                    Text="Сайты и Сервисы РФ"
+                                    Text="{loc:Translate UiSplit_TabSites}"
                                     TextColor="{DynamicResource TextSecondary}"
                                     VerticalOptions="Center" />
                             </HorizontalStackLayout>
@@ -774,7 +662,7 @@
                                 Grid.Column="1"
                                 FontSize="11.5"
                                 LineBreakMode="WordWrap"
-                                Text="VPN активен — отключите его для изменения правил раздельного туннелирования."
+                                Text="{loc:Translate UiSplit_LockBanner}"
                                 TextColor="{DynamicResource Error}"
                                 VerticalOptions="Center" />
                         </Grid>
@@ -793,7 +681,7 @@
                                     x:Name="SplitSearchEntry"
                                     Grid.Column="1"
                                     FontSize="13"
-                                    Placeholder="Поиск по названию или .exe / пакету..."
+                                    Placeholder="{loc:Translate UiSplit_SearchPlaceholder}"
                                     TextChanged="OnSplitSearchTextChanged" />
                                 <Border
                                     x:Name="ClearSearchBtn"
@@ -831,7 +719,7 @@
                                     FontSize="11"
                                     HorizontalOptions="Center"
                                     InputTransparent="True"
-                                    Text="Все"
+                                    Text="{loc:Translate UiSplit_FilterAll}"
                                     TextColor="{DynamicResource PrimaryBright}" />
                             </Border>
 
@@ -852,7 +740,7 @@
                                     FontSize="11"
                                     HorizontalOptions="Center"
                                     InputTransparent="True"
-                                    Text="В обходе (0)"
+                                    Text="{loc:Translate UiSplit_FilterBypassedEmpty}"
                                     TextColor="{DynamicResource TextSecondary}" />
                             </Border>
 
@@ -922,7 +810,7 @@
                                     FontFamily="{DynamicResource AppFontMedium}"
                                     FontSize="11"
                                     InputTransparent="True"
-                                    Text="Сброс"
+                                    Text="{loc:Translate Set_ButtonReset}"
                                     TextColor="{DynamicResource Error}" />
                             </Border>
                         </Grid>
@@ -937,7 +825,7 @@
                                     Grid.Column="0"
                                     FontFamily="{DynamicResource AppFontBold}"
                                     FontSize="11"
-                                    Text="ВКЛЮЧЕННЫЕ В ОБХОД (БЫСТРОЕ ОТКЛЮЧЕНИЕ)"
+                                    Text="{loc:Translate UiSplit_ActiveBypassHeader}"
                                     TextColor="{DynamicResource Primary}" />
                                 <Label
                                     x:Name="ActiveBypassedCountLabel"

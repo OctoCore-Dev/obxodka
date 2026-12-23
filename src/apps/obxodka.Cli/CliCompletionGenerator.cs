@@ -36,7 +36,7 @@ public static class CliCompletionGenerator
                 'start'      { @('--protocol', '--kill-switch', '--no-kill-switch', '--adblock', '--no-adblock', '--block-ipv6', '--mtu', '--json') }
                 'servers'    { @('--ping', '--json') }
                 'status'     { @('--watch', '--json') }
-                'config'     { @('get', 'set', 'kill-switch', 'adblock', 'block-ipv6', 'auto-reconnect', 'force-websocket', 'bypass-ru', 'sync-timezone') }
+                'config'     { @('get', 'set', 'lang', 'protocol', 'kill-switch', 'adblock', 'block-ipv6', 'auto-reconnect', 'force-websocket', 'bypass-ru', 'sync-timezone') }
                 'split'      { @('list', 'add', 'remove') }
                 'completion' { @('powershell', 'bash', 'zsh') }
                 'diag'       { @('--json') }
@@ -61,7 +61,7 @@ public static class CliCompletionGenerator
                 connect|start) COMPREPLY=( $(compgen -W "--protocol --kill-switch --no-kill-switch --adblock --no-adblock --block-ipv6 --mtu --json" -- "${cur}") ) ;;
                 servers)       COMPREPLY=( $(compgen -W "--ping --json" -- "${cur}") ) ;;
                 status)        COMPREPLY=( $(compgen -W "--watch --json" -- "${cur}") ) ;;
-                config)        COMPREPLY=( $(compgen -W "get set kill-switch adblock block-ipv6 auto-reconnect force-websocket bypass-ru sync-timezone" -- "${cur}") ) ;;
+                config)        COMPREPLY=( $(compgen -W "get set lang protocol kill-switch adblock block-ipv6 auto-reconnect force-websocket bypass-ru sync-timezone" -- "${cur}") ) ;;
                 split)         COMPREPLY=( $(compgen -W "list add remove" -- "${cur}") ) ;;
                 completion)    COMPREPLY=( $(compgen -W "powershell bash zsh" -- "${cur}") ) ;;
                 diag)          COMPREPLY=( $(compgen -W "--json" -- "${cur}") ) ;;
@@ -70,26 +70,28 @@ public static class CliCompletionGenerator
         complete -F _obxodka_completions obxodka obx
         """;
 
+    private static string EscapeZsh(string s) => s.Replace("'", "'\\''", StringComparison.Ordinal);
+
     private static string GenerateZsh() =>
-        """
+        $$"""
         #compdef obxodka obx
         _obxodka() {
             local -a commands
             commands=(
-                'login:войти в аккаунт по email'
-                'auth:алиас для login'
-                'logout:выйти из аккаунта'
-                'whoami:показать текущий аккаунт и подписку'
-                'servers:список доступных серверов'
-                'connect:подключиться к VPN'
-                'start:алиас для connect'
-                'disconnect:отключиться от VPN'
-                'stop:алиас для disconnect'
-                'status:состояние туннеля и статистика'
-                'config:чтение и изменение настроек'
-                'split:управление раздельным туннелированием'
-                'diag:диагностика сети, DNS и TLS'
-                'completion:генерация автодополнения оболочки'
+                'login:{{EscapeZsh(LocalizationService.Get("Cli_HelpLogin", "Sign in via email"))}}'
+                'auth:{{EscapeZsh(LocalizationService.Get("Cli_HelpLogin", "Sign in via email"))}}'
+                'logout:{{EscapeZsh(LocalizationService.Get("Cli_HelpLogout", "Sign out and clear tokens"))}}'
+                'whoami:{{EscapeZsh(LocalizationService.Get("Cli_HelpWhoami", "Show account & balance"))}}'
+                'servers:{{EscapeZsh(LocalizationService.Get("Cli_HelpServers", "Server list and ping test"))}}'
+                'connect:{{EscapeZsh(LocalizationService.Get("Cli_HelpConnect", "Connect to VPN + live TUI"))}}'
+                'start:{{EscapeZsh(LocalizationService.Get("Cli_HelpConnect", "Connect to VPN + live TUI"))}}'
+                'disconnect:{{EscapeZsh(LocalizationService.Get("Cli_HelpDisconnect", "Disconnect active tunnel"))}}'
+                'stop:{{EscapeZsh(LocalizationService.Get("Cli_HelpDisconnect", "Disconnect active tunnel"))}}'
+                'status:{{EscapeZsh(LocalizationService.Get("Cli_HelpStatus", "Tunnel status & graphs"))}}'
+                'config:{{EscapeZsh(LocalizationService.Get("Cli_HelpConfig", "Settings (lang, kill-switch, adblock...)"))}}'
+                'split:{{EscapeZsh(LocalizationService.Get("Cli_HelpSplit", "Split-tunneling rules"))}}'
+                'diag:{{EscapeZsh(LocalizationService.Get("Cli_HelpDiag", "Privileges, DNS & API diagnostics"))}}'
+                'completion:{{EscapeZsh(LocalizationService.Get("Cli_HelpCompletion", "Shell autocomplete script"))}}'
             )
             _describe 'command' commands
         }

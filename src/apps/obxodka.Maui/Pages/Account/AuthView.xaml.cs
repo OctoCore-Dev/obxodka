@@ -182,14 +182,14 @@ public sealed partial class AuthView : IAdaptivePage
             await NeoAlert.ShowAsync(
                 AuthMessages.QrScannerUnavailableTitle,
                 ex.Message,
-                "Понятно");
+                LocalizationService.Get("UiDlg_GotIt", "Got it"));
         }
         catch (Exception ex)
         {
             await NeoAlert.ShowAsync(
                 AuthMessages.QrScannerUnavailableTitle,
                 ApiErrorHandler.ParseGeneralError(ex.Message, AuthMessages.QrScanFailed),
-                "Понятно");
+                LocalizationService.Get("UiDlg_GotIt", "Got it"));
         }
     }
 
@@ -343,10 +343,14 @@ public sealed partial class AuthView : IAdaptivePage
                 if (!string.IsNullOrEmpty(validation.SuggestedCorrection))
                 {
                     var fixConfirmed = await _parent.ShowCustomDialogAsync(
-                        "Возможная опечатка",
-                        $"В адресе обнаружена ошибка:\n{rawEmail}\n\nВозможно, имелось в виду:\n{validation.SuggestedCorrection}?\n\nИсправить адрес?",
-                        "Исправить",
-                        "Отмена");
+                        LocalizationService.Get("UiAuth_TypoTitle", "Possible typo"),
+                        LocalizationService.Format(
+                            "UiAuth_TypoBody",
+                            "An error was found in the address:\n{0}\n\nDid you mean:\n{1}?\n\nFix the address?",
+                            rawEmail,
+                            validation.SuggestedCorrection),
+                        LocalizationService.Get("UiDlg_Fix", "Fix"),
+                        AccountMessages.ButtonCancel);
 
                     if (!fixConfirmed)
                     {
@@ -360,7 +364,9 @@ public sealed partial class AuthView : IAdaptivePage
                     return;
                 }
 
-                _ = await _parent.ShowCustomDialogAsync("Неверный Email", validation.ErrorMessage ?? AuthMessages.EnterValidEmail);
+                _ = await _parent.ShowCustomDialogAsync(
+                    LocalizationService.Get("UiAuth_InvalidEmailTitle", "Invalid Email"),
+                    validation.ErrorMessage ?? AuthMessages.EnterValidEmail);
                 return;
             }
 
@@ -373,14 +379,19 @@ public sealed partial class AuthView : IAdaptivePage
                 var (success, error) = await _apiService.RequestCodeAsync(new EmailAuthRequest(email));
                 if (success)
                 {
-                    CodeSentTargetLabel.Text = $"Код отправлен на {email}.\nВведите 6-значный код из письма:";
+                    CodeSentTargetLabel.Text = LocalizationService.Format(
+                        "UiAuth_CodeSentTarget",
+                        "Code sent to {0}.\nEnter the 6-digit code from the email:",
+                        email);
                     await UiAnimations.CrossFadeFormAsync(EmailInputView, CodeInputView);
                     _ = CodeEntry.Focus();
                 }
                 else
                 {
                     var errorMsg = ApiErrorHandler.ParseLoginError(error);
-                    _ = await _parent.ShowCustomDialogAsync("Ошибка отправки", errorMsg);
+                    _ = await _parent.ShowCustomDialogAsync(
+                        LocalizationService.Get("UiAuth_SendErrorTitle", "Send error"),
+                        errorMsg);
                 }
             }
             finally
@@ -392,7 +403,9 @@ public sealed partial class AuthView : IAdaptivePage
         {
             AppLogger.LogError($"[EMAIL AUTH ERROR] {ex.Message}", ex);
             var generalError = ApiErrorHandler.ParseGeneralError(ex.Message, AuthMessages.ConnectionError);
-            _ = await _parent.ShowCustomDialogAsync("Сбой подключения", generalError);
+            _ = await _parent.ShowCustomDialogAsync(
+                LocalizationService.Get("UiAuth_ConnFailTitle", "Connection failure"),
+                generalError);
         }
     }
 
@@ -527,6 +540,6 @@ public sealed partial class AuthView : IAdaptivePage
         AuthErrorLabel.Text = msg;
         await UiAnimations.ShowErrorLabelAsync(AuthErrorLabel);
         await AuthErrorLabel.ShakeErrorAsync();
-        _ = await _parent.ShowCustomDialogAsync("Ошибка", msg);
+        _ = await _parent.ShowCustomDialogAsync(AccountMessages.ErrorTitle, msg);
     }
 }

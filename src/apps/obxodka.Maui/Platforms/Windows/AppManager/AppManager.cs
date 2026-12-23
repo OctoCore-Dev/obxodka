@@ -7,12 +7,8 @@ public sealed partial class AppManager : IAppManager
 {
     private const string BypassedAppsKey = "obxodka_win_bypassed_apps";
     private const string CustomExesKey = "obxodka_win_custom_exes";
-    public const string PresetGovKey = "obxodka_win_preset_gov";
-    public const string PresetBanksKey = "obxodka_win_preset_banks";
-    public const string PresetMediaKey = "obxodka_win_preset_media";
-    public const string PresetMarketKey = "obxodka_win_preset_market";
-    public const string PresetRuTldsKey = AppPreferenceKeys.BypassRuSites;
     public const string CustomRulesKey = "obxodka_win_custom_rules";
+    private static readonly ConcurrentDictionary<string, string> s_discoveredMandatoryExes = new(StringComparer.OrdinalIgnoreCase);
 
     private static readonly HashSet<string> s_ignoredExeNames =
     [
@@ -108,11 +104,7 @@ public sealed partial class AppManager : IAppManager
 
         var policy = WindowsSplitTunnelEngine.Policy;
         policy.Enabled = true;
-        policy.BypassRuGov = Preferences.Get(PresetGovKey, true);
-        policy.BypassRuBanks = Preferences.Get(PresetBanksKey, true);
-        policy.BypassRuMedia = Preferences.Get(PresetMediaKey, true);
-        policy.BypassRuMarketplaces = Preferences.Get(PresetMarketKey, true);
-        policy.BypassAllRuTlds = Preferences.Get(PresetRuTldsKey, true);
+        policy.SetSyncedRuDomains(SplitTunnelRuleManager.CachedDomainsSnapshot);
 
         var bypassedPackages = LoadBypassedPackagesList();
         policy.SetBypassedExecutables(bypassedPackages);
@@ -149,22 +141,38 @@ public sealed partial class AppManager : IAppManager
         SyncPolicyFromPreferences();
     }
 
-    //загрузка списка исключений из хранилища настроек
+    //загрузка списка исключений из хранилища настроек с гарантированным включением обнаруженных обязательных рф-приложений
     private static List<string> LoadBypassedPackagesList()
     {
+        HashSet<string> result = [with(StringComparer.OrdinalIgnoreCase)];
+        foreach (var (exeName, exePath) in s_discoveredMandatoryExes)
+        {
+            _ = result.Add(string.IsNullOrWhiteSpace(exePath) ? exeName : exePath);
+        }
+
         if (!Preferences.ContainsKey(BypassedAppsKey))
         {
-            return [.. s_defaultBypassedExes];
+            foreach (var def in s_defaultBypassedExes)
+            {
+                _ = result.Add(def);
+            }
+
+            return [.. result];
         }
 
         var saved = Preferences.Get(BypassedAppsKey, string.Empty);
-        return string.IsNullOrWhiteSpace(saved)
-            ? []
-            :
-            [
-                .. saved.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                    .Where(p => !IsSelfOrProtectedApp(p, p))
-            ];
+        if (!string.IsNullOrWhiteSpace(saved))
+        {
+            foreach (var item in saved.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                if (!IsSelfOrProtectedApp(item, item))
+                {
+                    _ = result.Add(item);
+                }
+            }
+        }
+
+        return [.. result];
     }
 
     //получение сохраненных путей пользовательских исполняемых файлов

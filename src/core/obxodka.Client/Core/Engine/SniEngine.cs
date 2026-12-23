@@ -258,28 +258,64 @@ public static class SniEngine
             TryAddDirectServer(AppConfig.DirectServerIp, 443, "Direct Origin", OctopusEngine.DirectOriginCertHash);
         }
 
-        var preferredShieldHost = PickPreferredShieldHost(normalizedServers, configuredSni);
-        shieldWsSteps.Add(new ProtocolRouteStep(
-            TransportProtocolKind.ObxodkaWebSocket,
-            preferredShieldHost,
-            443,
-            preferredShieldHost,
-            true,
-            true,
-            "Cloudflare WS"));
+        var prioritizedMirrors = GetPrioritizedMirrorHosts();
+        var cloudflareHosts = prioritizedMirrors.Where(static h => !IsExternalCdnHost(h)).ToList();
+        var externalCdnHosts = prioritizedMirrors.Where(IsExternalCdnHost).ToList();
 
-        shieldXhttpSteps.Add(new ProtocolRouteStep(
-            TransportProtocolKind.ObxodkaXhttp,
-            preferredShieldHost,
-            443,
-            preferredShieldHost,
-            true,
-            true,
-            "Cloudflare XHTTP"));
+        if (cloudflareHosts.Count == 0)
+        {
+            var fallbackCloudflare = PickPreferredShieldHost(normalizedServers, configuredSni);
+            cloudflareHosts.Add(fallbackCloudflare);
+        }
 
-        //резервный xhttp напрямую к origin ip на случай полной блокировки всех cdn в регионе
-        shieldXhttpSteps.AddRange(directOrigins.Select(direct => new ProtocolRouteStep(TransportProtocolKind.ObxodkaXhttp, direct.Host,
-            direct.Port, direct.Host, false, false, $"{direct.Label ?? direct.Host} (XHTTP)", direct.CertHash)));
+        //разворачиваем несколько независимых cdn-шагов (cloudflare + gcore) чтобы mid-session ротация реально меняла канал
+        foreach (var cfHost in cloudflareHosts.Take(2))
+        {
+            shieldWsSteps.Add(new ProtocolRouteStep(
+                TransportProtocolKind.ObxodkaWebSocket,
+                cfHost,
+                443,
+                cfHost,
+                true,
+                true,
+                "Cloudflare WS"));
+
+            shieldXhttpSteps.Add(new ProtocolRouteStep(
+                TransportProtocolKind.ObxodkaXhttp,
+                cfHost,
+                443,
+                cfHost,
+                true,
+                true,
+                "Cloudflare XHTTP"));
+        }
+
+        foreach (var extHost in externalCdnHosts.Take(1))
+        {
+            shieldWsSteps.Add(new ProtocolRouteStep(
+                TransportProtocolKind.ObxodkaWebSocket,
+                extHost,
+                443,
+                extHost,
+                true,
+                true,
+                "Gcore WS"));
+
+            shieldXhttpSteps.Add(new ProtocolRouteStep(
+                TransportProtocolKind.ObxodkaXhttp,
+                extHost,
+                443,
+                extHost,
+                true,
+                true,
+                "Gcore XHTTP"));
+        }
+
+        //прямой xhttp на 443 порт перехватывается obxodkarealitygate и падает на чужом sni, поэтому берем только нестандартные порты (если заданы)
+        shieldXhttpSteps.AddRange(directOrigins
+            .Where(static direct => direct.Port != 443)
+            .Select(direct => new ProtocolRouteStep(TransportProtocolKind.ObxodkaXhttp, direct.Host,
+                direct.Port, direct.Host, false, false, $"{direct.Label ?? direct.Host} (XHTTP)", direct.CertHash)));
 
         List<ProtocolRouteStep> penalizedDirectReality = [];
         List<ProtocolRouteStep> penalizedDirectXhttp = [];
@@ -399,7 +435,7 @@ public static class SniEngine
         return AppConfig.PrimaryDomain;
     }
 
-    //сортировка зеркал: сначала альтернативные cdn (gcore), затем не-primary пулы и в конце primary (cloudflare)
+    //сортировка зеркал: сначала здоровые пулы cloudflare (с рабочим clean-edge и xhttp стримингом), затем внешние cdn (gcore) в резерве
     private static List<string> GetPrioritizedMirrorHosts()
     {
         var primary = AppConfig.PrimaryDomain;
@@ -416,7 +452,6 @@ public static class SniEngine
         Classify(primary);
 
         List<string> merged = [with(externalCdnPools.Count + altPools.Count + primaryPool.Count)];
-        merged.AddRange(externalCdnPools);
         var maxCount = Math.Max(altPools.Count, primaryPool.Count);
         for (var i = 0; i < maxCount; i++)
         {
@@ -431,6 +466,7 @@ public static class SniEngine
             }
         }
 
+        merged.AddRange(externalCdnPools);
         return merged;
 
         void Classify(string? host)
@@ -487,8 +523,9 @@ public static class SniEngine
                 AddCandidate(activeServerHost, activeServerHost, serverPort);
             }
 
-            var addedMirrorsOn443 = 0;
-            for (var mIdx = 0; mIdx < prioritizedMirrors.Count && addedMirrorsOn443 < 7; mIdx++)
+            var cloudflareOn443 = 0;
+            var externalOn443 = 0;
+            for (var mIdx = 0; mIdx < prioritizedMirrors.Count; mIdx++)
             {
                 var mirror = prioritizedMirrors[mIdx];
                 if (sniIsDomain && serverPort == 443 && mirror.Equals(activeServerHost, StringComparison.OrdinalIgnoreCase))
@@ -496,8 +533,26 @@ public static class SniEngine
                     continue;
                 }
 
+                if (IsExternalCdnHost(mirror))
+                {
+                    if (externalOn443 >= 2)
+                    {
+                        continue;
+                    }
+
+                    externalOn443++;
+                }
+                else
+                {
+                    if (cloudflareOn443 >= 5)
+                    {
+                        continue;
+                    }
+
+                    cloudflareOn443++;
+                }
+
                 AddCandidate(mirror, mirror, 443);
-                addedMirrorsOn443++;
             }
 
             //нестандартные порты 8443 и 2053 поддерживает только cloudflare, внешние cdn (gcore) работают строго на 443

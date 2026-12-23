@@ -8,6 +8,7 @@
     xmlns:theming="clr-namespace:obxodka.Maui.Theming.Controls"
     xmlns:dialogs="clr-namespace:obxodka.Controls.Dialogs"
     xmlns:navigation="clr-namespace:obxodka.Pages.Navigation"
+    xmlns:loc="clr-namespace:obxodka.Helpers"
     BackgroundColor="{DynamicResource BgBase}"
     NavigationPage.HasNavigationBar="False"
     SafeAreaEdges="None"
@@ -300,14 +301,14 @@
                             FontFamily="{DynamicResource AppFontBold}"
                             FontSize="16"
                             HorizontalTextAlignment="Center"
-                            Text="Применение темы..."
+                            Text="{loc:Translate UiMain_ApplyingTheme}"
                             TextColor="{DynamicResource TextPrimary}" />
                         <Label
                             x:Name="ThemeTransitionSubtitle"
                             FontFamily="{DynamicResource AppFontRegular}"
                             FontSize="13"
                             HorizontalTextAlignment="Center"
-                            Text="Настройка визуального оформления"
+                            Text="{loc:Translate UiMain_ConfiguringVisuals}"
                             TextColor="{DynamicResource TextMuted}" />
                     </VerticalStackLayout>
                 </VerticalStackLayout>

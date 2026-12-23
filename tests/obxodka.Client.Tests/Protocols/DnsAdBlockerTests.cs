@@ -4,7 +4,11 @@ namespace obxodka.Client.Tests;
 [Collection("DnsAdBlocker")]
 public class DnsAdBlockerTests
 {
-    public DnsAdBlockerTests() => DnsAdBlocker.ResetToDefaults();
+    public DnsAdBlockerTests()
+    {
+        DnsAdBlocker.ResetToDefaults();
+        DnsAdBlocker.UpdateBlockedDomains(["googleadservices.com", "doubleclick.net", "applovin.com"], mergeWithDefaults: true);
+    }
 
     [Fact]
     public void ProcessPacketWhenAdblockDisabledReturnsNull()
@@ -74,6 +78,8 @@ public class DnsAdBlockerTests
     public void WhitelistPreventsBlockingOfProtectedDomain()
     {
         Assert.False(DnsAdBlocker.IsBlocked("clck.yandex.ru"));
+        DnsAdBlocker.UpdateBlockedDomains(["custom-allowed-ad.com"], mergeWithDefaults: true);
+        Assert.True(DnsAdBlocker.IsBlocked("custom-allowed-ad.com"));
         DnsAdBlocker.AddToWhitelist("custom-allowed-ad.com");
         Assert.True(DnsAdBlocker.IsWhitelisted("custom-allowed-ad.com".AsSpan()));
         Assert.False(DnsAdBlocker.IsBlocked("custom-allowed-ad.com"));

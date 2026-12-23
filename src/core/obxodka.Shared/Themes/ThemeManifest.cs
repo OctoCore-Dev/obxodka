@@ -29,7 +29,19 @@ public sealed class ThemeManifest
 
     [JsonPropertyName("vfx")] public ThemeVfx? Vfx { get; set; }
 
+    [JsonPropertyName("i18n")] public Dictionary<string, ThemeLocaleEntry>? I18n { get; set; }
+
     [JsonPropertyName("apps")] public Dictionary<string, JsonElement>? Apps { get; set; }
 
     [JsonExtensionData] public Dictionary<string, JsonElement>? CustomProperties { get; set; }
+}
+
+//локализованные тексты темы оформления для автоматического перевода
+public sealed class ThemeLocaleEntry
+{
+    [JsonPropertyName("name")] public string? Name { get; set; }
+
+    [JsonPropertyName("description")] public string? Description { get; set; }
+
+    [JsonPropertyName("statusText")] public ThemeStatusText? StatusText { get; set; }
 }

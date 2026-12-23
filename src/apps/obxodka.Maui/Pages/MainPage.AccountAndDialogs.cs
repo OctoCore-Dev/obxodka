@@ -208,7 +208,10 @@ public sealed partial class MainPage
         {
             await VpnService.StopVpnAsync();
             await MainThread.InvokeOnMainThreadAsync(() =>
-                DisplayAlertAsync("Лимит", "Время действия тарифа закончилось. Пополните баланс.", "ОК"));
+                DisplayAlertAsync(
+                    LocalizationService.Get("UiVpn_LimitTitle", "Limit"),
+                    LocalizationService.Get("UiVpn_TimeExpiredShort", "Your plan time has expired. Please top up your balance."),
+                    AccountMessages.ButtonOk));
         }
     }
 

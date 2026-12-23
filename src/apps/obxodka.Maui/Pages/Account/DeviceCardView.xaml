@@ -8,6 +8,7 @@
     xmlns:helpers="clr-namespace:obxodka.Helpers"
     xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
     xmlns:models="clr-namespace:obxodka.Models;assembly=obxodka.Shared"
+    xmlns:loc="clr-namespace:obxodka.Helpers"
     x:DataType="models:DeviceItem">
     <ContentView.Resources>
         <ResourceDictionary>
@@ -104,7 +105,7 @@
                         <Label
                             FontFamily="{DynamicResource AppFontMedium}"
                             FontSize="11"
-                            Text="Текущее устройство"
+                            Text="{loc:Translate UiDev_CurrentDevice}"
                             TextColor="{DynamicResource Success}"
                             VerticalOptions="Center" />
                     </HorizontalStackLayout>

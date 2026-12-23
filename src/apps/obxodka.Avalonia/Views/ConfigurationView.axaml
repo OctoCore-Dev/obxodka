@@ -1,17 +1,18 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:obxodka.Avalonia.ViewModels"
+             xmlns:loc="using:obxodka.Avalonia.Helpers"
              x:Class="obxodka.Avalonia.Views.ConfigurationView"
              x:DataType="vm:MainViewModel">
   <ScrollViewer Padding="28,24" HorizontalScrollBarVisibility="Disabled">
     <StackPanel Spacing="16" MaxWidth="780" HorizontalAlignment="Left">
-      <TextBlock Text="Настройки" FontFamily="{StaticResource AppFontTitle}" FontSize="26" Foreground="{StaticResource TextPrimaryBrush}"/>
+      <TextBlock Text="{loc:Translate UiNav_Settings}" FontFamily="{StaticResource AppFontTitle}" FontSize="26" Foreground="{StaticResource TextPrimaryBrush}"/>
 
       <Border Classes="neo-card" Padding="20">
         <StackPanel Spacing="16">
           <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
             <StackPanel Spacing="2">
-              <TextBlock Text="Протокол подключения" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_ConnectionProtocol}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
               <TextBlock Text="{Binding SelectedProtocolDescription}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
             <ComboBox Grid.Column="1"
@@ -33,19 +34,19 @@
           <Grid ColumnDefinitions="*,Auto">
             <StackPanel Spacing="2">
               <TextBlock Text="Kill Switch" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="Блокировать трафик в обход туннеля при обрыве соединения" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_KillSwitchDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding KillSwitchEnabled}" OnContent="Вкл" OffContent="Выкл"/>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding KillSwitchEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
           <Grid ColumnDefinitions="*,Auto">
             <StackPanel Spacing="2">
-              <TextBlock Text="Автопереподключение" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="Автоматически восстанавливать сессию при смене сети" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiCfg_AutoReconnectTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_AutoReconnectDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding AutoReconnectEnabled}" OnContent="Вкл" OffContent="Выкл"/>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding AutoReconnectEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
@@ -53,39 +54,49 @@
           <Grid ColumnDefinitions="*,Auto">
             <StackPanel Spacing="2">
               <TextBlock Text="AdBlock DNS" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="Фильтрация рекламы и трекеров на уровне DNS пакетов" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_AdBlockDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding AdBlockDnsEnabled}" OnContent="Вкл" OffContent="Выкл"/>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding AdBlockDnsEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
           <Grid ColumnDefinitions="*,Auto">
             <StackPanel Spacing="2">
-              <TextBlock Text="Блокировка утечек IPv6" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="Отключать IPv6 трафик, если у узла нет IPv6 маршрутизации" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_BlockIpv6Title}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_BlockIpv6Desc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding BlockIpv6Enabled}" OnContent="Вкл" OffContent="Выкл"/>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding BlockIpv6Enabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
           <Grid ColumnDefinitions="*,Auto">
             <StackPanel Spacing="2">
-              <TextBlock Text="Принудительный WebSocket" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="Использовать WSS-транспорт в сетях со строгой фильтрацией H2" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_ForceWsTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_ForceWsDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding ForceWebSocketEnabled}" OnContent="Вкл" OffContent="Выкл"/>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding ForceWebSocketEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
+          </Grid>
+
+          <Separator Background="{StaticResource BorderSubtleBrush}"/>
+
+          <Grid ColumnDefinitions="*,Auto" Opacity="0.58" ToolTip.Tip="{loc:Translate UiCfg_RuBypassTooltip}">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{loc:Translate UiCfg_RuBypassTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiCfg_RuBypassDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" IsChecked="True" IsEnabled="False" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
           <Grid ColumnDefinitions="*,Auto">
             <StackPanel Spacing="2">
-              <TextBlock Text="Анонимная телеметрия ошибок" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="Отправлять только критические ошибки подключения для улучшения стабильности" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_TelemetryTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_TelemetryDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding TelemetryEnabled}" OnContent="Вкл" OffContent="Выкл"/>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding TelemetryEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
         </StackPanel>
       </Border>
@@ -94,9 +105,9 @@
       <Border Classes="neo-card" Padding="20">
         <StackPanel Spacing="12">
           <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Text="Диагностика сети и прав TUN" FontSize="15" FontWeight="SemiBold"
+            <TextBlock Text="{loc:Translate UiAv_DiagHeader}" FontSize="15" FontWeight="SemiBold"
                        Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-            <Button Grid.Column="1" Classes="primary-btn" Content="Запустить диагностику"
+            <Button Grid.Column="1" Classes="primary-btn" Content="{loc:Translate UiAv_RunDiagBtn}"
                     Command="{Binding RunDiagnosticsCommand}" IsEnabled="{Binding !IsDiagBusy}"/>
           </Grid>
           <Border Background="{StaticResource BgInputBrush}" CornerRadius="8" Padding="14">

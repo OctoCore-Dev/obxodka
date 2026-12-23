@@ -12,6 +12,9 @@ public sealed class Tls13CryptoStream : Stream
 
     private static readonly byte[] s_emptySha256 = SHA256.HashData([]);
 
+    //включает расширение grease ech (0xfe0d); отключено по умолчанию из-за активной блокировки ech в тспу
+    public static bool EnableGreaseEchExtension { get; set; }
+
     private readonly Stream _inner;
     private readonly bool _leaveInnerOpen;
     private readonly AesGcm _readAes;
@@ -561,8 +564,10 @@ public sealed class Tls13CryptoStream : Stream
 
         WriteExt(buf, ref offset, greaseExt1, []);
 
-        //перемешивание внутренних расширений как в boringssl chrome 155
-        Span<byte> innerOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+        //перемешивание внутренних расширений как в boringssl chrome 155 (с опциональным grease ech)
+        Span<byte> innerOrder = EnableGreaseEchExtension
+            ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+            : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
         ChromiumHello.ShuffleOrder(innerOrder);
 
         var sigList = ChromiumHello.Chrome155SignatureAlgorithms;

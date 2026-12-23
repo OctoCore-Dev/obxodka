@@ -1,0 +1,2726 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Acct_ActiveNow" xml:space="preserve">
+    <value>Şimdi aktif</value>
+  </data>
+  <data name="Acct_AdBlockDisabled" xml:space="preserve">
+    <value>Reklam ve izleyici filtreleme kapalı</value>
+  </data>
+  <data name="Acct_AttentionTitle" xml:space="preserve">
+    <value>Dikkat</value>
+  </data>
+  <data name="Acct_ButtonCancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Acct_ButtonConfirmDelete" xml:space="preserve">
+    <value>Evet, sil</value>
+  </data>
+  <data name="Acct_ButtonConfirmYes" xml:space="preserve">
+    <value>Evet</value>
+  </data>
+  <data name="Acct_ButtonOk" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="Acct_CannotDeleteCurrentDevice" xml:space="preserve">
+    <value>Mevcut cihaz kaldırılamaz.</value>
+  </data>
+  <data name="Acct_ConnectionProblem" xml:space="preserve">
+    <value>Bağlantı sorunu.</value>
+  </data>
+  <data name="Acct_DeleteAccountButton" xml:space="preserve">
+    <value>HESABI SİL</value>
+  </data>
+  <data name="Acct_DeleteAccountConfirm" xml:space="preserve">
+    <value>Hesap kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</value>
+  </data>
+  <data name="Acct_DeleteAccountFailed" xml:space="preserve">
+    <value>Hesap silinemedi.</value>
+  </data>
+  <data name="Acct_DeleteAccountSuccess" xml:space="preserve">
+    <value>Hesap başarıyla silindi.</value>
+  </data>
+  <data name="Acct_DeleteDeviceConfirm" xml:space="preserve">
+    <value>Bu cihaz kaldırılsın mı?</value>
+  </data>
+  <data name="Acct_DeleteDeviceTitle" xml:space="preserve">
+    <value>Silme</value>
+  </data>
+  <data name="Acct_DeletingProgress" xml:space="preserve">
+    <value>SİLİNİYOR...</value>
+  </data>
+  <data name="Acct_ErrorTitle" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="Acct_LoadDevicesFailed" xml:space="preserve">
+    <value>Cihaz listesi yüklenemedi.</value>
+  </data>
+  <data name="Acct_LoginRequired" xml:space="preserve">
+    <value>Önce giriş yapın.</value>
+  </data>
+  <data name="Acct_NoServerConnection" xml:space="preserve">
+    <value>Sunucuyla bağlantı yok.</value>
+  </data>
+  <data name="Acct_PromoActivateFailed" xml:space="preserve">
+    <value>Kod etkinleştirilemedi.</value>
+  </data>
+  <data name="Acct_PromoActivatedSuccess" xml:space="preserve">
+    <value>Kod başarıyla etkinleştirildi!</value>
+  </data>
+  <data name="Acct_ReferralCodePrompt" xml:space="preserve">
+    <value>Promosyon kodu veya arkadaş referans kodu girin.</value>
+  </data>
+  <data name="Acct_ReferralCopiedMessage" xml:space="preserve">
+    <value>Referans kodunuz {0} panoya kopyalandı.</value>
+  </data>
+  <data name="Acct_ReferralCopiedTitle" xml:space="preserve">
+    <value>Kopyalandı</value>
+  </data>
+  <data name="Acct_RemoveDeviceFailed" xml:space="preserve">
+    <value>Cihaz kaldırılamadı.</value>
+  </data>
+  <data name="Acct_SuccessTitle" xml:space="preserve">
+    <value>Başarılı</value>
+  </data>
+  <data name="Api_HttpErrorFmt" xml:space="preserve">
+    <value>Sunucu hatası {0}: {1}</value>
+  </data>
+  <data name="Api_NoInternet" xml:space="preserve">
+    <value>İnternet bağlantısı yok. Ağınızı kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="Api_ProfileLoadFailed" xml:space="preserve">
+    <value>Profil alınamadı</value>
+  </data>
+  <data name="Api_ReachFailed" xml:space="preserve">
+    <value>Sunucuya ulaşılamadı</value>
+  </data>
+  <data name="Api_SessionExpiredRemoved" xml:space="preserve">
+    <value>Oturum süresi doldu veya cihaz kaldırıldı.</value>
+  </data>
+  <data name="Auth_ClipboardEmpty" xml:space="preserve">
+    <value>Pano boş.</value>
+  </data>
+  <data name="Auth_ClipboardNoCode" xml:space="preserve">
+    <value>Panoda 6 haneli kod bulunamadı.</value>
+  </data>
+  <data name="Auth_ClipboardReadFailed" xml:space="preserve">
+    <value>Pano okunamadı.</value>
+  </data>
+  <data name="Auth_CodeVerificationFailed" xml:space="preserve">
+    <value>Kod doğrulanamadı.</value>
+  </data>
+  <data name="Auth_ConnectionError" xml:space="preserve">
+    <value>Sunucu bağlantı hatası.</value>
+  </data>
+  <data name="Auth_EmailRequired" xml:space="preserve">
+    <value>E-posta belirtilmedi. Geri dönün.</value>
+  </data>
+  <data name="Auth_EnterSixDigitCode" xml:space="preserve">
+    <value>Lütfen 6 haneli kodu girin.</value>
+  </data>
+  <data name="Auth_EnterValidEmail" xml:space="preserve">
+    <value>Lütfen geçerli bir e-posta girin.</value>
+  </data>
+  <data name="Auth_GetCodeButton" xml:space="preserve">
+    <value>Kod al</value>
+  </data>
+  <data name="Auth_QrDesktopHint" xml:space="preserve">
+    <value>Kamera ile QR tarama Android'de desteklenir. Bilgisayarda 6 haneli kodu kullanın veya bağlantıyı yapıştırın.</value>
+  </data>
+  <data name="Auth_QrInvalidPayload" xml:space="preserve">
+    <value>QR kod Obxodka VPN giriş verisi içermiyor.</value>
+  </data>
+  <data name="Auth_QrNoGoogleServicesHint" xml:space="preserve">
+    <value>Cihazda Google Play Hizmetleri yok, kamera ile QR tarama kullanılamaz.
+
+Lütfen e-postadaki 6 haneli kodla giriş yapın.</value>
+  </data>
+  <data name="Auth_QrScanFailed" xml:space="preserve">
+    <value>QR kod taranamadı.</value>
+  </data>
+  <data name="Auth_QrScannerUnavailableTitle" xml:space="preserve">
+    <value>QR tarayıcı kullanılamıyor</value>
+  </data>
+  <data name="Auth_VerifyCodeButton" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Cli_AdminRequiredTitle" xml:space="preserve">
+    <value>YÖNETİCİ İZNİ GEREKLİ</value>
+  </data>
+  <data name="Cli_AliasCardTitle" xml:space="preserve">
+    <value>KALICI ALIAS OBX (POWERSHELL)</value>
+  </data>
+  <data name="Cli_AliasInstalled" xml:space="preserve">
+    <value>'obx' ve 'obxodka' takma adları PowerShell profiline eklendi.</value>
+  </data>
+  <data name="Cli_AuthFailedFmt" xml:space="preserve">
+    <value>Yetkilendirme başarısız: {0}</value>
+  </data>
+  <data name="Cli_AutoInstallLabel" xml:space="preserve">
+    <value>Otomatik kurulum</value>
+  </data>
+  <data name="Cli_BalanceLabel" xml:space="preserve">
+    <value>Bakiye</value>
+  </data>
+  <data name="Cli_BoolOff" xml:space="preserve">
+    <value>● kapalı (false)</value>
+  </data>
+  <data name="Cli_BoolOn" xml:space="preserve">
+    <value>● açık (true)</value>
+  </data>
+  <data name="Cli_BypassRuEnabled" xml:space="preserve">
+    <value>bypass-ru = true (zorunlu RU atlaması)</value>
+  </data>
+  <data name="Cli_BypassRuLockedWarn" xml:space="preserve">
+    <value>IP adreslerini engellemeden korumak için 'bypass-ru' açık olarak kilitli.</value>
+  </data>
+  <data name="Cli_BytesUnitFmt" xml:space="preserve">
+    <value>{0} bayt</value>
+  </data>
+  <data name="Cli_CodeSentToFmt" xml:space="preserve">
+    <value>Doğrulama kodu {0} adresine gönderildi.</value>
+  </data>
+  <data name="Cli_ColAddress" xml:space="preserve">
+    <value>ADRES</value>
+  </data>
+  <data name="Cli_ColAlias" xml:space="preserve">
+    <value>TAKMA AD</value>
+  </data>
+  <data name="Cli_ColCommand" xml:space="preserve">
+    <value>KOMUT</value>
+  </data>
+  <data name="Cli_ColDescription" xml:space="preserve">
+    <value>AÇIKLAMA</value>
+  </data>
+  <data name="Cli_ColLocation" xml:space="preserve">
+    <value>KONUM</value>
+  </data>
+  <data name="Cli_ColParam" xml:space="preserve">
+    <value>PARAMETRE</value>
+  </data>
+  <data name="Cli_ColPing" xml:space="preserve">
+    <value>PİNG</value>
+  </data>
+  <data name="Cli_ColRule" xml:space="preserve">
+    <value>KURAL</value>
+  </data>
+  <data name="Cli_ColStatus" xml:space="preserve">
+    <value>DURUM</value>
+  </data>
+  <data name="Cli_ColType" xml:space="preserve">
+    <value>TÜR</value>
+  </data>
+  <data name="Cli_ColValue" xml:space="preserve">
+    <value>DEĞER</value>
+  </data>
+  <data name="Cli_CompletionUsage" xml:space="preserve">
+    <value>Kabuğu belirtin: obx completion powershell | bash | zsh</value>
+  </data>
+  <data name="Cli_ConfigUsage" xml:space="preserve">
+    <value>Kullanım: obx config get [key] | obx config set &lt;key&gt; &lt;value&gt;</value>
+  </data>
+  <data name="Cli_ConnectFailedStateFmt" xml:space="preserve">
+    <value>Bağlantı kurulamadı (durum: {0}).</value>
+  </data>
+  <data name="Cli_ConnectFlagsLabelFmt" xml:space="preserve">
+    <value>Connect bayrakları: {0}</value>
+  </data>
+  <data name="Cli_ConnectHintFmt" xml:space="preserve">
+    <value>Bağlan: {0}</value>
+  </data>
+  <data name="Cli_ConnectingToFmt" xml:space="preserve">
+    <value>{0} ({1}:{2}) sunucusuna bağlanılıyor...</value>
+  </data>
+  <data name="Cli_ConnectionErrorTitle" xml:space="preserve">
+    <value>BAĞLANTI HATASI</value>
+  </data>
+  <data name="Cli_DetailsLabel" xml:space="preserve">
+    <value>Ayrıntılar</value>
+  </data>
+  <data name="Cli_DiagCardTitle" xml:space="preserve">
+    <value>OBXODKA TANILAMA</value>
+  </data>
+  <data name="Cli_DiagNoneDetectedCheck" xml:space="preserve">
+    <value>✔ yok</value>
+  </data>
+  <data name="Cli_DiagSpinner" xml:space="preserve">
+    <value>Ağ, DNS Anti-Poison ve tünel izinleri tanılanıyor...</value>
+  </data>
+  <data name="Cli_DisconnectAndRestoreHint" xml:space="preserve">
+    <value>Bağlantıyı kes ve rotaları geri yükle</value>
+  </data>
+  <data name="Cli_DisconnectedRestored" xml:space="preserve">
+    <value>Tünel kesildi, rotalar ve DNS geri yüklendi.</value>
+  </data>
+  <data name="Cli_DisconnectingTunnel" xml:space="preserve">
+    <value>Tünel kesiliyor ve sistem rotaları geri alınıyor...</value>
+  </data>
+  <data name="Cli_EnterCodePrompt" xml:space="preserve">
+    <value>E-postadaki kodu girin: </value>
+  </data>
+  <data name="Cli_EnterEmailHint" xml:space="preserve">
+    <value>E-posta belirtin (ör.: obx auth --email user@example.com).</value>
+  </data>
+  <data name="Cli_ExpectedBoolFmt" xml:space="preserve">
+    <value>true/false (veya on/off, 1/0) bekleniyordu, alınan: '{0}'.</value>
+  </data>
+  <data name="Cli_FetchingServers" xml:space="preserve">
+    <value>Sunucu listesi alınıyor...</value>
+  </data>
+  <data name="Cli_FindingBestServer" xml:space="preserve">
+    <value>En uygun sunucu aranıyor...</value>
+  </data>
+  <data name="Cli_HelpAlias" xml:space="preserve">
+    <value>Kalıcı 'obx' takma adını kur</value>
+  </data>
+  <data name="Cli_HelpCompletion" xml:space="preserve">
+    <value>Kabuk otomatik tamamlama betiği</value>
+  </data>
+  <data name="Cli_HelpConfig" xml:space="preserve">
+    <value>Ayarlar (lang, kill-switch, adblock...)</value>
+  </data>
+  <data name="Cli_HelpConnect" xml:space="preserve">
+    <value>VPN'e bağlan + canlı TUI</value>
+  </data>
+  <data name="Cli_HelpDiag" xml:space="preserve">
+    <value>İzinler, DNS ve API tanılaması</value>
+  </data>
+  <data name="Cli_HelpDisconnect" xml:space="preserve">
+    <value>Etkin tüneli kes</value>
+  </data>
+  <data name="Cli_HelpLogin" xml:space="preserve">
+    <value>E-posta ile giriş yap</value>
+  </data>
+  <data name="Cli_HelpLogout" xml:space="preserve">
+    <value>Çıkış yap ve belirteçleri temizle</value>
+  </data>
+  <data name="Cli_HelpServers" xml:space="preserve">
+    <value>Sunucu listesi ve ping testi</value>
+  </data>
+  <data name="Cli_HelpSplit" xml:space="preserve">
+    <value>Bölünmüş tünelleme kuralları</value>
+  </data>
+  <data name="Cli_HelpStatus" xml:space="preserve">
+    <value>Tünel durumu ve grafikler</value>
+  </data>
+  <data name="Cli_HelpWhoami" xml:space="preserve">
+    <value>Hesabı ve süre bakiyesini göster</value>
+  </data>
+  <data name="Cli_HideLogs" xml:space="preserve">
+    <value>Günlükleri gizle</value>
+  </data>
+  <data name="Cli_HintLinuxSudo" xml:space="preserve">
+    <value>Şununla çalıştırın: sudo obxodka start (veya sudo obx start)</value>
+  </data>
+  <data name="Cli_HintWinAdmin" xml:space="preserve">
+    <value>PowerShell'i Yönetici olarak açın ve çalıştırın: obx start</value>
+  </data>
+  <data name="Cli_InvalidCodeShort" xml:space="preserve">
+    <value>geçersiz kod</value>
+  </data>
+  <data name="Cli_LoadingProfile" xml:space="preserve">
+    <value>Profil yükleniyor...</value>
+  </data>
+  <data name="Cli_LogErrorFmt" xml:space="preserve">
+    <value>HATA: {0}</value>
+  </data>
+  <data name="Cli_LogStateFmt" xml:space="preserve">
+    <value>Durum: {0}</value>
+  </data>
+  <data name="Cli_LoginSuccessFmt" xml:space="preserve">
+    <value>Giriş yapıldı: {0}</value>
+  </data>
+  <data name="Cli_LogoutSuccess" xml:space="preserve">
+    <value>Oturum temizlendi, yerel belirteçler silindi.</value>
+  </data>
+  <data name="Cli_ManualLabel" xml:space="preserve">
+    <value>Veya manuel</value>
+  </data>
+  <data name="Cli_NoActiveTunnelInfo" xml:space="preserve">
+    <value>Etkin CLI VPN tüneli bulunamadı.</value>
+  </data>
+  <data name="Cli_NoActiveTunnelJsonMsg" xml:space="preserve">
+    <value>Etkin tünel bulunamadı</value>
+  </data>
+  <data name="Cli_NoAvailableServers" xml:space="preserve">
+    <value>kullanılabilir sunucu yok</value>
+  </data>
+  <data name="Cli_NoCodeEntered" xml:space="preserve">
+    <value>Doğrulama kodu girilmedi.</value>
+  </data>
+  <data name="Cli_NotAuthorizedConnectError" xml:space="preserve">
+    <value>Giriş yapılmadı. Önce çalıştırın: obx auth</value>
+  </data>
+  <data name="Cli_NotAuthorizedWarn" xml:space="preserve">
+    <value>Giriş yapılmadı. Çalıştırın: obx auth</value>
+  </data>
+  <data name="Cli_PingingServersFmt" xml:space="preserve">
+    <value>{0} sunucuya ping ölçülüyor...</value>
+  </data>
+  <data name="Cli_PreflightFailedFmt" xml:space="preserve">
+    <value>Ağ denetimi başarısız: {0}</value>
+  </data>
+  <data name="Cli_PrivNeedAdmin" xml:space="preserve">
+    <value>Yönetici olarak çalıştırılması gerekir</value>
+  </data>
+  <data name="Cli_PrivNeedSudoTun" xml:space="preserve">
+    <value>sudo (root) ve /dev/net/tun gereklidir</value>
+  </data>
+  <data name="Cli_ProfileCardTitle" xml:space="preserve">
+    <value>OBXODKA PROFİLİ</value>
+  </data>
+  <data name="Cli_Protection" xml:space="preserve">
+    <value>Koruma</value>
+  </data>
+  <data name="Cli_Protocol" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="Cli_ReasonLabel" xml:space="preserve">
+    <value>Neden</value>
+  </data>
+  <data name="Cli_ReloadShellHint" xml:space="preserve">
+    <value>Terminali yeniden açın veya çalıştırın: . $PROFILE</value>
+  </data>
+  <data name="Cli_ReloginRequiredFmt" xml:space="preserve">
+    <value>Yeniden giriş gerekli: {0}</value>
+  </data>
+  <data name="Cli_Rx" xml:space="preserve">
+    <value>İndirme</value>
+  </data>
+  <data name="Cli_SendCodeFailedFmt" xml:space="preserve">
+    <value>Kod gönderilemedi: {0}</value>
+  </data>
+  <data name="Cli_SendingCodeFmt" xml:space="preserve">
+    <value>{0} adresine doğrulama kodu gönderiliyor...</value>
+  </data>
+  <data name="Cli_Server" xml:space="preserve">
+    <value>Sunucu</value>
+  </data>
+  <data name="Cli_ServerNotFoundFmt" xml:space="preserve">
+    <value>'{0}' sunucusu bulunamadı. Listeye bakın: obx servers</value>
+  </data>
+  <data name="Cli_ShowLogs" xml:space="preserve">
+    <value>Günlükleri göster</value>
+  </data>
+  <data name="Cli_SolutionLabel" xml:space="preserve">
+    <value>Çözüm</value>
+  </data>
+  <data name="Cli_SplitAddedFmt" xml:space="preserve">
+    <value>İstisnalara eklendi: {0}</value>
+  </data>
+  <data name="Cli_SplitEmptyInfo" xml:space="preserve">
+    <value>Bölünmüş tünel istisna listesi boş. Ekleyin: obx split add discord.exe</value>
+  </data>
+  <data name="Cli_SplitRemovedFmt" xml:space="preserve">
+    <value>İstisnalardan kaldırıldı: {0}</value>
+  </data>
+  <data name="Cli_SplitRuleNotFoundFmt" xml:space="preserve">
+    <value>'{0}' kuralı bulunamadı.</value>
+  </data>
+  <data name="Cli_SplitTypeApp" xml:space="preserve">
+    <value>Uygulama</value>
+  </data>
+  <data name="Cli_SplitTypeDomain" xml:space="preserve">
+    <value>Alan adı / IP</value>
+  </data>
+  <data name="Cli_SplitUsage" xml:space="preserve">
+    <value>Kullanım: obx split list | add &lt;domain-or-exe&gt; | remove &lt;domain-or-exe&gt;</value>
+  </data>
+  <data name="Cli_StartCmdLabel" xml:space="preserve">
+    <value>Başlat</value>
+  </data>
+  <data name="Cli_StateLabel" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Cli_StatusCardTitle" xml:space="preserve">
+    <value>OBXODKA DURUMU</value>
+  </data>
+  <data name="Cli_StopSignalFailedFmt" xml:space="preserve">
+    <value>PID {0} durdurulamadı: {1}</value>
+  </data>
+  <data name="Cli_StopSignalSentFmt" xml:space="preserve">
+    <value>PID {0} işlemine durdurma sinyali gönderildi.</value>
+  </data>
+  <data name="Cli_SystemLabel" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Cli_ThirdPartyVpnFmt" xml:space="preserve">
+    <value>Üçüncü taraf VPN algılandı: {0}</value>
+  </data>
+  <data name="Cli_TunnelPrivLabel" xml:space="preserve">
+    <value>Tünel izinleri</value>
+  </data>
+  <data name="Cli_Tx" xml:space="preserve">
+    <value>Yükleme</value>
+  </data>
+  <data name="Cli_UnknownCmdFmt" xml:space="preserve">
+    <value>Bilinmeyen komut: '{0}'. Yardım için 'obx --help' çalıştırın.</value>
+  </data>
+  <data name="Cli_UnknownKeyFmt" xml:space="preserve">
+    <value>Bilinmeyen anahtar '{0}'. Kullanılabilir: protocol, lang, {1}</value>
+  </data>
+  <data name="Cli_UnknownLangFmt" xml:space="preserve">
+    <value>Bilinmeyen dil '{0}'. Kullanılabilir: auto, {1}</value>
+  </data>
+  <data name="Cli_UnknownProtoFmt" xml:space="preserve">
+    <value>Bilinmeyen protokol '{0}'. Kullanılabilir: auto, stream, ws, xhttp, reality</value>
+  </data>
+  <data name="Cli_Uptime" xml:space="preserve">
+    <value>Çalışma</value>
+  </data>
+  <data name="Cli_VerifyingSession" xml:space="preserve">
+    <value>Kod doğrulanıyor ve oturum açılıyor...</value>
+  </data>
+  <data name="Cli_VpnConflictsLabel" xml:space="preserve">
+    <value>VPN çakışmaları</value>
+  </data>
+  <data name="Cli_ZeroBalanceTopUp" xml:space="preserve">
+    <value>0 sa (bakiye yükleyin)</value>
+  </data>
+  <data name="Err_AccountBanned" xml:space="preserve">
+    <value>Hesabınız engellendi</value>
+  </data>
+  <data name="Err_AuthFailedPrefix" xml:space="preserve">
+    <value>Kimlik doğrulama hatası: {0}</value>
+  </data>
+  <data name="Err_BadGateway" xml:space="preserve">
+    <value>Sunucu geçici olarak kullanılamıyor (502/504). Lütfen daha sonra tekrar deneyin.</value>
+  </data>
+  <data name="Err_DeviceLimit" xml:space="preserve">
+    <value>Cihaz sınırına ulaşıldı (maks. 3)</value>
+  </data>
+  <data name="Err_DuplicateDevice" xml:space="preserve">
+    <value>Bu cihazda zaten kayıtlı bir hesap var. O hesaba giriş yapın.</value>
+  </data>
+  <data name="Err_EmailTaken" xml:space="preserve">
+    <value>Bu e-posta zaten kullanılıyor.</value>
+  </data>
+  <data name="Err_InternalServer" xml:space="preserve">
+    <value>Sunucu hatası (500). Lütfen daha sonra deneyin.</value>
+  </data>
+  <data name="Err_InvalidCredentials" xml:space="preserve">
+    <value>Geçersiz e-posta veya şifre</value>
+  </data>
+  <data name="Err_NetworkUnreachable" xml:space="preserve">
+    <value>Sunucuyla bağlantı yok. İnternetinizi kontrol edin veya yerel VPN/AdGuard'ı kapatın.</value>
+  </data>
+  <data name="Err_ServerTryLater" xml:space="preserve">
+    <value>Sunucu hatası. Daha sonra deneyin.</value>
+  </data>
+  <data name="Err_SslBlocked" xml:space="preserve">
+    <value>Güvenli bağlantı hatası. Trafiği engelleyen diğer VPN, AdGuard veya antivirüsü devre dışı bırakın.</value>
+  </data>
+  <data name="Err_Unauthorized" xml:space="preserve">
+    <value>Hesap bulunamadı veya şifre hatalı</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>Beklenmeyen bir hata oluştu</value>
+  </data>
+  <data name="Err_UnknownRegistration" xml:space="preserve">
+    <value>Bilinmeyen kayıt hatası</value>
+  </data>
+  <data name="Fmt_DurationHms" xml:space="preserve">
+    <value>{0}sa {1:D2}dk {2:D2}sn</value>
+  </data>
+  <data name="Fmt_DurationMs" xml:space="preserve">
+    <value>{0:D2}dk {1:D2}sn</value>
+  </data>
+  <data name="Fmt_DurationZero" xml:space="preserve">
+    <value>0sa 00dk 00sn</value>
+  </data>
+  <data name="Lang_SystemAuto" xml:space="preserve">
+    <value>Sistem (Oto)</value>
+  </data>
+  <data name="Loc_City_Almaty" xml:space="preserve">
+    <value>Almatı</value>
+  </data>
+  <data name="Loc_City_Amsterdam" xml:space="preserve">
+    <value>Amsterdam</value>
+  </data>
+  <data name="Loc_City_Ashburn" xml:space="preserve">
+    <value>Ashburn</value>
+  </data>
+  <data name="Loc_City_Atlanta" xml:space="preserve">
+    <value>Atlanta</value>
+  </data>
+  <data name="Loc_City_Berlin" xml:space="preserve">
+    <value>Berlin</value>
+  </data>
+  <data name="Loc_City_Chicago" xml:space="preserve">
+    <value>Chicago</value>
+  </data>
+  <data name="Loc_City_Copenhagen" xml:space="preserve">
+    <value>Kopenhag</value>
+  </data>
+  <data name="Loc_City_Dallas" xml:space="preserve">
+    <value>Dallas</value>
+  </data>
+  <data name="Loc_City_Dubai" xml:space="preserve">
+    <value>Dubai</value>
+  </data>
+  <data name="Loc_City_Falkenstein" xml:space="preserve">
+    <value>Falkenstein</value>
+  </data>
+  <data name="Loc_City_Frankfurt" xml:space="preserve">
+    <value>Frankfurt</value>
+  </data>
+  <data name="Loc_City_Helsinki" xml:space="preserve">
+    <value>Helsinki</value>
+  </data>
+  <data name="Loc_City_HongKong" xml:space="preserve">
+    <value>Hong Kong</value>
+  </data>
+  <data name="Loc_City_Istanbul" xml:space="preserve">
+    <value>İstanbul</value>
+  </data>
+  <data name="Loc_City_London" xml:space="preserve">
+    <value>Londra</value>
+  </data>
+  <data name="Loc_City_LosAngeles" xml:space="preserve">
+    <value>Los Angeles</value>
+  </data>
+  <data name="Loc_City_Madrid" xml:space="preserve">
+    <value>Madrid</value>
+  </data>
+  <data name="Loc_City_Miami" xml:space="preserve">
+    <value>Miami</value>
+  </data>
+  <data name="Loc_City_Milan" xml:space="preserve">
+    <value>Milano</value>
+  </data>
+  <data name="Loc_City_Montreal" xml:space="preserve">
+    <value>Montreal</value>
+  </data>
+  <data name="Loc_City_Munich" xml:space="preserve">
+    <value>Münih</value>
+  </data>
+  <data name="Loc_City_NewJersey" xml:space="preserve">
+    <value>New Jersey</value>
+  </data>
+  <data name="Loc_City_NewYork" xml:space="preserve">
+    <value>New York</value>
+  </data>
+  <data name="Loc_City_Nuremberg" xml:space="preserve">
+    <value>Nürnberg</value>
+  </data>
+  <data name="Loc_City_Osaka" xml:space="preserve">
+    <value>Osaka</value>
+  </data>
+  <data name="Loc_City_Oslo" xml:space="preserve">
+    <value>Oslo</value>
+  </data>
+  <data name="Loc_City_Paris" xml:space="preserve">
+    <value>Paris</value>
+  </data>
+  <data name="Loc_City_Prague" xml:space="preserve">
+    <value>Prag</value>
+  </data>
+  <data name="Loc_City_Riga" xml:space="preserve">
+    <value>Riga</value>
+  </data>
+  <data name="Loc_City_Rome" xml:space="preserve">
+    <value>Roma</value>
+  </data>
+  <data name="Loc_City_SanJose" xml:space="preserve">
+    <value>San Jose</value>
+  </data>
+  <data name="Loc_City_Seattle" xml:space="preserve">
+    <value>Seattle</value>
+  </data>
+  <data name="Loc_City_Singapore" xml:space="preserve">
+    <value>Singapur</value>
+  </data>
+  <data name="Loc_City_Stockholm" xml:space="preserve">
+    <value>Stokholm</value>
+  </data>
+  <data name="Loc_City_Tallinn" xml:space="preserve">
+    <value>Tallinn</value>
+  </data>
+  <data name="Loc_City_Tashkent" xml:space="preserve">
+    <value>Taşkent</value>
+  </data>
+  <data name="Loc_City_Tokyo" xml:space="preserve">
+    <value>Tokyo</value>
+  </data>
+  <data name="Loc_City_Toronto" xml:space="preserve">
+    <value>Toronto</value>
+  </data>
+  <data name="Loc_City_Vienna" xml:space="preserve">
+    <value>Viyana</value>
+  </data>
+  <data name="Loc_City_Vilnius" xml:space="preserve">
+    <value>Vilnius</value>
+  </data>
+  <data name="Loc_City_Warsaw" xml:space="preserve">
+    <value>Varşova</value>
+  </data>
+  <data name="Loc_City_Zurich" xml:space="preserve">
+    <value>Zürih</value>
+  </data>
+  <data name="Loc_Country_AE" xml:space="preserve">
+    <value>BAE</value>
+  </data>
+  <data name="Loc_Country_AT" xml:space="preserve">
+    <value>Avusturya</value>
+  </data>
+  <data name="Loc_Country_CA" xml:space="preserve">
+    <value>Kanada</value>
+  </data>
+  <data name="Loc_Country_CH" xml:space="preserve">
+    <value>İsviçre</value>
+  </data>
+  <data name="Loc_Country_CZ" xml:space="preserve">
+    <value>Çekya</value>
+  </data>
+  <data name="Loc_Country_DE" xml:space="preserve">
+    <value>Almanya</value>
+  </data>
+  <data name="Loc_Country_DK" xml:space="preserve">
+    <value>Danimarka</value>
+  </data>
+  <data name="Loc_Country_EE" xml:space="preserve">
+    <value>Estonya</value>
+  </data>
+  <data name="Loc_Country_ES" xml:space="preserve">
+    <value>İspanya</value>
+  </data>
+  <data name="Loc_Country_FI" xml:space="preserve">
+    <value>Finlandiya</value>
+  </data>
+  <data name="Loc_Country_FR" xml:space="preserve">
+    <value>Fransa</value>
+  </data>
+  <data name="Loc_Country_GB" xml:space="preserve">
+    <value>Birleşik Krallık</value>
+  </data>
+  <data name="Loc_Country_HK" xml:space="preserve">
+    <value>Hong Kong</value>
+  </data>
+  <data name="Loc_Country_IT" xml:space="preserve">
+    <value>İtalya</value>
+  </data>
+  <data name="Loc_Country_JP" xml:space="preserve">
+    <value>Japonya</value>
+  </data>
+  <data name="Loc_Country_KZ" xml:space="preserve">
+    <value>Kazakistan</value>
+  </data>
+  <data name="Loc_Country_LT" xml:space="preserve">
+    <value>Litvanya</value>
+  </data>
+  <data name="Loc_Country_LV" xml:space="preserve">
+    <value>Letonya</value>
+  </data>
+  <data name="Loc_Country_NL" xml:space="preserve">
+    <value>Hollanda</value>
+  </data>
+  <data name="Loc_Country_NO" xml:space="preserve">
+    <value>Norveç</value>
+  </data>
+  <data name="Loc_Country_PL" xml:space="preserve">
+    <value>Polonya</value>
+  </data>
+  <data name="Loc_Country_SE" xml:space="preserve">
+    <value>İsveç</value>
+  </data>
+  <data name="Loc_Country_SG" xml:space="preserve">
+    <value>Singapur</value>
+  </data>
+  <data name="Loc_Country_TR" xml:space="preserve">
+    <value>Türkiye</value>
+  </data>
+  <data name="Loc_Country_US" xml:space="preserve">
+    <value>ABD</value>
+  </data>
+  <data name="Loc_Country_UZ" xml:space="preserve">
+    <value>Özbekistan</value>
+  </data>
+  <data name="Loc_MirrorsTag" xml:space="preserve">
+    <value>Aynalar</value>
+  </data>
+  <data name="Proto_BadgeAuto" xml:space="preserve">
+    <value>Seçiliyor...</value>
+  </data>
+  <data name="Proto_DescReality" xml:space="preserve">
+    <value>TLS öncesi SessionID doğrulamalı ve web sitesi kamuflajlı doğrudan gizli protokol.</value>
+  </data>
+  <data name="Proto_DescWs" xml:space="preserve">
+    <value>Sert engelleri aşmak için CDN üzerinden korumalı WebSocket bulut kalkanı.</value>
+  </data>
+  <data name="Proto_DescXhttp" xml:space="preserve">
+    <value>Agresif DPI filtrelemeye dayanıklı bölünmüş HTTP (GET/POST) aktarımı.</value>
+  </data>
+  <data name="Proto_ShortAuto" xml:space="preserve">
+    <value>oto</value>
+  </data>
+  <data name="Set_AddExeFailed" xml:space="preserve">
+    <value>.exe dosyası eklenemedi.</value>
+  </data>
+  <data name="Set_ButtonReset" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
+  <data name="Set_DeleteRuleConfirm" xml:space="preserve">
+    <value>Kural silinsin mi?</value>
+  </data>
+  <data name="Set_DeleteRuleTitle" xml:space="preserve">
+    <value>Kural silme</value>
+  </data>
+  <data name="Set_InvalidDomainOrIp" xml:space="preserve">
+    <value>Lütfen geçerli bir alan adı veya IP adresi girin.</value>
+  </data>
+  <data name="Set_LoadAppsFailed" xml:space="preserve">
+    <value>Uygulamalar yüklenemedi.</value>
+  </data>
+  <data name="Set_ResetRulesConfirm" xml:space="preserve">
+    <value>Uygulamalar için tüm VPN atlama kuralları sıfırlansın mı?</value>
+  </data>
+  <data name="Set_ResetRulesTitle" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
+  <data name="Set_RuleAlreadyExists" xml:space="preserve">
+    <value>Kural zaten mevcut.</value>
+  </data>
+  <data name="Set_SpeedTestBtnStart" xml:space="preserve">
+    <value>TEST</value>
+  </data>
+  <data name="Set_SpeedTestBtnStop" xml:space="preserve">
+    <value>DURDUR</value>
+  </data>
+  <data name="Set_SpeedTestConnecting" xml:space="preserve">
+    <value>Bağlanıyor ve ping ölçülüyor...</value>
+  </data>
+  <data name="Set_SpeedTestFailed" xml:space="preserve">
+    <value>Test başarısız (ağı kontrol edin)</value>
+  </data>
+  <data name="Set_SpeedTestStarting" xml:space="preserve">
+    <value>Hız testi başlatılıyor...</value>
+  </data>
+  <data name="Set_VpnDisconnectRequired" xml:space="preserve">
+    <value>Uygulama listesini değiştirmek için VPN bağlantısını kesin.</value>
+  </data>
+  <data name="Store_PaymentPendingBody" xml:space="preserve">
+    <value>Ödeme Google Play tarafından işleniyor.</value>
+  </data>
+  <data name="Store_PaymentPendingTitle" xml:space="preserve">
+    <value>Beklemede</value>
+  </data>
+  <data name="Store_PaymentSuccessBody" xml:space="preserve">
+    <value>Ödeme başarılı! Bakiyeniz yüklendi.</value>
+  </data>
+  <data name="Store_PaymentSuccessHours" xml:space="preserve">
+    <value>Ödeme başarılı! Saatler bakiyenize eklendi.</value>
+  </data>
+  <data name="Store_PaymentSuccessTitle" xml:space="preserve">
+    <value>Başarılı</value>
+  </data>
+  <data name="Store_PaymentVerifyError" xml:space="preserve">
+    <value>Saatler eklenirken sunucu bağlantı hatası. İnterneti kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="Store_ThemeAppliedSuccess" xml:space="preserve">
+    <value>Tema başarıyla uygulandı!</value>
+  </data>
+  <data name="Store_ThemeApplyFailed" xml:space="preserve">
+    <value>Tema uygulanamadı.</value>
+  </data>
+  <data name="Store_ThemeDeletedSuccess" xml:space="preserve">
+    <value>Tema silindi.</value>
+  </data>
+  <data name="Store_ThemeResetConfirm" xml:space="preserve">
+    <value>Tema varsayılana sıfırlansın mı?</value>
+  </data>
+  <data name="UiAuth_BrandTitle" xml:space="preserve">
+    <value>OBXODKA</value>
+  </data>
+  <data name="UiAuth_ChangeEmail" xml:space="preserve">
+    <value>E-postayı değiştir</value>
+  </data>
+  <data name="UiAuth_CodeHintAndroid" xml:space="preserve">
+    <value>E-postadaki veya sitedeki QR penceresindeki 6 haneli kodu girin.</value>
+  </data>
+  <data name="UiAuth_CodeHintDefault" xml:space="preserve">
+    <value>E-posta adresinize gönderilen 6 haneli kodu girin.</value>
+  </data>
+  <data name="UiAuth_CodePlaceholder" xml:space="preserve">
+    <value>6 haneli kod</value>
+  </data>
+  <data name="UiAuth_CodeSentTarget" xml:space="preserve">
+    <value>Kod {0} adresine gönderildi.
+E-postadaki 6 haneli kodu girin:</value>
+  </data>
+  <data name="UiAuth_ConnFailTitle" xml:space="preserve">
+    <value>Bağlantı hatası</value>
+  </data>
+  <data name="UiAuth_EmailPlaceholder" xml:space="preserve">
+    <value>E-posta adresiniz</value>
+  </data>
+  <data name="UiAuth_InvalidEmailTitle" xml:space="preserve">
+    <value>Geçersiz E-posta</value>
+  </data>
+  <data name="UiAuth_PasteCodeBtn" xml:space="preserve">
+    <value>Panodan kodu yapıştır</value>
+  </data>
+  <data name="UiAuth_ScanQrBtn" xml:space="preserve">
+    <value>Siteden QR kodu tara</value>
+  </data>
+  <data name="UiAuth_SendErrorTitle" xml:space="preserve">
+    <value>Gönderme hatası</value>
+  </data>
+  <data name="UiAuth_SpamHint" xml:space="preserve">
+    <value>Kod e-postanıza gönderildi, Spam klasörünü kontrol edin.
+Resmi hesap: no-reply.obxodkavpn@gmail.com</value>
+  </data>
+  <data name="UiAuth_Subtitle" xml:space="preserve">
+    <value>Şifresiz hızlı giriş ve kayıt. Tek tıkla güvendesiniz.</value>
+  </data>
+  <data name="UiAuth_TypoBody" xml:space="preserve">
+    <value>Adreste bir hata bulundu:
+{0}
+
+Şunu mu demek istediniz:
+{1}?
+
+Adresi düzeltelim mi?</value>
+  </data>
+  <data name="UiAuth_TypoTitle" xml:space="preserve">
+    <value>Olası yazım hatası</value>
+  </data>
+  <data name="UiAv_AccountLabel" xml:space="preserve">
+    <value>Hesap</value>
+  </data>
+  <data name="UiAv_AdBlockDesc" xml:space="preserve">
+    <value>Reklamları ve izleyicileri DNS paketi düzeyinde filtrele</value>
+  </data>
+  <data name="UiAv_AddBtn" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="UiAv_AuthCodeSentFmt" xml:space="preserve">
+    <value>Kod {0} adresine gönderildi. E-postanızı kontrol edin.</value>
+  </data>
+  <data name="UiAv_AuthEnterCode" xml:space="preserve">
+    <value>E-postadaki kodu girin.</value>
+  </data>
+  <data name="UiAv_AuthEnterEmail" xml:space="preserve">
+    <value>Geçerli bir e-posta adresi girin.</value>
+  </data>
+  <data name="UiAv_AuthInvalidCode" xml:space="preserve">
+    <value>Geçersiz doğrulama kodu.</value>
+  </data>
+  <data name="UiAv_AuthSendFailed" xml:space="preserve">
+    <value>Kod gönderilemedi.</value>
+  </data>
+  <data name="UiAv_AuthSendingCode" xml:space="preserve">
+    <value>Doğrulama kodu gönderiliyor...</value>
+  </data>
+  <data name="UiAv_AuthVerifyingCode" xml:space="preserve">
+    <value>Kod doğrulanıyor...</value>
+  </data>
+  <data name="UiAv_AutoRecommended" xml:space="preserve">
+    <value>Otomatik (Önerilen)</value>
+  </data>
+  <data name="UiAv_AutoRecommendedDesc" xml:space="preserve">
+    <value>Engellemelerde akıllı seçim ve anında aktarım döndürme</value>
+  </data>
+  <data name="UiAv_AutoReconnectDesc" xml:space="preserve">
+    <value>Ağ değiştiğinde oturumu otomatik olarak geri yükle</value>
+  </data>
+  <data name="UiAv_BalanceDaysFmt" xml:space="preserve">
+    <value>{0} g {1} sa</value>
+  </data>
+  <data name="UiAv_BalanceHoursFmt" xml:space="preserve">
+    <value>{0:F1} sa</value>
+  </data>
+  <data name="UiAv_BalanceTimeLabel" xml:space="preserve">
+    <value>Süre bakiyesi</value>
+  </data>
+  <data name="UiAv_BlockIpv6Desc" xml:space="preserve">
+    <value>Düğümde IPv6 yönlendirmesi yoksa IPv6 trafiğini devre dışı bırak</value>
+  </data>
+  <data name="UiAv_BlockIpv6Title" xml:space="preserve">
+    <value>IPv6 sızıntı koruması</value>
+  </data>
+  <data name="UiAv_ClientVersionLabel" xml:space="preserve">
+    <value>İstemci sürümü</value>
+  </data>
+  <data name="UiAv_ConnectionProtocol" xml:space="preserve">
+    <value>Bağlantı protokolü</value>
+  </data>
+  <data name="UiAv_DeleteDeviceFailed" xml:space="preserve">
+    <value>Cihaz kaldırılamadı: {0}</value>
+  </data>
+  <data name="UiAv_DeviceRemoved" xml:space="preserve">
+    <value>Cihaz hesaptan kaldırıldı.</value>
+  </data>
+  <data name="UiAv_DiagApiFail" xml:space="preserve">
+    <value>✖ Erişilemez</value>
+  </data>
+  <data name="UiAv_DiagApiOk" xml:space="preserve">
+    <value>✔ Erişilebilir ({0} ms)</value>
+  </data>
+  <data name="UiAv_DiagConflictLine" xml:space="preserve">
+    <value>VPN çakışmaları: {0}</value>
+  </data>
+  <data name="UiAv_DiagConflictNone" xml:space="preserve">
+    <value>algılanmadı</value>
+  </data>
+  <data name="UiAv_DiagDnsUnresolved" xml:space="preserve">
+    <value>çözümlenemedi</value>
+  </data>
+  <data name="UiAv_DiagHeader" xml:space="preserve">
+    <value>Ağ ve TUN izinleri tanılaması</value>
+  </data>
+  <data name="UiAv_DiagInitialHint" xml:space="preserve">
+    <value>İzinleri, DNS ve API'yi kontrol etmek için "Tanılamayı başlat"a tıklayın.</value>
+  </data>
+  <data name="UiAv_DiagMtuLine" xml:space="preserve">
+    <value>Smart MTU: {0} bayt</value>
+  </data>
+  <data name="UiAv_DiagOsLine" xml:space="preserve">
+    <value>İS: {0}</value>
+  </data>
+  <data name="UiAv_DiagPrivFail" xml:space="preserve">
+    <value>✖ Yetki yok</value>
+  </data>
+  <data name="UiAv_DiagRunning" xml:space="preserve">
+    <value>İzinler, DNS Anti-Poison ve API erişilebilirliği kontrol ediliyor...</value>
+  </data>
+  <data name="UiAv_DiagTunLine" xml:space="preserve">
+    <value>Tünel izinleri: {0} ({1})</value>
+  </data>
+  <data name="UiAv_ErrorShort" xml:space="preserve">
+    <value>hata</value>
+  </data>
+  <data name="UiAv_ForceWsDesc" xml:space="preserve">
+    <value>Katı H2 filtrelemesi olan ağlarda WSS aktarımını kullan</value>
+  </data>
+  <data name="UiAv_ForceWsTitle" xml:space="preserve">
+    <value>WebSocket zorla</value>
+  </data>
+  <data name="UiAv_KillSwitchDesc" xml:space="preserve">
+    <value>Bağlantı kesilirse tünel dışı trafiği engelle</value>
+  </data>
+  <data name="UiAv_ListEmpty" xml:space="preserve">
+    <value>liste boş</value>
+  </data>
+  <data name="UiAv_LoadDevicesFailed" xml:space="preserve">
+    <value>Cihazlar yüklenemedi: {0}</value>
+  </data>
+  <data name="UiAv_LoadServersFailed" xml:space="preserve">
+    <value>Sunucular yüklenemedi: {0}</value>
+  </data>
+  <data name="UiAv_NetErrorShort" xml:space="preserve">
+    <value>ağ hatası</value>
+  </data>
+  <data name="UiAv_NoServers" xml:space="preserve">
+    <value>Kullanılabilir sunucu yok. İnternet bağlantınızı kontrol edin.</value>
+  </data>
+  <data name="UiAv_PrivLinuxRoot" xml:space="preserve">
+    <value>Linux rotaları için root yetkileri gerekir (sudo veya pkexec ile çalıştırın).</value>
+  </data>
+  <data name="UiAv_PrivOsUnsupported" xml:space="preserve">
+    <value>İşletim sistemi desteklenmiyor.</value>
+  </data>
+  <data name="UiAv_PrivWinAdmin" xml:space="preserve">
+    <value>Yönetici (Wintun)</value>
+  </data>
+  <data name="UiAv_PrivWinNeedAdmin" xml:space="preserve">
+    <value>Windows'ta Wintun'u başlatmak için uygulamayı yönetici olarak çalıştırın.</value>
+  </data>
+  <data name="UiAv_ReferralCodeLabel" xml:space="preserve">
+    <value>Referans kodu</value>
+  </data>
+  <data name="UiAv_RunDiagBtn" xml:space="preserve">
+    <value>Tanılamayı başlat</value>
+  </data>
+  <data name="UiAv_SelectServerEllipsis" xml:space="preserve">
+    <value>Sunucu seçin...</value>
+  </data>
+  <data name="UiAv_SessionEndedFmt" xml:space="preserve">
+    <value>Oturum sona erdi: {0}</value>
+  </data>
+  <data name="UiAv_SplitDesc" xml:space="preserve">
+    <value>Trafiği doğrudan VPN'i atlayacak alan adları, IP'ler veya çalıştırılabilir dosyalar.</value>
+  </data>
+  <data name="UiAv_SplitPlaceholder" xml:space="preserve">
+    <value>Örn.: gosuslugi.ru veya discord.exe</value>
+  </data>
+  <data name="UiAv_TelemetryDesc" xml:space="preserve">
+    <value>Kararlılığı artırmak için yalnızca kritik bağlantı hatalarını gönder</value>
+  </data>
+  <data name="UiAv_TelemetryTitle" xml:space="preserve">
+    <value>Anonim hata telemetrisi</value>
+  </data>
+  <data name="UiAv_ThirdPartyVpnWarn" xml:space="preserve">
+    <value>Uyarı: üçüncü taraf VPN algılandı ({0}).</value>
+  </data>
+  <data name="UiAv_ToggleOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="UiAv_ToggleOn" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="UiAv_TunNotSupported" xml:space="preserve">
+    <value>Mevcut işletim sistemi TUN bağlantısını desteklemiyor.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectDesc" xml:space="preserve">
+    <value>Ağ değiştiğinde bağlantıyı geri yükler.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectTitle" xml:space="preserve">
+    <value>Otomatik yeniden bağlanma</value>
+  </data>
+  <data name="UiCfg_AutoUpper" xml:space="preserve">
+    <value>OTO</value>
+  </data>
+  <data name="UiCfg_BadgeActive" xml:space="preserve">
+    <value>ETKİN</value>
+  </data>
+  <data name="UiCfg_BadgeProbing" xml:space="preserve">
+    <value>SEÇİLİYOR</value>
+  </data>
+  <data name="UiCfg_BadgeSelected" xml:space="preserve">
+    <value>SEÇİLİ</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyDesc" xml:space="preserve">
+    <value>WebSocket CDN modunu zorla.</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyTitle" xml:space="preserve">
+    <value>Yalnızca Cloudflare üzerinden</value>
+  </data>
+  <data name="UiCfg_DefaultCardDesc" xml:space="preserve">
+    <value>Düşük gecikmeli ve DPI aşan çok ışınlı korumalı çift yönlü akış.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyDesc" xml:space="preserve">
+    <value>IPv6 ve Teredo sızıntılarını engeller.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyTitle" xml:space="preserve">
+    <value>Yalnızca IPv4 modu</value>
+  </data>
+  <data name="UiCfg_KillSwitchDesc" xml:space="preserve">
+    <value>Bağlantı koptuğunda trafiği engeller.</value>
+  </data>
+  <data name="UiCfg_KillSwitchTitle" xml:space="preserve">
+    <value>Kill Switch (Koruma)</value>
+  </data>
+  <data name="UiCfg_LanguageDesc" xml:space="preserve">
+    <value>Sistem diline otomatik uyar veya manuel seçin.</value>
+  </data>
+  <data name="UiCfg_LanguageTitle" xml:space="preserve">
+    <value>Arayüz dili</value>
+  </data>
+  <data name="UiCfg_LockBanner" xml:space="preserve">
+    <value>VPN etkin — ağ parametrelerini değiştirmek için bağlantıyı kesin.</value>
+  </data>
+  <data name="UiCfg_LockProtoTooltip" xml:space="preserve">
+    <value>Protokolü değiştirmek için VPN'i kapatın</value>
+  </data>
+  <data name="UiCfg_LockTooltipShort" xml:space="preserve">
+    <value>Değiştirmek için VPN'i kapatın</value>
+  </data>
+  <data name="UiCfg_ProtoAutoDesc" xml:space="preserve">
+    <value>Akıllı hat en iyi aktarımı seçer ve engellemede anında geçiş yapar.</value>
+  </data>
+  <data name="UiCfg_ProtoAutoModeTitle" xml:space="preserve">
+    <value>Oto • Akıllı seçim</value>
+  </data>
+  <data name="UiCfg_ProtoAutoStar" xml:space="preserve">
+    <value>Oto ★</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTitle" xml:space="preserve">
+    <value>Otomatik seçim (Önerilen)</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTooltip" xml:space="preserve">
+    <value>Otomatik seçim (önerilen) — engellemede akıllı aktarım döndürmesi.</value>
+  </data>
+  <data name="UiCfg_ProtoHeader" xml:space="preserve">
+    <value>PROTOKOL VE AKTARIM</value>
+  </data>
+  <data name="UiCfg_ProtoHintAuto" xml:space="preserve">
+    <value>Otomatik seçim (önerilen): {0}. Manuel seçim için aşağıdan bir protokole dokunun.</value>
+  </data>
+  <data name="UiCfg_ProtoHintLocked" xml:space="preserve">
+    <value>{0} protokolü sabitlendi. Akıllı döndürme için Oto'ya dokunun.</value>
+  </data>
+  <data name="UiCfg_ReliabilityHeader" xml:space="preserve">
+    <value>GÜVENİLİRLİK VE GÜVENLİK</value>
+  </data>
+  <data name="UiCfg_RuBypassDesc" xml:space="preserve">
+    <value>.ru alan adları ve RU hizmetleri IP koruması için VPN'i her zaman atlar.</value>
+  </data>
+  <data name="UiCfg_RuBypassTitle" xml:space="preserve">
+    <value>Tam RU atlama</value>
+  </data>
+  <data name="UiCfg_RuBypassTooltip" xml:space="preserve">
+    <value>Zorunlu RU atlama her zaman etkindir</value>
+  </data>
+  <data name="UiCfg_SpeedFinal" xml:space="preserve">
+    <value>{0:F1} Mbps ({1:F1} MB/s){2} (Tepe: {3:F1} Mbps)</value>
+  </data>
+  <data name="UiCfg_SpeedLive" xml:space="preserve">
+    <value>{0:F1} Mbps ({1:F1} MB/s) [{2}sn]</value>
+  </data>
+  <data name="UiCfg_SpeedTestDesc" xml:space="preserve">
+    <value>Hız ve ping ölçümü.</value>
+  </data>
+  <data name="UiCfg_SpeedTestTitle" xml:space="preserve">
+    <value>Ağ hız testi</value>
+  </data>
+  <data name="UiCfg_StartupDesc" xml:space="preserve">
+    <value>Oturum açıldığında otomatik başlat.</value>
+  </data>
+  <data name="UiCfg_StartupTitle" xml:space="preserve">
+    <value>Windows başlangıcında çalıştır</value>
+  </data>
+  <data name="UiCfg_Subtitle" xml:space="preserve">
+    <value>Engelleme korumalı ve gizlemeli otomatik döngülü aktarım hattı.</value>
+  </data>
+  <data name="UiCfg_ThemesDesc" xml:space="preserve">
+    <value>Tema kataloğu ve stiller.</value>
+  </data>
+  <data name="UiCfg_ThemesTitle" xml:space="preserve">
+    <value>Görünüm temaları</value>
+  </data>
+  <data name="UiCfg_TimezoneDesc" xml:space="preserve">
+    <value>Windows saat dilimini VPN ülkesine göre ayarlar ve kesilince geri yükler.</value>
+  </data>
+  <data name="UiCfg_TimezoneTitle" xml:space="preserve">
+    <value>Sunucu saat dilimi</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyActive" xml:space="preserve">
+    <value>Samsung Bixby üzerinden sesli kontrol etkin.</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyCmds" xml:space="preserve">
+    <value>• "Obxodka'da VPN'i aç"
+• "Obxodka'da VPN'i kapat"
+• "Obxodka durumunu kontrol et"
+• Bixby Routines: «VPN Aç» / «VPN Kapat» kısayolları</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintActive" xml:space="preserve">
+    <value>"Hi, Bixby" deyin veya Bixby Routines'e ekleyin:</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintOff" xml:space="preserve">
+    <value>"Hi, Bixby" deyin ve şu komutlardan birini söyleyin:</value>
+  </data>
+  <data name="UiCfg_VoiceDesc" xml:space="preserve">
+    <value>Uygulamayı açmadan sesle VPN'i kontrol edin.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiActive" xml:space="preserve">
+    <value>Google Gemini üzerinden sesli kontrol etkin.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiCmds" xml:space="preserve">
+    <value>• "Obxodka'da VPN'i aç"
+• "Obxodka'da VPN'i kapat"
+• "Obxodka durumunu kontrol et"</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiHint" xml:space="preserve">
+    <value>Gemini ile VPN'i yönetin. "Ok Google" deyin ve bir komut verin:</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfigured" xml:space="preserve">
+    <value>Cihazınızda sesli asistan yapılandırılmamış.</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfiguredShort" xml:space="preserve">
+    <value>Yapılandırılmadı</value>
+  </data>
+  <data name="UiCfg_VoiceOpenAndroidBtn" xml:space="preserve">
+    <value>Android asistan ayarlarını aç</value>
+  </data>
+  <data name="UiCfg_VoiceSayPrompt" xml:space="preserve">
+    <value>"Ok Google" deyin ve şu komutlardan birini söyleyin:</value>
+  </data>
+  <data name="UiCfg_VoiceSettingsOff" xml:space="preserve">
+    <value>Sesli kontrol Obxodka ayarlarında kapalı.</value>
+  </data>
+  <data name="UiCfg_VoiceTitle" xml:space="preserve">
+    <value>Sesli asistan</value>
+  </data>
+  <data name="UiDel_ItemDevices" xml:space="preserve">
+    <value>Bağlı tüm cihazlar (HWID)</value>
+  </data>
+  <data name="UiDel_ItemKeys" xml:space="preserve">
+    <value>Kişisel şifreleme anahtarları ve belirteçler</value>
+  </data>
+  <data name="UiDel_ItemSubs" xml:space="preserve">
+    <value>Tüm etkin abonelikler ve kalan süre</value>
+  </data>
+  <data name="UiDel_Title" xml:space="preserve">
+    <value>HESABI SİL</value>
+  </data>
+  <data name="UiDel_Warning" xml:space="preserve">
+    <value>Bu işlem geri alınamaz. Profil verileriniz kalıcı olarak silinecektir:</value>
+  </data>
+  <data name="UiDev_ActiveAt" xml:space="preserve">
+    <value>Etkin: {0}</value>
+  </data>
+  <data name="UiDev_CurrentDevice" xml:space="preserve">
+    <value>Mevcut cihaz</value>
+  </data>
+  <data name="UiDlg_Accept" xml:space="preserve">
+    <value>Kabul et</value>
+  </data>
+  <data name="UiDlg_Allow" xml:space="preserve">
+    <value>İzin ver</value>
+  </data>
+  <data name="UiDlg_Back" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="UiDlg_CancelUpper" xml:space="preserve">
+    <value>İPTAL</value>
+  </data>
+  <data name="UiDlg_Continue" xml:space="preserve">
+    <value>Devam et</value>
+  </data>
+  <data name="UiDlg_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="UiDlg_DeleteUpper" xml:space="preserve">
+    <value>SİL</value>
+  </data>
+  <data name="UiDlg_DoneReady" xml:space="preserve">
+    <value>Hazır</value>
+  </data>
+  <data name="UiDlg_Fix" xml:space="preserve">
+    <value>Düzelt</value>
+  </data>
+  <data name="UiDlg_GotIt" xml:space="preserve">
+    <value>Anladım</value>
+  </data>
+  <data name="UiDlg_Later" xml:space="preserve">
+    <value>Sonra</value>
+  </data>
+  <data name="UiDlg_NoConnection" xml:space="preserve">
+    <value>Bağlı değil</value>
+  </data>
+  <data name="UiDlg_OpenSettings" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="UiDlg_Refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="UiDlg_Update" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="UiMain_ApplyingTheme" xml:space="preserve">
+    <value>Tema uygulanıyor...</value>
+  </data>
+  <data name="UiMain_ConfiguringVisuals" xml:space="preserve">
+    <value>Görsel tasarım ayarlanıyor</value>
+  </data>
+  <data name="UiMain_ResettingTheme" xml:space="preserve">
+    <value>Tema sıfırlanıyor...</value>
+  </data>
+  <data name="UiMain_RestoringSystemLook" xml:space="preserve">
+    <value>Sistem görünümüne dönülüyor</value>
+  </data>
+  <data name="UiNav_Config" xml:space="preserve">
+    <value>Yapılandırma</value>
+  </data>
+  <data name="UiNav_Devices" xml:space="preserve">
+    <value>Cihazlar</value>
+  </data>
+  <data name="UiNav_DevicesShort" xml:space="preserve">
+    <value>Cihazlar</value>
+  </data>
+  <data name="UiNav_Logout" xml:space="preserve">
+    <value>Çıkış yap</value>
+  </data>
+  <data name="UiNav_LogoutConfirm" xml:space="preserve">
+    <value>Hesabınızdan çıkış yapılsın mı?</value>
+  </data>
+  <data name="UiNav_LogoutTitle" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="UiNav_OptionsShort" xml:space="preserve">
+    <value>Seçenekler</value>
+  </data>
+  <data name="UiNav_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="UiNav_ReportBug" xml:space="preserve">
+    <value>Hata bildir</value>
+  </data>
+  <data name="UiNav_Reviews" xml:space="preserve">
+    <value>Yorumlar</value>
+  </data>
+  <data name="UiNav_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="UiNav_Split" xml:space="preserve">
+    <value>Bölünmüş tünel</value>
+  </data>
+  <data name="UiNav_StatusOffline" xml:space="preserve">
+    <value>Bağlı değil</value>
+  </data>
+  <data name="UiNav_TunnelShort" xml:space="preserve">
+    <value>Tünel</value>
+  </data>
+  <data name="UiPay_AmountRangeFx" xml:space="preserve">
+    <value>Yükleme tutarı {0}{1} ile {0}{2} arasında olmalıdır.</value>
+  </data>
+  <data name="UiPay_AmountRangeRub" xml:space="preserve">
+    <value>Yükleme tutarı {0} ₽ ile {1:N0} ₽ arasında olmalıdır.</value>
+  </data>
+  <data name="UiPay_BadgeHoursBonus" xml:space="preserve">
+    <value>+{0}s BONUS</value>
+  </data>
+  <data name="UiPay_BadgeNoBonus" xml:space="preserve">
+    <value>BONUSSUZ</value>
+  </data>
+  <data name="UiPay_BadgePctBonus" xml:space="preserve">
+    <value>+%{0} BONUS</value>
+  </data>
+  <data name="UiPay_BadgeZeroBonus" xml:space="preserve">
+    <value>%0 BONUS</value>
+  </data>
+  <data name="UiPay_BuyGooglePlayTemplate" xml:space="preserve">
+    <value>{0} karşılığında satın al (Google Play)</value>
+  </data>
+  <data name="UiPay_BuySimpleTemplate" xml:space="preserve">
+    <value>{0} karşılığında al</value>
+  </data>
+  <data name="UiPay_BuyTemplate" xml:space="preserve">
+    <value>{0} ödeyerek al ({1})</value>
+  </data>
+  <data name="UiPay_CheckBtn" xml:space="preserve">
+    <value>Kontrol et</value>
+  </data>
+  <data name="UiPay_CheckTitle" xml:space="preserve">
+    <value>Ödeme kontrolü</value>
+  </data>
+  <data name="UiPay_CheckingBtn" xml:space="preserve">
+    <value>Kontrol ediliyor...</value>
+  </data>
+  <data name="UiPay_ConstructorSubEur" xml:space="preserve">
+    <value>5 € - 100 € arası. Avrupa/BDT kartları ve PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorSubRu" xml:space="preserve">
+    <value>50 ₽ - 10.000 ₽ arası. 300 ₽ ve üzeri yüklemede %140'a varan bonus</value>
+  </data>
+  <data name="UiPay_ConstructorSubUsd" xml:space="preserve">
+    <value>$5 - $100 arası. Uluslararası kartlar (Visa, MC) ve PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorTitle" xml:space="preserve">
+    <value>TARİFE OLUŞTURUCU — ÖZEL TUTAR</value>
+  </data>
+  <data name="UiPay_CreditFxBase" xml:space="preserve">
+    <value>Yüklenecek: {0} saat (1 birim = 100s)</value>
+  </data>
+  <data name="UiPay_CreditRubBase" xml:space="preserve">
+    <value>Yüklenecek: {0} saat (1 ₽ = 1 saat)</value>
+  </data>
+  <data name="UiPay_CreditWithBonus" xml:space="preserve">
+    <value>Yüklenecek: {0} saat ({1}s temel + {2}s bonus)</value>
+  </data>
+  <data name="UiPay_DefaultSubtitle" xml:space="preserve">
+    <value>Hız sınırı olmadan uygun bir saat paketi seçin</value>
+  </data>
+  <data name="UiPay_DescMaxGlobal" xml:space="preserve">
+    <value>Aile ve tüm cihazlar için en kapsamlı paket (5 cihaza kadar).</value>
+  </data>
+  <data name="UiPay_DescMaxRu" xml:space="preserve">
+    <value>Tüm cihazlarınız için maksimum değer (aynı anda 5 cihaza kadar).</value>
+  </data>
+  <data name="UiPay_DescOptimalGlobal" xml:space="preserve">
+    <value>Yayın, YouTube 4K ve oyun için en popüler plan.</value>
+  </data>
+  <data name="UiPay_DescOptimalRu" xml:space="preserve">
+    <value>Birkaç aylık aktif yayın ve oyunlar için idealdir.</value>
+  </data>
+  <data name="UiPay_DescStarter" xml:space="preserve">
+    <value>Başlangıç ve günlük kullanım için harika seçim.</value>
+  </data>
+  <data name="UiPay_DescStarterEur" xml:space="preserve">
+    <value>Avrupa / yabancı kart veya PayPal. Sınır yok.</value>
+  </data>
+  <data name="UiPay_DescStarterGlobal" xml:space="preserve">
+    <value>Uluslararası kartlar veya PayPal. Sınır yok.</value>
+  </data>
+  <data name="UiPay_GpBasicSub" xml:space="preserve">
+    <value>250s temel + 10s bonus</value>
+  </data>
+  <data name="UiPay_GpBasicTitle" xml:space="preserve">
+    <value>Temel — 260 saat (+4%)</value>
+  </data>
+  <data name="UiPay_GpConnectError" xml:space="preserve">
+    <value>Google Play Billing bağlantısı kurulamadı. Google Play Hizmetleri'ni ve oturumu kontrol edin.</value>
+  </data>
+  <data name="UiPay_GpMiniSub" xml:space="preserve">
+    <value>Ekstra masrafsız kolay başlangıç</value>
+  </data>
+  <data name="UiPay_GpMiniTitle" xml:space="preserve">
+    <value>Mini — 100 saat</value>
+  </data>
+  <data name="UiPay_GpProSub" xml:space="preserve">
+    <value>2000s temel + 2700s bonus</value>
+  </data>
+  <data name="UiPay_GpProTitle" xml:space="preserve">
+    <value>Pro — 4700 saat (+135%)</value>
+  </data>
+  <data name="UiPay_GpUltraSub" xml:space="preserve">
+    <value>5000s temel + 7000s bonus</value>
+  </data>
+  <data name="UiPay_GpUltraTitle" xml:space="preserve">
+    <value>Ultra — 12 000 saat (+140%)</value>
+  </data>
+  <data name="UiPay_Hit120" xml:space="preserve">
+    <value>POPÜLER +120%</value>
+  </data>
+  <data name="UiPay_Hit50" xml:space="preserve">
+    <value>POPÜLER +50%</value>
+  </data>
+  <data name="UiPay_HoursWithBonus" xml:space="preserve">
+    <value>{0} saat (+{1}s bonus)</value>
+  </data>
+  <data name="UiPay_InfoEur" xml:space="preserve">
+    <value>PayPal ile Avrupa, Kazakistan, Özbekistan, Ermenistan, Gürcistan ve yaptırım dışı bankaların Visa/Mastercard kartları desteklenir (uluslararası EUR ödemeleri açık olmalıdır).</value>
+  </data>
+  <data name="UiPay_InfoRu" xml:space="preserve">
+    <value>SBP ile doğrudan banka uygulamanız açılır. Kart doğrulaması 2–15 dakika sürebilir; süre otomatik eklenir.</value>
+  </data>
+  <data name="UiPay_InfoTitle" xml:space="preserve">
+    <value>Ödeme onay bilgileri</value>
+  </data>
+  <data name="UiPay_InfoUsd" xml:space="preserve">
+    <value>PayPal ile Avrupa, Kazakistan, Özbekistan, Ermenistan, Gürcistan ve yaptırım dışı bankaların Visa/Mastercard kartları desteklenir (uluslararası USD ödemeleri açık olmalıdır).</value>
+  </data>
+  <data name="UiPay_InvoiceOpenedFmt" xml:space="preserve">
+    <value>{0} ({1}) faturası tarayıcıda açıldı. Ödemeden sonra bakiyeniz otomatik güncellenir.</value>
+  </data>
+  <data name="UiPay_LinkGenFailed" xml:space="preserve">
+    <value>Lava.top ödeme bağlantısı oluşturulamadı.</value>
+  </data>
+  <data name="UiPay_MaxVip22" xml:space="preserve">
+    <value>MAKSİMUM (VIP x2.2)</value>
+  </data>
+  <data name="UiPay_MaxVip235" xml:space="preserve">
+    <value>MAKSİMUM (VIP x2.35)</value>
+  </data>
+  <data name="UiPay_MethodCardShort" xml:space="preserve">
+    <value>Kart</value>
+  </data>
+  <data name="UiPay_MethodGlobalCardBtn" xml:space="preserve">
+    <value>💳 Uluslararası Kart</value>
+  </data>
+  <data name="UiPay_MethodRuCardBtn" xml:space="preserve">
+    <value>💳 RF Kartı</value>
+  </data>
+  <data name="UiPay_MethodRuCardShort" xml:space="preserve">
+    <value>RF Kartı</value>
+  </data>
+  <data name="UiPay_MethodSbpBtn" xml:space="preserve">
+    <value>⚡ SBP (QR / banka)</value>
+  </data>
+  <data name="UiPay_MethodSbpShort" xml:space="preserve">
+    <value>SBP</value>
+  </data>
+  <data name="UiPay_MethodsHintEur" xml:space="preserve">
+    <value>Ödeme yöntemleri: Avrupa / BDT Kartı (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintGlobal" xml:space="preserve">
+    <value>Ödeme yöntemleri: Uluslararası Kart (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintRu" xml:space="preserve">
+    <value>Ödeme yöntemleri: SBP (QR / banka) • Kartlar (Mir, Visa, MC)</value>
+  </data>
+  <data name="UiPay_MoreGooglePlaySub" xml:space="preserve">
+    <value>100'den 12.000 saate — fiyat otomatik olarak para biriminizde</value>
+  </data>
+  <data name="UiPay_MoreGooglePlayTitle" xml:space="preserve">
+    <value>DAHA FAZLA SEÇENEK (GOOGLE PLAY)</value>
+  </data>
+  <data name="UiPay_OpenPayError" xml:space="preserve">
+    <value>Ödeme sayfası açılırken beklenmeyen bir hata oluştu.</value>
+  </data>
+  <data name="UiPay_Optimal" xml:space="preserve">
+    <value>OPTİMAL</value>
+  </data>
+  <data name="UiPay_PayBtnTemplate" xml:space="preserve">
+    <value>{0} öde ({1})</value>
+  </data>
+  <data name="UiPay_PendingDesc" xml:space="preserve">
+    <value>Ödeme bankaya iletildi. 'İşleniyor' görünüyorsa, onay sonrası saatler otomatik eklenecektir (2–15 dk).</value>
+  </data>
+  <data name="UiPay_PendingTitle" xml:space="preserve">
+    <value>Ödeme onayı bekleniyor...</value>
+  </data>
+  <data name="UiPay_PresetChipTemplate" xml:space="preserve">
+    <value>{0} ({1}s)</value>
+  </data>
+  <data name="UiPay_PurchaseErrorFmt" xml:space="preserve">
+    <value>Satın alma hatası: {0}</value>
+  </data>
+  <data name="UiPay_Starter" xml:space="preserve">
+    <value>BAŞLANGIÇ</value>
+  </data>
+  <data name="UiPay_StarterBonus50" xml:space="preserve">
+    <value>BAŞLANGIÇ (+50%)</value>
+  </data>
+  <data name="UiPay_StillProcessing" xml:space="preserve">
+    <value>Ödeme ağ geçidinde hâlâ işleniyor. Onaylanır onaylanmaz saatler bakiyenize yansır.</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalEur" xml:space="preserve">
+    <value>Uluslararası ödeme (Avrupa ve dünya): Visa/MC ve PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalUsd" xml:space="preserve">
+    <value>Uluslararası ödeme: Visa/Mastercard ve PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGooglePlay" xml:space="preserve">
+    <value>Google Play ile ödeme — VPN kapalıyken saatler harcanmaz</value>
+  </data>
+  <data name="UiPay_SubtitleRu" xml:space="preserve">
+    <value>SBP ve banka kartları — VPN kapalıyken saatler harcanmaz</value>
+  </data>
+  <data name="UiPay_Title" xml:space="preserve">
+    <value>TARİFE PLANLARI</value>
+  </data>
+  <data name="UiPay_UnexpectedPayError" xml:space="preserve">
+    <value>Ödeme sırasında beklenmeyen bir hata oluştu.</value>
+  </data>
+  <data name="UiPlat_AllFilesFilter" xml:space="preserve">
+    <value>Tüm dosyalar (*.*)</value>
+  </data>
+  <data name="UiPlat_BatteryBody" xml:space="preserve">
+    <value>Ekran kapalıyken VPN'in kararlı kalması için pil kısıtlamasını kaldırmaya izin verin.
+
+Şimdi izin verilsin mi?</value>
+  </data>
+  <data name="UiPlat_BatteryTitle" xml:space="preserve">
+    <value>Arka plan ve pil</value>
+  </data>
+  <data name="UiPlat_CertFoundDetails" xml:space="preserve">
+    <value>'{0}' konumunda bulundu. Parmak izi: {1}</value>
+  </data>
+  <data name="UiPlat_CertStoreMachine" xml:space="preserve">
+    <value>Bilgisayar deposu</value>
+  </data>
+  <data name="UiPlat_CertStoreUser" xml:space="preserve">
+    <value>Kullanıcı deposu</value>
+  </data>
+  <data name="UiPlat_CertSystemStoreAndroid" xml:space="preserve">
+    <value>Android sistem deposunda bulundu</value>
+  </data>
+  <data name="UiPlat_CertTrustedStore" xml:space="preserve">
+    <value>Güvenilen yetkililerde bulundu</value>
+  </data>
+  <data name="UiPlat_CertUserStoreAndroid" xml:space="preserve">
+    <value>'Kullanıcı sertifikaları' bölümünde yüklü</value>
+  </data>
+  <data name="UiPlat_EnableBtn" xml:space="preserve">
+    <value>Etkinleştir</value>
+  </data>
+  <data name="UiPlat_ExeFilter" xml:space="preserve">
+    <value>Çalıştırılabilir dosyalar (*.exe)</value>
+  </data>
+  <data name="UiPlat_HolidayMessage" xml:space="preserve">
+    <value>Mutlu Yıllar! Yılbaşı temasını etkinleştirmek ister misiniz?</value>
+  </data>
+  <data name="UiPlat_HolidayTitle" xml:space="preserve">
+    <value>Mutlu Yıllar!</value>
+  </data>
+  <data name="UiPlat_NotifChannelDesc" xml:space="preserve">
+    <value>Bağlantı durumunu gösterir</value>
+  </data>
+  <data name="UiPlat_PickExeTitle" xml:space="preserve">
+    <value>VPN'i atlayacak yürütülebilir (.exe) dosyayı seçin</value>
+  </data>
+  <data name="UiPlat_QrNoActivity" xml:space="preserve">
+    <value>Tarayıcıyı başlatmak için uygulama penceresi kullanılamıyor.</value>
+  </data>
+  <data name="UiPlat_QrPlayDownloading" xml:space="preserve">
+    <value>Tarayıcı modülü Google Play'den indiriliyor. Bir dakika sonra tekrar deneyin.</value>
+  </data>
+  <data name="UiPlat_QrStartError" xml:space="preserve">
+    <value>QR kod tarayıcısı başlatılamadı.</value>
+  </data>
+  <data name="UiPlat_SecBadSha" xml:space="preserve">
+    <value>İndirilen güncelleme sağlama toplamı resmi sürümle eşleşmiyor. Güvenlik için engellendi.</value>
+  </data>
+  <data name="UiPlat_SecBadSig" xml:space="preserve">
+    <value>Yükleyicinin dijital imzası eksik veya bozuk. Güncelleme engellendi.</value>
+  </data>
+  <data name="UiPlat_SecMissingSha" xml:space="preserve">
+    <value>Sürüm bilgisinde zorunlu SHA-256 sağlama toplamı eksik. Güncelleme engellendi.</value>
+  </data>
+  <data name="UiPlat_SecurityErrorTitle" xml:space="preserve">
+    <value>Güvenlik hatası</value>
+  </data>
+  <data name="UiPlat_SystemVpnFailed" xml:space="preserve">
+    <value>Sistem VPN hizmeti başlatılamadı.</value>
+  </data>
+  <data name="UiPlat_TileConnected" xml:space="preserve">
+    <value>Bağlı</value>
+  </data>
+  <data name="UiPlat_TileDisconnected" xml:space="preserve">
+    <value>Bağlantı kesildi</value>
+  </data>
+  <data name="UiPlat_TunAllocFailed" xml:space="preserve">
+    <value>Android, TUN arayüz tanımlayıcısı ayıramadı.</value>
+  </data>
+  <data name="UiPlat_TunInitError" xml:space="preserve">
+    <value>TUN başlatma hatası: {0}</value>
+  </data>
+  <data name="UiPlat_TunRevoked" xml:space="preserve">
+    <value>VPN izni iptal edildi veya başka bir uygulama kullanıyor.</value>
+  </data>
+  <data name="UiPlat_UpToDate" xml:space="preserve">
+    <value>Zaten en güncel sürümü kullanıyorsunuz (v{0}).</value>
+  </data>
+  <data name="UiPlat_UpToDateSource" xml:space="preserve">
+    <value>Zaten en güncel v{0} ({1}) sürümüne sahipsiniz.</value>
+  </data>
+  <data name="UiPlat_UpdateAvailableTitle" xml:space="preserve">
+    <value>Güncelleme mevcut</value>
+  </data>
+  <data name="UiPlat_UpdateDirectBody" xml:space="preserve">
+    <value>Obxodka v{0} yeni sürümü mevcut (sizdeki v{1}).{2}
+
+Şimdi indirilip kurulsun mu?</value>
+  </data>
+  <data name="UiPlat_UpdateDirectTitle" xml:space="preserve">
+    <value>Obxodka Güncellemesi</value>
+  </data>
+  <data name="UiPlat_UpdateGpBody" xml:space="preserve">
+    <value>Google Play'de yeni v{0} sürümü mevcut (sizdeki v{1}).{2}
+
+Şimdi güncellensin mi?</value>
+  </data>
+  <data name="UiPlat_UpdateMsStoreBody" xml:space="preserve">
+    <value>Microsoft Store'da yeni v{0} sürümü var (sizdeki v{1}).{2}
+
+Microsoft Store sayfası açılsın mı?</value>
+  </data>
+  <data name="UiPlat_UpdatesTitle" xml:space="preserve">
+    <value>Güncellemeler</value>
+  </data>
+  <data name="UiPlat_UserDeclinedVpn" xml:space="preserve">
+    <value>Kullanıcı bağlantı isteğini reddetti</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyConnecting" xml:space="preserve">
+    <value>Obxodka VPN zaten bağlanıyor</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyOff" xml:space="preserve">
+    <value>Obxodka VPN zaten kapalı</value>
+  </data>
+  <data name="UiPlat_VoiceConnectingNow" xml:space="preserve">
+    <value>Obxodka VPN şu an bağlanıyor</value>
+  </data>
+  <data name="UiPlat_VoiceDisconnectingNow" xml:space="preserve">
+    <value>Obxodka VPN bağlantıyı kesiyor</value>
+  </data>
+  <data name="UiPlat_VoiceOff" xml:space="preserve">
+    <value>Obxodka ayarlarında sesli kontrol devre dışı</value>
+  </data>
+  <data name="UiPlat_VoiceTurnedOff" xml:space="preserve">
+    <value>Obxodka VPN kapatıldı</value>
+  </data>
+  <data name="UiPlat_VoiceTurningOnBg" xml:space="preserve">
+    <value>Obxodka VPN arka planda açılıyor</value>
+  </data>
+  <data name="UiPlat_VoiceUnknownCmd" xml:space="preserve">
+    <value>Obxodka için bilinmeyen komut</value>
+  </data>
+  <data name="UiPlat_VoiceWorking" xml:space="preserve">
+    <value>Obxodka VPN çalışıyor</value>
+  </data>
+  <data name="UiPlat_VoiceWorkingLocation" xml:space="preserve">
+    <value>Obxodka VPN çalışıyor ({0})</value>
+  </data>
+  <data name="UiPlat_WhatNew" xml:space="preserve">
+    <value>
+
+Yenilikler:
+{0}</value>
+  </data>
+  <data name="UiPlat_WinNotifLostBody" xml:space="preserve">
+    <value>Sunucuyla bağlantı kesildi. Yeniden bağlanmak ister misiniz?</value>
+  </data>
+  <data name="UiPlat_WinNotifLostTitle" xml:space="preserve">
+    <value>Beklenmeyen bağlantı kesintisi</value>
+  </data>
+  <data name="UiPlat_WinNotifReconnect" xml:space="preserve">
+    <value>Yeniden bağlan</value>
+  </data>
+  <data name="UiProf_AccountMgmt" xml:space="preserve">
+    <value>HESAP YÖNETİMİ</value>
+  </data>
+  <data name="UiProf_ActivateBtn" xml:space="preserve">
+    <value>Etkinleştir</value>
+  </data>
+  <data name="UiProf_AdBlockActiveRules" xml:space="preserve">
+    <value>L3 filtreleme etkin (etkin kural: {0:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockActiveStats" xml:space="preserve">
+    <value>L3 filtreleme etkin ({0:N0} kural, engellenen: {1:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockDesc" xml:space="preserve">
+    <value>L3 reklam ve izleyici filtreleme</value>
+  </data>
+  <data name="UiProf_AdBlockTitle" xml:space="preserve">
+    <value>Reklam engelleme</value>
+  </data>
+  <data name="UiProf_BalanceHeader" xml:space="preserve">
+    <value>BAKİYE</value>
+  </data>
+  <data name="UiProf_BankProcessingHint" xml:space="preserve">
+    <value>Ödeme sonrası banka onayı 2–15 dakika sürer. Saatler otomatik olarak eklenir.</value>
+  </data>
+  <data name="UiProf_DeleteAccount" xml:space="preserve">
+    <value>Hesabı sil</value>
+  </data>
+  <data name="UiProf_GoogleAccount" xml:space="preserve">
+    <value>GOOGLE HESABI</value>
+  </data>
+  <data name="UiProf_LockVpnHint" xml:space="preserve">
+    <value>Bu ayar yalnızca VPN kapalıyken değiştirilebilir.</value>
+  </data>
+  <data name="UiProf_PrivacyHeader" xml:space="preserve">
+    <value>GİZLİLİK VE FİLTRELEME</value>
+  </data>
+  <data name="UiProf_PromoDesc" xml:space="preserve">
+    <value>Promosyon kodu kullanın veya arkadaş davet edin (+24 saat bonus)</value>
+  </data>
+  <data name="UiProf_PromoPlaceholder" xml:space="preserve">
+    <value>Promosyon veya arkadaş kodunu girin...</value>
+  </data>
+  <data name="UiProf_PromoTitle" xml:space="preserve">
+    <value>Promosyon kodu ve davet programı</value>
+  </data>
+  <data name="UiProf_ProviderAccount" xml:space="preserve">
+    <value>{0} HESABI</value>
+  </data>
+  <data name="UiProf_SignOutAccount" xml:space="preserve">
+    <value>Hesaptan çıkış yap</value>
+  </data>
+  <data name="UiProf_SubHeader" xml:space="preserve">
+    <value>ABONELİK</value>
+  </data>
+  <data name="UiProf_TelemetryDesc" xml:space="preserve">
+    <value>Anonim hata istatistikleri gönder</value>
+  </data>
+  <data name="UiProf_TelemetryTitle" xml:space="preserve">
+    <value>Telemetri</value>
+  </data>
+  <data name="UiProf_TopUpBtn" xml:space="preserve">
+    <value>Yükle</value>
+  </data>
+  <data name="UiProf_UntilDate" xml:space="preserve">
+    <value>{0} tarihine kadar</value>
+  </data>
+  <data name="UiProf_ZeroBalance" xml:space="preserve">
+    <value>0s 00d</value>
+  </data>
+  <data name="UiProf_ZeroBalanceSec" xml:space="preserve">
+    <value>0s 00d 00sn</value>
+  </data>
+  <data name="UiSplit_ActiveAppsCount" xml:space="preserve">
+    <value>{0} uyg.</value>
+  </data>
+  <data name="UiSplit_ActiveBadge" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="UiSplit_ActiveBypassHeader" xml:space="preserve">
+    <value>ATLANAN UYGULAMALAR (HIZLI KAPATMA)</value>
+  </data>
+  <data name="UiSplit_ActiveRoutesHeader" xml:space="preserve">
+    <value>AKTİF VPN HARİCİ ROTALAR</value>
+  </data>
+  <data name="UiSplit_AddUpper" xml:space="preserve">
+    <value>EKLE</value>
+  </data>
+  <data name="UiSplit_CannotExcludeApp" xml:space="preserve">
+    <value>Obxodka uygulaması istisna listesine eklenemez.</value>
+  </data>
+  <data name="UiSplit_CannotExcludeDomain" xml:space="preserve">
+    <value>Obxodka alan adları veya kaynakları istisna listesine eklenemez.</value>
+  </data>
+  <data name="UiSplit_CustomDomainsHeader" xml:space="preserve">
+    <value>VPN DIŞI ÖZEL ALAN ADLARI VE IP'LER</value>
+  </data>
+  <data name="UiSplit_DomainPlaceholder" xml:space="preserve">
+    <value>Alan adı (mybank.ru) veya IP (1.2.3.4) girin...</value>
+  </data>
+  <data name="UiSplit_EmptyCustomDomains" xml:space="preserve">
+    <value>Henüz özel alan adı veya IP adresi yok.</value>
+  </data>
+  <data name="UiSplit_FilterAll" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="UiSplit_FilterAllCount" xml:space="preserve">
+    <value>Tümü ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedCount" xml:space="preserve">
+    <value>Atlanan ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedEmpty" xml:space="preserve">
+    <value>Atlanan (0)</value>
+  </data>
+  <data name="UiSplit_InvalidDomainHint" xml:space="preserve">
+    <value>Geçerli bir alan adı (ör. mybank.ru) veya IPv4 girin.</value>
+  </data>
+  <data name="UiSplit_LockBanner" xml:space="preserve">
+    <value>VPN etkin — kuralları değiştirmek için bağlantıyı kesin.</value>
+  </data>
+  <data name="UiSplit_MoreChips" xml:space="preserve">
+    <value>+{0} daha</value>
+  </data>
+  <data name="UiSplit_RefreshUpper" xml:space="preserve">
+    <value>YENİLE</value>
+  </data>
+  <data name="UiSplit_RoutesCount" xml:space="preserve">
+    <value>{0} rota</value>
+  </data>
+  <data name="UiSplit_RoutesHint" xml:space="preserve">
+    <value>VPN bağlandığında ve seçili site veya uygulamalar açıldığında rotalar otomatik görünür.</value>
+  </data>
+  <data name="UiSplit_RoutesWaiting" xml:space="preserve">
+    <value>Trafik bekleniyor: seçili site veya uygulamalara girildiğinde rotalar anında eklenir.</value>
+  </data>
+  <data name="UiSplit_RuCatsHeader" xml:space="preserve">
+    <value>RU HİZMET KATEGORİLERİ (VPN HARİÇ)</value>
+  </data>
+  <data name="UiSplit_RuFullAlwaysOn" xml:space="preserve">
+    <value>Tam RU atlama (her zaman etkin)</value>
+  </data>
+  <data name="UiSplit_RuSubnetsDefault" xml:space="preserve">
+    <value>ru_subnets.bin (7.416 RU alt ağı) • tüm .RU, .РФ, .SU ve .YANDEX</value>
+  </data>
+  <data name="UiSplit_RuSubnetsSynced" xml:space="preserve">
+    <value>ru_subnets.bin (7.416 RU alt ağı) • .RU/.РФ/.SU • +{0} category-ru alanı</value>
+  </data>
+  <data name="UiSplit_SearchPlaceholder" xml:space="preserve">
+    <value>Ada veya .exe / pakete göre ara...</value>
+  </data>
+  <data name="UiSplit_SmartBrowserDesc" xml:space="preserve">
+    <value>Seçili hizmet ve alan adları VPN kapatılmadan doğrudan açılır.</value>
+  </data>
+  <data name="UiSplit_SmartBrowserTitle" xml:space="preserve">
+    <value>Tarayıcı içi akıllı yönlendirme</value>
+  </data>
+  <data name="UiSplit_TabApps" xml:space="preserve">
+    <value>Uygulamalar (.exe)</value>
+  </data>
+  <data name="UiSplit_TabSites" xml:space="preserve">
+    <value>Siteler ve RU Hizmetleri</value>
+  </data>
+  <data name="UiSplit_TabSitesCount" xml:space="preserve">
+    <value>Siteler ve RU Hizmetleri ({0})</value>
+  </data>
+  <data name="UiSplit_Title" xml:space="preserve">
+    <value>Bölünmüş tünelleme</value>
+  </data>
+  <data name="UiTheme_ActiveBadge" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="UiTheme_AlreadyActive" xml:space="preserve">
+    <value>Tema zaten etkin</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveDesc" xml:space="preserve">
+    <value>Pencere simge durumuna küçültüldüğünde videoyu ve efektleri duraklatma</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveTitle" xml:space="preserve">
+    <value>Efektleri ve videoyu her zaman etkin tut</value>
+  </data>
+  <data name="UiTheme_AmbientDesc" xml:space="preserve">
+    <value>Pencere açıkken döngülü tema atmosferi</value>
+  </data>
+  <data name="UiTheme_AmbientTitle" xml:space="preserve">
+    <value>Tema ortam sesi</value>
+  </data>
+  <data name="UiTheme_ApplyShort" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="UiTheme_ApplyTheme" xml:space="preserve">
+    <value>Temayı uygula</value>
+  </data>
+  <data name="UiTheme_AuthorFmt" xml:space="preserve">
+    <value>Yazar: {0}</value>
+  </data>
+  <data name="UiTheme_BadgeFrame" xml:space="preserve">
+    <value>Çerçeve</value>
+  </data>
+  <data name="UiTheme_BadgeParticles" xml:space="preserve">
+    <value>Parçacıklar</value>
+  </data>
+  <data name="UiTheme_BadgeShaders" xml:space="preserve">
+    <value>Gölgelendiriciler</value>
+  </data>
+  <data name="UiTheme_BadgeSounds" xml:space="preserve">
+    <value>Sesler</value>
+  </data>
+  <data name="UiTheme_CardOpacityDesc" xml:space="preserve">
+    <value>Tema arka planını görmek için arayüz saydamlığını ayarlayın</value>
+  </data>
+  <data name="UiTheme_CardOpacityTitle" xml:space="preserve">
+    <value>Kart saydamlığı</value>
+  </data>
+  <data name="UiTheme_CatalogErrFmt" xml:space="preserve">
+    <value>Tema kataloğu yüklenemedi: {0}</value>
+  </data>
+  <data name="UiTheme_CatalogUnavailable" xml:space="preserve">
+    <value>Tema kataloğu geçici olarak kullanılamıyor veya boş.</value>
+  </data>
+  <data name="UiTheme_ClickDesc" xml:space="preserve">
+    <value>Düğme ve anahtar dokunma sesleri</value>
+  </data>
+  <data name="UiTheme_ClickTitle" xml:space="preserve">
+    <value>Tıklama sesleri</value>
+  </data>
+  <data name="UiTheme_Community" xml:space="preserve">
+    <value>Topluluk</value>
+  </data>
+  <data name="UiTheme_CustomDescFallback" xml:space="preserve">
+    <value>Özel Obxodka görünüm teması.</value>
+  </data>
+  <data name="UiTheme_DeleteConfirm" xml:space="preserve">
+    <value>'{0}' temasını cihazınızdan silmek istediğinizden emin misiniz?</value>
+  </data>
+  <data name="UiTheme_DeleteFailed" xml:space="preserve">
+    <value>Tema silinemedi.</value>
+  </data>
+  <data name="UiTheme_DeleteTip" xml:space="preserve">
+    <value>Temayı sil</value>
+  </data>
+  <data name="UiTheme_DeleteTitle" xml:space="preserve">
+    <value>Temayı silme</value>
+  </data>
+  <data name="UiTheme_Download" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="UiTheme_DownloadAndApply" xml:space="preserve">
+    <value>İndir ve uygula</value>
+  </data>
+  <data name="UiTheme_DownloadErrStatus" xml:space="preserve">
+    <value>Tema indirme hatası: {0}</value>
+  </data>
+  <data name="UiTheme_DownloadErrTitle" xml:space="preserve">
+    <value>Tema indirme hatası</value>
+  </data>
+  <data name="UiTheme_DownloadErrorStatus" xml:space="preserve">
+    <value>İndirme hatası</value>
+  </data>
+  <data name="UiTheme_DownloadFailedFallback" xml:space="preserve">
+    <value>Tema indirilemedi.</value>
+  </data>
+  <data name="UiTheme_Downloading" xml:space="preserve">
+    <value>İndiriliyor...</value>
+  </data>
+  <data name="UiTheme_DownloadingPct" xml:space="preserve">
+    <value>İndiriliyor %{0}</value>
+  </data>
+  <data name="UiTheme_EmptyFilters" xml:space="preserve">
+    <value>Seçilen filtrelere uygun sonuç bulunamadı.</value>
+  </data>
+  <data name="UiTheme_EmptyInstalled" xml:space="preserve">
+    <value>Henüz yüklü temanız yok.
+Tema seçip indirmek için 'Topluluk' sekmesine gidin!</value>
+  </data>
+  <data name="UiTheme_ExceptionFmt" xml:space="preserve">
+    <value>İstisna: {0}</value>
+  </data>
+  <data name="UiTheme_FilterAnim" xml:space="preserve">
+    <value>Animasyon</value>
+  </data>
+  <data name="UiTheme_FilterSound" xml:space="preserve">
+    <value>Ses</value>
+  </data>
+  <data name="UiTheme_FilterVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="UiTheme_FramesDesc" xml:space="preserve">
+    <value>Ekran kenarlığı, köşe süsleri ve kart çerçeveleri</value>
+  </data>
+  <data name="UiTheme_FramesTitle" xml:space="preserve">
+    <value>Dekoratif çerçeveler</value>
+  </data>
+  <data name="UiTheme_GlowDesc" xml:space="preserve">
+    <value>Neon halesinin ve kuantum kristalin parlaklığını ayarlayın</value>
+  </data>
+  <data name="UiTheme_GlowTitle" xml:space="preserve">
+    <value>Neon parıltı yoğunluğu</value>
+  </data>
+  <data name="UiTheme_Installed" xml:space="preserve">
+    <value>Yüklü</value>
+  </data>
+  <data name="UiTheme_InstalledCount" xml:space="preserve">
+    <value>Yüklü ({0})</value>
+  </data>
+  <data name="UiTheme_Official" xml:space="preserve">
+    <value>Resmi</value>
+  </data>
+  <data name="UiTheme_OfficialTip" xml:space="preserve">
+    <value>OctoCore geliştirici ekibinin resmi onaylı teması</value>
+  </data>
+  <data name="UiTheme_ParallaxDesc" xml:space="preserve">
+    <value>Fare imlecini izleyen hafif arka plan kayması</value>
+  </data>
+  <data name="UiTheme_ParallaxTitle" xml:space="preserve">
+    <value>Paralaks ve duvar kağıdı hareketi</value>
+  </data>
+  <data name="UiTheme_ParticlesDesc" xml:space="preserve">
+    <value>Hareketli parçacıklar (sakura yaprakları, kar taneleri, yıldızlar)</value>
+  </data>
+  <data name="UiTheme_ParticlesTitle" xml:space="preserve">
+    <value>Canlı animasyon ve parçacıklar</value>
+  </data>
+  <data name="UiTheme_PreviewAnimBtn" xml:space="preserve">
+    <value>Animasyonlu düğme</value>
+  </data>
+  <data name="UiTheme_PreviewShaders" xml:space="preserve">
+    <value>Ekran gölgelendiricileri</value>
+  </data>
+  <data name="UiTheme_PreviewSoundPack" xml:space="preserve">
+    <value>Ses paketi</value>
+  </data>
+  <data name="UiTheme_PreviewTip" xml:space="preserve">
+    <value>Tema önizlemesi</value>
+  </data>
+  <data name="UiTheme_PreviewVideoBg" xml:space="preserve">
+    <value>Video arka plan</value>
+  </data>
+  <data name="UiTheme_ReportSent" xml:space="preserve">
+    <value>'{0}' teması bildirimi moderasyona gönderildi. Topluluğu güvenli tutmaya yardım ettiğiniz için teşekkürler!</value>
+  </data>
+  <data name="UiTheme_ReportTip" xml:space="preserve">
+    <value>Temayı bildir</value>
+  </data>
+  <data name="UiTheme_ReportTitle" xml:space="preserve">
+    <value>Tema bildirimi</value>
+  </data>
+  <data name="UiTheme_Reset" xml:space="preserve">
+    <value>Temayı sıfırla</value>
+  </data>
+  <data name="UiTheme_SearchPlaceholder" xml:space="preserve">
+    <value>Tema ara (sakura, neon, cyberpunk, dark)...</value>
+  </data>
+  <data name="UiTheme_SeasonalDesc" xml:space="preserve">
+    <value>Kış karı, bayram simgeleri ve tarihe göre kutlama teması</value>
+  </data>
+  <data name="UiTheme_SeasonalTitle" xml:space="preserve">
+    <value>Mevsimsel efektler ve simgeler</value>
+  </data>
+  <data name="UiTheme_SfxDesc" xml:space="preserve">
+    <value>Tıklama ve bağlantı seslerini çal</value>
+  </data>
+  <data name="UiTheme_SfxTitle" xml:space="preserve">
+    <value>Tema ses efektleri</value>
+  </data>
+  <data name="UiTheme_SfxVolTitle" xml:space="preserve">
+    <value>Ses efektleri düzeyi</value>
+  </data>
+  <data name="UiTheme_Subtitle" xml:space="preserve">
+    <value>Uygulama özelleştirme ve canlı temalar</value>
+  </data>
+  <data name="UiTheme_SyncGitHubTip" xml:space="preserve">
+    <value>GitHub ile eşitle</value>
+  </data>
+  <data name="UiTheme_UnknownDownloadErr" xml:space="preserve">
+    <value>Bilinmeyen indirme hatası</value>
+  </data>
+  <data name="UiTheme_UnknownUpdateErr" xml:space="preserve">
+    <value>Bilinmeyen güncelleme hatası</value>
+  </data>
+  <data name="UiTheme_UpdateAvailTip" xml:space="preserve">
+    <value>v{0} sürümüne güncelleme mevcut</value>
+  </data>
+  <data name="UiTheme_UpdateBtnFmt" xml:space="preserve">
+    <value>Güncelle (v{0})</value>
+  </data>
+  <data name="UiTheme_UpdateErrStatus" xml:space="preserve">
+    <value>Tema güncelleme hatası: {0}</value>
+  </data>
+  <data name="UiTheme_UpdateErrTitle" xml:space="preserve">
+    <value>Tema güncelleme hatası</value>
+  </data>
+  <data name="UiTheme_UpdateTitle" xml:space="preserve">
+    <value>Tema güncellemesi</value>
+  </data>
+  <data name="UiTheme_Updated" xml:space="preserve">
+    <value>'{0}' teması v{1} sürümüne güncellendi!</value>
+  </data>
+  <data name="UiTheme_UpdatedApplied" xml:space="preserve">
+    <value>'{0}' teması v{1} sürümüne güncellendi ve uygulandı!</value>
+  </data>
+  <data name="UiTheme_Updating" xml:space="preserve">
+    <value>Güncelleniyor...</value>
+  </data>
+  <data name="UiTheme_UpdatingPct" xml:space="preserve">
+    <value>Güncelleniyor %{0}</value>
+  </data>
+  <data name="UiTheme_VideoDesc" xml:space="preserve">
+    <value>Statik görsel yerine arka planda canlı video oynat</value>
+  </data>
+  <data name="UiTheme_VideoTitle" xml:space="preserve">
+    <value>Tema video arka planı</value>
+  </data>
+  <data name="UiVpn_AssistantDisabledConfirm" xml:space="preserve">
+    <value>Google Gemini ve Samsung Bixby üzerinden sesli kontrol şu anda uygulama ayarlarında devre dışı.
+
+Obxodka ayarları açılsın mı?</value>
+  </data>
+  <data name="UiVpn_CannotConnect" xml:space="preserve">
+    <value>Sunucuyla bağlantı kurulamadı.</value>
+  </data>
+  <data name="UiVpn_CertHowToAndroid" xml:space="preserve">
+    <value>Nasıl kaldırılır:
+1. Ayarlarda 'Güvenilen kimlik bilgileri'ni açın.
+2. 'Kullanıcı' sekmesine geçin.
+3. Sertifikaya dokunun ve 'Kaldır'ı seçin.</value>
+  </data>
+  <data name="UiVpn_CertHowToWindows" xml:space="preserve">
+    <value>Nasıl kaldırılır:
+1. 'certmgr' penceresinde 'Güvenilen Kök Sertifika Yetkilileri' -&gt; 'Sertifikalar'ı açın.
+2. Sertifikaya sağ tıklayın -&gt; 'Sil'.</value>
+  </data>
+  <data name="UiVpn_CertMissingRelogin" xml:space="preserve">
+    <value>VPN sertifikası eksik. Lütfen tekrar giriş yapın.</value>
+  </data>
+  <data name="UiVpn_CertVerifyFailed" xml:space="preserve">
+    <value>Sunucu güvenlik sertifikası doğrulanamadı. Sunucu listesini yenileyin.</value>
+  </data>
+  <data name="UiVpn_ConnTimeout" xml:space="preserve">
+    <value>Sunucuya bağlanılamadı (zaman aşımı).
+
+Olası nedenler:
+• İSS tarafından TLS/protokol engellemesi
+• Kararsız internet
+
+Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="UiVpn_CopiedBadge" xml:space="preserve">
+    <value>{0} kopyalandı!</value>
+  </data>
+  <data name="UiVpn_Counting" xml:space="preserve">
+    <value>Hesaplanıyor...</value>
+  </data>
+  <data name="UiVpn_DisclosureBody" xml:space="preserve">
+    <value>Obxodka, internet trafiğinizi korumak amacıyla şifreli tünel oluşturmak için Android VpnService hizmetini kullanır.
+
+• Tarama geçmişi, ağ günlükleri veya kişisel veriler saklanmaz.
+• Tüm veriler şifrelenerek iletilir.
+
+Ağ koruması için VPN bağlantısını kullanmayı kabul ediyor musunuz?</value>
+  </data>
+  <data name="UiVpn_DisclosureTitle" xml:space="preserve">
+    <value>VPN Gizliliği ve Kullanımı</value>
+  </data>
+  <data name="UiVpn_Download" xml:space="preserve">
+    <value>Alınan</value>
+  </data>
+  <data name="UiVpn_Duration" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="UiVpn_GenericToggleError" xml:space="preserve">
+    <value>Bağlanırken veya kesilirken bir hata oluştu</value>
+  </data>
+  <data name="UiVpn_KeyExpired" xml:space="preserve">
+    <value>Anahtar süresi doldu veya cihaz yetkilendirilmedi. Lütfen tekrar giriş yapın.</value>
+  </data>
+  <data name="UiVpn_LimitTitle" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="UiVpn_LogSavedHint" xml:space="preserve">
+    <value>
+
+Ayrıntılı günlük şuraya kaydedildi:
+{0}</value>
+  </data>
+  <data name="UiVpn_LoginRequiredAssistantBody" xml:space="preserve">
+    <value>Hızlı Ayarlar'dan veya sesle VPN açmak için Obxodka hesabınıza giriş yapın.</value>
+  </data>
+  <data name="UiVpn_LoginRequiredTitle" xml:space="preserve">
+    <value>Giriş gerekli</value>
+  </data>
+  <data name="UiVpn_MitmBody" xml:space="preserve">
+    <value>Cihazınızda üçüncü taraf bir kök sertifika yüklü:
+"{0}"
+
+UYARI: VPN dışında bu sertifika HTTPS trafiğinizi çözebilir ve şifreleri okuyabilir.
+
+{1}
+
+Kaldırmak için ayarlar açılsın mı?</value>
+  </data>
+  <data name="UiVpn_MitmTitle" xml:space="preserve">
+    <value>Dinleme sertifikası algılandı!</value>
+  </data>
+  <data name="UiVpn_NetFailureTitle" xml:space="preserve">
+    <value>Ağ hatası</value>
+  </data>
+  <data name="UiVpn_NoAvailableTime" xml:space="preserve">
+    <value>Kullanılabilir süre yok.</value>
+  </data>
+  <data name="UiVpn_NoInternetBody" xml:space="preserve">
+    <value>Cihaz ağa bağlı ancak internet erişimi yok.
+
+Tarife kotanız bitmiş, Wi-Fi girişi gerekiyor veya İSS kesintisi olabilir.
+
+Bağlantınızı kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="UiVpn_NoInternetTitle" xml:space="preserve">
+    <value>İnternet erişimi yok</value>
+  </data>
+  <data name="UiVpn_NoNetworkBody" xml:space="preserve">
+    <value>Cihazda internet erişimi yok (Wi-Fi veya ağ kablosu bağlı değil).
+
+Ağ bağlantınızı kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="UiVpn_NoNetworkBodyMobile" xml:space="preserve">
+    <value>Ağ bağlantısı yok (Wi-Fi ve mobil veri kapalı).
+
+İnternet erişiminizi kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="UiVpn_NoNetworkTitle" xml:space="preserve">
+    <value>Ağ bağlantısı yok</value>
+  </data>
+  <data name="UiVpn_RefreshServers" xml:space="preserve">
+    <value>Listeyi yenile</value>
+  </data>
+  <data name="UiVpn_SelectServerFallback" xml:space="preserve">
+    <value>Sunucu seçin</value>
+  </data>
+  <data name="UiVpn_ServerListEmpty" xml:space="preserve">
+    <value>Sunucu listesi boş</value>
+  </data>
+  <data name="UiVpn_ServerListFailedRetry" xml:space="preserve">
+    <value>Sunucu listesi alınamadı. İnterneti kontrol edip BAŞLAT'a dokunun.</value>
+  </data>
+  <data name="UiVpn_ServerNotFound" xml:space="preserve">
+    <value>Sunucu bulunamadı. Cihazınızın internet bağlantısını kontrol edin.</value>
+  </data>
+  <data name="UiVpn_ServerOnline" xml:space="preserve">
+    <value>Çevrimiçi</value>
+  </data>
+  <data name="UiVpn_ServerSelect" xml:space="preserve">
+    <value>Sunucu seçimi</value>
+  </data>
+  <data name="UiVpn_ServerSelectPrompt" xml:space="preserve">
+    <value>Bağlanmak için en uygun konumu seçin:</value>
+  </data>
+  <data name="UiVpn_SessionExpiredRelogin" xml:space="preserve">
+    <value>Oturum süresi doldu. Lütfen tekrar giriş yapın.</value>
+  </data>
+  <data name="UiVpn_SwitchServerFailed" xml:space="preserve">
+    <value>Sunucu değiştirilemedi: {0}</value>
+  </data>
+  <data name="UiVpn_SwitchServerTitle" xml:space="preserve">
+    <value>Sunucu değiştir</value>
+  </data>
+  <data name="UiVpn_Switching" xml:space="preserve">
+    <value>Değiştiriliyor...</value>
+  </data>
+  <data name="UiVpn_SwitchingServer" xml:space="preserve">
+    <value>Sunucu değiştiriliyor...</value>
+  </data>
+  <data name="UiVpn_TapToRefresh" xml:space="preserve">
+    <value>Yenilemek için dokunun</value>
+  </data>
+  <data name="UiVpn_TempUnavailable" xml:space="preserve">
+    <value>Sunucu geçici olarak kullanılamıyor veya bağlantı kesildi.
+
+İnternetinizi kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="UiVpn_ThirdPartyPrompt" xml:space="preserve">
+    <value>Üçüncü taraf VPN algılandı ({0}).
+
+Zaten kapattıysanız, Obxodka kalan bağdaştırıcıyı temizleyip bağlanacaktır.
+
+Devam edilsin mi?</value>
+  </data>
+  <data name="UiVpn_ThirdPartyTitle" xml:space="preserve">
+    <value>Üçüncü taraf VPN</value>
+  </data>
+  <data name="UiVpn_TimeExpiredBody" xml:space="preserve">
+    <value>Kullanılabilir bakiye süreniz doldu.
+
+VPN'i tekrar açmak için bakiye yükleyin.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredShort" xml:space="preserve">
+    <value>Tarife süreniz doldu. Lütfen bakiye yükleyin.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredTitle" xml:space="preserve">
+    <value>Süre doldu</value>
+  </data>
+  <data name="UiVpn_TopUpBalanceBtn" xml:space="preserve">
+    <value>Bakiye yükle</value>
+  </data>
+  <data name="UiVpn_Traffic" xml:space="preserve">
+    <value>Trafik</value>
+  </data>
+  <data name="UiVpn_Upload" xml:space="preserve">
+    <value>Gönderilen</value>
+  </data>
+  <data name="Vpn_AllProtos0Rx" xml:space="preserve">
+    <value>Hiçbir protokol üzerinden çift yönlü bağlantı (0 RX) kurulamadı.</value>
+  </data>
+  <data name="Vpn_ApplyingNetworkSettings" xml:space="preserve">
+    <value>Ağ ayarları uygulanıyor...</value>
+  </data>
+  <data name="Vpn_BuildingRoute" xml:space="preserve">
+    <value>{0} üzerinden rota oluşturuluyor...</value>
+  </data>
+  <data name="Vpn_CertMissingRelogin" xml:space="preserve">
+    <value>VPN sertifikası eksik. Lütfen tekrar giriş yapın.</value>
+  </data>
+  <data name="Vpn_CertOldRelogin" xml:space="preserve">
+    <value>Güncel olmayan sertifika algılandı. Lütfen tekrar giriş yapın.</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedDuplex" xml:space="preserve">
+    <value>Bağlantı doğrulandı (gönderilen {0} B, alınan {1} B)! Etkinleştiriliyor...</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedSecureDuplex" xml:space="preserve">
+    <value>Bağlantı doğrulandı (gönderilen {0} B, alınan {1} B)! Korumalı bağlantı kuruldu.</value>
+  </data>
+  <data name="Vpn_CheckingChannelDuplex" xml:space="preserve">
+    <value>Kanal kontrol ediliyor (gönderim ve alım)...</value>
+  </data>
+  <data name="Vpn_CheckingInternetAndDns" xml:space="preserve">
+    <value>İnternet erişimi ve DNS kontrol ediliyor...</value>
+  </data>
+  <data name="Vpn_CheckingTunnelReadiness" xml:space="preserve">
+    <value>Tünel hazırlığı kontrol ediliyor (TX/RX)...</value>
+  </data>
+  <data name="Vpn_CleaningOldSettings" xml:space="preserve">
+    <value>Eski ağ ayarları temizleniyor...</value>
+  </data>
+  <data name="Vpn_ConnectAction" xml:space="preserve">
+    <value>BAĞLAN</value>
+  </data>
+  <data name="Vpn_ConnectErrorFmt" xml:space="preserve">
+    <value>Bağlantı hatası: {0}</value>
+  </data>
+  <data name="Vpn_Connected" xml:space="preserve">
+    <value>Çevrimiçi</value>
+  </data>
+  <data name="Vpn_Connecting" xml:space="preserve">
+    <value>Bağlanıyor...</value>
+  </data>
+  <data name="Vpn_ConnectingToNode" xml:space="preserve">
+    <value>{0}:{1} adresine bağlanılıyor...</value>
+  </data>
+  <data name="Vpn_ConnectingToServer" xml:space="preserve">
+    <value>{0}:{1} sunucusuna bağlanılıyor...</value>
+  </data>
+  <data name="Vpn_ConnectingViaCloudflareShield" xml:space="preserve">
+    <value>Cloudflare Shield (bulut gizleme) üzerinden bağlanılıyor...</value>
+  </data>
+  <data name="Vpn_ConnectingViaVoileStream" xml:space="preserve">
+    <value>Çok ışınlı Voile Stream (doğrudan kanal) üzerinden bağlanılıyor...</value>
+  </data>
+  <data name="Vpn_ConnectingWithProtocol" xml:space="preserve">
+    <value>{0}:{1} ({2}) bağlantısı kuruluyor...</value>
+  </data>
+  <data name="Vpn_ConnectionFailed" xml:space="preserve">
+    <value>Hata: {0}</value>
+  </data>
+  <data name="Vpn_ConnectionRestored" xml:space="preserve">
+    <value>[SMART CONNECT] Bağlantı kurtarıldı!</value>
+  </data>
+  <data name="Vpn_ConnectionRestoredTls" xml:space="preserve">
+    <value>[SMART CONNECT] Bağlantı TCP/TLS üzerinden kurtarıldı!</value>
+  </data>
+  <data name="Vpn_DefaultConnectionError" xml:space="preserve">
+    <value>Bağlantı hatası</value>
+  </data>
+  <data name="Vpn_DisconnectAction" xml:space="preserve">
+    <value>KES</value>
+  </data>
+  <data name="Vpn_Disconnected" xml:space="preserve">
+    <value>Çevrimdışı</value>
+  </data>
+  <data name="Vpn_Disconnecting" xml:space="preserve">
+    <value>Bağlantı kesiliyor...</value>
+  </data>
+  <data name="Vpn_DisconnectingVpn" xml:space="preserve">
+    <value>VPN bağlantısı kesiliyor...</value>
+  </data>
+  <data name="Vpn_DnsFailureDetected" xml:space="preserve">
+    <value>Sistem DNS arızası algılandı. Sunucular otomatik onarılıyor...</value>
+  </data>
+  <data name="Vpn_DnsRestoredSuccessfully" xml:space="preserve">
+    <value>Sistem DNS başarıyla onarıldı (Yandex / Cloudflare).</value>
+  </data>
+  <data name="Vpn_DomainRoute" xml:space="preserve">
+    <value>[DOMAINS] Yönlendirme: {0}</value>
+  </data>
+  <data name="Vpn_DownlinkChecking" xml:space="preserve">
+    <value>Sunucu bağlantısı kontrol ediliyor (alınan {0} B)...</value>
+  </data>
+  <data name="Vpn_DownlinkCheckingDuplex" xml:space="preserve">
+    <value>Kanal kontrol ediliyor (gönderilen {0} B, alınan {1} B)...</value>
+  </data>
+  <data name="Vpn_DownlinkVerified" xml:space="preserve">
+    <value>Bağlantı doğrulandı (alınan {0} B)! Etkinleştiriliyor...</value>
+  </data>
+  <data name="Vpn_DownlinkVerifiedSecure" xml:space="preserve">
+    <value>Bağlantı doğrulandı (alınan {0} B)! Korumalı bağlantı kuruldu.</value>
+  </data>
+  <data name="Vpn_EnablingDnsProtection" xml:space="preserve">
+    <value>DNS sızıntısı koruması etkinleştiriliyor...</value>
+  </data>
+  <data name="Vpn_HandshakeTimeout" xml:space="preserve">
+    <value>Bağlantı zaman aşımı: {0}:{1} sunucusu TLS el sıkışmasına yanıt vermedi.</value>
+  </data>
+  <data name="Vpn_InitializingAdapter" xml:space="preserve">
+    <value>Bağdaştırıcı başlatılıyor ({0})...</value>
+  </data>
+  <data name="Vpn_InitializingWintunAdapter" xml:space="preserve">
+    <value>Wintun sanal bağdaştırıcısı başlatılıyor...</value>
+  </data>
+  <data name="Vpn_InternetAndDnsHealthy" xml:space="preserve">
+    <value>İnternet ve sistem DNS sorunsuz çalışıyor.</value>
+  </data>
+  <data name="Vpn_InvalidServerIp" xml:space="preserve">
+    <value>Sunucudan geçersiz IP adresi alındı.</value>
+  </data>
+  <data name="Vpn_IpAcquiring" xml:space="preserve">
+    <value>Alınıyor...</value>
+  </data>
+  <data name="Vpn_IpAssigned" xml:space="preserve">
+    <value>Atanan IP: {0}</value>
+  </data>
+  <data name="Vpn_IpNotAssigned" xml:space="preserve">
+    <value>Atanmadı</value>
+  </data>
+  <data name="Vpn_KillSwitchBlockingReconnectFailed" xml:space="preserve">
+    <value>Bağlantı geri yüklenemedi. Kill Switch IP sızıntılarını engelliyor. Kesmek için Durdur'a basın.</value>
+  </data>
+  <data name="Vpn_MainNodeUnavailableDirectly" xml:space="preserve">
+    <value>Ana düğüme doğrudan ulaşılamıyor, yedek yollar deneniyor...</value>
+  </data>
+  <data name="Vpn_MtuHoleFound" xml:space="preserve">
+    <value>MTU aralığı bulundu: {0} B</value>
+  </data>
+  <data name="Vpn_MtuHoleFoundWithPing" xml:space="preserve">
+    <value>MTU aralığı bulundu: {0} B (ping {1} ms)</value>
+  </data>
+  <data name="Vpn_MtuLocked" xml:space="preserve">
+    <value>MTU sabitlendi: {0} B</value>
+  </data>
+  <data name="Vpn_MtuSyncingWithServer" xml:space="preserve">
+    <value>MTU sunucuyla eşitleniyor ({0} B)...</value>
+  </data>
+  <data name="Vpn_NoIncomingTraffic" xml:space="preserve">
+    <value>Sunucudan gelen trafik yok (0 RX). Yeniden bağlanılıyor ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_NoRoutesAvailable" xml:space="preserve">
+    <value>Bağlanmak için kullanılabilir rota veya protokol yok.</value>
+  </data>
+  <data name="Vpn_NodeUnavailableTryingBackup" xml:space="preserve">
+    <value>{0} sunucusu kullanılamıyor veya trafik yok. Yedek düğüm deneniyor...</value>
+  </data>
+  <data name="Vpn_PacketBlockDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Paket engellemesi algılandı. Otomatik geçiş yapılıyor...</value>
+  </data>
+  <data name="Vpn_PacketLossDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Paket kaybı algılandı. Rota kurtarılıyor...</value>
+  </data>
+  <data name="Vpn_PermissionDenied" xml:space="preserve">
+    <value>VPN izni verilmedi</value>
+  </data>
+  <data name="Vpn_PhysNetDownRoutesReset" xml:space="preserve">
+    <value>Fiziksel ağ kesildi. Rotalar sıfırlandı.</value>
+  </data>
+  <data name="Vpn_PhysNetDownWaiting" xml:space="preserve">
+    <value>Fiziksel ağ kesildi. Bağlantı bekleniyor...</value>
+  </data>
+  <data name="Vpn_PhysNetRestoredConnecting" xml:space="preserve">
+    <value>Ağ geri yüklendi. Düğüme bağlanılıyor...</value>
+  </data>
+  <data name="Vpn_PhysNetworkLost" xml:space="preserve">
+    <value>Fiziksel ağ bağlantısı kesildi.</value>
+  </data>
+  <data name="Vpn_PhysNetworkUnavailable" xml:space="preserve">
+    <value>Ağ bağlantısı yok (Wi-Fi veya ağ kablosu bağlı değil).</value>
+  </data>
+  <data name="Vpn_PingReceived" xml:space="preserve">
+    <value>Ping alındı (RTT={0} ms)</value>
+  </data>
+  <data name="Vpn_PleaseWait" xml:space="preserve">
+    <value>BEKLEYİN</value>
+  </data>
+  <data name="Vpn_ProbingDuplex" xml:space="preserve">
+    <value>MTU testi (#{2}, {0}-&gt;{1} B): TX {3} B, RX {4} B...</value>
+  </data>
+  <data name="Vpn_ProbingMtuHole" xml:space="preserve">
+    <value>MTU deneniyor (tur #{2}: {0} -&gt; {1} B)...</value>
+  </data>
+  <data name="Vpn_Protected" xml:space="preserve">
+    <value>Korumalı</value>
+  </data>
+  <data name="Vpn_ProtectedConnectionActive" xml:space="preserve">
+    <value>Korumalı bağlantı etkin.</value>
+  </data>
+  <data name="Vpn_ProtoNoResponse0Rx" xml:space="preserve">
+    <value>{0} protokolü ({1}:{2}) yanıt paketi almadı (0 RX).</value>
+  </data>
+  <data name="Vpn_ProtoNotRegistered" xml:space="preserve">
+    <value>'{0}' aktarım protokolü işlem hattında kayıtlı değil.</value>
+  </data>
+  <data name="Vpn_ProtoProviderThrottled16k" xml:space="preserve">
+    <value>{0} protokolü ({1}:{2}) ISS tarafından kısıtlanıyor (16 KB sonrası durdu).</value>
+  </data>
+  <data name="Vpn_ProtocolSwitched" xml:space="preserve">
+    <value>{0} protokolüne geçildi.</value>
+  </data>
+  <data name="Vpn_ProtocolUnavailableSwitching" xml:space="preserve">
+    <value>{0} yanıt vermiyor (0 RX). {1} protokolüne geçiliyor...</value>
+  </data>
+  <data name="Vpn_ReconnectAfterRoamFailed" xml:space="preserve">
+    <value>Ağ değişikliğinden sonra bağlantı geri yüklenemedi.</value>
+  </data>
+  <data name="Vpn_ReconnectRequiresPrev" xml:space="preserve">
+    <value>Daha önce kurulmuş bir bağlantı olmadan yeniden bağlanılamaz.</value>
+  </data>
+  <data name="Vpn_ReconnectingAttempt" xml:space="preserve">
+    <value>Yeniden bağlanılıyor ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_RedirectingTraffic" xml:space="preserve">
+    <value>Trafik tünele yönlendiriliyor...</value>
+  </data>
+  <data name="Vpn_ResolvingFastestNode" xml:space="preserve">
+    <value>En hızlı düğüm aranıyor (Happy Eyeballs)...</value>
+  </data>
+  <data name="Vpn_RestoringNetworkSettings" xml:space="preserve">
+    <value>Ağ ayarları ve DNS geri yükleniyor...</value>
+  </data>
+  <data name="Vpn_Retry" xml:space="preserve">
+    <value>TEKRAR DENE</value>
+  </data>
+  <data name="Vpn_RingEmpty" xml:space="preserve">
+    <value>Protokol ve sunucu listesi boş.</value>
+  </data>
+  <data name="Vpn_RotatingProtocol" xml:space="preserve">
+    <value>Protokol {0} olarak değiştiriliyor...</value>
+  </data>
+  <data name="Vpn_RxResponseTimeout" xml:space="preserve">
+    <value>Sunucu isteklere yanıt vermiyor (gönderilen {0} B, alınan 0 B).</value>
+  </data>
+  <data name="Vpn_ScanningMtuHole" xml:space="preserve">
+    <value>MTU aralığı taranıyor ({0} -&gt; {1} B, adım {2})...</value>
+  </data>
+  <data name="Vpn_ServerLinkLost" xml:space="preserve">
+    <value>Sunucu bağlantısı kesildi.</value>
+  </data>
+  <data name="Vpn_ServerLinkLostReconnectFailed" xml:space="preserve">
+    <value>Sunucu bağlantısı kesildi. Bağlantı geri yüklenemedi.</value>
+  </data>
+  <data name="Vpn_ServerUnavailableTryingBackup" xml:space="preserve">
+    <value>{0} sunucusu kullanılamıyor veya trafik yok. Yedek sunucu deneniyor...</value>
+  </data>
+  <data name="Vpn_SessionCancelled" xml:space="preserve">
+    <value>Oturum iptal edildi.</value>
+  </data>
+  <data name="Vpn_StartAction" xml:space="preserve">
+    <value>BAŞLAT</value>
+  </data>
+  <data name="Vpn_StartingAdapter" xml:space="preserve">
+    <value>Bağdaştırıcı başlatılıyor ({0})...</value>
+  </data>
+  <data name="Vpn_StopAction" xml:space="preserve">
+    <value>DURDUR</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupNodeSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Yeni düğüme başarıyla geçildi!</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupServerSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Yeni sunucuya başarıyla geçildi!</value>
+  </data>
+  <data name="Vpn_SwitchingToAutonomousDns" xml:space="preserve">
+    <value>Obxodka otonom korumalı DNS'e geçiyor.</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupNode" xml:space="preserve">
+    <value>[SMART CONNECT] Yedek düğüme geçiliyor: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupServer" xml:space="preserve">
+    <value>[SMART CONNECT] Yedek sunucuya geçiliyor: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToCloudflareShield" xml:space="preserve">
+    <value>[FAILOVER] Doğrudan kanal kullanılamıyor. Cloudflare Shield'e geçiliyor...</value>
+  </data>
+  <data name="Vpn_SwitchingToDirectStream" xml:space="preserve">
+    <value>[FAILOVER] Bulut kalkanı kullanılamıyor. Doğrudan Voile Stream'e geçiliyor...</value>
+  </data>
+  <data name="Vpn_TestingMtuCandidate" xml:space="preserve">
+    <value>MTU test ediliyor: {0} B...</value>
+  </data>
+  <data name="Vpn_ThirdPartyVpnWarning" xml:space="preserve">
+    <value>[UYARI] Etkin üçüncü taraf VPN algılandı: '{0}'. Lütfen kapatın!</value>
+  </data>
+  <data name="Vpn_TryingProtocol" xml:space="preserve">
+    <value>{0} üzerinden bağlanılıyor ({1}/{2})...</value>
+  </data>
+  <data name="Vpn_TxTransmissionFailed" xml:space="preserve">
+    <value>Giden iletim hatası (TX=0). Soketi veya yerel güvenlik duvarını kontrol edin.</value>
+  </data>
+  <data name="Vpn_VpnDisconnectedSystem" xml:space="preserve">
+    <value>[SYSTEM] VPN bağlantısı kesildi.</value>
+  </data>
+  <data name="WinPre_NoInternetAccess" xml:space="preserve">
+    <value>İnternet erişimi yok: bilgisayar hiçbir ağ düğümüne ulaşamıyor.
+
+Yaygın nedenler:
+• Önceden kullanılan başka bir VPN'in Kill Switch özelliği giden trafiği engelliyor.
+• Ağ kablosu veya Wi-Fi bağlantısı kesilmiş.
+
+Ağ bağlantınızı kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="WinPre_NoPhysicalNet" xml:space="preserve">
+    <value>Ağ bağlantısı yok (Wi-Fi veya ağ kablosu bağlı değil).
+
+Fiziksel ağ bağlantınızı kontrol edip tekrar deneyin.</value>
+  </data>
+</root>

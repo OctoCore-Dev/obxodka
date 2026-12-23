@@ -290,7 +290,23 @@ public sealed partial class VpnView : IDisposable, IAdaptivePage
 
         PlatformServices.Notification.ReconnectRequested -= HandleNotificationReconnect;
         PlatformServices.Notification.ReconnectRequested += HandleNotificationReconnect;
+
+        LocalizationService.LanguageChanged -= HandleLanguageChanged;
+        LocalizationService.LanguageChanged += HandleLanguageChanged;
     }
+
+    private void HandleLanguageChanged() =>
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            if (_disposed || _vpnService is null)
+            {
+                return;
+            }
+
+            HandleAppVpnStateChanged(_vpnService.CurrentState);
+            UpdateSelectedServerDisplay();
+            PopulateServerList();
+        });
 
     //отписка от сетевых событий и остановка фоновых таймеров
     public void UnsubscribeEvents()
@@ -303,6 +319,7 @@ public sealed partial class VpnView : IDisposable, IAdaptivePage
         OctopusEngine.Current.OnProtocolChanged -= HandleProtocolChanged;
         OctopusEngine.Current.OnTrafficUpdated -= OnTrafficUpdated;
         PlatformServices.Notification.ReconnectRequested -= HandleNotificationReconnect;
+        LocalizationService.LanguageChanged -= HandleLanguageChanged;
 
         StopLoaderAnimation(false);
         SetAuraActive(false, animate: false);

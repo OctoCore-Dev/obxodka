@@ -9,6 +9,7 @@ PlatformServices.Init(
     connectivity,
     new CliMainThreadService(),
     new CliDeviceInfoService());
+LocalizationService.Initialize();
 
 using var app = new CliApp();
 return await app.RunAsync(args).ConfigureAwait(false);

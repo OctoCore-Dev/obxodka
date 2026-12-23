@@ -40,7 +40,10 @@ public sealed partial class ThemeStoreView
         {
             foreach (var manifest in installedList)
             {
-                if (!MatchesSearch(manifest.Name, manifest.Id, manifest.Description, manifest.Author, manifest.Tags))
+                var localizedName = ThemeLocalizationHelper.ResolveName(manifest);
+                var localizedDesc = ThemeLocalizationHelper.ResolveDescription(manifest);
+                if (!MatchesSearch(localizedName, manifest.Id, localizedDesc, manifest.Author, manifest.Tags)
+                    && !MatchesSearch(manifest.Name, manifest.Id, manifest.Description, manifest.Author, manifest.Tags))
                 {
                     continue;
                 }
@@ -56,7 +59,10 @@ public sealed partial class ThemeStoreView
         {
             foreach (var item in _currentCatalog.Themes)
             {
-                if (!MatchesSearch(item.Name, item.Id, item.Description, item.Author, item.Tags))
+                var localizedName = ThemeLocalizationHelper.ResolveName(item);
+                var localizedDesc = ThemeLocalizationHelper.ResolveDescription(item);
+                if (!MatchesSearch(localizedName, item.Id, localizedDesc, item.Author, item.Tags)
+                    && !MatchesSearch(item.Name, item.Id, item.Description, item.Author, item.Tags))
                 {
                     continue;
                 }
@@ -78,11 +84,11 @@ public sealed partial class ThemeStoreView
             _activeDownloadLabels.Clear();
             LabelStatus.Text = _currentTab == "installed"
                 ? string.IsNullOrWhiteSpace(_searchQuery) && _activeFilter == "all"
-                    ? "У вас пока нет установленных тем.\nПерейдите во вкладку 'Сообщество', чтобы выбрать и скачать темы!"
-                    : "Ничего не найдено по выбранным фильтрам."
+                    ? LocalizationService.Get("UiTheme_EmptyInstalled", "You don't have any installed themes yet.\nGo to the Community tab to browse and download themes!")
+                    : LocalizationService.Get("UiTheme_EmptyFilters", "Nothing found for the selected filters.")
                 : _currentCatalog is null || _currentCatalog.Themes.Count == 0
-                    ? "Каталог тем временно недоступен или пуст."
-                    : "Ничего не найдено по выбранным фильтрам.";
+                    ? LocalizationService.Get("UiTheme_CatalogUnavailable", "Theme catalog is temporarily unavailable or empty.")
+                    : LocalizationService.Get("UiTheme_EmptyFilters", "Nothing found for the selected filters.");
             LabelStatus.IsVisible = true;
             return;
         }
@@ -90,6 +96,7 @@ public sealed partial class ThemeStoreView
         LabelStatus.IsVisible = false;
 
         var canUpdateInPlace = _cardMap.Count > 0 &&
+                               string.Equals(_renderedLanguageCode, LocalizationService.CurrentLanguageCode, StringComparison.OrdinalIgnoreCase) &&
                                _cardMap.Count == models.Count &&
                                models.All(m => _cardMap.ContainsKey(m.Id));
 
@@ -153,6 +160,7 @@ public sealed partial class ThemeStoreView
         }
 
         var generation = Interlocked.Increment(ref _renderGeneration);
+        _renderedLanguageCode = LocalizationService.CurrentLanguageCode;
         var restoreScrollY = _pendingRestoreScrollY > 2 ? _pendingRestoreScrollY : ThemeScrollView.ScrollY;
         _pendingRestoreScrollY = 0;
 
@@ -258,10 +266,10 @@ public sealed partial class ThemeStoreView
 
         return new ThemeCardModel(
             manifest.Id,
-            manifest.Name,
+            ThemeLocalizationHelper.ResolveName(manifest),
             manifest.Author,
             manifest.Version,
-            manifest.Description,
+            ThemeLocalizationHelper.ResolveDescription(manifest),
             manifest.Core.Sounds is not null,
             manifest.Vfx?.Particles is not null && manifest.Vfx.Particles != "none",
             hasFrames,
@@ -292,10 +300,10 @@ public sealed partial class ThemeStoreView
 
         return new ThemeCardModel(
             item.Id,
-            item.Name,
+            ThemeLocalizationHelper.ResolveName(item),
             item.Author,
             displayVersion,
-            item.Description,
+            ThemeLocalizationHelper.ResolveDescription(item),
             item.Features.HasSounds,
             item.Features.HasParticles,
             item.Features.HasFrames,

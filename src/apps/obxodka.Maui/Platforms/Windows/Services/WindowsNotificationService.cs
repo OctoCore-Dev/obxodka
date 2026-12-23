@@ -58,20 +58,26 @@ public sealed partial class WindowsNotificationService : INotificationService
 
         try
         {
-            const string xml = """
-                               <toast scenario="reminder" duration="long">
-                                   <visual>
-                                       <binding template="ToastGeneric">
-                                           <text>Внезапное отключение</text>
-                                           <text>Связь с сервером потеряна. Желаете переподключиться?</text>
-                                       </binding>
-                                   </visual>
-                                   <actions>
-                                       <action content="Переподключиться" arguments="reconnect" activationType="background"/>
-                                   </actions>
-                                   <audio src="ms-winsoundevent:Notification.Default"/>
-                               </toast>
-                               """;
+            var title = System.Security.SecurityElement.Escape(
+                LocalizationService.Get("UiPlat_WinNotifLostTitle", "Unexpected disconnection")) ?? "Unexpected disconnection";
+            var body = System.Security.SecurityElement.Escape(
+                LocalizationService.Get("UiPlat_WinNotifLostBody", "Connection to server lost. Reconnect?")) ?? "Connection to server lost. Reconnect?";
+            var actionText = System.Security.SecurityElement.Escape(
+                LocalizationService.Get("UiPlat_WinNotifReconnect", "Reconnect")) ?? "Reconnect";
+            var xml = $"""
+                       <toast scenario="reminder" duration="long">
+                           <visual>
+                               <binding template="ToastGeneric">
+                                   <text>{title}</text>
+                                   <text>{body}</text>
+                               </binding>
+                           </visual>
+                           <actions>
+                               <action content="{actionText}" arguments="reconnect" activationType="background"/>
+                           </actions>
+                           <audio src="ms-winsoundevent:Notification.Default"/>
+                       </toast>
+                       """;
 
             var xmlDoc = new XmlDocument();
             xmlDoc.LoadXml(xml);

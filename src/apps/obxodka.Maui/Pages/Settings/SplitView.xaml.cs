@@ -32,6 +32,7 @@ public sealed partial class SplitView : IAdaptivePage
     {
         InitializeComponent();
         Unloaded += OnUnloaded;
+        LocalizationService.LanguageChanged += OnLanguageChanged;
         HeaderContainer.SizeChanged += OnHeaderContainerSizeChanged;
         SitesSplitScrollView.Scrolled += OnSitesScrollViewScrolled;
 #if WINDOWS
@@ -139,8 +140,18 @@ public sealed partial class SplitView : IAdaptivePage
         }
     }
 
+    private void OnLanguageChanged() =>
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            UpdateCountersOnly();
+#if WINDOWS
+            UpdateWindowsDynamicRouteCounter();
+#endif
+        });
+
     private void OnUnloaded(object? sender, EventArgs e)
     {
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
         if (Interlocked.Exchange(ref _saveDebounceCts, null) is { } pendingSave)
         {
             using (pendingSave)
@@ -245,11 +256,7 @@ public sealed partial class SplitView : IAdaptivePage
             25,
             210,
             SitesInfoBanner,
-            PresetGovCard,
-            PresetBanksCard,
-            PresetMediaCard,
-            PresetMarketCard,
-            PresetRuTldsCard,
+            SitesRuAutoCard,
             CustomRulesCard,
             ActiveRoutesCard);
     }
@@ -345,7 +352,7 @@ public sealed partial class SplitView : IAdaptivePage
         IsSplitEditingAllowed = editable;
         VpnLockWarningBanner.IsVisible = !editable;
 
-        var lockTip = editable ? null : "Отключите VPN для изменения";
+        var lockTip = editable ? null : LocalizationService.Get("UiCfg_LockTooltipShort", "Disconnect VPN to change");
         SplitAppsCollectionView.Opacity = editable ? 1.0 : 0.72;
         ChipResetAll.Opacity = editable ? 1.0 : 0.5;
         SetElementTooltip(ChipResetAll, lockTip);
@@ -354,25 +361,8 @@ public sealed partial class SplitView : IAdaptivePage
 
 #if WINDOWS
         var siteOpacity = editable ? 1.0 : 0.58;
-        PresetGovSwitch.IsEnabled = editable;
-        PresetBanksSwitch.IsEnabled = editable;
-        PresetMediaSwitch.IsEnabled = editable;
-        PresetMarketSwitch.IsEnabled = editable;
-        PresetRuTldsSwitch.IsEnabled = editable;
         CustomRuleEntry.IsEnabled = editable;
-
-        PresetGovCard.Opacity = siteOpacity;
-        PresetBanksCard.Opacity = siteOpacity;
-        PresetMediaCard.Opacity = siteOpacity;
-        PresetMarketCard.Opacity = siteOpacity;
-        PresetRuTldsCard.Opacity = siteOpacity;
         CustomRulesCard.Opacity = siteOpacity;
-
-        SetElementTooltip(PresetGovCard, lockTip);
-        SetElementTooltip(PresetBanksCard, lockTip);
-        SetElementTooltip(PresetMediaCard, lockTip);
-        SetElementTooltip(PresetMarketCard, lockTip);
-        SetElementTooltip(PresetRuTldsCard, lockTip);
         SetElementTooltip(CustomRulesCard, lockTip);
 #endif
     }
@@ -389,7 +379,6 @@ public sealed partial class SplitView : IAdaptivePage
         }
     }
 #if WINDOWS
-    private bool _isUpdatingInternally;
     private CancellationTokenSource? _routesDebounceCts;
 #endif
 }

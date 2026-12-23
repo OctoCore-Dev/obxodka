@@ -26,6 +26,8 @@ namespace obxodka.Shared.Themes;
 [JsonSerializable(typeof(ThemeParticlePhysics))]
 [JsonSerializable(typeof(ThemeGlow))]
 [JsonSerializable(typeof(ThemeStatusText))]
+[JsonSerializable(typeof(ThemeLocaleEntry))]
+[JsonSerializable(typeof(Dictionary<string, ThemeLocaleEntry>))]
 [JsonSerializable(typeof(ThemeActiveOverrides))]
 [JsonSerializable(typeof(ThemeFeatures))]
 [JsonSerializable(typeof(Dictionary<string, JsonElement>))]

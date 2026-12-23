@@ -369,12 +369,18 @@ internal static partial class CliAnsiUi
         }
 
         var maxServerLen = Math.Max(14, innerWidth - serverEndpoint.Length - 16);
-        AddRow($"  {Paint("Сервер", Muted)}     {PaintBold(Truncate(serverName, maxServerLen), White)}  {Paint(serverEndpoint, Muted)}");
-        AddRow($"  {Paint("Протокол", Muted)}   {Paint(protocol, Cyan)}   {Paint("MTU", Muted)} {PaintBold($"{mtu} B", White)}   {Paint("Аптайм", Muted)} {PaintBold($"{uptime:hh\\:mm\\:ss}", White)}");
-        AddRow($"  {Paint("Защита", Muted)}     {ksBadge}   {adBadge}   {v6Badge}");
+        var lblServer = LocalizationService.Get("Cli_Server", "Server");
+        var lblProto = LocalizationService.Get("Cli_Protocol", "Protocol");
+        var lblUptime = LocalizationService.Get("Cli_Uptime", "Uptime");
+        var lblShield = LocalizationService.Get("Cli_Protection", "Shield");
+        var lblRx = LocalizationService.Get("Cli_Rx", "Download");
+        var lblTx = LocalizationService.Get("Cli_Tx", "Upload");
+        AddRow($"  {Paint(lblServer, Muted)}     {PaintBold(Truncate(serverName, maxServerLen), White)}  {Paint(serverEndpoint, Muted)}");
+        AddRow($"  {Paint(lblProto, Muted)}   {Paint(protocol, Cyan)}   {Paint("MTU", Muted)} {PaintBold($"{mtu} B", White)}   {Paint(lblUptime, Muted)} {PaintBold($"{uptime:hh\\:mm\\:ss}", White)}");
+        AddRow($"  {Paint(lblShield, Muted)}     {ksBadge}   {adBadge}   {v6Badge}");
         lines.Add($"  {Paint("├" + new string('─', innerWidth + 1) + "┤", Border)}");
-        AddRow($"  {PaintBold("↓", Cyan)} {Paint("Приём", Muted)}   {dlText} {dlTotal}  {dlSpark}");
-        AddRow($"  {PaintBold("↑", Violet)} {Paint("Отдача", Muted)}  {ulText} {ulTotal}  {ulSpark}");
+        AddRow($"  {PaintBold("↓", Cyan)} {Paint(lblRx, Muted)}   {dlText} {dlTotal}  {dlSpark}");
+        AddRow($"  {PaintBold("↑", Violet)} {Paint(lblTx, Muted)}  {ulText} {ulTotal}  {ulSpark}");
 
         if (showLogs && recentLogs.Count > 0)
         {
@@ -386,7 +392,11 @@ internal static partial class CliAnsiUi
         }
 
         lines.Add($"  {Paint("╰" + new string('─', innerWidth + 1) + "╯", Border)}");
-        lines.Add($"  {Paint("[Q] / [Ctrl+C]", Cyan)} {Paint("Отключить и откатить маршруты", Muted)}   {Paint("[L]", Cyan)} {Paint(showLogs ? "Скрыть логи" : "Показать логи", Muted)}");
+        var quitHint = LocalizationService.Get("Cli_DisconnectAndRestoreHint", "Disconnect and restore routes");
+        var toggleLogsHint = showLogs
+            ? LocalizationService.Get("Cli_HideLogs", "Hide logs")
+            : LocalizationService.Get("Cli_ShowLogs", "Show logs");
+        lines.Add($"  {Paint("[Q] / [Ctrl+C]", Cyan)} {Paint(quitHint, Muted)}   {Paint("[L]", Cyan)} {Paint(toggleLogsHint, Muted)}");
 
         var sb = new StringBuilder();
         foreach (var line in lines)

@@ -6,7 +6,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:helpers="clr-namespace:obxodka.Helpers"
     xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
-    xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls">
+    xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
+    xmlns:loc="clr-namespace:obxodka.Helpers">
     <Grid
         x:Name="RootLayoutGrid"
         Padding="{OnIdiom Desktop='28,24',
@@ -76,7 +77,7 @@
                                                 FontFamily="{DynamicResource AppFontBold}"
                                                 FontSize="11.5"
                                                 LineBreakMode="TailTruncation"
-                                                Text="Не назначен"
+                                                Text="{loc:Translate Vpn_IpNotAssigned}"
                                                 TextColor="{DynamicResource TextPrimary}"
                                                 VerticalOptions="Center" />
                                             <Border
@@ -138,7 +139,7 @@
                                             FontSize="11.5"
                                             LineBreakMode="TailTruncation"
                                             MaximumWidthRequest="168"
-                                            Text="Нет подключения"
+                                            Text="{loc:Translate UiDlg_NoConnection}"
                                             TextColor="{DynamicResource TextSecondary}"
                                             VerticalOptions="Center" />
                                     </HorizontalStackLayout>
@@ -201,7 +202,7 @@
                                             <Label
                                                 FontSize="10"
                                                 Style="{StaticResource LabelMuted}"
-                                                Text="Отправлено" />
+                                                Text="{loc:Translate UiVpn_Upload}" />
                                         </HorizontalStackLayout>
                                         <Label
                                             x:Name="TrafficUpLabel"
@@ -221,7 +222,7 @@
                                             <Label
                                                 FontSize="10"
                                                 Style="{StaticResource LabelMuted}"
-                                                Text="Получено" />
+                                                Text="{loc:Translate UiVpn_Download}" />
                                         </HorizontalStackLayout>
                                         <Label
                                             x:Name="TrafficDownLabel"
@@ -280,7 +281,7 @@
                                         FontFamily="{DynamicResource AppFontMedium}"
                                         FontSize="11"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Время" />
+                                        Text="{loc:Translate UiVpn_Duration}" />
                                 </HorizontalStackLayout>
                                 <Grid
                                     Grid.Row="1"
@@ -302,7 +303,7 @@
                                                            Default=18}"
                                         LineBreakMode="TailTruncation"
                                         MaxLines="1"
-                                        Text="Считаем..."
+                                        Text="{loc:Translate UiVpn_Counting}"
                                         VerticalOptions="Center" />
                                 </Grid>
                             </Grid>
@@ -332,7 +333,7 @@
                                         FontFamily="{DynamicResource AppFontMedium}"
                                         FontSize="11"
                                         Style="{StaticResource LabelMuted}"
-                                        Text="Трафик" />
+                                        Text="{loc:Translate UiVpn_Traffic}" />
                                 </HorizontalStackLayout>
                                 <Grid
                                     Grid.Row="1"
@@ -448,7 +449,7 @@
                                             LineBreakMode="TailTruncation"
                                             MaxLines="1"
                                             MaximumWidthRequest="220"
-                                            Text="Швеция, Стокгольм"
+                                            Text="{loc:Translate UiVpn_SelectServerFallback}"
                                             TextColor="{DynamicResource TextPrimary}"
                                             VerticalOptions="Center" />
                                         <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
@@ -593,7 +594,7 @@
                                                                            Phone=13,
                                                                            Default=16}"
                                                         HorizontalOptions="Center"
-                                                        Text="СТАРТ"
+                                                        Text="{loc:Translate Vpn_StartAction}"
                                                         TextColor="{DynamicResource TextPrimary}" />
                                                 </VerticalStackLayout>
 
@@ -632,7 +633,7 @@
                                 HorizontalTextAlignment="Center"
                                 LineBreakMode="TailTruncation"
                                 MaxLines="2"
-                                Text="Не в сети"
+                                Text="{loc:Translate Vpn_Disconnected}"
                                 TextColor="{DynamicResource PrimaryBright}" />
                         </Grid>
                     </Grid>
@@ -694,7 +695,7 @@
                             <Label
                                 FontFamily="{DynamicResource AppFontTitle}"
                                 FontSize="17"
-                                Text="Выбор сервера"
+                                Text="{loc:Translate UiVpn_ServerSelect}"
                                 TextColor="{DynamicResource TextPrimary}"
                                 VerticalOptions="Center" />
                         </HorizontalStackLayout>
@@ -721,7 +722,7 @@
                         Grid.Row="1"
                         FontFamily="{DynamicResource AppFontRegular}"
                         FontSize="12"
-                        Text="Выберите оптимальную локацию для подключения:"
+                        Text="{loc:Translate UiVpn_ServerSelectPrompt}"
                         TextColor="{DynamicResource TextSecondary}" />
 
                     <ScrollView
@@ -741,7 +742,7 @@
                         CornerRadius="10"
                         HeightRequest="40"
                         Style="{StaticResource BtnSecondary}"
-                        Text="Обновить список" />
+                        Text="{loc:Translate UiVpn_RefreshServers}" />
                 </Grid>
             </Border>
         </Grid>

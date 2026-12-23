@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+using System.Numerics;
 using _Microsoft.Android.Resource.Designer;
 using Android.App;
 using Android.Content;
@@ -6,6 +8,7 @@ using Android.Net;
 using Android.OS;
 using Android.Runtime;
 using AndroidX.Core.App;
+using obxodka.Shared.Geo;
 using Application = Android.App.Application;
 using Environment = System.Environment;
 using OperationCanceledException = System.OperationCanceledException;
@@ -305,7 +308,7 @@ public sealed partial class OctopusVpnService : VpnService
     private void CreateNotificationChannel()
     {
         using var channel = new NotificationChannel(ChannelId, "Obxodka VPN Status", NotificationImportance.Low);
-        channel.Description = "Показывает статус подключения";
+        channel.Description = LocalizationService.Get("UiPlat_NotifChannelDesc", "Shows connection status");
         var notificationManager = (NotificationManager?)GetSystemService(NotificationService);
         notificationManager?.CreateNotificationChannel(channel);
     }
@@ -480,8 +483,9 @@ public sealed partial class OctopusVpnService : VpnService
                     .SetSession("Obxodka")
                     .AddAddress(ip, 32)
                     .SetMtu(targetMtu)
-                    .SetBlocking(true)
-                    .AddRoute("0.0.0.0", 0);
+                    .SetBlocking(true);
+
+                ConfigureIpv4Routes(builder);
 
                 try
                 {
@@ -599,14 +603,14 @@ public sealed partial class OctopusVpnService : VpnService
                 var prepareNeeded = Prepare(this) != null;
                 AppLogger.LogError($"[VPN ESTABLISH ERROR] builder.Establish() returned null! Prepare needed: {prepareNeeded}");
                 LastEstablishError = prepareNeeded
-                    ? "VPN разрешение отозвано системой или занято другим приложением."
-                    : "Система Android не смогла выделить дескриптор TUN интерфейса.";
+                    ? LocalizationService.Get("UiPlat_TunRevoked", "VPN permission was revoked by system or occupied by another app.")
+                    : LocalizationService.Get("UiPlat_TunAllocFailed", "Android system failed to allocate TUN interface descriptor.");
                 return false;
             }
             catch (Exception ex)
             {
                 AppLogger.LogError($"[VPN ESTABLISH ERROR] {ex.Message}");
-                LastEstablishError = $"Ошибка инициализации TUN: {ex.Message}";
+                LastEstablishError = LocalizationService.Format("UiPlat_TunInitError", "TUN initialization error: {0}", ex.Message);
                 return false;
             }
         }
@@ -992,6 +996,79 @@ public sealed partial class OctopusVpnService : VpnService
                 AppLogger.LogError($"[NETWORK ROAMING ERROR] {ex.Message}");
             }
         }
+    }
+
+    //настройка маршрутов ipv4 в обход российских подсетей на android 13+ и через инверсные cidr на android 11-12
+    private static void ConfigureIpv4Routes(Builder builder)
+    {
+        if (OperatingSystem.IsAndroidVersionAtLeast(33))
+        {
+            _ = builder.AddRoute("0.0.0.0", 0);
+            var excluded = ApplyIpv4SubnetRoutes(builder, RuSubnetRegistry.GetTier1Supernets(18), exclude: true);
+            AppLogger.LogDebug($"[ANDROID SPLIT] Исключено RU суперсетей через ExcludeRoute: {excluded}");
+            return;
+        }
+
+        var nonRuRoutes = RuSubnetRegistry.GetNonRuIpv4Routes(18);
+        var added = nonRuRoutes.Count > 0
+            ? ApplyIpv4SubnetRoutes(builder, nonRuRoutes, exclude: false)
+            : 0;
+
+        if (added == 0)
+        {
+            _ = builder.AddRoute("0.0.0.0", 0);
+            AppLogger.LogWarning("[ANDROID SPLIT] Не удалось построить инверсные маршруты, включен fallback 0.0.0.0/0");
+        }
+        else
+        {
+            AppLogger.LogDebug($"[ANDROID SPLIT] Применено инверсных non-RU маршрутов (API < 33): {added}");
+        }
+    }
+
+    //единая регистрация ipv4 подсетей в vpn builder (исключение на api 33+ или явные маршруты на api 30-32)
+    private static int ApplyIpv4SubnetRoutes(Builder builder, List<(uint Network, uint Mask)> routes, bool exclude)
+    {
+        var applied = 0;
+        var addrBytes = new byte[4];
+        var minPrefixLen = exclude ? 8 : 0;
+        var maxPrefixLen = exclude ? 24 : 32;
+
+        foreach (var (netHost, maskHost) in routes)
+        {
+            var prefixLen = BitOperations.PopCount(maskHost);
+            if (prefixLen < minPrefixLen || prefixLen > maxPrefixLen)
+            {
+                continue;
+            }
+
+            BinaryPrimitives.WriteUInt32BigEndian(addrBytes, netHost);
+            try
+            {
+                using var inet = Java.Net.InetAddress.GetByAddress(addrBytes);
+                if (inet is null)
+                {
+                    continue;
+                }
+
+                if (exclude && OperatingSystem.IsAndroidVersionAtLeast(33))
+                {
+                    using var prefix = new Android.Net.IpPrefix(inet, prefixLen);
+                    _ = builder.ExcludeRoute(prefix);
+                }
+                else
+                {
+                    _ = builder.AddRoute(inet, prefixLen);
+                }
+
+                applied++;
+            }
+            catch
+            {
+                // ignored
+            }
+        }
+
+        return applied;
     }
 
 #pragma warning disable CA2213

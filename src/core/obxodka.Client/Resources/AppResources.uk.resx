@@ -1,0 +1,2726 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Acct_ActiveNow" xml:space="preserve">
+    <value>Активний зараз</value>
+  </data>
+  <data name="Acct_AdBlockDisabled" xml:space="preserve">
+    <value>Фільтрацію реклами та трекерів вимкнено</value>
+  </data>
+  <data name="Acct_AttentionTitle" xml:space="preserve">
+    <value>Увага</value>
+  </data>
+  <data name="Acct_ButtonCancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Acct_ButtonConfirmDelete" xml:space="preserve">
+    <value>Так, видалити</value>
+  </data>
+  <data name="Acct_ButtonConfirmYes" xml:space="preserve">
+    <value>Так</value>
+  </data>
+  <data name="Acct_ButtonOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Acct_CannotDeleteCurrentDevice" xml:space="preserve">
+    <value>Не можна видалити поточний пристрій.</value>
+  </data>
+  <data name="Acct_ConnectionProblem" xml:space="preserve">
+    <value>Проблема зі з'єднанням.</value>
+  </data>
+  <data name="Acct_DeleteAccountButton" xml:space="preserve">
+    <value>ВИДАЛИТИ АКАУНТ</value>
+  </data>
+  <data name="Acct_DeleteAccountConfirm" xml:space="preserve">
+    <value>Видалити акаунт назавжди? Цю дію неможливо скасувати.</value>
+  </data>
+  <data name="Acct_DeleteAccountFailed" xml:space="preserve">
+    <value>Не вдалося видалити акаунт.</value>
+  </data>
+  <data name="Acct_DeleteAccountSuccess" xml:space="preserve">
+    <value>Акаунт успішно видалено.</value>
+  </data>
+  <data name="Acct_DeleteDeviceConfirm" xml:space="preserve">
+    <value>Видалити цей пристрій?</value>
+  </data>
+  <data name="Acct_DeleteDeviceTitle" xml:space="preserve">
+    <value>Видалення</value>
+  </data>
+  <data name="Acct_DeletingProgress" xml:space="preserve">
+    <value>ВИДАЛЕННЯ...</value>
+  </data>
+  <data name="Acct_ErrorTitle" xml:space="preserve">
+    <value>Помилка</value>
+  </data>
+  <data name="Acct_LoadDevicesFailed" xml:space="preserve">
+    <value>Не вдалося завантажити список пристроїв.</value>
+  </data>
+  <data name="Acct_LoginRequired" xml:space="preserve">
+    <value>Спочатку увійдіть до системи.</value>
+  </data>
+  <data name="Acct_NoServerConnection" xml:space="preserve">
+    <value>Немає зв'язку з сервером.</value>
+  </data>
+  <data name="Acct_PromoActivateFailed" xml:space="preserve">
+    <value>Не вдалося активувати код.</value>
+  </data>
+  <data name="Acct_PromoActivatedSuccess" xml:space="preserve">
+    <value>Код успішно активовано!</value>
+  </data>
+  <data name="Acct_ReferralCodePrompt" xml:space="preserve">
+    <value>Введіть промокод або реферальний код друга.</value>
+  </data>
+  <data name="Acct_ReferralCopiedMessage" xml:space="preserve">
+    <value>Ваш реферальний код {0} скопійовано до буфера обміну.</value>
+  </data>
+  <data name="Acct_ReferralCopiedTitle" xml:space="preserve">
+    <value>Скопійовано</value>
+  </data>
+  <data name="Acct_RemoveDeviceFailed" xml:space="preserve">
+    <value>Не вдалося видалити пристрій.</value>
+  </data>
+  <data name="Acct_SuccessTitle" xml:space="preserve">
+    <value>Успіх</value>
+  </data>
+  <data name="Api_HttpErrorFmt" xml:space="preserve">
+    <value>Помилка сервера {0}: {1}</value>
+  </data>
+  <data name="Api_NoInternet" xml:space="preserve">
+    <value>Немає підключення до інтернету. Перевірте мережу і повторіть спробу.</value>
+  </data>
+  <data name="Api_ProfileLoadFailed" xml:space="preserve">
+    <value>Не вдалося отримати профіль</value>
+  </data>
+  <data name="Api_ReachFailed" xml:space="preserve">
+    <value>Не вдалося зв'язатися з сервером</value>
+  </data>
+  <data name="Api_SessionExpiredRemoved" xml:space="preserve">
+    <value>Сесію завершено або пристрій видалено.</value>
+  </data>
+  <data name="Auth_ClipboardEmpty" xml:space="preserve">
+    <value>Буфер обміну порожній.</value>
+  </data>
+  <data name="Auth_ClipboardNoCode" xml:space="preserve">
+    <value>У буфері обміну не знайдено 6-значний код.</value>
+  </data>
+  <data name="Auth_ClipboardReadFailed" xml:space="preserve">
+    <value>Не вдалося прочитати буфер обміну.</value>
+  </data>
+  <data name="Auth_CodeVerificationFailed" xml:space="preserve">
+    <value>Не вдалося перевірити код.</value>
+  </data>
+  <data name="Auth_ConnectionError" xml:space="preserve">
+    <value>Помилка з'єднання з сервером.</value>
+  </data>
+  <data name="Auth_EmailRequired" xml:space="preserve">
+    <value>Email не вказано. Поверніться назад.</value>
+  </data>
+  <data name="Auth_EnterSixDigitCode" xml:space="preserve">
+    <value>Будь ласка, введіть 6-значний код.</value>
+  </data>
+  <data name="Auth_EnterValidEmail" xml:space="preserve">
+    <value>Будь ласка, введіть коректний Email.</value>
+  </data>
+  <data name="Auth_GetCodeButton" xml:space="preserve">
+    <value>Отримати код</value>
+  </data>
+  <data name="Auth_QrDesktopHint" xml:space="preserve">
+    <value>Сканування QR-коду камерою підтримується на Android. На ПК використовуйте 6-значний код або вставте посилання з буфера.</value>
+  </data>
+  <data name="Auth_QrInvalidPayload" xml:space="preserve">
+    <value>QR-код не містить даних авторизації Обходка VPN.</value>
+  </data>
+  <data name="Auth_QrNoGoogleServicesHint" xml:space="preserve">
+    <value>На пристрої відсутні сервіси Google Play, тому сканування QR-коду камерою недоступне.
+
+Будь ласка, увійдіть за допомогою 6-значного коду з пошти.</value>
+  </data>
+  <data name="Auth_QrScanFailed" xml:space="preserve">
+    <value>Не вдалося відсканувати QR-код.</value>
+  </data>
+  <data name="Auth_QrScannerUnavailableTitle" xml:space="preserve">
+    <value>Сканер QR недоступний</value>
+  </data>
+  <data name="Auth_VerifyCodeButton" xml:space="preserve">
+    <value>Увійти</value>
+  </data>
+  <data name="Cli_AdminRequiredTitle" xml:space="preserve">
+    <value>ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА</value>
+  </data>
+  <data name="Cli_AliasCardTitle" xml:space="preserve">
+    <value>ПОСТІЙНИЙ АЛІАС OBX (POWERSHELL)</value>
+  </data>
+  <data name="Cli_AliasInstalled" xml:space="preserve">
+    <value>Аліаси 'obx' та 'obxodka' додано до профілю PowerShell.</value>
+  </data>
+  <data name="Cli_AuthFailedFmt" xml:space="preserve">
+    <value>Авторизація не вдалася: {0}</value>
+  </data>
+  <data name="Cli_AutoInstallLabel" xml:space="preserve">
+    <value>Автовстановлення</value>
+  </data>
+  <data name="Cli_BalanceLabel" xml:space="preserve">
+    <value>Баланс</value>
+  </data>
+  <data name="Cli_BoolOff" xml:space="preserve">
+    <value>○ вимк. (false)</value>
+  </data>
+  <data name="Cli_BoolOn" xml:space="preserve">
+    <value>● увімк. (true)</value>
+  </data>
+  <data name="Cli_BypassRuEnabled" xml:space="preserve">
+    <value>bypass-ru = true (обов'язковий обхід РФ)</value>
+  </data>
+  <data name="Cli_BypassRuLockedWarn" xml:space="preserve">
+    <value>Параметр 'bypass-ru' заблоковано в увімкненому стані для захисту IP-адрес.</value>
+  </data>
+  <data name="Cli_BytesUnitFmt" xml:space="preserve">
+    <value>{0} байт</value>
+  </data>
+  <data name="Cli_CodeSentToFmt" xml:space="preserve">
+    <value>Код підтвердження надіслано на {0}.</value>
+  </data>
+  <data name="Cli_ColAddress" xml:space="preserve">
+    <value>АДРЕСА</value>
+  </data>
+  <data name="Cli_ColAlias" xml:space="preserve">
+    <value>АЛІАС</value>
+  </data>
+  <data name="Cli_ColCommand" xml:space="preserve">
+    <value>КОМАНДА</value>
+  </data>
+  <data name="Cli_ColDescription" xml:space="preserve">
+    <value>ОПИС</value>
+  </data>
+  <data name="Cli_ColLocation" xml:space="preserve">
+    <value>ЛОКАЦІЯ</value>
+  </data>
+  <data name="Cli_ColParam" xml:space="preserve">
+    <value>ПАРАМЕТР</value>
+  </data>
+  <data name="Cli_ColPing" xml:space="preserve">
+    <value>ПІНГ</value>
+  </data>
+  <data name="Cli_ColRule" xml:space="preserve">
+    <value>ПРАВИЛО</value>
+  </data>
+  <data name="Cli_ColStatus" xml:space="preserve">
+    <value>СТАТУС</value>
+  </data>
+  <data name="Cli_ColType" xml:space="preserve">
+    <value>ТИП</value>
+  </data>
+  <data name="Cli_ColValue" xml:space="preserve">
+    <value>ЗНАЧЕННЯ</value>
+  </data>
+  <data name="Cli_CompletionUsage" xml:space="preserve">
+    <value>Вкажіть оболонку: obx completion powershell | bash | zsh</value>
+  </data>
+  <data name="Cli_ConfigUsage" xml:space="preserve">
+    <value>Використання: obx config get [key] | obx config set &lt;key&gt; &lt;value&gt;</value>
+  </data>
+  <data name="Cli_ConnectFailedStateFmt" xml:space="preserve">
+    <value>Не вдалося встановити з'єднання (стан: {0}).</value>
+  </data>
+  <data name="Cli_ConnectFlagsLabelFmt" xml:space="preserve">
+    <value>Прапорці connect: {0}</value>
+  </data>
+  <data name="Cli_ConnectHintFmt" xml:space="preserve">
+    <value>Підключення: {0}</value>
+  </data>
+  <data name="Cli_ConnectingToFmt" xml:space="preserve">
+    <value>Підключення до {0} ({1}:{2})...</value>
+  </data>
+  <data name="Cli_ConnectionErrorTitle" xml:space="preserve">
+    <value>ПОМИЛКА ПІДКЛЮЧЕННЯ</value>
+  </data>
+  <data name="Cli_DetailsLabel" xml:space="preserve">
+    <value>Деталі</value>
+  </data>
+  <data name="Cli_DiagCardTitle" xml:space="preserve">
+    <value>ДІАГНОСТИКА OBXODKA</value>
+  </data>
+  <data name="Cli_DiagNoneDetectedCheck" xml:space="preserve">
+    <value>✔ не виявлено</value>
+  </data>
+  <data name="Cli_DiagSpinner" xml:space="preserve">
+    <value>Діагностика мережі, DNS Anti-Poison та прав тунелю...</value>
+  </data>
+  <data name="Cli_DisconnectAndRestoreHint" xml:space="preserve">
+    <value>Вимкнути і відкотити маршрути</value>
+  </data>
+  <data name="Cli_DisconnectedRestored" xml:space="preserve">
+    <value>Тунель вимкнено, маршрути та DNS відновлено.</value>
+  </data>
+  <data name="Cli_DisconnectingTunnel" xml:space="preserve">
+    <value>Вимкнення тунелю та відкат системних маршрутів...</value>
+  </data>
+  <data name="Cli_EnterCodePrompt" xml:space="preserve">
+    <value>Введіть код із листа: </value>
+  </data>
+  <data name="Cli_EnterEmailHint" xml:space="preserve">
+    <value>Вкажіть email (наприклад: obx auth --email user@example.com).</value>
+  </data>
+  <data name="Cli_ExpectedBoolFmt" xml:space="preserve">
+    <value>Очікується true/false (або on/off, 1/0), отримано: '{0}'.</value>
+  </data>
+  <data name="Cli_FetchingServers" xml:space="preserve">
+    <value>Отримання списку серверів...</value>
+  </data>
+  <data name="Cli_FindingBestServer" xml:space="preserve">
+    <value>Пошук оптимального сервера...</value>
+  </data>
+  <data name="Cli_HelpAlias" xml:space="preserve">
+    <value>Встановити постійний аліас 'obx'</value>
+  </data>
+  <data name="Cli_HelpCompletion" xml:space="preserve">
+    <value>Скрипт автодоповнення оболонки</value>
+  </data>
+  <data name="Cli_HelpConfig" xml:space="preserve">
+    <value>Налаштування (lang, kill-switch, adblock...)</value>
+  </data>
+  <data name="Cli_HelpConnect" xml:space="preserve">
+    <value>Підключитися до VPN + живий TUI</value>
+  </data>
+  <data name="Cli_HelpDiag" xml:space="preserve">
+    <value>Діагностика прав, DNS та API</value>
+  </data>
+  <data name="Cli_HelpDisconnect" xml:space="preserve">
+    <value>Вимкнути активний тунель</value>
+  </data>
+  <data name="Cli_HelpLogin" xml:space="preserve">
+    <value>Увійти в акаунт за email</value>
+  </data>
+  <data name="Cli_HelpLogout" xml:space="preserve">
+    <value>Вийти та очистити токени</value>
+  </data>
+  <data name="Cli_HelpServers" xml:space="preserve">
+    <value>Список серверів і вимір пінгу</value>
+  </data>
+  <data name="Cli_HelpSplit" xml:space="preserve">
+    <value>Правила роздільного тунелювання</value>
+  </data>
+  <data name="Cli_HelpStatus" xml:space="preserve">
+    <value>Стан тунелю та графіки</value>
+  </data>
+  <data name="Cli_HelpWhoami" xml:space="preserve">
+    <value>Показати акаунт і баланс часу</value>
+  </data>
+  <data name="Cli_HideLogs" xml:space="preserve">
+    <value>Приховати логи</value>
+  </data>
+  <data name="Cli_HintLinuxSudo" xml:space="preserve">
+    <value>Запустіть через: sudo obxodka start (або sudo obx start)</value>
+  </data>
+  <data name="Cli_HintWinAdmin" xml:space="preserve">
+    <value>Відкрийте PowerShell від імені адміністратора та виконайте: obx start</value>
+  </data>
+  <data name="Cli_InvalidCodeShort" xml:space="preserve">
+    <value>невірний код</value>
+  </data>
+  <data name="Cli_LoadingProfile" xml:space="preserve">
+    <value>Завантаження профілю...</value>
+  </data>
+  <data name="Cli_LogErrorFmt" xml:space="preserve">
+    <value>ПОМИЛКА: {0}</value>
+  </data>
+  <data name="Cli_LogStateFmt" xml:space="preserve">
+    <value>Стан: {0}</value>
+  </data>
+  <data name="Cli_LoginSuccessFmt" xml:space="preserve">
+    <value>Вхід виконано: {0}</value>
+  </data>
+  <data name="Cli_LogoutSuccess" xml:space="preserve">
+    <value>Сесію очищено, локальні токени видалено.</value>
+  </data>
+  <data name="Cli_ManualLabel" xml:space="preserve">
+    <value>Або вручну</value>
+  </data>
+  <data name="Cli_NoActiveTunnelInfo" xml:space="preserve">
+    <value>Активний VPN-тунель CLI не знайдено.</value>
+  </data>
+  <data name="Cli_NoActiveTunnelJsonMsg" xml:space="preserve">
+    <value>Активний тунель не знайдено</value>
+  </data>
+  <data name="Cli_NoAvailableServers" xml:space="preserve">
+    <value>немає доступних серверів</value>
+  </data>
+  <data name="Cli_NoCodeEntered" xml:space="preserve">
+    <value>Код підтвердження не введено.</value>
+  </data>
+  <data name="Cli_NotAuthorizedConnectError" xml:space="preserve">
+    <value>Ви не авторизовані. Спочатку виконайте: obx auth</value>
+  </data>
+  <data name="Cli_NotAuthorizedWarn" xml:space="preserve">
+    <value>Ви не авторизовані. Виконайте: obx auth</value>
+  </data>
+  <data name="Cli_PingingServersFmt" xml:space="preserve">
+    <value>Вимірювання пінгу до {0} серверів...</value>
+  </data>
+  <data name="Cli_PreflightFailedFmt" xml:space="preserve">
+    <value>Перевірку мережі не пройдено: {0}</value>
+  </data>
+  <data name="Cli_PrivNeedAdmin" xml:space="preserve">
+    <value>Потрібен запуск від імені адміністратора</value>
+  </data>
+  <data name="Cli_PrivNeedSudoTun" xml:space="preserve">
+    <value>Потрібно sudo (root) і /dev/net/tun</value>
+  </data>
+  <data name="Cli_ProfileCardTitle" xml:space="preserve">
+    <value>ПРОФІЛЬ OBXODKA</value>
+  </data>
+  <data name="Cli_Protection" xml:space="preserve">
+    <value>Захист</value>
+  </data>
+  <data name="Cli_Protocol" xml:space="preserve">
+    <value>Протокол</value>
+  </data>
+  <data name="Cli_ReasonLabel" xml:space="preserve">
+    <value>Причина</value>
+  </data>
+  <data name="Cli_ReloadShellHint" xml:space="preserve">
+    <value>Перевідкрийте термінал або виконайте: . $PROFILE</value>
+  </data>
+  <data name="Cli_ReloginRequiredFmt" xml:space="preserve">
+    <value>Потрібен повторний вхід: {0}</value>
+  </data>
+  <data name="Cli_Rx" xml:space="preserve">
+    <value>Прийом</value>
+  </data>
+  <data name="Cli_SendCodeFailedFmt" xml:space="preserve">
+    <value>Не вдалося надіслати код: {0}</value>
+  </data>
+  <data name="Cli_SendingCodeFmt" xml:space="preserve">
+    <value>Надсилання коду підтвердження на {0}...</value>
+  </data>
+  <data name="Cli_Server" xml:space="preserve">
+    <value>Сервер</value>
+  </data>
+  <data name="Cli_ServerNotFoundFmt" xml:space="preserve">
+    <value>Сервер '{0}' не знайдено. Перевірте список: obx servers</value>
+  </data>
+  <data name="Cli_ShowLogs" xml:space="preserve">
+    <value>Показати логи</value>
+  </data>
+  <data name="Cli_SolutionLabel" xml:space="preserve">
+    <value>Рішення</value>
+  </data>
+  <data name="Cli_SplitAddedFmt" xml:space="preserve">
+    <value>Додано до виключень: {0}</value>
+  </data>
+  <data name="Cli_SplitEmptyInfo" xml:space="preserve">
+    <value>Список виключень спліт-тунелю порожній. Додайте: obx split add discord.exe</value>
+  </data>
+  <data name="Cli_SplitRemovedFmt" xml:space="preserve">
+    <value>Видалено з виключень: {0}</value>
+  </data>
+  <data name="Cli_SplitRuleNotFoundFmt" xml:space="preserve">
+    <value>Правило '{0}' не знайдено.</value>
+  </data>
+  <data name="Cli_SplitTypeApp" xml:space="preserve">
+    <value>Додаток</value>
+  </data>
+  <data name="Cli_SplitTypeDomain" xml:space="preserve">
+    <value>Домен / IP</value>
+  </data>
+  <data name="Cli_SplitUsage" xml:space="preserve">
+    <value>Використання: obx split list | add &lt;domain-or-exe&gt; | remove &lt;domain-or-exe&gt;</value>
+  </data>
+  <data name="Cli_StartCmdLabel" xml:space="preserve">
+    <value>Запуск</value>
+  </data>
+  <data name="Cli_StateLabel" xml:space="preserve">
+    <value>Стан</value>
+  </data>
+  <data name="Cli_StatusCardTitle" xml:space="preserve">
+    <value>OBXODKA СТАТУС</value>
+  </data>
+  <data name="Cli_StopSignalFailedFmt" xml:space="preserve">
+    <value>Не вдалося зупинити PID {0}: {1}</value>
+  </data>
+  <data name="Cli_StopSignalSentFmt" xml:space="preserve">
+    <value>Сигнал зупинки надіслано процесу PID {0}.</value>
+  </data>
+  <data name="Cli_SystemLabel" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="Cli_ThirdPartyVpnFmt" xml:space="preserve">
+    <value>Виявлено сторонній VPN: {0}</value>
+  </data>
+  <data name="Cli_TunnelPrivLabel" xml:space="preserve">
+    <value>Права тунелю</value>
+  </data>
+  <data name="Cli_Tx" xml:space="preserve">
+    <value>Віддача</value>
+  </data>
+  <data name="Cli_UnknownCmdFmt" xml:space="preserve">
+    <value>Невідома команда: '{0}'. Виконайте 'obx --help' для довідки.</value>
+  </data>
+  <data name="Cli_UnknownKeyFmt" xml:space="preserve">
+    <value>Невідомий ключ '{0}'. Доступні: protocol, lang, {1}</value>
+  </data>
+  <data name="Cli_UnknownLangFmt" xml:space="preserve">
+    <value>Невідома мова '{0}'. Доступні: auto, {1}</value>
+  </data>
+  <data name="Cli_UnknownProtoFmt" xml:space="preserve">
+    <value>Невідомий протокол '{0}'. Доступні: auto, stream, ws, xhttp, reality</value>
+  </data>
+  <data name="Cli_Uptime" xml:space="preserve">
+    <value>Аптайм</value>
+  </data>
+  <data name="Cli_VerifyingSession" xml:space="preserve">
+    <value>Перевірка коду та створення сесії...</value>
+  </data>
+  <data name="Cli_VpnConflictsLabel" xml:space="preserve">
+    <value>Конфлікти VPN</value>
+  </data>
+  <data name="Cli_ZeroBalanceTopUp" xml:space="preserve">
+    <value>0 г (поповніть баланс)</value>
+  </data>
+  <data name="Err_AccountBanned" xml:space="preserve">
+    <value>Ваш акаунт заблоковано</value>
+  </data>
+  <data name="Err_AuthFailedPrefix" xml:space="preserve">
+    <value>Помилка авторизації: {0}</value>
+  </data>
+  <data name="Err_BadGateway" xml:space="preserve">
+    <value>Сервер тимчасово недоступний (502/504). Повторіть спробу пізніше.</value>
+  </data>
+  <data name="Err_DeviceLimit" xml:space="preserve">
+    <value>Ліміт пристроїв вичерпано (макс. 3)</value>
+  </data>
+  <data name="Err_DuplicateDevice" xml:space="preserve">
+    <value>На цьому пристрої вже зареєстровано акаунт. Увійдіть у нього.</value>
+  </data>
+  <data name="Err_EmailTaken" xml:space="preserve">
+    <value>Цей Email вже зайнятий.</value>
+  </data>
+  <data name="Err_InternalServer" xml:space="preserve">
+    <value>Сталася внутрішня помилка сервера (500). Спробуйте пізніше.</value>
+  </data>
+  <data name="Err_InvalidCredentials" xml:space="preserve">
+    <value>Невірна пошта або пароль</value>
+  </data>
+  <data name="Err_NetworkUnreachable" xml:space="preserve">
+    <value>Немає зв'язку з сервером. Перевірте інтернет або вимкніть локальний VPN/AdGuard.</value>
+  </data>
+  <data name="Err_ServerTryLater" xml:space="preserve">
+    <value>Помилка сервера. Спробуйте пізніше.</value>
+  </data>
+  <data name="Err_SslBlocked" xml:space="preserve">
+    <value>Помилка захищеного з'єднання. Вимкніть інший VPN, AdGuard або антивірус, які блокують трафік.</value>
+  </data>
+  <data name="Err_Unauthorized" xml:space="preserve">
+    <value>Акаунт не знайдено або невірний пароль</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>Сталася неочікувана помилка</value>
+  </data>
+  <data name="Err_UnknownRegistration" xml:space="preserve">
+    <value>Невідома помилка реєстрації</value>
+  </data>
+  <data name="Fmt_DurationHms" xml:space="preserve">
+    <value>{0}г {1:D2}хв {2:D2}с</value>
+  </data>
+  <data name="Fmt_DurationMs" xml:space="preserve">
+    <value>{0:D2}хв {1:D2}с</value>
+  </data>
+  <data name="Fmt_DurationZero" xml:space="preserve">
+    <value>0г 00хв 00с</value>
+  </data>
+  <data name="Lang_SystemAuto" xml:space="preserve">
+    <value>Системний (Авто)</value>
+  </data>
+  <data name="Loc_City_Almaty" xml:space="preserve">
+    <value>Алмати</value>
+  </data>
+  <data name="Loc_City_Amsterdam" xml:space="preserve">
+    <value>Амстердам</value>
+  </data>
+  <data name="Loc_City_Ashburn" xml:space="preserve">
+    <value>Ешберн</value>
+  </data>
+  <data name="Loc_City_Atlanta" xml:space="preserve">
+    <value>Атланта</value>
+  </data>
+  <data name="Loc_City_Berlin" xml:space="preserve">
+    <value>Берлін</value>
+  </data>
+  <data name="Loc_City_Chicago" xml:space="preserve">
+    <value>Чикаго</value>
+  </data>
+  <data name="Loc_City_Copenhagen" xml:space="preserve">
+    <value>Копенгаген</value>
+  </data>
+  <data name="Loc_City_Dallas" xml:space="preserve">
+    <value>Даллас</value>
+  </data>
+  <data name="Loc_City_Dubai" xml:space="preserve">
+    <value>Дубай</value>
+  </data>
+  <data name="Loc_City_Falkenstein" xml:space="preserve">
+    <value>Фалькенштайн</value>
+  </data>
+  <data name="Loc_City_Frankfurt" xml:space="preserve">
+    <value>Франкфурт</value>
+  </data>
+  <data name="Loc_City_Helsinki" xml:space="preserve">
+    <value>Гельсінкі</value>
+  </data>
+  <data name="Loc_City_HongKong" xml:space="preserve">
+    <value>Гонконг</value>
+  </data>
+  <data name="Loc_City_Istanbul" xml:space="preserve">
+    <value>Стамбул</value>
+  </data>
+  <data name="Loc_City_London" xml:space="preserve">
+    <value>Лондон</value>
+  </data>
+  <data name="Loc_City_LosAngeles" xml:space="preserve">
+    <value>Лос-Анджелес</value>
+  </data>
+  <data name="Loc_City_Madrid" xml:space="preserve">
+    <value>Мадрид</value>
+  </data>
+  <data name="Loc_City_Miami" xml:space="preserve">
+    <value>Маямі</value>
+  </data>
+  <data name="Loc_City_Milan" xml:space="preserve">
+    <value>Мілан</value>
+  </data>
+  <data name="Loc_City_Montreal" xml:space="preserve">
+    <value>Монреаль</value>
+  </data>
+  <data name="Loc_City_Munich" xml:space="preserve">
+    <value>Мюнхен</value>
+  </data>
+  <data name="Loc_City_NewJersey" xml:space="preserve">
+    <value>Нью-Джерсі</value>
+  </data>
+  <data name="Loc_City_NewYork" xml:space="preserve">
+    <value>Нью-Йорк</value>
+  </data>
+  <data name="Loc_City_Nuremberg" xml:space="preserve">
+    <value>Нюрнберг</value>
+  </data>
+  <data name="Loc_City_Osaka" xml:space="preserve">
+    <value>Осака</value>
+  </data>
+  <data name="Loc_City_Oslo" xml:space="preserve">
+    <value>Осло</value>
+  </data>
+  <data name="Loc_City_Paris" xml:space="preserve">
+    <value>Париж</value>
+  </data>
+  <data name="Loc_City_Prague" xml:space="preserve">
+    <value>Прага</value>
+  </data>
+  <data name="Loc_City_Riga" xml:space="preserve">
+    <value>Рига</value>
+  </data>
+  <data name="Loc_City_Rome" xml:space="preserve">
+    <value>Рим</value>
+  </data>
+  <data name="Loc_City_SanJose" xml:space="preserve">
+    <value>Сан-Хосе</value>
+  </data>
+  <data name="Loc_City_Seattle" xml:space="preserve">
+    <value>Сіетл</value>
+  </data>
+  <data name="Loc_City_Singapore" xml:space="preserve">
+    <value>Сінгапур</value>
+  </data>
+  <data name="Loc_City_Stockholm" xml:space="preserve">
+    <value>Стокгольм</value>
+  </data>
+  <data name="Loc_City_Tallinn" xml:space="preserve">
+    <value>Таллінн</value>
+  </data>
+  <data name="Loc_City_Tashkent" xml:space="preserve">
+    <value>Ташкент</value>
+  </data>
+  <data name="Loc_City_Tokyo" xml:space="preserve">
+    <value>Токіо</value>
+  </data>
+  <data name="Loc_City_Toronto" xml:space="preserve">
+    <value>Торонто</value>
+  </data>
+  <data name="Loc_City_Vienna" xml:space="preserve">
+    <value>Відень</value>
+  </data>
+  <data name="Loc_City_Vilnius" xml:space="preserve">
+    <value>Вільнюс</value>
+  </data>
+  <data name="Loc_City_Warsaw" xml:space="preserve">
+    <value>Варшава</value>
+  </data>
+  <data name="Loc_City_Zurich" xml:space="preserve">
+    <value>Цюрих</value>
+  </data>
+  <data name="Loc_Country_AE" xml:space="preserve">
+    <value>ОАЕ</value>
+  </data>
+  <data name="Loc_Country_AT" xml:space="preserve">
+    <value>Австрія</value>
+  </data>
+  <data name="Loc_Country_CA" xml:space="preserve">
+    <value>Канада</value>
+  </data>
+  <data name="Loc_Country_CH" xml:space="preserve">
+    <value>Швейцарія</value>
+  </data>
+  <data name="Loc_Country_CZ" xml:space="preserve">
+    <value>Чехія</value>
+  </data>
+  <data name="Loc_Country_DE" xml:space="preserve">
+    <value>Німеччина</value>
+  </data>
+  <data name="Loc_Country_DK" xml:space="preserve">
+    <value>Данія</value>
+  </data>
+  <data name="Loc_Country_EE" xml:space="preserve">
+    <value>Естонія</value>
+  </data>
+  <data name="Loc_Country_ES" xml:space="preserve">
+    <value>Іспанія</value>
+  </data>
+  <data name="Loc_Country_FI" xml:space="preserve">
+    <value>Фінляндія</value>
+  </data>
+  <data name="Loc_Country_FR" xml:space="preserve">
+    <value>Франція</value>
+  </data>
+  <data name="Loc_Country_GB" xml:space="preserve">
+    <value>Велика Британія</value>
+  </data>
+  <data name="Loc_Country_HK" xml:space="preserve">
+    <value>Гонконг</value>
+  </data>
+  <data name="Loc_Country_IT" xml:space="preserve">
+    <value>Італія</value>
+  </data>
+  <data name="Loc_Country_JP" xml:space="preserve">
+    <value>Японія</value>
+  </data>
+  <data name="Loc_Country_KZ" xml:space="preserve">
+    <value>Казахстан</value>
+  </data>
+  <data name="Loc_Country_LT" xml:space="preserve">
+    <value>Литва</value>
+  </data>
+  <data name="Loc_Country_LV" xml:space="preserve">
+    <value>Латвія</value>
+  </data>
+  <data name="Loc_Country_NL" xml:space="preserve">
+    <value>Нідерланди</value>
+  </data>
+  <data name="Loc_Country_NO" xml:space="preserve">
+    <value>Норвегія</value>
+  </data>
+  <data name="Loc_Country_PL" xml:space="preserve">
+    <value>Польща</value>
+  </data>
+  <data name="Loc_Country_SE" xml:space="preserve">
+    <value>Швеція</value>
+  </data>
+  <data name="Loc_Country_SG" xml:space="preserve">
+    <value>Сінгапур</value>
+  </data>
+  <data name="Loc_Country_TR" xml:space="preserve">
+    <value>Туреччина</value>
+  </data>
+  <data name="Loc_Country_US" xml:space="preserve">
+    <value>США</value>
+  </data>
+  <data name="Loc_Country_UZ" xml:space="preserve">
+    <value>Узбекистан</value>
+  </data>
+  <data name="Loc_MirrorsTag" xml:space="preserve">
+    <value>Дзеркала</value>
+  </data>
+  <data name="Proto_BadgeAuto" xml:space="preserve">
+    <value>Підбір...</value>
+  </data>
+  <data name="Proto_DescReality" xml:space="preserve">
+    <value>Прямий стелс-протокол із перевіркою SessionID до TLS та маскуванням під легальний сайт.</value>
+  </data>
+  <data name="Proto_DescWs" xml:space="preserve">
+    <value>Захищений хмарний щит через WebSocket поверх CDN для обходу жорстких блокувань.</value>
+  </data>
+  <data name="Proto_DescXhttp" xml:space="preserve">
+    <value>Розділений HTTP-транспорт (GET/POST) для стійкої роботи при агресивній фільтрації.</value>
+  </data>
+  <data name="Proto_ShortAuto" xml:space="preserve">
+    <value>авто</value>
+  </data>
+  <data name="Set_AddExeFailed" xml:space="preserve">
+    <value>Не вдалося додати .exe файл.</value>
+  </data>
+  <data name="Set_ButtonReset" xml:space="preserve">
+    <value>Скинути</value>
+  </data>
+  <data name="Set_DeleteRuleConfirm" xml:space="preserve">
+    <value>Видалити правило?</value>
+  </data>
+  <data name="Set_DeleteRuleTitle" xml:space="preserve">
+    <value>Видалення правила</value>
+  </data>
+  <data name="Set_InvalidDomainOrIp" xml:space="preserve">
+    <value>Будь ласка, введіть коректний домен або IP-адресу.</value>
+  </data>
+  <data name="Set_LoadAppsFailed" xml:space="preserve">
+    <value>Помилка завантаження додатків.</value>
+  </data>
+  <data name="Set_ResetRulesConfirm" xml:space="preserve">
+    <value>Скинути всі правила обходу VPN для додатків?</value>
+  </data>
+  <data name="Set_ResetRulesTitle" xml:space="preserve">
+    <value>Скидання</value>
+  </data>
+  <data name="Set_RuleAlreadyExists" xml:space="preserve">
+    <value>Правило вже існує.</value>
+  </data>
+  <data name="Set_SpeedTestBtnStart" xml:space="preserve">
+    <value>ТЕСТ</value>
+  </data>
+  <data name="Set_SpeedTestBtnStop" xml:space="preserve">
+    <value>СТОП</value>
+  </data>
+  <data name="Set_SpeedTestConnecting" xml:space="preserve">
+    <value>Підключення та вимір пінгу...</value>
+  </data>
+  <data name="Set_SpeedTestFailed" xml:space="preserve">
+    <value>Помилка заміру (перевірте мережу)</value>
+  </data>
+  <data name="Set_SpeedTestStarting" xml:space="preserve">
+    <value>Запуск тесту швидкості...</value>
+  </data>
+  <data name="Set_VpnDisconnectRequired" xml:space="preserve">
+    <value>Вимкніть VPN, щоб змінити список додатків.</value>
+  </data>
+  <data name="Store_PaymentPendingBody" xml:space="preserve">
+    <value>Платіж обробляється в Google Play.</value>
+  </data>
+  <data name="Store_PaymentPendingTitle" xml:space="preserve">
+    <value>Очікування</value>
+  </data>
+  <data name="Store_PaymentSuccessBody" xml:space="preserve">
+    <value>Оплата пройшла успішно! Ваш баланс поповнено.</value>
+  </data>
+  <data name="Store_PaymentSuccessHours" xml:space="preserve">
+    <value>Оплата успішна! Години зараховано на ваш баланс.</value>
+  </data>
+  <data name="Store_PaymentSuccessTitle" xml:space="preserve">
+    <value>Успіх</value>
+  </data>
+  <data name="Store_PaymentVerifyError" xml:space="preserve">
+    <value>Помилка зв'язку з сервером при зарахуванні годин. Перевірте інтернет і натисніть ще раз.</value>
+  </data>
+  <data name="Store_ThemeAppliedSuccess" xml:space="preserve">
+    <value>Тему успішно застосовано!</value>
+  </data>
+  <data name="Store_ThemeApplyFailed" xml:space="preserve">
+    <value>Не вдалося застосувати тему.</value>
+  </data>
+  <data name="Store_ThemeDeletedSuccess" xml:space="preserve">
+    <value>Тему видалено.</value>
+  </data>
+  <data name="Store_ThemeResetConfirm" xml:space="preserve">
+    <value>Скинути тему до стандартної?</value>
+  </data>
+  <data name="UiAuth_BrandTitle" xml:space="preserve">
+    <value>OBXODKA</value>
+  </data>
+  <data name="UiAuth_ChangeEmail" xml:space="preserve">
+    <value>Змінити Email</value>
+  </data>
+  <data name="UiAuth_CodeHintAndroid" xml:space="preserve">
+    <value>Введіть 6-значний код із листа або QR-вікна на сайті.</value>
+  </data>
+  <data name="UiAuth_CodeHintDefault" xml:space="preserve">
+    <value>Введіть 6-значний код, надісланий на ваш Email.</value>
+  </data>
+  <data name="UiAuth_CodePlaceholder" xml:space="preserve">
+    <value>6-значний код</value>
+  </data>
+  <data name="UiAuth_CodeSentTarget" xml:space="preserve">
+    <value>Код надіслано на {0}.
+Введіть 6-значний код із листа:</value>
+  </data>
+  <data name="UiAuth_ConnFailTitle" xml:space="preserve">
+    <value>Збій підключення</value>
+  </data>
+  <data name="UiAuth_EmailPlaceholder" xml:space="preserve">
+    <value>Ваш Email</value>
+  </data>
+  <data name="UiAuth_InvalidEmailTitle" xml:space="preserve">
+    <value>Невірний Email</value>
+  </data>
+  <data name="UiAuth_PasteCodeBtn" xml:space="preserve">
+    <value>Вставити код із буфера</value>
+  </data>
+  <data name="UiAuth_ScanQrBtn" xml:space="preserve">
+    <value>Сканувати QR-код із сайту</value>
+  </data>
+  <data name="UiAuth_SendErrorTitle" xml:space="preserve">
+    <value>Помилка надсилання</value>
+  </data>
+  <data name="UiAuth_SpamHint" xml:space="preserve">
+    <value>Код надіслано на пошту, перевірте папку «Спам».
+Офіційний акаунт: no-reply.obxodkavpn@gmail.com</value>
+  </data>
+  <data name="UiAuth_Subtitle" xml:space="preserve">
+    <value>Швидкий вхід і реєстрація без паролів. Один клік — і ви в безпеці.</value>
+  </data>
+  <data name="UiAuth_TypoBody" xml:space="preserve">
+    <value>В адресі виявлено помилку:
+{0}
+
+Можливо, ви мали на увазі:
+{1}?
+
+Виправити адресу?</value>
+  </data>
+  <data name="UiAuth_TypoTitle" xml:space="preserve">
+    <value>Можлива одруківка</value>
+  </data>
+  <data name="UiAv_AccountLabel" xml:space="preserve">
+    <value>Акаунт</value>
+  </data>
+  <data name="UiAv_AdBlockDesc" xml:space="preserve">
+    <value>Фільтрація реклами та трекерів на рівні DNS-пакетів</value>
+  </data>
+  <data name="UiAv_AddBtn" xml:space="preserve">
+    <value>Додати</value>
+  </data>
+  <data name="UiAv_AuthCodeSentFmt" xml:space="preserve">
+    <value>Код надіслано на {0}. Перевірте пошту.</value>
+  </data>
+  <data name="UiAv_AuthEnterCode" xml:space="preserve">
+    <value>Введіть код із листа.</value>
+  </data>
+  <data name="UiAv_AuthEnterEmail" xml:space="preserve">
+    <value>Введіть коректну адресу електронної пошти.</value>
+  </data>
+  <data name="UiAv_AuthInvalidCode" xml:space="preserve">
+    <value>Неправильний код підтвердження.</value>
+  </data>
+  <data name="UiAv_AuthSendFailed" xml:space="preserve">
+    <value>Не вдалося надіслати код.</value>
+  </data>
+  <data name="UiAv_AuthSendingCode" xml:space="preserve">
+    <value>Надсилання коду підтвердження...</value>
+  </data>
+  <data name="UiAv_AuthVerifyingCode" xml:space="preserve">
+    <value>Перевірка коду...</value>
+  </data>
+  <data name="UiAv_AutoRecommended" xml:space="preserve">
+    <value>Авто (Рекомендується)</value>
+  </data>
+  <data name="UiAv_AutoRecommendedDesc" xml:space="preserve">
+    <value>Розумний підбір і миттєва ротація транспортів при блокуваннях</value>
+  </data>
+  <data name="UiAv_AutoReconnectDesc" xml:space="preserve">
+    <value>Автоматично відновлювати сесію при зміні мережі</value>
+  </data>
+  <data name="UiAv_BalanceDaysFmt" xml:space="preserve">
+    <value>{0} дн. {1} г</value>
+  </data>
+  <data name="UiAv_BalanceHoursFmt" xml:space="preserve">
+    <value>{0:F1} г</value>
+  </data>
+  <data name="UiAv_BalanceTimeLabel" xml:space="preserve">
+    <value>Баланс часу</value>
+  </data>
+  <data name="UiAv_BlockIpv6Desc" xml:space="preserve">
+    <value>Вимикати IPv6-трафік, якщо вузол не має маршрутизації IPv6</value>
+  </data>
+  <data name="UiAv_BlockIpv6Title" xml:space="preserve">
+    <value>Блокування витоків IPv6</value>
+  </data>
+  <data name="UiAv_ClientVersionLabel" xml:space="preserve">
+    <value>Версія клієнта</value>
+  </data>
+  <data name="UiAv_ConnectionProtocol" xml:space="preserve">
+    <value>Протокол підключення</value>
+  </data>
+  <data name="UiAv_DeleteDeviceFailed" xml:space="preserve">
+    <value>Не вдалося видалити пристрій: {0}</value>
+  </data>
+  <data name="UiAv_DeviceRemoved" xml:space="preserve">
+    <value>Пристрій видалено з акаунта.</value>
+  </data>
+  <data name="UiAv_DiagApiFail" xml:space="preserve">
+    <value>✖ Недоступний</value>
+  </data>
+  <data name="UiAv_DiagApiOk" xml:space="preserve">
+    <value>✔ Доступний ({0} ms)</value>
+  </data>
+  <data name="UiAv_DiagConflictLine" xml:space="preserve">
+    <value>Конфлікти VPN: {0}</value>
+  </data>
+  <data name="UiAv_DiagConflictNone" xml:space="preserve">
+    <value>не виявлено</value>
+  </data>
+  <data name="UiAv_DiagDnsUnresolved" xml:space="preserve">
+    <value>не вдалося розпізнати</value>
+  </data>
+  <data name="UiAv_DiagHeader" xml:space="preserve">
+    <value>Діагностика мережі та прав TUN</value>
+  </data>
+  <data name="UiAv_DiagInitialHint" xml:space="preserve">
+    <value>Натисніть «Запустити діагностику» для перевірки прав, DNS та API.</value>
+  </data>
+  <data name="UiAv_DiagMtuLine" xml:space="preserve">
+    <value>Smart MTU: {0} байт</value>
+  </data>
+  <data name="UiAv_DiagOsLine" xml:space="preserve">
+    <value>ОС: {0}</value>
+  </data>
+  <data name="UiAv_DiagPrivFail" xml:space="preserve">
+    <value>✖ Немає прав</value>
+  </data>
+  <data name="UiAv_DiagRunning" xml:space="preserve">
+    <value>Виконується перевірка прав, DNS Anti-Poison та доступності API...</value>
+  </data>
+  <data name="UiAv_DiagTunLine" xml:space="preserve">
+    <value>Права тунелю: {0} ({1})</value>
+  </data>
+  <data name="UiAv_ErrorShort" xml:space="preserve">
+    <value>помилка</value>
+  </data>
+  <data name="UiAv_ForceWsDesc" xml:space="preserve">
+    <value>Використовувати WSS-транспорт у мережах із жорсткою фільтрацією H2</value>
+  </data>
+  <data name="UiAv_ForceWsTitle" xml:space="preserve">
+    <value>Примусовий WebSocket</value>
+  </data>
+  <data name="UiAv_KillSwitchDesc" xml:space="preserve">
+    <value>Блокувати трафік в обхід тунелю при обриві з'єднання</value>
+  </data>
+  <data name="UiAv_ListEmpty" xml:space="preserve">
+    <value>список порожній</value>
+  </data>
+  <data name="UiAv_LoadDevicesFailed" xml:space="preserve">
+    <value>Не вдалося завантажити пристрої: {0}</value>
+  </data>
+  <data name="UiAv_LoadServersFailed" xml:space="preserve">
+    <value>Не вдалося завантажити сервери: {0}</value>
+  </data>
+  <data name="UiAv_NetErrorShort" xml:space="preserve">
+    <value>помилка мережі</value>
+  </data>
+  <data name="UiAv_NoServers" xml:space="preserve">
+    <value>Немає доступних серверів. Перевірте підключення до інтернету.</value>
+  </data>
+  <data name="UiAv_PrivLinuxRoot" xml:space="preserve">
+    <value>Для налаштування маршрутів Linux потрібні права root (запустіть через sudo або pkexec).</value>
+  </data>
+  <data name="UiAv_PrivOsUnsupported" xml:space="preserve">
+    <value>ОС не підтримується.</value>
+  </data>
+  <data name="UiAv_PrivWinAdmin" xml:space="preserve">
+    <value>Адміністратор (Wintun)</value>
+  </data>
+  <data name="UiAv_PrivWinNeedAdmin" xml:space="preserve">
+    <value>Щоб підняти Wintun на Windows, запустіть додаток від імені адміністратора.</value>
+  </data>
+  <data name="UiAv_ReferralCodeLabel" xml:space="preserve">
+    <value>Реферальний код</value>
+  </data>
+  <data name="UiAv_RunDiagBtn" xml:space="preserve">
+    <value>Запустити діагностику</value>
+  </data>
+  <data name="UiAv_SelectServerEllipsis" xml:space="preserve">
+    <value>Вибір сервера...</value>
+  </data>
+  <data name="UiAv_SessionEndedFmt" xml:space="preserve">
+    <value>Сесію завершено: {0}</value>
+  </data>
+  <data name="UiAv_SplitDesc" xml:space="preserve">
+    <value>Домени, IP або виконувані файли, трафік яких піде напряму в обхід VPN.</value>
+  </data>
+  <data name="UiAv_SplitPlaceholder" xml:space="preserve">
+    <value>Наприклад: gosuslugi.ru або discord.exe</value>
+  </data>
+  <data name="UiAv_TelemetryDesc" xml:space="preserve">
+    <value>Надсилати лише критичні помилки підключення для підвищення стабільності</value>
+  </data>
+  <data name="UiAv_TelemetryTitle" xml:space="preserve">
+    <value>Анонімна телеметрія помилок</value>
+  </data>
+  <data name="UiAv_ThirdPartyVpnWarn" xml:space="preserve">
+    <value>Попередження: виявлено сторонній VPN ({0}).</value>
+  </data>
+  <data name="UiAv_ToggleOff" xml:space="preserve">
+    <value>Вимк.</value>
+  </data>
+  <data name="UiAv_ToggleOn" xml:space="preserve">
+    <value>Увімк.</value>
+  </data>
+  <data name="UiAv_TunNotSupported" xml:space="preserve">
+    <value>Поточна ОС не підтримує TUN-підключення.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectDesc" xml:space="preserve">
+    <value>Відновлює при зміні мережі.</value>
+  </data>
+  <data name="UiCfg_AutoReconnectTitle" xml:space="preserve">
+    <value>Автоперепідключення</value>
+  </data>
+  <data name="UiCfg_AutoUpper" xml:space="preserve">
+    <value>АВТО</value>
+  </data>
+  <data name="UiCfg_BadgeActive" xml:space="preserve">
+    <value>АКТИВНИЙ</value>
+  </data>
+  <data name="UiCfg_BadgeProbing" xml:space="preserve">
+    <value>ПІДБІР</value>
+  </data>
+  <data name="UiCfg_BadgeSelected" xml:space="preserve">
+    <value>ОБРАНИЙ</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyDesc" xml:space="preserve">
+    <value>Примусовий WebSocket CDN.</value>
+  </data>
+  <data name="UiCfg_CloudflareOnlyTitle" xml:space="preserve">
+    <value>Тільки через Cloudflare</value>
+  </data>
+  <data name="UiCfg_DefaultCardDesc" xml:space="preserve">
+    <value>Багатопроменевий захищений дуплексний потік із мінімальною затримкою та обходом DPI.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyDesc" xml:space="preserve">
+    <value>Блокує IPv6 та витоки Teredo.</value>
+  </data>
+  <data name="UiCfg_Ipv4OnlyTitle" xml:space="preserve">
+    <value>Режим тільки IPv4</value>
+  </data>
+  <data name="UiCfg_KillSwitchDesc" xml:space="preserve">
+    <value>Блокує трафік при обриві.</value>
+  </data>
+  <data name="UiCfg_KillSwitchTitle" xml:space="preserve">
+    <value>Kill Switch (Захист)</value>
+  </data>
+  <data name="UiCfg_LanguageDesc" xml:space="preserve">
+    <value>Автоматично за мовою системи або виберіть вручну.</value>
+  </data>
+  <data name="UiCfg_LanguageTitle" xml:space="preserve">
+    <value>Мова інтерфейсу</value>
+  </data>
+  <data name="UiCfg_LockBanner" xml:space="preserve">
+    <value>VPN активний — відключіть його для зміни мережевих параметрів.</value>
+  </data>
+  <data name="UiCfg_LockProtoTooltip" xml:space="preserve">
+    <value>Відключіть VPN для зміни протоколу</value>
+  </data>
+  <data name="UiCfg_LockTooltipShort" xml:space="preserve">
+    <value>Відключіть VPN для зміни</value>
+  </data>
+  <data name="UiCfg_ProtoAutoDesc" xml:space="preserve">
+    <value>Розумний конвеєр підбирає найкращий транспорт і миттєво перемикається при блокуваннях.</value>
+  </data>
+  <data name="UiCfg_ProtoAutoModeTitle" xml:space="preserve">
+    <value>Авто • Розумний підбір</value>
+  </data>
+  <data name="UiCfg_ProtoAutoStar" xml:space="preserve">
+    <value>Авто ★</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTitle" xml:space="preserve">
+    <value>Автоматичний вибір (Рекомендується)</value>
+  </data>
+  <data name="UiCfg_ProtoAutoTooltip" xml:space="preserve">
+    <value>Автоматичний підбір — розумна ротація всіх транспортів при блокуваннях.</value>
+  </data>
+  <data name="UiCfg_ProtoHeader" xml:space="preserve">
+    <value>ПРОТОКОЛ І ТРАНСПОРТ</value>
+  </data>
+  <data name="UiCfg_ProtoHintAuto" xml:space="preserve">
+    <value>Автоматичний підбір (рекомендується): {0}. Натисніть на протокол нижче для ручного вибору.</value>
+  </data>
+  <data name="UiCfg_ProtoHintLocked" xml:space="preserve">
+    <value>Зафіксовано протокол {0}. Натисніть «Авто» для розумної ротації.</value>
+  </data>
+  <data name="UiCfg_ReliabilityHeader" xml:space="preserve">
+    <value>НАДІЙНІСТЬ І БЕЗПЕКА</value>
+  </data>
+  <data name="UiCfg_RuBypassDesc" xml:space="preserve">
+    <value>Домени .ru, підмережі та РФ-сервіси завжди йдуть повз VPN для захисту IP.</value>
+  </data>
+  <data name="UiCfg_RuBypassTitle" xml:space="preserve">
+    <value>Повний обхід РФ</value>
+  </data>
+  <data name="UiCfg_RuBypassTooltip" xml:space="preserve">
+    <value>Обов'язковий обхід РФ завжди ввімкнено</value>
+  </data>
+  <data name="UiCfg_SpeedFinal" xml:space="preserve">
+    <value>{0:F1} Мбіт/с ({1:F1} МБ/с){2} (Пік: {3:F1} Мбіт/с)</value>
+  </data>
+  <data name="UiCfg_SpeedLive" xml:space="preserve">
+    <value>{0:F1} Мбіт/с ({1:F1} МБ/с) [{2}с]</value>
+  </data>
+  <data name="UiCfg_SpeedTestDesc" xml:space="preserve">
+    <value>Вимірювання швидкості та відгуку.</value>
+  </data>
+  <data name="UiCfg_SpeedTestTitle" xml:space="preserve">
+    <value>Тест швидкості мережі</value>
+  </data>
+  <data name="UiCfg_StartupDesc" xml:space="preserve">
+    <value>Автоматичний запуск під час входу в систему.</value>
+  </data>
+  <data name="UiCfg_StartupTitle" xml:space="preserve">
+    <value>Запуск зі стартом Windows</value>
+  </data>
+  <data name="UiCfg_Subtitle" xml:space="preserve">
+    <value>Автоматичний круговий конвеєр транспортів з обфускацією та захистом від блокувань.</value>
+  </data>
+  <data name="UiCfg_ThemesDesc" xml:space="preserve">
+    <value>Каталог тем і стилі.</value>
+  </data>
+  <data name="UiCfg_ThemesTitle" xml:space="preserve">
+    <value>Теми оформлення</value>
+  </data>
+  <data name="UiCfg_TimezoneDesc" xml:space="preserve">
+    <value>Підлаштовує пояс Windows під країну VPN і повертає при відключенні.</value>
+  </data>
+  <data name="UiCfg_TimezoneTitle" xml:space="preserve">
+    <value>Часовий пояс сервера</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyActive" xml:space="preserve">
+    <value>Голосове керування активне через Samsung Bixby.</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyCmds" xml:space="preserve">
+    <value>• «Увімкни VPN в Обходці»
+• «Вимкни VPN в Обходці»
+• «Перевір статус Обходки»
+• Bixby Routines: ярлики «Увімкнути VPN» / «Вимкнути VPN»</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintActive" xml:space="preserve">
+    <value>Скажіть «Hi, Bixby» або додайте дію в Bixby Routines:</value>
+  </data>
+  <data name="UiCfg_VoiceBixbyHintOff" xml:space="preserve">
+    <value>Скажіть «Hi, Bixby» і одну з команд:</value>
+  </data>
+  <data name="UiCfg_VoiceDesc" xml:space="preserve">
+    <value>Керування VPN голосом без відкриття застосунку.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiActive" xml:space="preserve">
+    <value>Голосове керування активне через Google Gemini.</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiCmds" xml:space="preserve">
+    <value>• «Увімкни VPN в Обходці»
+• «Вимкни VPN в Обходці»
+• «Перевір статус Обходки»</value>
+  </data>
+  <data name="UiCfg_VoiceGeminiHint" xml:space="preserve">
+    <value>Керуйте VPN голосом через Gemini. Скажіть «Окей, Гугл» і одну з команд:</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfigured" xml:space="preserve">
+    <value>На вашому пристрої не налаштовано голосовий помічник.</value>
+  </data>
+  <data name="UiCfg_VoiceNotConfiguredShort" xml:space="preserve">
+    <value>Не налаштовано</value>
+  </data>
+  <data name="UiCfg_VoiceOpenAndroidBtn" xml:space="preserve">
+    <value>Відкрити налаштування помічника Android</value>
+  </data>
+  <data name="UiCfg_VoiceSayPrompt" xml:space="preserve">
+    <value>Скажіть «Окей, Гугл» і одну з команд:</value>
+  </data>
+  <data name="UiCfg_VoiceSettingsOff" xml:space="preserve">
+    <value>Голосове керування вимкнено в налаштуваннях.</value>
+  </data>
+  <data name="UiCfg_VoiceTitle" xml:space="preserve">
+    <value>Голосовий помічник</value>
+  </data>
+  <data name="UiDel_ItemDevices" xml:space="preserve">
+    <value>Усі прив'язані пристрої (HWID)</value>
+  </data>
+  <data name="UiDel_ItemKeys" xml:space="preserve">
+    <value>Персональні ключі шифрування та токени</value>
+  </data>
+  <data name="UiDel_ItemSubs" xml:space="preserve">
+    <value>Усі активні підписки та дні дії</value>
+  </data>
+  <data name="UiDel_Title" xml:space="preserve">
+    <value>ВИДАЛЕННЯ АКАУНТУ</value>
+  </data>
+  <data name="UiDel_Warning" xml:space="preserve">
+    <value>Ця дія незворотна. Усі дані вашого профілю буде назавжди видалено:</value>
+  </data>
+  <data name="UiDev_ActiveAt" xml:space="preserve">
+    <value>Активний: {0}</value>
+  </data>
+  <data name="UiDev_CurrentDevice" xml:space="preserve">
+    <value>Поточний пристрій</value>
+  </data>
+  <data name="UiDlg_Accept" xml:space="preserve">
+    <value>Прийняти</value>
+  </data>
+  <data name="UiDlg_Allow" xml:space="preserve">
+    <value>Дозволити</value>
+  </data>
+  <data name="UiDlg_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="UiDlg_CancelUpper" xml:space="preserve">
+    <value>СКАСУВАТИ</value>
+  </data>
+  <data name="UiDlg_Continue" xml:space="preserve">
+    <value>Продовжити</value>
+  </data>
+  <data name="UiDlg_Delete" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="UiDlg_DeleteUpper" xml:space="preserve">
+    <value>ВИДАЛИТИ</value>
+  </data>
+  <data name="UiDlg_DoneReady" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="UiDlg_Fix" xml:space="preserve">
+    <value>Виправити</value>
+  </data>
+  <data name="UiDlg_GotIt" xml:space="preserve">
+    <value>Зрозуміло</value>
+  </data>
+  <data name="UiDlg_Later" xml:space="preserve">
+    <value>Пізніше</value>
+  </data>
+  <data name="UiDlg_NoConnection" xml:space="preserve">
+    <value>Немає підключення</value>
+  </data>
+  <data name="UiDlg_OpenSettings" xml:space="preserve">
+    <value>Відкрити налаштування</value>
+  </data>
+  <data name="UiDlg_Refresh" xml:space="preserve">
+    <value>Оновити</value>
+  </data>
+  <data name="UiDlg_Update" xml:space="preserve">
+    <value>Оновити</value>
+  </data>
+  <data name="UiMain_ApplyingTheme" xml:space="preserve">
+    <value>Застосування теми...</value>
+  </data>
+  <data name="UiMain_ConfiguringVisuals" xml:space="preserve">
+    <value>Налаштування візуального оформлення</value>
+  </data>
+  <data name="UiMain_ResettingTheme" xml:space="preserve">
+    <value>Скидання теми...</value>
+  </data>
+  <data name="UiMain_RestoringSystemLook" xml:space="preserve">
+    <value>Повернення до системного оформлення</value>
+  </data>
+  <data name="UiNav_Config" xml:space="preserve">
+    <value>Конфігурація</value>
+  </data>
+  <data name="UiNav_Devices" xml:space="preserve">
+    <value>Пристрої</value>
+  </data>
+  <data name="UiNav_DevicesShort" xml:space="preserve">
+    <value>Девайси</value>
+  </data>
+  <data name="UiNav_Logout" xml:space="preserve">
+    <value>Вийти</value>
+  </data>
+  <data name="UiNav_LogoutConfirm" xml:space="preserve">
+    <value>Вийти з акаунту?</value>
+  </data>
+  <data name="UiNav_LogoutTitle" xml:space="preserve">
+    <value>Вихід</value>
+  </data>
+  <data name="UiNav_OptionsShort" xml:space="preserve">
+    <value>Опції</value>
+  </data>
+  <data name="UiNav_Profile" xml:space="preserve">
+    <value>Профіль</value>
+  </data>
+  <data name="UiNav_ReportBug" xml:space="preserve">
+    <value>Повідомити про баг</value>
+  </data>
+  <data name="UiNav_Reviews" xml:space="preserve">
+    <value>Відгуки</value>
+  </data>
+  <data name="UiNav_Settings" xml:space="preserve">
+    <value>Налаштування</value>
+  </data>
+  <data name="UiNav_Split" xml:space="preserve">
+    <value>Розділення</value>
+  </data>
+  <data name="UiNav_StatusOffline" xml:space="preserve">
+    <value>Відключено</value>
+  </data>
+  <data name="UiNav_TunnelShort" xml:space="preserve">
+    <value>Тунель</value>
+  </data>
+  <data name="UiPay_AmountRangeFx" xml:space="preserve">
+    <value>Сума поповнення має бути від {0}{1} до {0}{2}.</value>
+  </data>
+  <data name="UiPay_AmountRangeRub" xml:space="preserve">
+    <value>Сума поповнення має бути від {0} ₽ до {1:N0} ₽.</value>
+  </data>
+  <data name="UiPay_BadgeHoursBonus" xml:space="preserve">
+    <value>+{0}г БОНУС</value>
+  </data>
+  <data name="UiPay_BadgeNoBonus" xml:space="preserve">
+    <value>БЕЗ БОНУСУ</value>
+  </data>
+  <data name="UiPay_BadgePctBonus" xml:space="preserve">
+    <value>+{0}% БОНУС</value>
+  </data>
+  <data name="UiPay_BadgeZeroBonus" xml:space="preserve">
+    <value>0% БОНУС</value>
+  </data>
+  <data name="UiPay_BuyGooglePlayTemplate" xml:space="preserve">
+    <value>Купити за {0} (Google Play)</value>
+  </data>
+  <data name="UiPay_BuySimpleTemplate" xml:space="preserve">
+    <value>Купити за {0}</value>
+  </data>
+  <data name="UiPay_BuyTemplate" xml:space="preserve">
+    <value>Купити за {0} ({1})</value>
+  </data>
+  <data name="UiPay_CheckBtn" xml:space="preserve">
+    <value>Перевірити</value>
+  </data>
+  <data name="UiPay_CheckTitle" xml:space="preserve">
+    <value>Перевірка платежу</value>
+  </data>
+  <data name="UiPay_CheckingBtn" xml:space="preserve">
+    <value>Перевірка...</value>
+  </data>
+  <data name="UiPay_ConstructorSubEur" xml:space="preserve">
+    <value>Від 5 € до 100 €. Підтримка карток Європи й СНД та PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorSubRu" xml:space="preserve">
+    <value>Від 50 ₽ до 10 000 ₽. Бонус до +140% годин від 300 ₽</value>
+  </data>
+  <data name="UiPay_ConstructorSubUsd" xml:space="preserve">
+    <value>Від $5 до $100. Підтримка міжнародних карток (Visa, MC) та PayPal</value>
+  </data>
+  <data name="UiPay_ConstructorTitle" xml:space="preserve">
+    <value>КОНСТРУКТОР ТАРИФУ — ВЛАСНА СУМА</value>
+  </data>
+  <data name="UiPay_CreditFxBase" xml:space="preserve">
+    <value>Нарахуємо: {0} годин (1 од. = 100г)</value>
+  </data>
+  <data name="UiPay_CreditRubBase" xml:space="preserve">
+    <value>Нарахуємо: {0} годин (1 ₽ = 1 год.)</value>
+  </data>
+  <data name="UiPay_CreditWithBonus" xml:space="preserve">
+    <value>Нарахуємо: {0} годин ({1}г база + {2}г бонус)</value>
+  </data>
+  <data name="UiPay_DefaultSubtitle" xml:space="preserve">
+    <value>Виберіть зручний пакет годин без обмежень швидкості</value>
+  </data>
+  <data name="UiPay_DescMaxGlobal" xml:space="preserve">
+    <value>Максимальний пакет для сім'ї та всіх пристроїв (до 5 одночасно).</value>
+  </data>
+  <data name="UiPay_DescMaxRu" xml:space="preserve">
+    <value>Максимальна вигода для всіх ваших пристроїв (до 5 одночасно).</value>
+  </data>
+  <data name="UiPay_DescOptimalGlobal" xml:space="preserve">
+    <value>Найпопулярніший тариф для стримінгу, YouTube 4K та ігор.</value>
+  </data>
+  <data name="UiPay_DescOptimalRu" xml:space="preserve">
+    <value>Ідеально на кілька місяців активного стримінгу та ігор.</value>
+  </data>
+  <data name="UiPay_DescStarter" xml:space="preserve">
+    <value>Чудовий вибір для знайомства та щоденного користування.</value>
+  </data>
+  <data name="UiPay_DescStarterEur" xml:space="preserve">
+    <value>Європейська / закордонна картка або PayPal. Без обмежень.</value>
+  </data>
+  <data name="UiPay_DescStarterGlobal" xml:space="preserve">
+    <value>Міжнародні картки або PayPal. Без обмежень.</value>
+  </data>
+  <data name="UiPay_GpBasicSub" xml:space="preserve">
+    <value>250г база + 10г бонус</value>
+  </data>
+  <data name="UiPay_GpBasicTitle" xml:space="preserve">
+    <value>Базовий — 260 годин (+4%)</value>
+  </data>
+  <data name="UiPay_GpConnectError" xml:space="preserve">
+    <value>Не вдалося підключитися до Google Play Billing. Перевірте сервіси Google Play та вхід в акаунт.</value>
+  </data>
+  <data name="UiPay_GpMiniSub" xml:space="preserve">
+    <value>Легкий старт без зайвих витрат</value>
+  </data>
+  <data name="UiPay_GpMiniTitle" xml:space="preserve">
+    <value>Міні — 100 годин</value>
+  </data>
+  <data name="UiPay_GpProSub" xml:space="preserve">
+    <value>2000г база + 2700г бонус</value>
+  </data>
+  <data name="UiPay_GpProTitle" xml:space="preserve">
+    <value>Профі — 4700 годин (+135%)</value>
+  </data>
+  <data name="UiPay_GpUltraSub" xml:space="preserve">
+    <value>5000г база + 7000г бонус</value>
+  </data>
+  <data name="UiPay_GpUltraTitle" xml:space="preserve">
+    <value>Ультра — 12 000 годин (+140%)</value>
+  </data>
+  <data name="UiPay_Hit120" xml:space="preserve">
+    <value>ХІТ +120%</value>
+  </data>
+  <data name="UiPay_Hit50" xml:space="preserve">
+    <value>ХІТ +50%</value>
+  </data>
+  <data name="UiPay_HoursWithBonus" xml:space="preserve">
+    <value>{0} годин (+{1}г бонус)</value>
+  </data>
+  <data name="UiPay_InfoEur" xml:space="preserve">
+    <value>Підтримуються PayPal і картки Visa/Mastercard банків Європи, Казахстану, Узбекистану, Вірменії, Грузії та непідсанкційних банків (потрібні міжнародні платежі в EUR).</value>
+  </data>
+  <data name="UiPay_InfoRu" xml:space="preserve">
+    <value>Під час оплати СБП відкривається посилання на банк. Перевірка картки може тривати 2–15 хвилин; час нараховується автоматично.</value>
+  </data>
+  <data name="UiPay_InfoTitle" xml:space="preserve">
+    <value>Інформація про зарахування платежів</value>
+  </data>
+  <data name="UiPay_InfoUsd" xml:space="preserve">
+    <value>Підтримуються PayPal і картки Visa/Mastercard банків Європи, Казахстану, Узбекистану, Вірменії, Грузії та непідсанкційних банків (потрібні міжнародні платежі в USD).</value>
+  </data>
+  <data name="UiPay_InvoiceOpenedFmt" xml:space="preserve">
+    <value>Рахунок на {0} ({1}) відкрито у браузері. Після оплати баланс оновиться автоматично.</value>
+  </data>
+  <data name="UiPay_LinkGenFailed" xml:space="preserve">
+    <value>Не вдалося згенерувати посилання для оплати Lava.top.</value>
+  </data>
+  <data name="UiPay_MaxVip22" xml:space="preserve">
+    <value>МАКСИМУМ (VIP x2.2)</value>
+  </data>
+  <data name="UiPay_MaxVip235" xml:space="preserve">
+    <value>МАКСИМУМ (VIP x2.35)</value>
+  </data>
+  <data name="UiPay_MethodCardShort" xml:space="preserve">
+    <value>Картка</value>
+  </data>
+  <data name="UiPay_MethodGlobalCardBtn" xml:space="preserve">
+    <value>💳 Міжнародна картка</value>
+  </data>
+  <data name="UiPay_MethodRuCardBtn" xml:space="preserve">
+    <value>💳 Картка РФ</value>
+  </data>
+  <data name="UiPay_MethodRuCardShort" xml:space="preserve">
+    <value>Картка РФ</value>
+  </data>
+  <data name="UiPay_MethodSbpBtn" xml:space="preserve">
+    <value>⚡ СБП (QR / банк)</value>
+  </data>
+  <data name="UiPay_MethodSbpShort" xml:space="preserve">
+    <value>СБП</value>
+  </data>
+  <data name="UiPay_MethodsHintEur" xml:space="preserve">
+    <value>Способи оплати: Картка Європи та світу (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintGlobal" xml:space="preserve">
+    <value>Способи оплати: Міжнародна картка (Visa, Mastercard) • PayPal</value>
+  </data>
+  <data name="UiPay_MethodsHintRu" xml:space="preserve">
+    <value>Способи оплати: СБП (QR / банк) • Картки (Mir, Visa, MC)</value>
+  </data>
+  <data name="UiPay_MoreGooglePlaySub" xml:space="preserve">
+    <value>Від 100 до 12 000 годин — ціна автоматично у вашій валюті</value>
+  </data>
+  <data name="UiPay_MoreGooglePlayTitle" xml:space="preserve">
+    <value>БІЛЬШЕ ВАРІАНТІВ (GOOGLE PLAY)</value>
+  </data>
+  <data name="UiPay_OpenPayError" xml:space="preserve">
+    <value>Сталася неочікувана помилка під час відкриття сторінки оплати.</value>
+  </data>
+  <data name="UiPay_Optimal" xml:space="preserve">
+    <value>ОПТИМАЛЬНИЙ</value>
+  </data>
+  <data name="UiPay_PayBtnTemplate" xml:space="preserve">
+    <value>Оплатити {0} ({1})</value>
+  </data>
+  <data name="UiPay_PendingDesc" xml:space="preserve">
+    <value>Оплату передано в банк. Якщо статус «Обробляється», години нарахуються автоматично після клірингу (2–15 хв).</value>
+  </data>
+  <data name="UiPay_PendingTitle" xml:space="preserve">
+    <value>Очікування підтвердження оплати...</value>
+  </data>
+  <data name="UiPay_PresetChipTemplate" xml:space="preserve">
+    <value>{0} ({1}г)</value>
+  </data>
+  <data name="UiPay_PurchaseErrorFmt" xml:space="preserve">
+    <value>Помилка покупки: {0}</value>
+  </data>
+  <data name="UiPay_Starter" xml:space="preserve">
+    <value>СТАРТОВИЙ</value>
+  </data>
+  <data name="UiPay_StarterBonus50" xml:space="preserve">
+    <value>СТАРТОВИЙ (+50%)</value>
+  </data>
+  <data name="UiPay_StillProcessing" xml:space="preserve">
+    <value>Оплата ще обробляється шлюзом. Щойно вона підтвердиться, години з'являться на балансі.</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalEur" xml:space="preserve">
+    <value>Міжнародна оплата (Європа та світ): картки Visa/MC та PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGlobalUsd" xml:space="preserve">
+    <value>Міжнародна оплата для світу: картки Visa/MC та PayPal</value>
+  </data>
+  <data name="UiPay_SubtitleGooglePlay" xml:space="preserve">
+    <value>Оплата через Google Play — години не згорають, коли VPN вимкнено</value>
+  </data>
+  <data name="UiPay_SubtitleRu" xml:space="preserve">
+    <value>Оплата через СБП і картки — години не згорають, коли VPN вимкнено</value>
+  </data>
+  <data name="UiPay_Title" xml:space="preserve">
+    <value>ТАРИФНІ ПЛАНИ</value>
+  </data>
+  <data name="UiPay_UnexpectedPayError" xml:space="preserve">
+    <value>Сталася неочікувана помилка під час оплати.</value>
+  </data>
+  <data name="UiPlat_AllFilesFilter" xml:space="preserve">
+    <value>Усі файли (*.*)</value>
+  </data>
+  <data name="UiPlat_BatteryBody" xml:space="preserve">
+    <value>Для стабільної роботи VPN при вимкненому екрані дозвольте роботу без обмежень батареї.
+
+Дозволити зараз?</value>
+  </data>
+  <data name="UiPlat_BatteryTitle" xml:space="preserve">
+    <value>Фонова робота та батарея</value>
+  </data>
+  <data name="UiPlat_CertFoundDetails" xml:space="preserve">
+    <value>Знайдено в '{0}'. Відбиток: {1}</value>
+  </data>
+  <data name="UiPlat_CertStoreMachine" xml:space="preserve">
+    <value>Сховище комп'ютера</value>
+  </data>
+  <data name="UiPlat_CertStoreUser" xml:space="preserve">
+    <value>Сховище користувача</value>
+  </data>
+  <data name="UiPlat_CertSystemStoreAndroid" xml:space="preserve">
+    <value>Виявлено в системному сховищі Android</value>
+  </data>
+  <data name="UiPlat_CertTrustedStore" xml:space="preserve">
+    <value>Виявлено в довірених центрах</value>
+  </data>
+  <data name="UiPlat_CertUserStoreAndroid" xml:space="preserve">
+    <value>Встановлено у розділ 'Сертифікати користувача'</value>
+  </data>
+  <data name="UiPlat_EnableBtn" xml:space="preserve">
+    <value>Увімкнути</value>
+  </data>
+  <data name="UiPlat_ExeFilter" xml:space="preserve">
+    <value>Виконувані файли (*.exe)</value>
+  </data>
+  <data name="UiPlat_HolidayMessage" xml:space="preserve">
+    <value>З Новим роком! Увімкнути святкову тему?</value>
+  </data>
+  <data name="UiPlat_HolidayTitle" xml:space="preserve">
+    <value>З Новим роком!</value>
+  </data>
+  <data name="UiPlat_NotifChannelDesc" xml:space="preserve">
+    <value>Показує статус підключення</value>
+  </data>
+  <data name="UiPlat_PickExeTitle" xml:space="preserve">
+    <value>Виберіть виконуваний файл (.exe) для обходу VPN</value>
+  </data>
+  <data name="UiPlat_QrNoActivity" xml:space="preserve">
+    <value>Вікно застосунку недоступне для запуску сканера.</value>
+  </data>
+  <data name="UiPlat_QrPlayDownloading" xml:space="preserve">
+    <value>Модуль сканера завантажується з Google Play. Спробуйте за хвилину.</value>
+  </data>
+  <data name="UiPlat_QrStartError" xml:space="preserve">
+    <value>Помилка запуску сканера QR-коду.</value>
+  </data>
+  <data name="UiPlat_SecBadSha" xml:space="preserve">
+    <value>Контрольна сума завантаженого оновлення не збігається з релізом. Запуск заблоковано.</value>
+  </data>
+  <data name="UiPlat_SecBadSig" xml:space="preserve">
+    <value>Цифровий підпис інсталятора відсутній або пошкоджений. Запуск заблоковано.</value>
+  </data>
+  <data name="UiPlat_SecMissingSha" xml:space="preserve">
+    <value>В описі релізу відсутня обов'язкова контрольна сума SHA-256. Оновлення заблоковано.</value>
+  </data>
+  <data name="UiPlat_SecurityErrorTitle" xml:space="preserve">
+    <value>Помилка безпеки</value>
+  </data>
+  <data name="UiPlat_SystemVpnFailed" xml:space="preserve">
+    <value>Не вдалося запустити системну службу VPN.</value>
+  </data>
+  <data name="UiPlat_TileConnected" xml:space="preserve">
+    <value>Підключено</value>
+  </data>
+  <data name="UiPlat_TileDisconnected" xml:space="preserve">
+    <value>Відключено</value>
+  </data>
+  <data name="UiPlat_TunAllocFailed" xml:space="preserve">
+    <value>Система Android не змогла виділити дескриптор TUN інтерфейсу.</value>
+  </data>
+  <data name="UiPlat_TunInitError" xml:space="preserve">
+    <value>Помилка ініціалізації TUN: {0}</value>
+  </data>
+  <data name="UiPlat_TunRevoked" xml:space="preserve">
+    <value>Дозвіл VPN відкликано системою або зайнято іншим застосунком.</value>
+  </data>
+  <data name="UiPlat_UpToDate" xml:space="preserve">
+    <value>У вас встановлена найсвіжіша версія (v{0}).</value>
+  </data>
+  <data name="UiPlat_UpToDateSource" xml:space="preserve">
+    <value>У вас встановлена найсвіжіша версія v{0} ({1}).</value>
+  </data>
+  <data name="UiPlat_UpdateAvailableTitle" xml:space="preserve">
+    <value>Доступне оновлення</value>
+  </data>
+  <data name="UiPlat_UpdateDirectBody" xml:space="preserve">
+    <value>Доступна нова версія Obxodka v{0} (у вас v{1}).{2}
+
+Завантажити та встановити зараз?</value>
+  </data>
+  <data name="UiPlat_UpdateDirectTitle" xml:space="preserve">
+    <value>Оновлення Obxodka</value>
+  </data>
+  <data name="UiPlat_UpdateGpBody" xml:space="preserve">
+    <value>У Google Play доступна нова версія v{0} (у вас v{1}).{2}
+
+Оновити зараз?</value>
+  </data>
+  <data name="UiPlat_UpdateMsStoreBody" xml:space="preserve">
+    <value>У Microsoft Store доступна нова версія v{0} (у вас v{1}).{2}
+
+Відкрити сторінку в Microsoft Store?</value>
+  </data>
+  <data name="UiPlat_UpdatesTitle" xml:space="preserve">
+    <value>Оновлення</value>
+  </data>
+  <data name="UiPlat_UserDeclinedVpn" xml:space="preserve">
+    <value>Користувач відхилив запит на підключення</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyConnecting" xml:space="preserve">
+    <value>VPN Обходка вже підключається</value>
+  </data>
+  <data name="UiPlat_VoiceAlreadyOff" xml:space="preserve">
+    <value>VPN Обходка вже вимкнено</value>
+  </data>
+  <data name="UiPlat_VoiceConnectingNow" xml:space="preserve">
+    <value>VPN Обходка зараз підключається</value>
+  </data>
+  <data name="UiPlat_VoiceDisconnectingNow" xml:space="preserve">
+    <value>VPN Обходка відключається</value>
+  </data>
+  <data name="UiPlat_VoiceOff" xml:space="preserve">
+    <value>Голосове керування вимкнено в налаштуваннях Обходки</value>
+  </data>
+  <data name="UiPlat_VoiceTurnedOff" xml:space="preserve">
+    <value>VPN Обходка вимкнено</value>
+  </data>
+  <data name="UiPlat_VoiceTurningOnBg" xml:space="preserve">
+    <value>Вмикаю VPN Обходка у фоні</value>
+  </data>
+  <data name="UiPlat_VoiceUnknownCmd" xml:space="preserve">
+    <value>Невідома команда для Обходки</value>
+  </data>
+  <data name="UiPlat_VoiceWorking" xml:space="preserve">
+    <value>VPN Обходка вже працює</value>
+  </data>
+  <data name="UiPlat_VoiceWorkingLocation" xml:space="preserve">
+    <value>VPN Обходка вже працює ({0})</value>
+  </data>
+  <data name="UiPlat_WhatNew" xml:space="preserve">
+    <value>
+
+Що нового:
+{0}</value>
+  </data>
+  <data name="UiPlat_WinNotifLostBody" xml:space="preserve">
+    <value>Зв'язок із сервером втрачено. Бажаєте перепідключитися?</value>
+  </data>
+  <data name="UiPlat_WinNotifLostTitle" xml:space="preserve">
+    <value>Раптове відключення</value>
+  </data>
+  <data name="UiPlat_WinNotifReconnect" xml:space="preserve">
+    <value>Перепідключитися</value>
+  </data>
+  <data name="UiProf_AccountMgmt" xml:space="preserve">
+    <value>КЕРУВАННЯ АКАУНТОМ</value>
+  </data>
+  <data name="UiProf_ActivateBtn" xml:space="preserve">
+    <value>Активувати</value>
+  </data>
+  <data name="UiProf_AdBlockActiveRules" xml:space="preserve">
+    <value>L3 фільтрація активна (активних правил: {0:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockActiveStats" xml:space="preserve">
+    <value>L3 фільтрація активна ({0:N0} правил, заблоковано: {1:N0})</value>
+  </data>
+  <data name="UiProf_AdBlockDesc" xml:space="preserve">
+    <value>L3 фільтрація реклами та трекерів</value>
+  </data>
+  <data name="UiProf_AdBlockTitle" xml:space="preserve">
+    <value>Блокування реклами</value>
+  </data>
+  <data name="UiProf_BalanceHeader" xml:space="preserve">
+    <value>БАЛАНС</value>
+  </data>
+  <data name="UiProf_BankProcessingHint" xml:space="preserve">
+    <value>Після оплати банківська обробка займає 2–15 хвилин. Години нараховуються автоматично.</value>
+  </data>
+  <data name="UiProf_DeleteAccount" xml:space="preserve">
+    <value>Видалити акаунт</value>
+  </data>
+  <data name="UiProf_GoogleAccount" xml:space="preserve">
+    <value>GOOGLE АКАУНТ</value>
+  </data>
+  <data name="UiProf_LockVpnHint" xml:space="preserve">
+    <value>Зміна налаштування можлива лише при вимкненому VPN.</value>
+  </data>
+  <data name="UiProf_PrivacyHeader" xml:space="preserve">
+    <value>ПРИВАТНІСТЬ І ФІЛЬТРАЦІЯ</value>
+  </data>
+  <data name="UiProf_PromoDesc" xml:space="preserve">
+    <value>Активуйте промокод або запросіть друга (+24 години бонусу)</value>
+  </data>
+  <data name="UiProf_PromoPlaceholder" xml:space="preserve">
+    <value>Введіть промокод або код друга...</value>
+  </data>
+  <data name="UiProf_PromoTitle" xml:space="preserve">
+    <value>Промокод і реферальна програма</value>
+  </data>
+  <data name="UiProf_ProviderAccount" xml:space="preserve">
+    <value>{0} АКАУНТ</value>
+  </data>
+  <data name="UiProf_SignOutAccount" xml:space="preserve">
+    <value>Вийти з акаунту</value>
+  </data>
+  <data name="UiProf_SubHeader" xml:space="preserve">
+    <value>ПІДПИСКА</value>
+  </data>
+  <data name="UiProf_TelemetryDesc" xml:space="preserve">
+    <value>Надсилати анонімну статистику помилок</value>
+  </data>
+  <data name="UiProf_TelemetryTitle" xml:space="preserve">
+    <value>Телеметрія</value>
+  </data>
+  <data name="UiProf_TopUpBtn" xml:space="preserve">
+    <value>Поповнити</value>
+  </data>
+  <data name="UiProf_UntilDate" xml:space="preserve">
+    <value>до {0}</value>
+  </data>
+  <data name="UiProf_ZeroBalance" xml:space="preserve">
+    <value>0г 00х</value>
+  </data>
+  <data name="UiProf_ZeroBalanceSec" xml:space="preserve">
+    <value>0г 00х 00с</value>
+  </data>
+  <data name="UiSplit_ActiveAppsCount" xml:space="preserve">
+    <value>{0} дод.</value>
+  </data>
+  <data name="UiSplit_ActiveBadge" xml:space="preserve">
+    <value>Активно</value>
+  </data>
+  <data name="UiSplit_ActiveBypassHeader" xml:space="preserve">
+    <value>УВІМКНЕНІ В ОБХІД (ШВИДКЕ ВИМКНЕННЯ)</value>
+  </data>
+  <data name="UiSplit_ActiveRoutesHeader" xml:space="preserve">
+    <value>АКТИВНІ МАРШРУТИ В ОБХІД VPN</value>
+  </data>
+  <data name="UiSplit_AddUpper" xml:space="preserve">
+    <value>ДОДАТИ</value>
+  </data>
+  <data name="UiSplit_CannotExcludeApp" xml:space="preserve">
+    <value>Не можна додати застосунок obxodka до списку винятків.</value>
+  </data>
+  <data name="UiSplit_CannotExcludeDomain" xml:space="preserve">
+    <value>Не можна додати домени або ресурси obxodka до списку винятків.</value>
+  </data>
+  <data name="UiSplit_CustomDomainsHeader" xml:space="preserve">
+    <value>ВЛАСНІ ДОМЕНИ ТА IP-АДРЕСИ В ОБХІД VPN</value>
+  </data>
+  <data name="UiSplit_DomainPlaceholder" xml:space="preserve">
+    <value>Введіть домен (mybank.ru) або IP (1.2.3.4)...</value>
+  </data>
+  <data name="UiSplit_EmptyCustomDomains" xml:space="preserve">
+    <value>Поки що немає власних доменів чи IP-адрес.</value>
+  </data>
+  <data name="UiSplit_FilterAll" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="UiSplit_FilterAllCount" xml:space="preserve">
+    <value>Усі ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedCount" xml:space="preserve">
+    <value>В обході ({0})</value>
+  </data>
+  <data name="UiSplit_FilterBypassedEmpty" xml:space="preserve">
+    <value>В обході (0)</value>
+  </data>
+  <data name="UiSplit_InvalidDomainHint" xml:space="preserve">
+    <value>Введіть коректний домен (наприклад, mybank.ru) або IPv4.</value>
+  </data>
+  <data name="UiSplit_LockBanner" xml:space="preserve">
+    <value>VPN активний — вимкніть його для зміни правил розділення.</value>
+  </data>
+  <data name="UiSplit_MoreChips" xml:space="preserve">
+    <value>+{0} ще</value>
+  </data>
+  <data name="UiSplit_RefreshUpper" xml:space="preserve">
+    <value>ОНОВИТИ</value>
+  </data>
+  <data name="UiSplit_RoutesCount" xml:space="preserve">
+    <value>{0} маршр.</value>
+  </data>
+  <data name="UiSplit_RoutesHint" xml:space="preserve">
+    <value>Маршрути з'являться автоматично після підключення VPN і відкриття обраних сайтів або застосунків.</value>
+  </data>
+  <data name="UiSplit_RoutesWaiting" xml:space="preserve">
+    <value>Очікування трафіку: маршрути додаються миттєво при зверненні до обраних сайтів або застосунків.</value>
+  </data>
+  <data name="UiSplit_RuCatsHeader" xml:space="preserve">
+    <value>КАТЕГОРІЇ СЕРВІСІВ РФ (В ОБХІД VPN)</value>
+  </data>
+  <data name="UiSplit_RuFullAlwaysOn" xml:space="preserve">
+    <value>Повний обхід РФ (завжди ввімкнено)</value>
+  </data>
+  <data name="UiSplit_RuSubnetsDefault" xml:space="preserve">
+    <value>ru_subnets.bin (7 416 підмереж РФ) • усі домени .RU, .РФ, .SU і .YANDEX</value>
+  </data>
+  <data name="UiSplit_RuSubnetsSynced" xml:space="preserve">
+    <value>ru_subnets.bin (7 416 підмереж РФ) • .RU/.РФ/.SU • +{0} доменів category-ru</value>
+  </data>
+  <data name="UiSplit_SearchPlaceholder" xml:space="preserve">
+    <value>Пошук за назвою або .exe / пакетом...</value>
+  </data>
+  <data name="UiSplit_SmartBrowserDesc" xml:space="preserve">
+    <value>Обрані сервіси й домени відкриваються напряму без вимкнення VPN.</value>
+  </data>
+  <data name="UiSplit_SmartBrowserTitle" xml:space="preserve">
+    <value>Розумна маршрутизація всередині браузера</value>
+  </data>
+  <data name="UiSplit_TabApps" xml:space="preserve">
+    <value>Застосунки (.exe)</value>
+  </data>
+  <data name="UiSplit_TabSites" xml:space="preserve">
+    <value>Сайти та Сервіси РФ</value>
+  </data>
+  <data name="UiSplit_TabSitesCount" xml:space="preserve">
+    <value>Сайти та Сервіси РФ ({0})</value>
+  </data>
+  <data name="UiSplit_Title" xml:space="preserve">
+    <value>Розділення трафіку</value>
+  </data>
+  <data name="UiTheme_ActiveBadge" xml:space="preserve">
+    <value>Активна</value>
+  </data>
+  <data name="UiTheme_AlreadyActive" xml:space="preserve">
+    <value>Тема вже активна</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveDesc" xml:space="preserve">
+    <value>Не ставити відео та ефекти на паузу при втраті фокуса чи згортанні</value>
+  </data>
+  <data name="UiTheme_AlwaysActiveTitle" xml:space="preserve">
+    <value>Завжди активні ефекти та відео</value>
+  </data>
+  <data name="UiTheme_AmbientDesc" xml:space="preserve">
+    <value>Зациклена атмосфера теми при відкритому вікні</value>
+  </data>
+  <data name="UiTheme_AmbientTitle" xml:space="preserve">
+    <value>Фоновий ембієнт теми</value>
+  </data>
+  <data name="UiTheme_ApplyShort" xml:space="preserve">
+    <value>Застосувати</value>
+  </data>
+  <data name="UiTheme_ApplyTheme" xml:space="preserve">
+    <value>Застосувати тему</value>
+  </data>
+  <data name="UiTheme_AuthorFmt" xml:space="preserve">
+    <value>Автор: {0}</value>
+  </data>
+  <data name="UiTheme_BadgeFrame" xml:space="preserve">
+    <value>Рамка</value>
+  </data>
+  <data name="UiTheme_BadgeParticles" xml:space="preserve">
+    <value>Частинки</value>
+  </data>
+  <data name="UiTheme_BadgeShaders" xml:space="preserve">
+    <value>Шейдери</value>
+  </data>
+  <data name="UiTheme_BadgeSounds" xml:space="preserve">
+    <value>Звуки</value>
+  </data>
+  <data name="UiTheme_CardOpacityDesc" xml:space="preserve">
+    <value>Налаштування прозорості інтерфейсу для перегляду фону теми</value>
+  </data>
+  <data name="UiTheme_CardOpacityTitle" xml:space="preserve">
+    <value>Прозорість карток</value>
+  </data>
+  <data name="UiTheme_CatalogErrFmt" xml:space="preserve">
+    <value>Помилка завантаження каталогу тем: {0}</value>
+  </data>
+  <data name="UiTheme_CatalogUnavailable" xml:space="preserve">
+    <value>Каталог тем тимчасово недоступний або порожній.</value>
+  </data>
+  <data name="UiTheme_ClickDesc" xml:space="preserve">
+    <value>Озвучування натискань на кнопки й перемикачі</value>
+  </data>
+  <data name="UiTheme_ClickTitle" xml:space="preserve">
+    <value>Звуки кліків миші</value>
+  </data>
+  <data name="UiTheme_Community" xml:space="preserve">
+    <value>Спільнота</value>
+  </data>
+  <data name="UiTheme_CustomDescFallback" xml:space="preserve">
+    <value>Кастомна тема оформлення Obxodka.</value>
+  </data>
+  <data name="UiTheme_DeleteConfirm" xml:space="preserve">
+    <value>Ви впевнені, що хочете видалити тему '{0}' із пристрою?</value>
+  </data>
+  <data name="UiTheme_DeleteFailed" xml:space="preserve">
+    <value>Не вдалося видалити тему.</value>
+  </data>
+  <data name="UiTheme_DeleteTip" xml:space="preserve">
+    <value>Видалити тему</value>
+  </data>
+  <data name="UiTheme_DeleteTitle" xml:space="preserve">
+    <value>Видалення теми</value>
+  </data>
+  <data name="UiTheme_Download" xml:space="preserve">
+    <value>Завантажити</value>
+  </data>
+  <data name="UiTheme_DownloadAndApply" xml:space="preserve">
+    <value>Завантажити та застосувати</value>
+  </data>
+  <data name="UiTheme_DownloadErrStatus" xml:space="preserve">
+    <value>Помилка завантаження теми: {0}</value>
+  </data>
+  <data name="UiTheme_DownloadErrTitle" xml:space="preserve">
+    <value>Помилка завантаження теми</value>
+  </data>
+  <data name="UiTheme_DownloadErrorStatus" xml:space="preserve">
+    <value>Помилка завантаження</value>
+  </data>
+  <data name="UiTheme_DownloadFailedFallback" xml:space="preserve">
+    <value>Не вдалося завантажити тему.</value>
+  </data>
+  <data name="UiTheme_Downloading" xml:space="preserve">
+    <value>Завантаження...</value>
+  </data>
+  <data name="UiTheme_DownloadingPct" xml:space="preserve">
+    <value>Завантаження {0}%</value>
+  </data>
+  <data name="UiTheme_EmptyFilters" xml:space="preserve">
+    <value>Нічого не знайдено за вибраними фільтрами.</value>
+  </data>
+  <data name="UiTheme_EmptyInstalled" xml:space="preserve">
+    <value>У вас поки немає встановлених тем.
+Перейдіть на вкладку «Спільнота», щоб вибрати та завантажити теми!</value>
+  </data>
+  <data name="UiTheme_ExceptionFmt" xml:space="preserve">
+    <value>Виняток: {0}</value>
+  </data>
+  <data name="UiTheme_FilterAnim" xml:space="preserve">
+    <value>Анімація</value>
+  </data>
+  <data name="UiTheme_FilterSound" xml:space="preserve">
+    <value>Звук</value>
+  </data>
+  <data name="UiTheme_FilterVideo" xml:space="preserve">
+    <value>Відео</value>
+  </data>
+  <data name="UiTheme_FramesDesc" xml:space="preserve">
+    <value>Рамка екрана, кутові елементи та обрамлення карток</value>
+  </data>
+  <data name="UiTheme_FramesTitle" xml:space="preserve">
+    <value>Декоративні рамки</value>
+  </data>
+  <data name="UiTheme_GlowDesc" xml:space="preserve">
+    <value>Налаштування яскравості неонової аури та кристала</value>
+  </data>
+  <data name="UiTheme_GlowTitle" xml:space="preserve">
+    <value>Інтенсивність неонового світіння</value>
+  </data>
+  <data name="UiTheme_Installed" xml:space="preserve">
+    <value>Встановлені</value>
+  </data>
+  <data name="UiTheme_InstalledCount" xml:space="preserve">
+    <value>Встановлені ({0})</value>
+  </data>
+  <data name="UiTheme_Official" xml:space="preserve">
+    <value>Офіційна</value>
+  </data>
+  <data name="UiTheme_OfficialTip" xml:space="preserve">
+    <value>Офіційна перевірена тема команди розробників OctoCore</value>
+  </data>
+  <data name="UiTheme_ParallaxDesc" xml:space="preserve">
+    <value>Тонке зміщення фонового зображення за курсором миші</value>
+  </data>
+  <data name="UiTheme_ParallaxTitle" xml:space="preserve">
+    <value>Паралакс і рух шпалер</value>
+  </data>
+  <data name="UiTheme_ParticlesDesc" xml:space="preserve">
+    <value>Анімовані частинки (пелюстки сакури, сніжинки, зірки)</value>
+  </data>
+  <data name="UiTheme_ParticlesTitle" xml:space="preserve">
+    <value>Жива анімація та частинки</value>
+  </data>
+  <data name="UiTheme_PreviewAnimBtn" xml:space="preserve">
+    <value>Анімована кнопка</value>
+  </data>
+  <data name="UiTheme_PreviewShaders" xml:space="preserve">
+    <value>Екранні шейдери</value>
+  </data>
+  <data name="UiTheme_PreviewSoundPack" xml:space="preserve">
+    <value>Звуковий пакет</value>
+  </data>
+  <data name="UiTheme_PreviewTip" xml:space="preserve">
+    <value>Попередній перегляд теми</value>
+  </data>
+  <data name="UiTheme_PreviewVideoBg" xml:space="preserve">
+    <value>Відео-фон</value>
+  </data>
+  <data name="UiTheme_ReportSent" xml:space="preserve">
+    <value>Скаргу на тему '{0}' надіслано на модерацію. Дякуємо за допомогу спільноті!</value>
+  </data>
+  <data name="UiTheme_ReportTip" xml:space="preserve">
+    <value>Поскаржитися на тему</value>
+  </data>
+  <data name="UiTheme_ReportTitle" xml:space="preserve">
+    <value>Скарга на тему</value>
+  </data>
+  <data name="UiTheme_Reset" xml:space="preserve">
+    <value>Скинути тему</value>
+  </data>
+  <data name="UiTheme_SearchPlaceholder" xml:space="preserve">
+    <value>Пошук тем (сакура, neon, cyberpunk, dark)...</value>
+  </data>
+  <data name="UiTheme_SeasonalDesc" xml:space="preserve">
+    <value>Зимовий сніг, святкові іконки та новорічна тема за датою</value>
+  </data>
+  <data name="UiTheme_SeasonalTitle" xml:space="preserve">
+    <value>Сезонні ефекти та іконки</value>
+  </data>
+  <data name="UiTheme_SfxDesc" xml:space="preserve">
+    <value>Відтворення звуків кліку та підключення</value>
+  </data>
+  <data name="UiTheme_SfxTitle" xml:space="preserve">
+    <value>Звукові ефекти теми</value>
+  </data>
+  <data name="UiTheme_SfxVolTitle" xml:space="preserve">
+    <value>Гучність звукових ефектів</value>
+  </data>
+  <data name="UiTheme_Subtitle" xml:space="preserve">
+    <value>Кастомізація застосунку та живі теми</value>
+  </data>
+  <data name="UiTheme_SyncGitHubTip" xml:space="preserve">
+    <value>Синхронізувати з GitHub</value>
+  </data>
+  <data name="UiTheme_UnknownDownloadErr" xml:space="preserve">
+    <value>Невідома помилка завантаження</value>
+  </data>
+  <data name="UiTheme_UnknownUpdateErr" xml:space="preserve">
+    <value>Невідома помилка під час оновлення</value>
+  </data>
+  <data name="UiTheme_UpdateAvailTip" xml:space="preserve">
+    <value>Доступне оновлення до версії v{0}</value>
+  </data>
+  <data name="UiTheme_UpdateBtnFmt" xml:space="preserve">
+    <value>Оновити (v{0})</value>
+  </data>
+  <data name="UiTheme_UpdateErrStatus" xml:space="preserve">
+    <value>Помилка оновлення теми: {0}</value>
+  </data>
+  <data name="UiTheme_UpdateErrTitle" xml:space="preserve">
+    <value>Помилка оновлення теми</value>
+  </data>
+  <data name="UiTheme_UpdateTitle" xml:space="preserve">
+    <value>Оновлення теми</value>
+  </data>
+  <data name="UiTheme_Updated" xml:space="preserve">
+    <value>Тему '{0}' успішно оновлено до версії v{1}!</value>
+  </data>
+  <data name="UiTheme_UpdatedApplied" xml:space="preserve">
+    <value>Тему '{0}' оновлено до v{1} і застосовано!</value>
+  </data>
+  <data name="UiTheme_Updating" xml:space="preserve">
+    <value>Оновлення...</value>
+  </data>
+  <data name="UiTheme_UpdatingPct" xml:space="preserve">
+    <value>Оновлення {0}%</value>
+  </data>
+  <data name="UiTheme_VideoDesc" xml:space="preserve">
+    <value>Відтворювати живе відео на фоні замість картинки</value>
+  </data>
+  <data name="UiTheme_VideoTitle" xml:space="preserve">
+    <value>Відео-фон теми</value>
+  </data>
+  <data name="UiVpn_AssistantDisabledConfirm" xml:space="preserve">
+    <value>Голосове керування через Google Gemini та Samsung Bixby зараз вимкнено в налаштуваннях додатка.
+
+Відкрити налаштування Obxodka?</value>
+  </data>
+  <data name="UiVpn_CannotConnect" xml:space="preserve">
+    <value>Не вдалося встановити з'єднання із сервером.</value>
+  </data>
+  <data name="UiVpn_CertHowToAndroid" xml:space="preserve">
+    <value>Як видалити:
+1. У налаштуваннях виберіть «Надійні сертифікати».
+2. Перейдіть на вкладку «Користувач».
+3. Натисніть на сертифікат і виберіть «Видалити».</value>
+  </data>
+  <data name="UiVpn_CertHowToWindows" xml:space="preserve">
+    <value>Як видалити:
+1. У вікні «certmgr» розкрийте «Довірені кореневі центри сертифікації» -&gt; «Сертифікати».
+2. Знайдіть сертифікат, натисніть правою кнопкою -&gt; «Видалити».</value>
+  </data>
+  <data name="UiVpn_CertMissingRelogin" xml:space="preserve">
+    <value>Сертифікат VPN відсутній. Увійдіть знову.</value>
+  </data>
+  <data name="UiVpn_CertVerifyFailed" xml:space="preserve">
+    <value>Помилка перевірки сертифіката безпеки сервера. Оновіть список серверів.</value>
+  </data>
+  <data name="UiVpn_ConnTimeout" xml:space="preserve">
+    <value>Не вдалося підключитися до сервера (таймаут відповіді).
+
+Можливі причини:
+• Блокування TLS/протоколу провайдером
+• Нестабільний інтернет
+
+Спробуйте ще раз.</value>
+  </data>
+  <data name="UiVpn_CopiedBadge" xml:space="preserve">
+    <value>{0} скопійовано!</value>
+  </data>
+  <data name="UiVpn_Counting" xml:space="preserve">
+    <value>Рахуємо...</value>
+  </data>
+  <data name="UiVpn_DisclosureBody" xml:space="preserve">
+    <value>Застосунок Obxodka використовує службу Android VpnService для створення захищеного зашифрованого тунелю.
+
+• Ми не зберігаємо історію відвідувань, мережеві логи чи особисті дані.
+• Усі дані передаються у зашифрованому вигляді.
+
+Чи погоджуєтеся ви використовувати VPN-з'єднання?</value>
+  </data>
+  <data name="UiVpn_DisclosureTitle" xml:space="preserve">
+    <value>Захист і використання VPN</value>
+  </data>
+  <data name="UiVpn_Download" xml:space="preserve">
+    <value>Отримано</value>
+  </data>
+  <data name="UiVpn_Duration" xml:space="preserve">
+    <value>Час</value>
+  </data>
+  <data name="UiVpn_GenericToggleError" xml:space="preserve">
+    <value>Сталася помилка під час підключення/відключення</value>
+  </data>
+  <data name="UiVpn_KeyExpired" xml:space="preserve">
+    <value>Термін дії ключа вичерпано або пристрій не авторизовано. Увійдіть знову.</value>
+  </data>
+  <data name="UiVpn_LimitTitle" xml:space="preserve">
+    <value>Ліміт</value>
+  </data>
+  <data name="UiVpn_LogSavedHint" xml:space="preserve">
+    <value>
+
+Детальний лог збережено в:
+{0}</value>
+  </data>
+  <data name="UiVpn_LoginRequiredAssistantBody" xml:space="preserve">
+    <value>Увійдіть в акаунт Obxodka, щоб вмикати VPN зі шторки або голосом.</value>
+  </data>
+  <data name="UiVpn_LoginRequiredTitle" xml:space="preserve">
+    <value>Потрібен вхід</value>
+  </data>
+  <data name="UiVpn_MitmBody" xml:space="preserve">
+    <value>На пристрої встановлено сторонній кореневий сертифікат:
+«{0}»
+
+УВАГА: Поза VPN цей сертифікат дозволяє розшифровувати HTTPS-трафік і перехоплювати паролі.
+
+{1}
+
+Відкрити налаштування для видалення?</value>
+  </data>
+  <data name="UiVpn_MitmTitle" xml:space="preserve">
+    <value>Виявлено сертифікат перехоплення!</value>
+  </data>
+  <data name="UiVpn_NetFailureTitle" xml:space="preserve">
+    <value>Збій мережі</value>
+  </data>
+  <data name="UiVpn_NoAvailableTime" xml:space="preserve">
+    <value>Немає доступного часу.</value>
+  </data>
+  <data name="UiVpn_NoInternetBody" xml:space="preserve">
+    <value>Пристрій підключено до мережі, але вихід в інтернет відсутній.
+
+Можливо, закінчився баланс тарифу, потрібна авторизація Wi-Fi або збій у провайдера.
+
+Перевірте з'єднання і спробуйте ще раз.</value>
+  </data>
+  <data name="UiVpn_NoInternetTitle" xml:space="preserve">
+    <value>Немає доступу до інтернету</value>
+  </data>
+  <data name="UiVpn_NoNetworkBody" xml:space="preserve">
+    <value>На пристрої відсутній доступ до інтернету (Wi-Fi або мережевий кабель вимкнено).
+
+Перевірте підключення та спробуйте знову.</value>
+  </data>
+  <data name="UiVpn_NoNetworkBodyMobile" xml:space="preserve">
+    <value>Відсутнє підключення до мережі (Wi-Fi або мобільна мережа вимкнені).
+
+Перевірте доступ до інтернету та спробуйте знову.</value>
+  </data>
+  <data name="UiVpn_NoNetworkTitle" xml:space="preserve">
+    <value>Немає підключення до мережі</value>
+  </data>
+  <data name="UiVpn_RefreshServers" xml:space="preserve">
+    <value>Оновити список</value>
+  </data>
+  <data name="UiVpn_SelectServerFallback" xml:space="preserve">
+    <value>Виберіть сервер</value>
+  </data>
+  <data name="UiVpn_ServerListEmpty" xml:space="preserve">
+    <value>Список серверів порожній</value>
+  </data>
+  <data name="UiVpn_ServerListFailedRetry" xml:space="preserve">
+    <value>Не вдалося отримати список серверів. Перевірте інтернет і натисніть СТАРТ.</value>
+  </data>
+  <data name="UiVpn_ServerNotFound" xml:space="preserve">
+    <value>Не вдалося знайти сервер. Перевірте підключення до інтернету.</value>
+  </data>
+  <data name="UiVpn_ServerOnline" xml:space="preserve">
+    <value>Онлайн</value>
+  </data>
+  <data name="UiVpn_ServerSelect" xml:space="preserve">
+    <value>Вибір сервера</value>
+  </data>
+  <data name="UiVpn_ServerSelectPrompt" xml:space="preserve">
+    <value>Виберіть оптимальну локацію для підключення:</value>
+  </data>
+  <data name="UiVpn_SessionExpiredRelogin" xml:space="preserve">
+    <value>Сесія закінчилася. Увійдіть знову.</value>
+  </data>
+  <data name="UiVpn_SwitchServerFailed" xml:space="preserve">
+    <value>Не вдалося перемкнути сервер: {0}</value>
+  </data>
+  <data name="UiVpn_SwitchServerTitle" xml:space="preserve">
+    <value>Зміна сервера</value>
+  </data>
+  <data name="UiVpn_Switching" xml:space="preserve">
+    <value>Перемикання...</value>
+  </data>
+  <data name="UiVpn_SwitchingServer" xml:space="preserve">
+    <value>Зміна сервера...</value>
+  </data>
+  <data name="UiVpn_TapToRefresh" xml:space="preserve">
+    <value>Натисніть для оновлення</value>
+  </data>
+  <data name="UiVpn_TempUnavailable" xml:space="preserve">
+    <value>Сервер тимчасово недоступний або зв'язок обірвався.
+
+Перевірте інтернет або спробуйте ще раз.</value>
+  </data>
+  <data name="UiVpn_ThirdPartyPrompt" xml:space="preserve">
+    <value>Виявлено сторонній VPN ({0}).
+
+Якщо ви вже вимкнули його, Обходка нейтралізує адаптер і підключиться.
+
+Продовжити?</value>
+  </data>
+  <data name="UiVpn_ThirdPartyTitle" xml:space="preserve">
+    <value>Сторонній VPN</value>
+  </data>
+  <data name="UiVpn_TimeExpiredBody" xml:space="preserve">
+    <value>У вас закінчився доступний час балансу.
+
+Поповніть баланс, щоб знову ввімкнути VPN.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredShort" xml:space="preserve">
+    <value>Час дії тарифу закінчився. Поповніть баланс.</value>
+  </data>
+  <data name="UiVpn_TimeExpiredTitle" xml:space="preserve">
+    <value>Закінчився час</value>
+  </data>
+  <data name="UiVpn_TopUpBalanceBtn" xml:space="preserve">
+    <value>Поповнити баланс</value>
+  </data>
+  <data name="UiVpn_Traffic" xml:space="preserve">
+    <value>Трафік</value>
+  </data>
+  <data name="UiVpn_Upload" xml:space="preserve">
+    <value>Надіслано</value>
+  </data>
+  <data name="Vpn_AllProtos0Rx" xml:space="preserve">
+    <value>Не вдалося встановити двостороннє з'єднання (0 RX) за жодним із протоколів.</value>
+  </data>
+  <data name="Vpn_ApplyingNetworkSettings" xml:space="preserve">
+    <value>Застосування налаштувань мережі...</value>
+  </data>
+  <data name="Vpn_BuildingRoute" xml:space="preserve">
+    <value>Побудова маршруту через {0}...</value>
+  </data>
+  <data name="Vpn_CertMissingRelogin" xml:space="preserve">
+    <value>Сертифікат VPN відсутній. Будь ласка, увійдіть знову.</value>
+  </data>
+  <data name="Vpn_CertOldRelogin" xml:space="preserve">
+    <value>Виявлено застарілий сертифікат. Будь ласка, увійдіть знову.</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedDuplex" xml:space="preserve">
+    <value>Зв'язок підтверджено (надіслано {0} Б, отримано {1} Б)! Активація...</value>
+  </data>
+  <data name="Vpn_ChannelVerifiedSecureDuplex" xml:space="preserve">
+    <value>Зв'язок підтверджено (надіслано {0} Б, отримано {1} Б)! Захищене з'єднання встановлено.</value>
+  </data>
+  <data name="Vpn_CheckingChannelDuplex" xml:space="preserve">
+    <value>Перевірка каналу (надсилання та прийом)...</value>
+  </data>
+  <data name="Vpn_CheckingInternetAndDns" xml:space="preserve">
+    <value>Перевірка доступу до інтернету та DNS...</value>
+  </data>
+  <data name="Vpn_CheckingTunnelReadiness" xml:space="preserve">
+    <value>Перевірка готовності тунелю (TX/RX)...</value>
+  </data>
+  <data name="Vpn_CleaningOldSettings" xml:space="preserve">
+    <value>Очищення старих налаштувань мережі...</value>
+  </data>
+  <data name="Vpn_ConnectAction" xml:space="preserve">
+    <value>ПІДКЛЮЧИТИ</value>
+  </data>
+  <data name="Vpn_ConnectErrorFmt" xml:space="preserve">
+    <value>Помилка підключення: {0}</value>
+  </data>
+  <data name="Vpn_Connected" xml:space="preserve">
+    <value>У мережі</value>
+  </data>
+  <data name="Vpn_Connecting" xml:space="preserve">
+    <value>Підключення...</value>
+  </data>
+  <data name="Vpn_ConnectingToNode" xml:space="preserve">
+    <value>Підключення до {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingToServer" xml:space="preserve">
+    <value>Підключення до сервера {0}:{1}...</value>
+  </data>
+  <data name="Vpn_ConnectingViaCloudflareShield" xml:space="preserve">
+    <value>Підключення через Cloudflare Shield (хмарне маскування)...</value>
+  </data>
+  <data name="Vpn_ConnectingViaVoileStream" xml:space="preserve">
+    <value>Підключення через багатопроменевий Voile Stream (прямий канал)...</value>
+  </data>
+  <data name="Vpn_ConnectingWithProtocol" xml:space="preserve">
+    <value>Підключення до {0}:{1} ({2})...</value>
+  </data>
+  <data name="Vpn_ConnectionFailed" xml:space="preserve">
+    <value>Помилка: {0}</value>
+  </data>
+  <data name="Vpn_ConnectionRestored" xml:space="preserve">
+    <value>[SMART CONNECT] З'єднання відновлено!</value>
+  </data>
+  <data name="Vpn_ConnectionRestoredTls" xml:space="preserve">
+    <value>[SMART CONNECT] З'єднання відновлено через TCP/TLS!</value>
+  </data>
+  <data name="Vpn_DefaultConnectionError" xml:space="preserve">
+    <value>Помилка підключення</value>
+  </data>
+  <data name="Vpn_DisconnectAction" xml:space="preserve">
+    <value>ВІДКЛЮЧИТИ</value>
+  </data>
+  <data name="Vpn_Disconnected" xml:space="preserve">
+    <value>Не в мережі</value>
+  </data>
+  <data name="Vpn_Disconnecting" xml:space="preserve">
+    <value>Відключення...</value>
+  </data>
+  <data name="Vpn_DisconnectingVpn" xml:space="preserve">
+    <value>Відключення VPN...</value>
+  </data>
+  <data name="Vpn_DnsFailureDetected" xml:space="preserve">
+    <value>Виявлено збій системного DNS. Автовідновлення серверів...</value>
+  </data>
+  <data name="Vpn_DnsRestoredSuccessfully" xml:space="preserve">
+    <value>Системний DNS успішно відновлено (Яндекс / Cloudflare).</value>
+  </data>
+  <data name="Vpn_DomainRoute" xml:space="preserve">
+    <value>[DOMAINS] Маршрутизація через: {0}</value>
+  </data>
+  <data name="Vpn_DownlinkChecking" xml:space="preserve">
+    <value>Перевірка з'єднання із сервером (отримано {0} Б)...</value>
+  </data>
+  <data name="Vpn_DownlinkCheckingDuplex" xml:space="preserve">
+    <value>Перевірка каналу (надіслано {0} Б, отримано {1} Б)...</value>
+  </data>
+  <data name="Vpn_DownlinkVerified" xml:space="preserve">
+    <value>Зв'язок підтверджено (отримано {0} Б)! Активація...</value>
+  </data>
+  <data name="Vpn_DownlinkVerifiedSecure" xml:space="preserve">
+    <value>Зв'язок підтверджено (отримано {0} Б)! Захищене з'єднання встановлено.</value>
+  </data>
+  <data name="Vpn_EnablingDnsProtection" xml:space="preserve">
+    <value>Увімкнення захисту від витоку DNS...</value>
+  </data>
+  <data name="Vpn_HandshakeTimeout" xml:space="preserve">
+    <value>Таймаут підключення: сервер {0}:{1} не відповів на TLS хендшейк.</value>
+  </data>
+  <data name="Vpn_InitializingAdapter" xml:space="preserve">
+    <value>Ініціалізація адаптера ({0})...</value>
+  </data>
+  <data name="Vpn_InitializingWintunAdapter" xml:space="preserve">
+    <value>Ініціалізація віртуального адаптера Wintun...</value>
+  </data>
+  <data name="Vpn_InternetAndDnsHealthy" xml:space="preserve">
+    <value>Інтернет і системний DNS працюють нормально.</value>
+  </data>
+  <data name="Vpn_InvalidServerIp" xml:space="preserve">
+    <value>Отримано некоректну IP-адресу від сервера.</value>
+  </data>
+  <data name="Vpn_IpAcquiring" xml:space="preserve">
+    <value>Отримання...</value>
+  </data>
+  <data name="Vpn_IpAssigned" xml:space="preserve">
+    <value>Отримано IP: {0}</value>
+  </data>
+  <data name="Vpn_IpNotAssigned" xml:space="preserve">
+    <value>Не призначено</value>
+  </data>
+  <data name="Vpn_KillSwitchBlockingReconnectFailed" xml:space="preserve">
+    <value>Не вдалося відновити зв'язок. Kill Switch блокує витік IP. Натисніть «Стоп» для вимкнення.</value>
+  </data>
+  <data name="Vpn_MainNodeUnavailableDirectly" xml:space="preserve">
+    <value>Основний вузол недоступний напряму, пробуємо резервні шляхи...</value>
+  </data>
+  <data name="Vpn_MtuHoleFound" xml:space="preserve">
+    <value>Знайдено вікно MTU: {0} Б</value>
+  </data>
+  <data name="Vpn_MtuHoleFoundWithPing" xml:space="preserve">
+    <value>Знайдено вікно MTU: {0} Б (пінг {1} мс)</value>
+  </data>
+  <data name="Vpn_MtuLocked" xml:space="preserve">
+    <value>MTU зафіксовано: {0} Б</value>
+  </data>
+  <data name="Vpn_MtuSyncingWithServer" xml:space="preserve">
+    <value>Синхронізація MTU із сервером ({0} Б)...</value>
+  </data>
+  <data name="Vpn_NoIncomingTraffic" xml:space="preserve">
+    <value>Немає вхідного трафіку від сервера (0 RX). Перепідключення ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_NoRoutesAvailable" xml:space="preserve">
+    <value>Немає доступних маршрутів або протоколів для підключення.</value>
+  </data>
+  <data name="Vpn_NodeUnavailableTryingBackup" xml:space="preserve">
+    <value>Сервер {0} недоступний або немає трафіку. Пробуємо запасний вузол...</value>
+  </data>
+  <data name="Vpn_PacketBlockDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Виявлено блокування передачі пакетів. Автоперемикання...</value>
+  </data>
+  <data name="Vpn_PacketLossDetected" xml:space="preserve">
+    <value>[SMART CONNECT] Виявлено втрату пакетів. Спроба відновлення маршруту...</value>
+  </data>
+  <data name="Vpn_PermissionDenied" xml:space="preserve">
+    <value>Дозвіл VPN не надано</value>
+  </data>
+  <data name="Vpn_PhysNetDownRoutesReset" xml:space="preserve">
+    <value>Фізична мережа вимкнена. Маршрути скинуто.</value>
+  </data>
+  <data name="Vpn_PhysNetDownWaiting" xml:space="preserve">
+    <value>Фізична мережа вимкнена. Очікування підключення...</value>
+  </data>
+  <data name="Vpn_PhysNetRestoredConnecting" xml:space="preserve">
+    <value>Мережу відновлено. Підключення до вузла...</value>
+  </data>
+  <data name="Vpn_PhysNetworkLost" xml:space="preserve">
+    <value>З'єднання з фізичною мережею втрачено.</value>
+  </data>
+  <data name="Vpn_PhysNetworkUnavailable" xml:space="preserve">
+    <value>Немає підключення до мережі (Wi-Fi або мережевий кабель вимкнені).</value>
+  </data>
+  <data name="Vpn_PingReceived" xml:space="preserve">
+    <value>Пінг отримано (RTT={0} мс)</value>
+  </data>
+  <data name="Vpn_PleaseWait" xml:space="preserve">
+    <value>ЧЕКАЙТЕ</value>
+  </data>
+  <data name="Vpn_ProbingDuplex" xml:space="preserve">
+    <value>Пошук MTU (#{2}, {0}-&gt;{1} Б): надіслано {3} Б, отримано {4} Б...</value>
+  </data>
+  <data name="Vpn_ProbingMtuHole" xml:space="preserve">
+    <value>Пошук вікна MTU (прохід #{2}: {0} -&gt; {1} Б)...</value>
+  </data>
+  <data name="Vpn_Protected" xml:space="preserve">
+    <value>Захищено</value>
+  </data>
+  <data name="Vpn_ProtectedConnectionActive" xml:space="preserve">
+    <value>Захищене з'єднання активне.</value>
+  </data>
+  <data name="Vpn_ProtoNoResponse0Rx" xml:space="preserve">
+    <value>Протокол {0} ({1}:{2}) не отримав зворотних пакетів (0 RX).</value>
+  </data>
+  <data name="Vpn_ProtoNotRegistered" xml:space="preserve">
+    <value>Транспортний протокол '{0}' не зареєстровано в конвеєрі.</value>
+  </data>
+  <data name="Vpn_ProtoProviderThrottled16k" xml:space="preserve">
+    <value>Протокол {0} ({1}:{2}) обмежено провайдером (зависання після 16 KB).</value>
+  </data>
+  <data name="Vpn_ProtocolSwitched" xml:space="preserve">
+    <value>Перемкнуто на протокол {0}.</value>
+  </data>
+  <data name="Vpn_ProtocolUnavailableSwitching" xml:space="preserve">
+    <value>Немає відповіді від {0} (0 RX). Перемикання на {1}...</value>
+  </data>
+  <data name="Vpn_ReconnectAfterRoamFailed" xml:space="preserve">
+    <value>Не вдалося відновити підключення після зміни мережі.</value>
+  </data>
+  <data name="Vpn_ReconnectRequiresPrev" xml:space="preserve">
+    <value>Неможливо перепідключитися без попередньо встановленого з'єднання.</value>
+  </data>
+  <data name="Vpn_ReconnectingAttempt" xml:space="preserve">
+    <value>Повторне підключення ({0}/{1})...</value>
+  </data>
+  <data name="Vpn_RedirectingTraffic" xml:space="preserve">
+    <value>Переспрямування трафіку в тунель...</value>
+  </data>
+  <data name="Vpn_ResolvingFastestNode" xml:space="preserve">
+    <value>Пошук найшвидшого вузла (Happy Eyeballs)...</value>
+  </data>
+  <data name="Vpn_RestoringNetworkSettings" xml:space="preserve">
+    <value>Відновлення налаштувань мережі та DNS...</value>
+  </data>
+  <data name="Vpn_Retry" xml:space="preserve">
+    <value>ПОВТОРИТИ</value>
+  </data>
+  <data name="Vpn_RingEmpty" xml:space="preserve">
+    <value>Список протоколів і серверів порожній.</value>
+  </data>
+  <data name="Vpn_RotatingProtocol" xml:space="preserve">
+    <value>Перепідключення протоколу на {0}...</value>
+  </data>
+  <data name="Vpn_RxResponseTimeout" xml:space="preserve">
+    <value>Сервер не відповідає на запити (надіслано {0} Б, отримано 0 Б).</value>
+  </data>
+  <data name="Vpn_ScanningMtuHole" xml:space="preserve">
+    <value>Пошук вікна MTU ({0} -&gt; {1} Б, крок {2})...</value>
+  </data>
+  <data name="Vpn_ServerLinkLost" xml:space="preserve">
+    <value>Зв'язок із сервером втрачено.</value>
+  </data>
+  <data name="Vpn_ServerLinkLostReconnectFailed" xml:space="preserve">
+    <value>Зв'язок із сервером втрачено. Не вдалося відновити підключення.</value>
+  </data>
+  <data name="Vpn_ServerUnavailableTryingBackup" xml:space="preserve">
+    <value>Сервер {0} недоступний або немає трафіку. Пробуємо запасний сервер...</value>
+  </data>
+  <data name="Vpn_SessionCancelled" xml:space="preserve">
+    <value>Сесію скасовано.</value>
+  </data>
+  <data name="Vpn_StartAction" xml:space="preserve">
+    <value>СТАРТ</value>
+  </data>
+  <data name="Vpn_StartingAdapter" xml:space="preserve">
+    <value>Запуск адаптера ({0})...</value>
+  </data>
+  <data name="Vpn_StopAction" xml:space="preserve">
+    <value>СТОП</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupNodeSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Підключення успішно переведено на новий вузол!</value>
+  </data>
+  <data name="Vpn_SwitchedToBackupServerSuccess" xml:space="preserve">
+    <value>[SMART CONNECT] Підключення успішно переведено на новий сервер!</value>
+  </data>
+  <data name="Vpn_SwitchingToAutonomousDns" xml:space="preserve">
+    <value>Обходка перемикається на автономний захищений DNS.</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupNode" xml:space="preserve">
+    <value>[SMART CONNECT] Перемикання на резервний вузол: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToBackupServer" xml:space="preserve">
+    <value>[SMART CONNECT] Перемикання на резервний сервер: {0}...</value>
+  </data>
+  <data name="Vpn_SwitchingToCloudflareShield" xml:space="preserve">
+    <value>[FAILOVER] Прямий канал недоступний. Перехід під захист Cloudflare Shield...</value>
+  </data>
+  <data name="Vpn_SwitchingToDirectStream" xml:space="preserve">
+    <value>[FAILOVER] Хмарний щит недоступний. Перехід на прямий Voile Stream...</value>
+  </data>
+  <data name="Vpn_TestingMtuCandidate" xml:space="preserve">
+    <value>Тестування MTU: {0} Б...</value>
+  </data>
+  <data name="Vpn_ThirdPartyVpnWarning" xml:space="preserve">
+    <value>[УВАГА] Виявлено активний сторонній VPN: '{0}'. Будь ласка, вимкніть його!</value>
+  </data>
+  <data name="Vpn_TryingProtocol" xml:space="preserve">
+    <value>Підключення через {0} ({1}/{2})...</value>
+  </data>
+  <data name="Vpn_TxTransmissionFailed" xml:space="preserve">
+    <value>Збій вихідної передачі (TX=0). Перевірте сокет або локальний брандмауер.</value>
+  </data>
+  <data name="Vpn_VpnDisconnectedSystem" xml:space="preserve">
+    <value>[SYSTEM] VPN відключено.</value>
+  </data>
+  <data name="WinPre_NoInternetAccess" xml:space="preserve">
+    <value>Немає доступу до інтернету: комп'ютер не може підключитися до жодного вузла мережі.
+
+Часті причини:
+• Kill Switch іншого раніше працюючого VPN блокує вихідний трафік.
+• Вимкнено мережевий кабель або Wi-Fi.
+
+Перевірте з'єднання і повторіть спробу.</value>
+  </data>
+  <data name="WinPre_NoPhysicalNet" xml:space="preserve">
+    <value>Немає підключення до мережі (Wi-Fi або мережевий кабель вимкнені).
+
+Перевірте фізичне мережеве підключення та повторіть спробу.</value>
+  </data>
+</root>

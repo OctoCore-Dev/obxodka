@@ -25,6 +25,7 @@ internal static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
+        LocalizationService.Initialize();
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()

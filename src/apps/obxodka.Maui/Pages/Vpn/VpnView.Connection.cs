@@ -56,13 +56,14 @@ public sealed partial class VpnView
             }
 
             var state = _vpnService.CurrentState;
+            var offlineText = LocalizationService.Get("UiDlg_NoConnection", "Not connected");
             NodeHostLabel.Text = state switch
             {
-                AppVpnState.Disconnected or AppVpnState.Error => "Нет подключения",
+                AppVpnState.Disconnected or AppVpnState.Error => offlineText,
                 AppVpnState.Disconnecting => VpnStatusMessages.Disconnecting,
                 AppVpnState.Connecting or AppVpnState.Reconnecting or AppVpnState.Connected =>
                     ProtocolPipelineRegistry.FormatLiveStatusBadge(OctopusEngine.Current.ActiveProtocol),
-                _ => "Нет подключения"
+                _ => offlineText
             };
         });
 
@@ -141,7 +142,7 @@ public sealed partial class VpnView
             await Clipboard.Default.SetTextAsync(currentIp);
             var prevColor = IpAddressLabel.TextColor;
             var successColor = GetAppColor("Success", s_greenText);
-            IpAddressLabel.Text = $"{tag.ToUpperInvariant()} скопирован!";
+            IpAddressLabel.Text = LocalizationService.Format("UiVpn_CopiedBadge", "{0} copied!", tag.ToUpperInvariant());
             IpAddressLabel.TextColor = successColor;
             IpCopyIcon.Icon = FluentIcons.Checkmark20;
             IpCopyIcon.IconColor = successColor;
@@ -192,7 +193,9 @@ public sealed partial class VpnView
                 StatusLabel.TextColor = GetAppColor("Error", s_redDot);
                 try
                 {
-                    await NeoAlert.ShowAsync("Сбой сети", friendlyMessage);
+                    await NeoAlert.ShowAsync(
+                        LocalizationService.Get("UiVpn_NetFailureTitle", "Network failure"),
+                        friendlyMessage);
                 }
                 catch
                 {
@@ -211,15 +214,16 @@ public sealed partial class VpnView
     {
         if (string.IsNullOrWhiteSpace(rawError))
         {
-            return "Не удалось установить соединение с сервером.";
+            return LocalizationService.Get("UiVpn_CannotConnect", "Could not establish a connection to the server.");
         }
 
         if (rawError.Contains("Таймаут", StringComparison.OrdinalIgnoreCase) ||
             rawError.Contains("Timeout", StringComparison.OrdinalIgnoreCase) ||
             rawError.Contains("timed out", StringComparison.OrdinalIgnoreCase))
         {
-            return
-                "Не удалось подключиться к серверу (таймаут ответа).\n\nВозможные причины:\n• Блокировка TLS/протокола провайдером\n• Нестабильный интернет\n\nПопробуйте повторить попытку.";
+            return LocalizationService.Get(
+                "UiVpn_ConnTimeout",
+                "Could not connect to server (response timeout).\n\nPossible causes:\n• ISP blocking TLS/protocol\n• Unstable internet connection\n\nPlease try again.");
         }
 
         if (rawError.Contains("Unauthorized", StringComparison.OrdinalIgnoreCase) ||
@@ -229,7 +233,9 @@ public sealed partial class VpnView
             rawError.Contains("401") ||
             rawError.Contains("Old certificate", StringComparison.OrdinalIgnoreCase))
         {
-            return "Срок действия ключа истёк или устройство не авторизовано. Пожалуйста, выполните повторный вход в аккаунт.";
+            return LocalizationService.Get(
+                "UiVpn_KeyExpired",
+                "Key expired or device is not authorized. Please sign in to your account again.");
         }
 
         if (rawError.Contains("PINNING MISMATCH", StringComparison.OrdinalIgnoreCase) ||
@@ -238,7 +244,9 @@ public sealed partial class VpnView
             rawError.Contains("The remote certificate is invalid", StringComparison.OrdinalIgnoreCase) ||
             rawError.Contains("RemoteCertificateValidationCallback", StringComparison.OrdinalIgnoreCase))
         {
-            return "Ошибка проверки сертификата безопасности сервера. Пожалуйста, обновите список серверов или обратитесь в поддержку.";
+            return LocalizationService.Get(
+                "UiVpn_CertVerifyFailed",
+                "Server security certificate verification failed. Please refresh the server list or contact support.");
         }
 
         if (rawError.Contains("50052") || rawError.Contains("50051") ||
@@ -251,14 +259,17 @@ public sealed partial class VpnView
             rawError.Contains("reset by peer", StringComparison.OrdinalIgnoreCase) ||
             rawError.Contains("forcibly closed", StringComparison.OrdinalIgnoreCase))
         {
-            return
-                "Сервер временно недоступен или связь была прервана сетью.\n\nПожалуйста, проверьте интернет-соединение или повторите попытку.";
+            return LocalizationService.Get(
+                "UiVpn_TempUnavailable",
+                "Server temporarily unavailable or the connection dropped.\n\nPlease check your internet connection or try again.");
         }
 
         if (rawError.Contains("No such host is known", StringComparison.OrdinalIgnoreCase) ||
             rawError.Contains("NameResolutionFailure", StringComparison.OrdinalIgnoreCase))
         {
-            return "Не удалось найти сервер. Проверьте подключение вашего устройства к интернету.";
+            return LocalizationService.Get(
+                "UiVpn_ServerNotFound",
+                "Could not find server. Check your device's internet connection.");
         }
 
         var firstLine = rawError.Split(s_errorSeparators, StringSplitOptions.RemoveEmptyEntries)[0].Trim();
@@ -589,13 +600,12 @@ public sealed partial class VpnView
                 if (!isDisclosureAccepted)
                 {
                     var accepted = ParentPage is not null && await ParentPage.DisplayAlertAsync(
-                        "Защита и использование VPN",
-                        "Приложение Obxodka использует службу Android VpnService для создания безопасного зашифрованного туннеля и защиты вашего интернет-трафика.\n\n" +
-                        "• Мы не сохраняем историю посещений, сетевые логи и личные данные.\n" +
-                        "• Все данные передаются в зашифрованном виде.\n\n" +
-                        "Вы согласны использовать VPN-соединение для защиты сети?",
-                        "Принять",
-                        "Отмена");
+                        LocalizationService.Get("UiVpn_DisclosureTitle", "VPN Privacy & Usage"),
+                        LocalizationService.Get(
+                            "UiVpn_DisclosureBody",
+                            "Obxodka uses Android VpnService to create a secure encrypted tunnel and protect your internet traffic.\n\n• We do not store browsing history, network logs, or personal data.\n• All traffic is transmitted in encrypted form.\n\nDo you agree to use the VPN connection for network protection?"),
+                        LocalizationService.Get("UiDlg_Accept", "Accept"),
+                        AccountMessages.ButtonCancel);
 
                     if (!accepted)
                     {
@@ -609,9 +619,11 @@ public sealed partial class VpnView
                 if (!OctopusEngine.IsUplinkAvailable)
                 {
                     await NeoAlert.ShowAsync(
-                        "Нет подключения к сети",
-                        "На устройстве отсутствует доступ в интернет (Wi-Fi или сетевой кабель отключены).\n\nПожалуйста, проверьте подключение к сети и повторите попытку.",
-                        "Понятно");
+                        LocalizationService.Get("UiVpn_NoNetworkTitle", "No network connection"),
+                        LocalizationService.Get(
+                            "UiVpn_NoNetworkBody",
+                            "No internet access on device (Wi-Fi or network cable disconnected).\n\nPlease check your network connection and try again."),
+                        LocalizationService.Get("UiDlg_GotIt", "Got it"));
                     return;
                 }
 
@@ -620,9 +632,11 @@ public sealed partial class VpnView
                 if (!hasInternet)
                 {
                     await NeoAlert.ShowAsync(
-                        "Нет доступа в интернет",
-                        "Устройство подключено к сети, но выход в интернет отсутствует.\n\nВозможно, закончился баланс тарифа, требуется авторизация в сети (Wi-Fi) или на линии провайдера сбой.\n\nПроверьте соединение и повторите попытку.",
-                        "Понятно");
+                        LocalizationService.Get("UiVpn_NoInternetTitle", "No internet access"),
+                        LocalizationService.Get(
+                            "UiVpn_NoInternetBody",
+                            "Device is connected to a network, but there is no internet access.\n\nYour data plan may have expired, Wi-Fi login may be required, or there is an ISP outage.\n\nCheck your connection and try again."),
+                        LocalizationService.Get("UiDlg_GotIt", "Got it"));
                     return;
                 }
 
@@ -630,17 +644,22 @@ public sealed partial class VpnView
                 if (auditResult.HasUntrustedRoot)
                 {
                     var platformInstructions = DeviceInfo.Platform == DevicePlatform.Android
-                        ? "Как удалить:\n1. В открывшихся настройках выберите «Надежные сертификаты» (или «Хранилище учетных данных»).\n2. Перейдите во вкладку «Пользователь».\n3. Нажмите на сертификат и выберите «Удалить»."
-                        : "Как удалить:\n1. В открывшемся окне «certmgr» раскройте «Доверенные корневые центры сертификации» -> «Сертификаты».\n2. Найдите сертификат, нажмите правой кнопкой мыши -> «Удалить».";
+                        ? LocalizationService.Get(
+                            "UiVpn_CertHowToAndroid",
+                            "How to remove:\n1. Open 'Trusted credentials' (or 'Credential storage') in settings.\n2. Switch to the 'User' tab.\n3. Tap the certificate and choose 'Remove'.")
+                        : LocalizationService.Get(
+                            "UiVpn_CertHowToWindows",
+                            "How to remove:\n1. In the opened 'certmgr' window, expand 'Trusted Root Certification Authorities' -> 'Certificates'.\n2. Find the certificate, right-click -> 'Delete'.");
 
                     var openSettings = ParentPage is not null && await ParentPage.DisplayAlertAsync(
-                        "Обнаружен сертификат перехвата!",
-                        $"На вашем устройстве установлен сторонний корневой сертификат:\n«{auditResult.CertificateName}»\n\n" +
-                        "ВНИМАНИЕ: Вне VPN этот сертификат позволяет операторам связи и третьим лицам расшифровывать ваш защищённый трафик (HTTPS), видеть переписки и перехватывать пароли.\n\n" +
-                        $"{platformInstructions}\n\n" +
-                        "Желаете открыть настройки для удаления?",
-                        "Открыть настройки",
-                        "Отмена");
+                        LocalizationService.Get("UiVpn_MitmTitle", "Interception certificate detected!"),
+                        LocalizationService.Format(
+                            "UiVpn_MitmBody",
+                            "A third-party root certificate is installed on your device:\n\"{0}\"\n\nWARNING: Outside VPN this certificate lets carriers and third parties decrypt your HTTPS traffic, read messages, and intercept passwords.\n\n{1}\n\nOpen settings to remove it?",
+                            auditResult.CertificateName,
+                            platformInstructions),
+                        LocalizationService.Get("UiDlg_OpenSettings", "Open settings"),
+                        AccountMessages.ButtonCancel);
 
                     if (openSettings)
                     {
@@ -654,7 +673,10 @@ public sealed partial class VpnView
                 {
                     if (ParentPage is not null)
                     {
-                        await ParentPage.DisplayAlertAsync("Внимание", "Нет доступного времени.", "OK");
+                        await ParentPage.DisplayAlertAsync(
+                            AccountMessages.AttentionTitle,
+                            LocalizationService.Get("UiVpn_NoAvailableTime", "No remaining time."),
+                            AccountMessages.ButtonOk);
                     }
 
                     return;
@@ -664,10 +686,13 @@ public sealed partial class VpnView
                 if (!string.IsNullOrEmpty(conflictingVpn) && ParentPage is not null)
                 {
                     var proceed = await ParentPage.DisplayAlertAsync(
-                        "Сторонний VPN",
-                        $"Обнаружен сторонний VPN ({conflictingVpn}).\n\nЕсли вы уже отключили тот VPN, Обходка автоматически нейтрализует оставшийся адаптер и подключится.\n\nПродолжить?",
-                        "Продолжить",
-                        "Отмена");
+                        LocalizationService.Get("UiVpn_ThirdPartyTitle", "Third-party VPN"),
+                        LocalizationService.Format(
+                            "UiVpn_ThirdPartyPrompt",
+                            "Third-party VPN detected ({0}).\n\nIf you already turned it off, Obxodka will neutralize the leftover adapter and connect.\n\nContinue?",
+                            conflictingVpn),
+                        LocalizationService.Get("UiDlg_Continue", "Continue"),
+                        AccountMessages.ButtonCancel);
 
                     if (!proceed)
                     {
@@ -675,13 +700,27 @@ public sealed partial class VpnView
                     }
                 }
 
+                var session = await AuthManager.LoadSessionAsync();
+                if (!AuthManager.HasValidVpnCredentials(session) || ApiService.IsUnauthorizedPending)
+                {
+                    AppLogger.LogWarning("[VPN CONNECT] Отсутствуют учётные данные или сертификат VPN — перевод на авторизацию.");
+                    ResetDisconnectedVisualState();
+                    if (!ApiService.IsUnauthorizedPending)
+                    {
+                        ParentPage?.RequestForceLogout(
+                            LocalizationService.Get("UiVpn_CertMissingRelogin", "VPN certificate is missing. Please sign in again."));
+                    }
+
+                    return;
+                }
+
                 StartLoaderAnimation();
                 ConnectButtonCore.IsEnabled = true;
                 var accent = GetAppColor("Accent", s_cyanAccent);
-                UpdateIpStatusDisplay("Получение...", accent, accent);
+                UpdateIpStatusDisplay(VpnStatusMessages.IpAcquiring, accent, accent);
                 SetNeonState(
-                    GetStatusTextForState(AppVpnState.Connecting, "Подключение..."),
-                    GetButtonTextForState(AppVpnState.Connecting, "ЖДИТЕ"),
+                    GetStatusTextForState(AppVpnState.Connecting, VpnStatusMessages.Connecting),
+                    GetButtonTextForState(AppVpnState.Connecting, VpnStatusMessages.PleaseWait),
                     AppVpnState.Connecting);
 
                 var preflightError = await Task.Run(_vpnService.RunNetworkPreflightAsync);
@@ -692,10 +731,17 @@ public sealed partial class VpnView
 
                 var (success, servers, _) = await _apiService.GetServersAsync();
                 if ((!success || servers is null || servers.Count == 0) &&
+                    !ApiService.IsUnauthorizedPending &&
                     AppConfig.ApiBaseUrl != AppConfig.DefaultApiBaseUrl)
                 {
                     AppConfig.ApiBaseUrl = AppConfig.DefaultApiBaseUrl;
                     (success, servers, _) = await _apiService.GetServersAsync();
+                }
+
+                if (ApiService.IsUnauthorizedPending || !AuthManager.HasValidVpnCredentials(await AuthManager.LoadSessionAsync()))
+                {
+                    ResetDisconnectedVisualState();
+                    return;
                 }
 
                 if ((!success || servers is null || servers.Count == 0) && _cachedServers.Count > 0)
@@ -706,7 +752,9 @@ public sealed partial class VpnView
                 if (servers is null || servers.Count == 0)
                 {
                     throw new InvalidOperationException(
-                        "Не удалось получить список серверов. Проверьте интернет и нажмите «СТАРТ» для повтора.");
+                        LocalizationService.Get(
+                            "UiVpn_ServerListFailedRetry",
+                            "Failed to fetch server list. Check internet and tap START to retry."));
                 }
 
                 _cachedServers = servers;
@@ -761,21 +809,14 @@ public sealed partial class VpnView
             catch (Exception ex)
             {
                 AppLogger.LogError($"[VPN CONNECT ERROR] {ex.Message}", ex);
-                StopLoaderAnimation();
-                ConnectButtonCore.IsEnabled = true;
-                var muted = GetAppColor("TextMuted", s_grayText);
-                UpdateIpStatusDisplay("Не назначен", muted, muted);
-                SetNeonState(
-                    GetStatusTextForState(AppVpnState.Disconnected, "Не в сети"),
-                    GetButtonTextForState(AppVpnState.Disconnected, "СТАРТ"),
-                    AppVpnState.Disconnected);
+                ResetDisconnectedVisualState();
                 var friendlyMsg = ex is SocketException or InvalidOperationException
                     ? ex.Message
-                    : "Произошла ошибка при подключении/отключении";
+                    : LocalizationService.Get("UiVpn_GenericToggleError", "An error occurred while connecting or disconnecting");
                 var logHint = !string.IsNullOrEmpty(AppLogger.LogFilePath)
-                    ? $"\n\nПодробный лог сохранен в:\n{AppLogger.LogFilePath}"
+                    ? LocalizationService.Format("UiVpn_LogSavedHint", "\n\nDetailed log saved to:\n{0}", AppLogger.LogFilePath)
                     : "";
-                await NeoAlert.ShowAsync("Ошибка подключения", $"{friendlyMsg}{logHint}");
+                await NeoAlert.ShowAsync(VpnStatusMessages.DefaultConnectionError, $"{friendlyMsg}{logHint}");
             }
             finally
             {
@@ -786,5 +827,18 @@ public sealed partial class VpnView
         {
             // ignored
         }
+    }
+
+    //сброс визуального состояния кнопки и статусов в отключенный режим
+    private void ResetDisconnectedVisualState()
+    {
+        StopLoaderAnimation();
+        ConnectButtonCore.IsEnabled = true;
+        var muted = GetAppColor("TextMuted", s_grayText);
+        UpdateIpStatusDisplay(VpnStatusMessages.IpNotAssigned, muted, muted);
+        SetNeonState(
+            GetStatusTextForState(AppVpnState.Disconnected, VpnStatusMessages.Disconnected),
+            GetButtonTextForState(AppVpnState.Disconnected, VpnStatusMessages.StartAction),
+            AppVpnState.Disconnected);
     }
 }

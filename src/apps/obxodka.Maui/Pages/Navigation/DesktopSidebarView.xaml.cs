@@ -36,7 +36,21 @@ public sealed partial class DesktopSidebarView
         ];
         AppVersionLabel.Text = $"v{AppInfo.Current.VersionString}";
         UpdateSeasonalLogo();
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
     }
+
+    private void OnLoaded(object? sender, EventArgs e)
+    {
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
+        LocalizationService.LanguageChanged += OnLanguageChanged;
+    }
+
+    private void OnUnloaded(object? sender, EventArgs e) =>
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
+
+    private void OnLanguageChanged() =>
+        MainThread.BeginInvokeOnMainThread(() => UpdateVpnStatus(_isVpnConnected));
 
     private static Color GetResourceColor(string key, Color fallback) =>
         Application.Current?.Resources.TryGetValue(key, out var val) == true && val is Color c ? c : fallback;
@@ -172,13 +186,16 @@ public sealed partial class DesktopSidebarView
     public void UpdateVpnStatus(bool isConnected)
     {
         _isVpnConnected = isConnected;
-        var customStatus = ThemeManager.Instance?.ActiveTheme?.Vfx?.StatusText;
+        var activeTheme = ThemeManager.Instance?.ActiveTheme;
         if (isConnected)
         {
             var success = GetResourceColor("Success", Color.FromArgb("#10B981"));
             var successDim = GetResourceColor("SuccessDim", success.WithAlpha(0.14f));
             VpnStatusDot.Color = success;
-            VpnStatusLabel.Text = !string.IsNullOrWhiteSpace(customStatus?.Connected) ? customStatus.Connected : "Защищено";
+            VpnStatusLabel.Text = ThemeLocalizationHelper.ResolveStatusField(
+                activeTheme,
+                st => st.Connected,
+                VpnStatusMessages.Protected);
             VpnStatusLabel.TextColor = success;
             VpnStatusPill.BackgroundColor = IsExpanded ? successDim : Colors.Transparent;
             VpnStatusPill.Stroke = IsExpanded ? success.WithAlpha(0.35f) : Colors.Transparent;
@@ -187,7 +204,10 @@ public sealed partial class DesktopSidebarView
         {
             var muted = InactiveTextColor;
             VpnStatusDot.Color = muted;
-            VpnStatusLabel.Text = !string.IsNullOrWhiteSpace(customStatus?.Disconnected) ? customStatus.Disconnected : "Отключен";
+            VpnStatusLabel.Text = ThemeLocalizationHelper.ResolveStatusField(
+                activeTheme,
+                st => st.Disconnected,
+                LocalizationService.Get("UiNav_StatusOffline", "Disconnected"));
             VpnStatusLabel.TextColor = muted;
             VpnStatusPill.BackgroundColor = Colors.Transparent;
             VpnStatusPill.Stroke = Colors.Transparent;

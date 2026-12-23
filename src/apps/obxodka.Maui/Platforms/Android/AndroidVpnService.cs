@@ -43,7 +43,7 @@ internal sealed class AndroidVpnService : ITunnelPlatformAdapter
         }
 
         _ = await OctopusVpnService.WaitForServiceReadyAsync(4000, ct).ConfigureAwait(false)
-            ?? throw new InvalidOperationException("Не удалось запустить системную службу VPN.");
+            ?? throw new InvalidOperationException(LocalizationService.Get("UiPlat_SystemVpnFailed", "Failed to start system VPN service."));
         return true;
     }
 
@@ -77,7 +77,8 @@ internal sealed class AndroidVpnService : ITunnelPlatformAdapter
         var tunOk = svc?.EstablishTun(false, assignedIpv4, assignedIpv6, mtu) ?? false;
         if (!tunOk)
         {
-            var err = OctopusVpnService.LastEstablishError ?? "Не удалось инициализировать TUN интерфейс.";
+            var err = OctopusVpnService.LastEstablishError
+                      ?? LocalizationService.Get("UiPlat_TunAllocFailed", "Failed to initialize TUN interface.");
             throw new InvalidOperationException(err);
         }
     }

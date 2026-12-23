@@ -1,8 +1,26 @@
 namespace obxodka.Core;
 
-//модуль блокировки рекламы и трекеров на уровне dns
+//модуль блокировки рекламы и трекеров на уровне dns (правила загружаются из adguardsdnsfilter)
 public static partial class DnsAdBlocker
 {
+    //базовое правило-индикатор для отключения встроенного doh firefox в обход туннеля
+    private static readonly string[] s_defaultBlockedDomains =
+    [
+        "use-application-dns.net"
+    ];
+
+    //домены исключений по умолчанию
+    private static readonly string[] s_defaultWhitelistDomains =
+    [
+        "clck.yandex.ru"
+    ];
+
+    //активный набор правил блокировки
+    private static volatile RuleSet s_rules = new(s_defaultBlockedDomains);
+
+    //активный белый список доменов
+    private static volatile RuleSet s_whitelist = new(s_defaultWhitelistDomains);
+
     //флаг включения блокировки рекламы
     private static volatile bool s_isAdBlockEnabled = true;
 

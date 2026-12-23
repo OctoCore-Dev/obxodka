@@ -432,7 +432,7 @@ public sealed class ApiService(HttpClient client)
     {
         if (PlatformServices.Connectivity != null && PlatformServices.Connectivity.NetworkAccess == AppNetworkAccess.None)
         {
-            return (false, null, "Нет подключения к интернету. Проверьте сеть и повторите попытку.");
+            return (false, null, LocalizationService.Get("Api_NoInternet", "No internet connection. Please check your network and try again."));
         }
 
         List<string> candidateDomains = [];
@@ -483,7 +483,7 @@ public sealed class ApiService(HttpClient client)
 
                         var authErr = !includeAuth ? await ReadHttpErrorAsync(response, attemptCts.Token).ConfigureAwait(false) : null;
                         return (false, null, string.IsNullOrWhiteSpace(authErr)
-                            ? "Сессия истекла или устройство было удалено."
+                            ? LocalizationService.Get("Api_SessionExpiredRemoved", "Session expired or device was removed.")
                             : authErr);
                     }
 
@@ -573,7 +573,7 @@ public sealed class ApiService(HttpClient client)
 
                         var authErr = !includeAuth ? await ReadHttpErrorAsync(response, ct).ConfigureAwait(false) : null;
                         return (false, null, string.IsNullOrWhiteSpace(authErr)
-                            ? "Сессия истекла или устройство было удалено."
+                            ? LocalizationService.Get("Api_SessionExpiredRemoved", "Session expired or device was removed.")
                             : authErr);
                     }
 
@@ -618,7 +618,7 @@ public sealed class ApiService(HttpClient client)
 
         var baseEx = lastEx?.GetBaseException();
         var message = baseEx is not null && baseEx != lastEx ? $"{lastEx!.Message} ({baseEx.Message})" : lastEx?.Message;
-        return (false, null, message ?? "Не удалось связаться с сервером");
+        return (false, null, message ?? LocalizationService.Get("Api_ReachFailed", "Could not reach the server"));
     }
 
     private static void NotifyUnauthorized()
@@ -665,7 +665,7 @@ public sealed class ApiService(HttpClient client)
             return trimmed;
         }
 
-        return $"Ошибка сервера {(int)response.StatusCode}: {response.ReasonPhrase}";
+        return LocalizationService.Format("Api_HttpErrorFmt", "Server error {0}: {1}", (int)response.StatusCode, response.ReasonPhrase ?? string.Empty);
     }
 
     //отправка post запроса
@@ -743,7 +743,7 @@ public sealed class ApiService(HttpClient client)
             await Task.Delay(attempt * 500, ct).ConfigureAwait(false);
         }
 
-        return (false, null, "Не удалось получить профиль");
+        return (false, null, LocalizationService.Get("Api_ProfileLoadFailed", "Failed to load profile"));
     }
 
     //запрос кода авторизации на почту

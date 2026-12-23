@@ -5,7 +5,24 @@ namespace obxodka.Client.Tests.Security;
 [Trait("Category", "Unit")]
 public class LeakPreventionTests
 {
-    public LeakPreventionTests() => DnsAdBlocker.ResetToDefaults();
+    public LeakPreventionTests()
+    {
+        DnsAdBlocker.ResetToDefaults();
+        DnsAdBlocker.UpdateBlockedDomains(
+        [
+            "doubleclick.net",
+            "pagead2.googlesyndication.com",
+            "adservice.google.com",
+            "appmetrica.yandex.net",
+            "metrika.yandex.ru",
+            "stat.vk.com",
+            "top-fwz1.mail.ru",
+            "analytics.sberbank.ru",
+            "analytics.gosuslugi.ru",
+            "appsflyer.com",
+            "adjust.com"
+        ], mergeWithDefaults: true);
+    }
 
     private static byte[] CreateDnsQueryPacket(string domain)
     {

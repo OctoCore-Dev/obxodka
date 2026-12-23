@@ -137,15 +137,23 @@ public sealed partial class WindowsAppUpdaterService : IAppUpdaterService
                             var notes =
                                 string.IsNullOrWhiteSpace(updateInfo.ReleaseNotes)
                                     ? string.Empty
-                                    : $"\n\nЧто нового:\n{updateInfo.ReleaseNotes.Trim()}";
+                                    : LocalizationService.Format("UiPlat_WhatNew", "\n\nWhat's new:\n{0}", updateInfo.ReleaseNotes.Trim());
                             if (notes.Length > 450)
                             {
                                 notes = notes[..450] + "...";
                             }
 
-                            var msg =
-                                $"В Microsoft Store доступна новая версия v{updateInfo.LatestVersion} (у вас установлена v{updateInfo.CurrentVersion}).{notes}\n\nЖелаете открыть страницу в Microsoft Store?";
-                            var update = await NeoAlert.ShowConfirmAsync("Доступно обновление", msg, "Обновить", "Позже");
+                            var msg = LocalizationService.Format(
+                                "UiPlat_UpdateMsStoreBody",
+                                "A new version v{0} is available in Microsoft Store (you have v{1} installed).{2}\n\nOpen the Microsoft Store page?",
+                                updateInfo.LatestVersion,
+                                updateInfo.CurrentVersion,
+                                notes);
+                            var update = await NeoAlert.ShowConfirmAsync(
+                                LocalizationService.Get("UiPlat_UpdateAvailableTitle", "Update available"),
+                                msg,
+                                LocalizationService.Get("UiDlg_Update", "Update"),
+                                LocalizationService.Get("UiDlg_Later", "Later"));
                             if (update)
                             {
                                 await OpenStorePageAsync();
@@ -156,15 +164,23 @@ public sealed partial class WindowsAppUpdaterService : IAppUpdaterService
                             var notes =
                                 string.IsNullOrWhiteSpace(updateInfo.ReleaseNotes)
                                     ? string.Empty
-                                    : $"\n\nЧто нового:\n{updateInfo.ReleaseNotes.Trim()}";
+                                    : LocalizationService.Format("UiPlat_WhatNew", "\n\nWhat's new:\n{0}", updateInfo.ReleaseNotes.Trim());
                             if (notes.Length > 450)
                             {
                                 notes = notes[..450] + "...";
                             }
 
-                            var msg =
-                                $"Доступна новая версия Obxodka v{updateInfo.LatestVersion} (у вас установлена v{updateInfo.CurrentVersion}).{notes}\n\nЖелаете скачать и установить обновление сейчас?";
-                            var update = await NeoAlert.ShowConfirmAsync("Обновление Obxodka", msg, "Обновить", "Позже");
+                            var msg = LocalizationService.Format(
+                                "UiPlat_UpdateDirectBody",
+                                "A new version of Obxodka v{0} is available (you have v{1} installed).{2}\n\nDownload and install the update now?",
+                                updateInfo.LatestVersion,
+                                updateInfo.CurrentVersion,
+                                notes);
+                            var update = await NeoAlert.ShowConfirmAsync(
+                                LocalizationService.Get("UiPlat_UpdateDirectTitle", "Obxodka update"),
+                                msg,
+                                LocalizationService.Get("UiDlg_Update", "Update"),
+                                LocalizationService.Get("UiDlg_Later", "Later"));
                             if (update)
                             {
                                 _ =
@@ -186,8 +202,12 @@ public sealed partial class WindowsAppUpdaterService : IAppUpdaterService
                     try
                     {
                         var source = IsInstalledFromStore() ? "Microsoft Store" : "GitHub";
-                        var msg = $"У вас установлена самая свежая версия v{updateInfo.CurrentVersion} ({source}).";
-                        await NeoAlert.ShowAsync("Обновления", msg);
+                        var msg = LocalizationService.Format(
+                            "UiPlat_UpToDateSource",
+                            "You have the latest version v{0} installed ({1}).",
+                            updateInfo.CurrentVersion,
+                            source);
+                        await NeoAlert.ShowAsync(LocalizationService.Get("UiPlat_UpdatesTitle", "Updates"), msg);
                     }
                     catch
                     {
@@ -523,8 +543,8 @@ public sealed partial class WindowsAppUpdaterService : IAppUpdaterService
                             try
                             {
                                 await NeoAlert.ShowAsync(
-                                    "Ошибка безопасности",
-                                    "В описании релиза отсутствует обязательная контрольная сумма SHA-256. Запуск обновления заблокирован.");
+                                    LocalizationService.Get("UiPlat_SecurityErrorTitle", "Security error"),
+                                    LocalizationService.Get("UiPlat_SecMissingSha", "The release description is missing the required SHA-256 checksum. Update launch blocked."));
                             }
                             catch
                             {
@@ -545,8 +565,8 @@ public sealed partial class WindowsAppUpdaterService : IAppUpdaterService
                             try
                             {
                                 await NeoAlert.ShowAsync(
-                                    "Ошибка безопасности",
-                                    "Контрольная сумма загруженного обновления не совпадает с официальным релизом. Запуск заблокирован для безопасности системы.");
+                                    LocalizationService.Get("UiPlat_SecurityErrorTitle", "Security error"),
+                                    LocalizationService.Get("UiPlat_SecBadSha", "Downloaded update checksum does not match official release. Launch blocked for system security."));
                             }
                             catch
                             {
@@ -571,8 +591,8 @@ public sealed partial class WindowsAppUpdaterService : IAppUpdaterService
                             try
                             {
                                 await NeoAlert.ShowAsync(
-                                    "Ошибка безопасности",
-                                    "Цифровая подпись установщика отсутствует или повреждена. Запуск обновления заблокирован."
+                                    LocalizationService.Get("UiPlat_SecurityErrorTitle", "Security error"),
+                                    LocalizationService.Get("UiPlat_SecBadSig", "Installer digital signature is missing or corrupted. Update launch blocked.")
                                 );
                             }
                             catch

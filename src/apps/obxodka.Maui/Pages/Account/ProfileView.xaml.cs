@@ -7,8 +7,10 @@ public sealed partial class ProfileView : IAdaptivePage
         BindableProperty.Create(nameof(IsEditingAllowed), typeof(bool), typeof(ProfileView), true);
 
     private ApiService? _apiService;
+    private bool _isUpdatingLanguagePicker;
     private bool? _isTwoColumns;
     private long _lastRemainingSeconds;
+    private UserSession? _lastSession;
     private string? _myReferralCode;
     private MainPage? _parent;
 
@@ -21,7 +23,9 @@ public sealed partial class ProfileView : IAdaptivePage
         DnsAdBlocker.IsAdBlockEnabled = isAdblock;
         UpdateAdBlockSubtitle();
         TelemetrySwitch.IsToggled = Preferences.Default.Get(AppPreferenceKeys.UseTelemetry, true);
+        RefreshLanguageSelector();
 
+        LocalizationService.LanguageChanged += OnLanguageChanged;
         Unloaded += OnUnloaded;
     }
 
@@ -46,7 +50,78 @@ public sealed partial class ProfileView : IAdaptivePage
         });
 
     //отписка от событий при выгрузке страницы
-    private void OnUnloaded(object? sender, EventArgs e) => _parent?.VpnService.OnStateChanged -= OnVpnStateChanged;
+    private void OnUnloaded(object? sender, EventArgs e)
+    {
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
+        _parent?.VpnService.OnStateChanged -= OnVpnStateChanged;
+    }
+
+    //обновление динамических текстов и пикера при смене языка интерфейса
+    private void OnLanguageChanged() =>
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            RefreshLanguageSelector();
+            UpdateAdBlockSubtitle();
+            UpdateBalance(_lastRemainingSeconds);
+            if (_lastSession is not null)
+            {
+                UpdateProfileInfo(_lastSession);
+            }
+        });
+
+    //заполнение выпадающего списка языков и синхронизация угловой кнопки
+    private void RefreshLanguageSelector()
+    {
+        if (LanguagePicker is null || LanguageFlagLabel is null || LanguageNameLabel is null)
+        {
+            return;
+        }
+
+        _isUpdatingLanguagePicker = true;
+        try
+        {
+            var langs = LocalizationService.SupportedLanguages;
+            List<string> labels = new(langs.Count);
+            var selectedIdx = 0;
+            for (var i = 0; i < langs.Count; i++)
+            {
+                labels.Add(langs[i].PickerDisplayName);
+                if (string.Equals(langs[i].Code, LocalizationService.CurrentLanguageCode, StringComparison.OrdinalIgnoreCase))
+                {
+                    selectedIdx = i;
+                }
+            }
+
+            LanguagePicker.ItemsSource = labels;
+            LanguagePicker.SelectedIndex = selectedIdx;
+
+            var active = langs[selectedIdx];
+            LanguageFlagLabel.Text = active.Flag;
+            LanguageNameLabel.Text = active.DisplayName;
+        }
+        finally
+        {
+            _isUpdatingLanguagePicker = false;
+        }
+    }
+
+    //смена языка пользователем из выпадающего списка в профиле
+    private void OnLanguagePickerChanged(object? sender, EventArgs e)
+    {
+        if (_isUpdatingLanguagePicker || LanguagePicker is null)
+        {
+            return;
+        }
+
+        var idx = LanguagePicker.SelectedIndex;
+        var langs = LocalizationService.SupportedLanguages;
+        if (idx < 0 || idx >= langs.Count)
+        {
+            return;
+        }
+
+        _ = LocalizationService.SetLanguage(langs[idx].Code);
+    }
 
     //блокировка настроек во время активного подключения vpn
     private void OnVpnStateChanged(AppVpnState s) =>
@@ -263,6 +338,7 @@ public sealed partial class ProfileView : IAdaptivePage
     //отображение почты, провайдера и даты окончания подписки
     public void UpdateProfileInfo(UserSession session)
     {
+        _lastSession = session;
         ProfileEmailLabel.Text = session.Email ?? "Unknown Email";
 
         var providerName = "EMAIL";
@@ -308,14 +384,14 @@ public sealed partial class ProfileView : IAdaptivePage
             }
         }
 
-        ProfileProviderLabel.Text = $"{providerName} АККАУНТ";
+        ProfileProviderLabel.Text = LocalizationService.Format("UiProf_ProviderAccount", "{0} ACCOUNT", providerName);
         ProfileProviderIcon.Source = iconSource;
 
         if (session.SubscriptionUntil.HasValue && session.SubscriptionUntil.Value > DateTime.UtcNow)
         {
             SubscriptionContainer.IsVisible = true;
             var dt = session.SubscriptionUntil.Value.ToLocalTime();
-            ProfileSubLabel.Text = $"до {dt:dd.MM.yyyy HH:mm}";
+            ProfileSubLabel.Text = LocalizationService.Format("UiProf_UntilDate", "until {0}", dt.ToString("dd.MM.yyyy HH:mm", LocalizationService.CurrentCulture));
         }
         else
         {
@@ -329,7 +405,7 @@ public sealed partial class ProfileView : IAdaptivePage
         _lastRemainingSeconds = remainingSeconds;
         if (remainingSeconds <= 0)
         {
-            ProfileTokenLabel.Text = "0ч 00м 00с";
+            ProfileTokenLabel.Text = LocalizationService.Get("UiProf_ZeroBalanceSec", "0h 00m 00s");
             ProfileTokenLabel.TextColor = ErrorColor;
         }
         else
@@ -351,6 +427,8 @@ public sealed partial class ProfileView : IAdaptivePage
 
         CardProfile.BackgroundColor = bgSurface;
         CardProfile.Stroke = borderSubtle;
+        LanguagePillBorder.BackgroundColor = bgSurface;
+        LanguagePillBorder.Stroke = borderSubtle;
         CardAdBlock.BackgroundColor = bgSurface;
         CardAdBlock.Stroke = borderSubtle;
         CardBalance.BackgroundColor = bgSurface;
@@ -414,7 +492,7 @@ public sealed partial class ProfileView : IAdaptivePage
         var blocked = DnsAdBlocker.BlockedQueriesCount;
         var rules = DnsAdBlocker.BlockedDomainsCount;
         AdBlockSubtitleLabel.Text = blocked > 0
-            ? $"L3 фильтрация активна ({rules:N0} правил, заблокировано: {blocked:N0})"
-            : $"L3 фильтрация активна (активных правил: {rules:N0})";
+            ? LocalizationService.Format("UiProf_AdBlockActiveStats", "L3 filtering active ({0:N0} rules, blocked: {1:N0})", rules, blocked)
+            : LocalizationService.Format("UiProf_AdBlockActiveRules", "L3 filtering active (active rules: {0:N0})", rules);
     }
 }

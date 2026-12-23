@@ -51,6 +51,30 @@ internal sealed partial class App
                 {
                     Preferences.Default.Set(AppPreferenceKeys.AdblockLastSyncTicks, DateTime.UtcNow.Ticks);
                 }
+
+                var ruCacheFile = Path.Join(FileSystem.AppDataDirectory, "ru_domains_cache.txt");
+#if WINDOWS
+                var policy = OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041) ? WindowsSplitTunnelEngine.Policy : null;
+#else
+                SplitTunnelPolicy? policy = null;
+#endif
+                if (await SplitTunnelRuleManager.LoadFromCacheAsync(ruCacheFile, policy) > 0)
+                {
+#if WINDOWS
+                    AppManager.SyncPolicyFromPreferences();
+#endif
+                }
+
+                var ruLastSyncTicks = Preferences.Default.Get(AppPreferenceKeys.RuDomainsLastSyncTicks, 0L);
+                var ruLastSync = new DateTime(ruLastSyncTicks, DateTimeKind.Utc);
+                if (DateTime.UtcNow - ruLastSync > TimeSpan.FromHours(24) &&
+                    await SplitTunnelRuleManager.SyncFromRemoteAsync(cacheFilePath: ruCacheFile, policy: policy))
+                {
+                    Preferences.Default.Set(AppPreferenceKeys.RuDomainsLastSyncTicks, DateTime.UtcNow.Ticks);
+#if WINDOWS
+                    AppManager.SyncPolicyFromPreferences();
+#endif
+                }
             }
             catch
             {
