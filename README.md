@@ -26,7 +26,6 @@
 <a href="https://github.com/OctoCore-Dev/obxodka/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/OctoCore-Dev/obxodka/release.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Central%20Pipeline" alt="Central Pipeline" /></a>
 <a href="https://play.google.com/store/apps/details?id=com.octocore.obxodka"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/OctoCore-Dev/obxodka/main/.github/badges/playstore.json&style=for-the-badge&logo=googleplay" alt="Google Play Deploy" /></a>
 <a href="https://apps.microsoft.com/store/detail/9NZXP5WR803J"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/OctoCore-Dev/obxodka/main/.github/badges/mstore.json&style=for-the-badge&logo=windows" alt="Microsoft Store Deploy" /></a>
-<a href="https://github.com/OctoCore-Dev/obxodka/actions/workflows/store-watchdog.yml"><img src="https://img.shields.io/github/actions/workflow/status/OctoCore-Dev/obxodka/store-watchdog.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Store%20Watchdog" alt="Store Watchdog" /></a>
 <a href="https://github.com/OctoCore-Dev/obxodka"><img src="https://img.shields.io/badge/Stealth-OBX--V9_Hydra-8B5CF6?style=for-the-badge&logo=shield&logoColor=white" alt="Stealth Engine" /></a>
 
 <br/><br/>
@@ -308,7 +307,6 @@ dotnet test tests/obxodka.Client.Tests/obxodka.Client.Tests.csproj -c Release --
 | **Microsoft Store** | `OctoPublisher (Windows)` | [![Microsoft Store Deploy](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/OctoCore-Dev/obxodka/main/.github/badges/mstore.json&style=flat-square&logo=windows)](https://apps.microsoft.com/store/detail/9NZXP5WR803J) | Автопубликация MSIX в Partner Center API. Если магазин на ревью (код 3) — ставит в очередь `[QUEUED]`. |
 | **Windows Winget** | `winget-releaser (CLI)` | ![Winget](https://img.shields.io/badge/Winget-OctoCore.Obxodka.Cli-0078D4?style=flat-square&logo=windows) | Автоматический PR с новой версией и SHA256 `obxodka-cli-win-x64.zip` (`obxodka` + `obx`) в `microsoft/winget-pkgs`. |
 | **Linux Repo (APT/DNF/Pacman)** | `nFPM + GitHub Pages` | [![Linux Packages](https://img.shields.io/badge/Linux_Repo-APT_%7C_DNF_%7C_Pacman-10B981?style=flat-square&logo=linux)](docs/CLI_AND_LINUX.md) | Подписанный GPG-репозиторий для `obxodka` (CLI) и `obxodka-desktop` (Avalonia) на `https://pkg.obxodka.one` + `install.sh`. |
-| **Smart Store Watchdog** | [`store-watchdog.yml`](.github/workflows/store-watchdog.yml) | [![Store Watchdog](https://img.shields.io/github/actions/workflow/status/OctoCore-Dev/obxodka/store-watchdog.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=Store%20Watchdog)](https://github.com/OctoCore-Dev/obxodka/actions/workflows/store-watchdog.yml) | Автономный фоновый сторож: отслеживает завершение проверки сторами и допушивает релиз из очереди. |
 
 ---
 

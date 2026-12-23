@@ -575,6 +575,34 @@ public sealed class ObxV8RealityAndStealthTests
         Assert.False(WindowsVpnService.IsUsablePhysicalGateway("fe80::1", 12));
     }
 
+    [Fact]
+    public void RealityHydraPortOrder_PrefersConnectedPortAndPenalizesBlockedPorts()
+    {
+        int[] candidates = [443, 8443, 2053];
+
+        var firstRotation = ObxodkaRealityTransport.BuildHydraPortOrder(443, candidates, rotationIndex: 1);
+        Assert.Equal([443, 8443, 2053], firstRotation);
+
+        var firstCustomConnected = ObxodkaRealityTransport.BuildHydraPortOrder(8443, candidates, rotationIndex: 1);
+        Assert.Equal([8443, 443, 2053], firstCustomConnected);
+
+        var withPenalized8443 = ObxodkaRealityTransport.BuildHydraPortOrder(
+            443,
+            candidates,
+            rotationIndex: 2,
+            isPortPenalized: static p => p == 8443);
+        Assert.Equal([2053, 443, 8443], withPenalized8443);
+
+        var secondRotationHealthy = ObxodkaRealityTransport.BuildHydraPortOrder(443, candidates, rotationIndex: 2);
+        Assert.Equal([8443, 2053, 443], secondRotationHealthy);
+
+        var singlePort = ObxodkaRealityTransport.BuildHydraPortOrder(9443, [9443], rotationIndex: 1);
+        Assert.Equal([9443], singlePort);
+
+        var missingConnected = ObxodkaRealityTransport.BuildHydraPortOrder(9443, [443, 8443], rotationIndex: 1);
+        Assert.Equal([9443, 443, 8443], missingConnected);
+    }
+
     private sealed class CaptureOnlyStream(MemoryStream sink) : Stream
     {
         public override bool CanRead => true;

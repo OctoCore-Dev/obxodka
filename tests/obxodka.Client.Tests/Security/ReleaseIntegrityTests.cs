@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace obxodka.Client.Tests.Security;
 
 public class ReleaseIntegrityTests
@@ -15,6 +17,18 @@ public class ReleaseIntegrityTests
 
     private static string FindRepoRoot()
     {
+        var metadataRoot = typeof(ReleaseIntegrityTests).Assembly
+            .GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(static a => string.Equals(a.Key, "ObxodkaRepoRoot", StringComparison.Ordinal))
+            ?.Value;
+        if (!string.IsNullOrWhiteSpace(metadataRoot) &&
+            Directory.Exists(metadataRoot) &&
+            (File.Exists(Path.Join(metadataRoot, "obxodka.slnx")) ||
+             File.Exists(Path.Join(metadataRoot, "version.props"))))
+        {
+            return metadataRoot;
+        }
+
         var ghWorkspace = Environment.GetEnvironmentVariable("GITHUB_WORKSPACE");
         if (!string.IsNullOrWhiteSpace(ghWorkspace) &&
             Directory.Exists(ghWorkspace) &&

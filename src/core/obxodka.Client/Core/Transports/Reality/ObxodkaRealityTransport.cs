@@ -14,6 +14,7 @@ public sealed class ObxodkaRealityTransport(
     private const int HydraServerBudgetBytes = 11200;
     private const int HydraClientMinBudgetBytes = 9400;
     private const int HydraClientMaxBudgetBytes = 11400;
+    private const int HydraPortCooldownSeconds = 60;
 
     //нейтральные европейские и глобальные домены-доноры без упоминания бренда vpn
     private static readonly string[] s_coverDonorHosts =
@@ -28,6 +29,7 @@ public sealed class ObxodkaRealityTransport(
     private readonly SemaphoreSlim _handoffGate = new(1, 1);
     private readonly ConcurrentDictionary<long, TaskCompletionSource<int>> _pendingMtuProbes = new();
     private readonly ConcurrentDictionary<int, TaskCompletionSource<bool>> _pendingMtuSyncAcks = new();
+    private readonly ConcurrentDictionary<int, long> _penalizedPorts = new();
     private readonly List<int> _receivedBurstMtus = [];
     private readonly int _serverPort = serverPort > 0 ? serverPort : 443;
     private readonly PriorityPacketQueue _txQueue = new(8192);
@@ -39,6 +41,7 @@ public sealed class ObxodkaRealityTransport(
     private volatile string? _assignedIp = preferredAssignedIp;
     private string _clientThumbprint = string.Empty;
     private bool _connected;
+    private int _connectedPort = serverPort > 0 ? serverPort : 443;
     private string[] _coverCandidates = s_coverDonorHosts;
     private CancellationTokenSource? _cts;
     private int _disposed;
@@ -143,6 +146,7 @@ public sealed class ObxodkaRealityTransport(
                 await using (linkedCts.Token.Register(() => _ = _ipTcs.TrySetCanceled()))
                 {
                     var assigned = await _ipTcs.Task.ConfigureAwait(false);
+                    Volatile.Write(ref _connectedPort, candidatePort);
                     Volatile.Write(ref _connected, true);
                     var pingTask = Task.Run(() => PingLoopAsync(_cts.Token), _cts.Token);
                     if (IsHydraCarouselActive)
@@ -521,14 +525,10 @@ public sealed class ObxodkaRealityTransport(
                     continue;
                 }
 
-                var idx = seq++;
-                var port = _portCandidates[idx % _portCandidates.Length];
-                var cover = _coverCandidates[idx % _coverCandidates.Length];
+                var idx = ++seq;
+                var cover = _coverCandidates[(idx - 1) % _coverCandidates.Length];
 
-                using var connectCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                connectCts.CancelAfter(TimeSpan.FromMilliseconds(3200));
-
-                var warm = await OpenRawTlsSocketAsync(_targetIp, port, cover, connectCts.Token).ConfigureAwait(false);
+                var warm = await OpenFreshHydraSocketAsync(_targetIp, idx, cover, ct).ConfigureAwait(false);
                 if (!_warmSockets.Writer.TryWrite(warm))
                 {
                     await warm.DisposeAsync().ConfigureAwait(false);
@@ -550,6 +550,151 @@ public sealed class ObxodkaRealityTransport(
                 }
             }
         }
+    }
+
+    //построение порядка портов hydra: на первом переключении сохраняем рабочий порт, затем ротируем здоровые с откатом на оштрафованные
+    internal static int[] BuildHydraPortOrder(
+        int connectedPort,
+        int[] portCandidates,
+        int rotationIndex,
+        Func<int, bool>? isPortPenalized = null)
+    {
+        List<int> uniquePorts = [];
+        if (connectedPort > 0)
+        {
+            uniquePorts.Add(connectedPort);
+        }
+
+        if (portCandidates is { Length: > 0 })
+        {
+            foreach (var port in portCandidates)
+            {
+                if (port > 0 && !uniquePorts.Contains(port))
+                {
+                    uniquePorts.Add(port);
+                }
+            }
+        }
+
+        if (uniquePorts.Count == 0)
+        {
+            return [443];
+        }
+
+        List<int> healthy = [];
+        List<int> penalized = [];
+        foreach (var port in uniquePorts)
+        {
+            if (isPortPenalized is not null && isPortPenalized(port))
+            {
+                penalized.Add(port);
+            }
+            else
+            {
+                healthy.Add(port);
+            }
+        }
+
+        List<int> ordered = [with(uniquePorts.Count)];
+        if (healthy.Count > 0)
+        {
+            if (rotationIndex <= 1)
+            {
+                var connectedIdx = healthy.IndexOf(connectedPort);
+                if (connectedIdx >= 0)
+                {
+                    ordered.Add(healthy[connectedIdx]);
+                    for (var i = 0; i < healthy.Count; i++)
+                    {
+                        if (i != connectedIdx)
+                        {
+                            ordered.Add(healthy[i]);
+                        }
+                    }
+                }
+                else
+                {
+                    ordered.AddRange(healthy);
+                }
+            }
+            else
+            {
+                var offset = Math.Abs(rotationIndex - 1) % healthy.Count;
+                for (var i = 0; i < healthy.Count; i++)
+                {
+                    ordered.Add(healthy[(offset + i) % healthy.Count]);
+                }
+            }
+        }
+
+        ordered.AddRange(penalized);
+        return [.. ordered];
+    }
+
+    private bool IsHydraPortPenalized(int port)
+    {
+        if (!_penalizedPorts.TryGetValue(port, out var untilTicks))
+        {
+            return false;
+        }
+
+        if (Stopwatch.GetTimestamp() < untilTicks)
+        {
+            return true;
+        }
+
+        _ = _penalizedPorts.TryRemove(port, out _);
+        return false;
+    }
+
+    private void MarkHydraPortPenalized(int port) =>
+        _penalizedPorts[port] = Stopwatch.GetTimestamp() + Stopwatch.Frequency * HydraPortCooldownSeconds;
+
+    [SuppressMessage("Reliability", "CA2000:Ликвидировать объекты перед потерей области",
+        Justification = "Владение сокетом передается вызывающей стороне или освобождается при отказе внутри OpenRawTlsSocketAsync")]
+    private async Task<WarmRealitySocket> OpenFreshHydraSocketAsync(
+        IPAddress targetIp,
+        int rotationIndex,
+        string cover,
+        CancellationToken ct)
+    {
+        var ports = BuildHydraPortOrder(
+            Volatile.Read(ref _connectedPort),
+            _portCandidates,
+            rotationIndex,
+            IsHydraPortPenalized);
+
+        Exception? lastEx = null;
+        for (var i = 0; i < ports.Length; i++)
+        {
+            ct.ThrowIfCancellationRequested();
+            var port = ports[i];
+            var isLast = i + 1 == ports.Length;
+            var perPortTimeoutMs = isLast ? 3200 : 2000;
+
+            try
+            {
+                using var portCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                portCts.CancelAfter(TimeSpan.FromMilliseconds(perPortTimeoutMs));
+                return await OpenRawTlsSocketAsync(targetIp, port, cover, portCts.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex) when (ex is OperationCanceledException or TimeoutException or IOException or SocketException
+                                           or AuthenticationException or ObjectDisposedException)
+            {
+                lastEx = ex;
+                if (!isLast)
+                {
+                    MarkHydraPortPenalized(port);
+                    AppLogger.LogWarning($"[OBX-HYDRA] Port {port} unavailable during leg rotation ({ex.Message}). Trying fallback port...");
+                }
+            }
+        }
+
+        throw lastEx ?? new TimeoutException("Hydra leg rotation failed across all candidate ports.");
     }
 
     [SuppressMessage("Reliability", "CA2000:Ликвидировать объекты перед потерей области",
@@ -687,11 +832,8 @@ public sealed class ObxodkaRealityTransport(
             if (warm is not { } selectedWarm)
             {
                 var nextIdx = Interlocked.Increment(ref _hydraLegCounter);
-                var port = _portCandidates[Math.Abs(nextIdx) % _portCandidates.Length];
                 var cover = _coverCandidates[Math.Abs(nextIdx) % _coverCandidates.Length];
-                using var freshCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                freshCts.CancelAfter(TimeSpan.FromMilliseconds(3200));
-                selectedWarm = await OpenRawTlsSocketAsync(_targetIp, port, cover, freshCts.Token).ConfigureAwait(false);
+                selectedWarm = await OpenFreshHydraSocketAsync(_targetIp, nextIdx, cover, ct).ConfigureAwait(false);
             }
             else
             {

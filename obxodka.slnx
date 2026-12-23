@@ -64,7 +64,6 @@
         <File Path=".github/workflows/codeql.yml"/>
         <File Path=".github/workflows/release.yml"/>
         <File Path=".github/workflows/seasonal_banner.yml"/>
-        <File Path=".github/workflows/store-watchdog.yml"/>
     </Folder>
     <Folder Name="/.github/community/">
         <File Path=".github/CODE_OF_CONDUCT.md"/>
