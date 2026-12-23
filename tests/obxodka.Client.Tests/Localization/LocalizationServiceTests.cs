@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.RegularExpressions;
 
 namespace obxodka.Client.Tests.Localization;
@@ -249,9 +250,29 @@ public sealed class LocalizationServiceTests
 
     private static string FindResourcesDirectory([CallerFilePath] string callerFile = "")
     {
-        foreach (var seed in new[] { Path.GetDirectoryName(callerFile), Environment.CurrentDirectory, AppContext.BaseDirectory })
+        var metadataRoot = typeof(LocalizationServiceTests).Assembly
+            .GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(static a => string.Equals(a.Key, "ObxodkaRepoRoot", StringComparison.Ordinal))
+            ?.Value;
+        var callerDir = Path.GetDirectoryName(callerFile);
+        if (callerDir is not null &&
+            (callerDir.StartsWith("/_/", StringComparison.Ordinal) || callerDir.StartsWith("/_\\", StringComparison.Ordinal)))
         {
-            if (string.IsNullOrWhiteSpace(seed))
+            callerDir = null;
+        }
+
+        string?[] seeds =
+        [
+            metadataRoot,
+            Environment.GetEnvironmentVariable("GITHUB_WORKSPACE"),
+            callerDir,
+            Environment.CurrentDirectory,
+            AppContext.BaseDirectory
+        ];
+
+        foreach (var seed in seeds)
+        {
+            if (string.IsNullOrWhiteSpace(seed) || !Directory.Exists(seed))
             {
                 continue;
             }

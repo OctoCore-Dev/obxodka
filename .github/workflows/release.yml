@@ -744,7 +744,7 @@ jobs:
             --release-name "v${{ needs.check-version.outputs.version }} (Build ${{ needs.check-version.outputs.build_number }})" || EXIT_CODE=$?
 
           if [ "$EXIT_CODE" -eq 3 ]; then
-            echo "::warning::[STORE BUSY] Google Play track is currently pending review. Queued for watchdog auto-deploy."
+            echo "::warning::[STORE BUSY] Google Play track is currently pending review."
             echo "deploy_state=queued" >> $GITHUB_OUTPUT
             exit 0
           elif [ "$EXIT_CODE" -ne 0 ]; then

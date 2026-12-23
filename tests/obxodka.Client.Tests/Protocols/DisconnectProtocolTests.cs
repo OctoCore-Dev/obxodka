@@ -1,5 +1,6 @@
 namespace obxodka.Client.Tests.Protocols;
 
+[Collection("GlobalStaticState")]
 [Trait("Category", "Protocol")]
 [Trait("Category", "Unit")]
 public class DisconnectProtocolTests
@@ -35,6 +36,19 @@ public class DisconnectProtocolTests
     [InlineData(3665, "1ч 01м 05с")]
     public void TimeFormatHelperFormatsVerboseSecondsCorrectly(long seconds, string expectedVerbose)
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
+        var formatted = TimeFormatHelper.FormatSeconds(seconds);
+        Assert.Equal(expectedVerbose, formatted);
+    }
+
+    [Theory]
+    [InlineData(0, "0h 00m 00s")]
+    [InlineData(45, "00m 45s")]
+    [InlineData(125, "02m 05s")]
+    [InlineData(3665, "1h 01m 05s")]
+    public void TimeFormatHelperFormatsVerboseSecondsInEnglishCorrectly(long seconds, string expectedVerbose)
+    {
+        using var _ = LocalizationService.UseCultureScope("en");
         var formatted = TimeFormatHelper.FormatSeconds(seconds);
         Assert.Equal(expectedVerbose, formatted);
     }

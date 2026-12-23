@@ -1,5 +1,6 @@
 namespace obxodka.Client.Tests;
 
+[Collection("GlobalStaticState")]
 [Trait("Category", "Unit")]
 public class ApiServiceTests : IDisposable
 {
@@ -67,10 +68,37 @@ public class ApiServiceTests : IDisposable
             )
             .ReturnsAsync(response);
 
+        using var cultureScope = LocalizationService.UseCultureScope("ru");
         var (success, error) = await _apiService.RequestCodeAsync(request);
 
         Assert.False(success);
         Assert.Equal("Ошибка сервера 401: Unauthorized", error);
+    }
+
+    [Fact]
+    public async Task RequestCodeAsyncWhenUnauthorizedReturnsEnglishErrorMessageAsync()
+    {
+        var request = new EmailAuthRequest("test@example.com");
+
+        using var response = new HttpResponseMessage
+        {
+            StatusCode = HttpStatusCode.Unauthorized,
+            Content = new StringContent("", Encoding.UTF8, "application/json")
+        };
+        _ = _httpMessageHandlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .ReturnsAsync(response);
+
+        using var cultureScope = LocalizationService.UseCultureScope("en");
+        var (success, error) = await _apiService.RequestCodeAsync(request);
+
+        Assert.False(success);
+        Assert.Equal("Server error 401: Unauthorized", error);
     }
 
     [Fact]

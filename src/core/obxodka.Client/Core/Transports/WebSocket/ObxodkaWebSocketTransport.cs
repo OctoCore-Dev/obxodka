@@ -135,6 +135,7 @@ public sealed partial class ObxodkaWebSocketTransport(
             ActiveSni = candidateSni;
             ActiveBrowserProfile = candidate.BrowserProfile;
 
+            Volatile.Write(ref _lastConnectedRemoteIp, null);
             _cts = new CancellationTokenSource();
             _ipTcs = new TaskCompletionSource<(string ip, string ip6)>(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -209,10 +210,12 @@ public sealed partial class ObxodkaWebSocketTransport(
                 lastEx = ex;
                 AppLogger.LogWarning(
                     $"[OBXODKA-WS] Port {candidatePort} (Profile {ActiveBrowserProfile}) failed: {ex.Message}. Trying next candidate...");
+                ReportUnhealthyEndpoint();
                 await CleanupFailedAttemptAsync(ws, invoker, ownershipTransferred).ConfigureAwait(false);
             }
             catch
             {
+                ReportUnhealthyEndpoint();
                 await CleanupFailedAttemptAsync(ws, invoker, ownershipTransferred).ConfigureAwait(false);
                 throw;
             }

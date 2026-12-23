@@ -470,10 +470,13 @@ public sealed class VpnSessionOrchestrator : IVpnService, IDisposable
             AppLogger.LogError(telemetryMessage, ex);
             var activePort = _engine.ConnectedServerPort > 0 ? _engine.ConnectedServerPort : serverPort;
             var isPostHandshakeTimeout = ex.Message.Contains("16 KB", StringComparison.OrdinalIgnoreCase) ||
+                                         ex.Message.Contains("16KB", StringComparison.OrdinalIgnoreCase) ||
                                          ex.Message.Contains("16 КБ", StringComparison.OrdinalIgnoreCase) ||
                                          ex.Message.Contains("0 RX", StringComparison.OrdinalIgnoreCase) ||
                                          ex.Message.Contains("зависание после 16 КБ", StringComparison.OrdinalIgnoreCase) ||
-                                         ex.Message.Contains("не получил ответных пакетов", StringComparison.OrdinalIgnoreCase);
+                                         ex.Message.Contains("не получил ответных пакетов", StringComparison.OrdinalIgnoreCase) ||
+                                         (ringSummary?.Contains("16KB-freeze", StringComparison.OrdinalIgnoreCase) == true) ||
+                                         (ringSummary?.Contains("0-RX", StringComparison.OrdinalIgnoreCase) == true);
             var errMsg = (ex is TimeoutException || ex.InnerException is TimeoutException) && !isPostHandshakeTimeout
                 ? LocalizationService.Format("Vpn_HandshakeTimeout", "Connection timeout: server {0}:{1} did not respond to TLS handshake.", _currentServerIp, activePort)
                 : LocalizationService.Format("Vpn_ConnectErrorFmt", "Connection error: {0}", ex.Message);

@@ -43,6 +43,7 @@ public sealed class VpnSessionOrchestratorTests : IDisposable
     [Fact]
     public async Task StartVpnAsync_WhenPermissionDenied_ReportsErrorAndStopsCleanly()
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         _adapterMock.Setup(a => a.PreparePermissionsAndStartServiceAsync(It.IsAny<CancellationToken>())).ReturnsAsync(false);
 
         using var orchestrator = new VpnSessionOrchestrator(_adapterMock.Object, OctopusEngine.Current, false);
@@ -238,6 +239,7 @@ public sealed class VpnSessionOrchestratorTests : IDisposable
     [Fact]
     public async Task StartVpnAsync_WhenVpnCertificateMissing_TriggersForceLogoutAndResetsToDisconnectedAsync()
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         await AuthManager.ClearSessionAsync();
         await AuthManager.SaveSessionAsync(new UserSession
         {
@@ -271,6 +273,7 @@ public sealed class VpnSessionOrchestratorTests : IDisposable
     [Fact]
     public async Task StartVpnAsync_WhenPostHandshakeTimeoutOccurs_PreservesSpecificErrorMessageAsync()
     {
+        using var _ = LocalizationService.UseCultureScope("ru");
         const string freezeMessage = "Протокол OBXODKA-REALITY (70.34.201.253:443) ограничен провайдером (зависание после 16 КБ).";
         _adapterMock
             .Setup(a => a.CleanupBeforeConnectAsync(It.IsAny<CancellationToken>()))
