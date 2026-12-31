@@ -5,14 +5,16 @@
              xmlns:l10n="using:obxodka.Client.Localization"
              x:Class="obxodka.Avalonia.Views.ProfileView"
              x:DataType="vm:MainViewModel">
-  <ScrollViewer Padding="28,24" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Spacing="16" MaxWidth="680" HorizontalAlignment="Left">
-      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-        <TextBlock Text="{loc:Translate UiNav_Profile}" FontFamily="{StaticResource AppFontTitle}" FontSize="26" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-        <ComboBox Grid.Column="1"
-                  MinWidth="200"
+  <ScrollViewer Padding="20,20" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="16" MaxWidth="680" HorizontalAlignment="Stretch">
+      <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock Text="{loc:Translate UiNav_Profile}" FontFamily="{StaticResource AppFontTitle}" FontSize="26"
+                   Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,16,8"/>
+        <ComboBox MinWidth="180"
+                  MaxWidth="260"
                   CornerRadius="12"
                   VerticalAlignment="Center"
+                  Margin="0,0,0,8"
                   ItemsSource="{Binding LanguageOptions}"
                   SelectedItem="{Binding SelectedLanguageOption}"
                   ToolTip.Tip="{loc:Translate UiCfg_LanguageTitle}">
@@ -22,30 +24,32 @@
             </DataTemplate>
           </ComboBox.ItemTemplate>
         </ComboBox>
-      </Grid>
+      </WrapPanel>
 
       <Border Classes="neo-card" Padding="20">
         <StackPanel Spacing="14">
-          <Grid ColumnDefinitions="150,*">
-            <TextBlock Text="{loc:Translate UiAv_AccountLabel}" Foreground="{StaticResource TextMutedBrush}"/>
-            <TextBlock Grid.Column="1" Text="{Binding UserEmail}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+            <TextBlock Text="{loc:Translate UiAv_AccountLabel}" Foreground="{StaticResource TextMutedBrush}" MinWidth="120"/>
+            <TextBlock Grid.Column="1" Text="{Binding UserEmail}" FontWeight="SemiBold" TextWrapping="Wrap"
+                       Foreground="{StaticResource TextPrimaryBrush}"/>
           </Grid>
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
-          <Grid ColumnDefinitions="150,*">
-            <TextBlock Text="{loc:Translate UiAv_BalanceTimeLabel}" Foreground="{StaticResource TextMutedBrush}"/>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
-              <TextBlock Text="{Binding BalanceHoursText}" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}"/>
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+            <TextBlock Text="{loc:Translate UiAv_BalanceTimeLabel}" Foreground="{StaticResource TextMutedBrush}" MinWidth="120"/>
+            <WrapPanel Grid.Column="1" Orientation="Horizontal">
+              <TextBlock Text="{Binding BalanceHoursText}" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" Margin="0,0,8,0"/>
               <TextBlock Text="{Binding BalanceDaysText, StringFormat='({0})'}" Foreground="{StaticResource TextSecondaryBrush}"/>
-            </StackPanel>
+            </WrapPanel>
           </Grid>
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
-          <Grid ColumnDefinitions="150,*">
-            <TextBlock Text="{loc:Translate UiAv_ReferralCodeLabel}" Foreground="{StaticResource TextMutedBrush}"/>
-            <TextBlock Grid.Column="1" Text="{Binding ReferralCode}" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+            <TextBlock Text="{loc:Translate UiAv_ReferralCodeLabel}" Foreground="{StaticResource TextMutedBrush}" MinWidth="120"/>
+            <TextBlock Grid.Column="1" Text="{Binding ReferralCode}" FontWeight="SemiBold" TextWrapping="Wrap"
+                       Foreground="{StaticResource AccentBrush}"/>
           </Grid>
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
-          <Grid ColumnDefinitions="150,*">
-            <TextBlock Text="{loc:Translate UiAv_ClientVersionLabel}" Foreground="{StaticResource TextMutedBrush}"/>
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+            <TextBlock Text="{loc:Translate UiAv_ClientVersionLabel}" Foreground="{StaticResource TextMutedBrush}" MinWidth="120"/>
             <TextBlock Grid.Column="1" Text="{Binding AppVersionText}" Foreground="{StaticResource TextSecondaryBrush}"/>
           </Grid>
         </StackPanel>

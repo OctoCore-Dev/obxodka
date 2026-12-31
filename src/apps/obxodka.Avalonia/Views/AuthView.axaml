@@ -4,8 +4,8 @@
              xmlns:loc="using:obxodka.Avalonia.Helpers"
              x:Class="obxodka.Avalonia.Views.AuthView"
              x:DataType="vm:MainViewModel">
-  <Grid>
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="0" Margin="0,24">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Center" Spacing="0" Margin="16,24" MaxWidth="432">
       <!-- Реальный логотип и брендинг 1-в-1 с obxodka.Maui AuthView.xaml -->
       <StackPanel Margin="0,0,0,28" HorizontalAlignment="Center" Spacing="10">
         <Image Source="avares://obxodka.Avalonia/Assets/AppIcon/appiconfg.png"
@@ -17,7 +17,7 @@
                    HorizontalAlignment="Center"/>
       </StackPanel>
 
-      <Border Classes="neo-card" Padding="28,24" Width="400" HorizontalAlignment="Center">
+      <Border Classes="neo-card" Padding="24,24" MaxWidth="400" HorizontalAlignment="Stretch">
         <StackPanel Spacing="14">
           <TextBlock Text="{Binding AuthStatusMessage}"
                      FontSize="13" TextWrapping="Wrap" TextAlignment="Center"
@@ -60,5 +60,5 @@
         </StackPanel>
       </Border>
     </StackPanel>
-  </Grid>
+  </ScrollViewer>
 </UserControl>

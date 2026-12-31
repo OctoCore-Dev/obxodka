@@ -4,99 +4,100 @@
              xmlns:loc="using:obxodka.Avalonia.Helpers"
              x:Class="obxodka.Avalonia.Views.ConfigurationView"
              x:DataType="vm:MainViewModel">
-  <ScrollViewer Padding="28,24" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Spacing="16" MaxWidth="780" HorizontalAlignment="Left">
+  <ScrollViewer Padding="20,20" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="16" MaxWidth="780" HorizontalAlignment="Stretch">
       <TextBlock Text="{loc:Translate UiNav_Settings}" FontFamily="{StaticResource AppFontTitle}" FontSize="26" Foreground="{StaticResource TextPrimaryBrush}"/>
 
       <Border Classes="neo-card" Padding="20">
         <StackPanel Spacing="16">
-          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+          <StackPanel Spacing="10">
             <StackPanel Spacing="2">
-              <TextBlock Text="{loc:Translate UiAv_ConnectionProtocol}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="{Binding SelectedProtocolDescription}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_ConnectionProtocol}" FontSize="14" FontWeight="SemiBold"
+                         TextWrapping="Wrap" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{Binding SelectedProtocolDescription}" FontSize="12" TextWrapping="Wrap"
+                         Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ComboBox Grid.Column="1"
-                      MinWidth="240"
-                      VerticalAlignment="Center"
+            <ComboBox HorizontalAlignment="Stretch"
+                      MaxWidth="360"
                       ItemsSource="{Binding ProtocolOptions}"
                       SelectedItem="{Binding SelectedProtocolOption}"
                       IsEnabled="{Binding CanChangeNetworkSettings}">
               <ComboBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:ProtocolOptionItem">
-                  <TextBlock Text="{Binding Title}"/>
+                  <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
                 </DataTemplate>
               </ComboBox.ItemTemplate>
             </ComboBox>
+          </StackPanel>
+
+          <Separator Background="{StaticResource BorderSubtleBrush}"/>
+
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="2">
+              <TextBlock Text="Kill Switch" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_KillSwitchDesc}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}"/>
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding KillSwitchEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
-          <Grid ColumnDefinitions="*,Auto">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <StackPanel Spacing="2">
-              <TextBlock Text="Kill Switch" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="{loc:Translate UiAv_KillSwitchDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiCfg_AutoReconnectTitle}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_AutoReconnectDesc}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding KillSwitchEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
+            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding AutoReconnectEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
-          <Grid ColumnDefinitions="*,Auto">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <StackPanel Spacing="2">
-              <TextBlock Text="{loc:Translate UiCfg_AutoReconnectTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="{loc:Translate UiAv_AutoReconnectDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="AdBlock DNS" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_AdBlockDesc}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding AutoReconnectEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
+            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding AdBlockDnsEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
-          <Grid ColumnDefinitions="*,Auto">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <StackPanel Spacing="2">
-              <TextBlock Text="AdBlock DNS" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="{loc:Translate UiAv_AdBlockDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_BlockIpv6Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_BlockIpv6Desc}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding AdBlockDnsEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
+            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding BlockIpv6Enabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
-          <Grid ColumnDefinitions="*,Auto">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <StackPanel Spacing="2">
-              <TextBlock Text="{loc:Translate UiAv_BlockIpv6Title}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="{loc:Translate UiAv_BlockIpv6Desc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_ForceWsTitle}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_ForceWsDesc}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding BlockIpv6Enabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
+            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding ForceWebSocketEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
-          <Grid ColumnDefinitions="*,Auto">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Opacity="0.58" ToolTip.Tip="{loc:Translate UiCfg_RuBypassTooltip}">
             <StackPanel Spacing="2">
-              <TextBlock Text="{loc:Translate UiAv_ForceWsTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="{loc:Translate UiAv_ForceWsDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiCfg_RuBypassTitle}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiCfg_RuBypassDesc}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding ForceWebSocketEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
+            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="True" IsEnabled="False" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
 
           <Separator Background="{StaticResource BorderSubtleBrush}"/>
 
-          <Grid ColumnDefinitions="*,Auto" Opacity="0.58" ToolTip.Tip="{loc:Translate UiCfg_RuBypassTooltip}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <StackPanel Spacing="2">
-              <TextBlock Text="{loc:Translate UiCfg_RuBypassTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}"/>
-              <TextBlock Text="{loc:Translate UiCfg_RuBypassDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_TelemetryTitle}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextPrimaryBrush}"/>
+              <TextBlock Text="{loc:Translate UiAv_TelemetryDesc}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}"/>
             </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="True" IsEnabled="False" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
-          </Grid>
-
-          <Separator Background="{StaticResource BorderSubtleBrush}"/>
-
-          <Grid ColumnDefinitions="*,Auto">
-            <StackPanel Spacing="2">
-              <TextBlock Text="{loc:Translate UiAv_TelemetryTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-              <TextBlock Text="{loc:Translate UiAv_TelemetryDesc}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
-            </StackPanel>
-            <ToggleSwitch Grid.Column="1" IsChecked="{Binding TelemetryEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
+            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding TelemetryEnabled}" OnContent="{loc:Translate UiAv_ToggleOn}" OffContent="{loc:Translate UiAv_ToggleOff}"/>
           </Grid>
         </StackPanel>
       </Border>
@@ -104,8 +105,8 @@
       <!-- Диагностика сети -->
       <Border Classes="neo-card" Padding="20">
         <StackPanel Spacing="12">
-          <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Text="{loc:Translate UiAv_DiagHeader}" FontSize="15" FontWeight="SemiBold"
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <TextBlock Text="{loc:Translate UiAv_DiagHeader}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
                        Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
             <Button Grid.Column="1" Classes="primary-btn" Content="{loc:Translate UiAv_RunDiagBtn}"
                     Command="{Binding RunDiagnosticsCommand}" IsEnabled="{Binding !IsDiagBusy}"/>

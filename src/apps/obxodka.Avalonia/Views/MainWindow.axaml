@@ -6,18 +6,20 @@
         x:Class="obxodka.Avalonia.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="Obxodka"
+        Icon="avares://obxodka.Avalonia/Assets/AppIcon/appiconfg.png"
         Width="1060" Height="680"
-        MinWidth="860" MinHeight="580"
+        MinWidth="360" MinHeight="480"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource BgBaseBrush}">
   <Grid>
     <!-- Экран входа -->
     <views:AuthView IsVisible="{Binding !IsLoggedIn}"/>
 
-    <!-- Рабочая область 1-в-1 с MainPage + DesktopSidebarView -->
-    <Grid IsVisible="{Binding IsLoggedIn}" ColumnDefinitions="Auto,*">
-      <!-- Плавающий сайдбар DesktopSidebarView (Margin 12,12,0,12, CornerRadius 12, Width 76/216) -->
-      <Border Grid.Column="0"
+    <!-- Рабочая область: адаптивно переключается между сайдбаром и нижней панелью -->
+    <Grid IsVisible="{Binding IsLoggedIn}" ColumnDefinitions="Auto,*" RowDefinitions="*,Auto">
+      <!-- Плавающий сайдбар DesktopSidebarView (скрывается на узких окнах < 680 px) -->
+      <Border x:Name="SidebarBorder"
+              Grid.Row="0" Grid.Column="0"
               Width="{Binding SidebarWidth}"
               Margin="12,12,0,12"
               Padding="10,16"
@@ -116,16 +118,23 @@
       </Border>
 
       <!-- Правая рабочая область -->
-      <Grid Grid.Column="1" RowDefinitions="Auto,*">
+      <Grid Grid.Row="0" Grid.Column="1" RowDefinitions="Auto,*">
         <!-- Баннер ошибок и предупреждений -->
-        <Border Grid.Row="0" Margin="28,16,28,0" Padding="14,10" CornerRadius="10"
+        <Border x:Name="BannerBorder" Grid.Row="0" Margin="28,16,28,0" Padding="14,10" CornerRadius="10"
                 Background="{StaticResource BgElevatedBrush}"
                 BorderBrush="{StaticResource WarningBrush}" BorderThickness="1"
                 IsVisible="{Binding IsBannerVisible}">
-          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
             <TextBlock Text="{Binding BannerMessage}" TextWrapping="Wrap" FontSize="12.5"
                        Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-            <Button Grid.Column="1" Classes="ghost-btn" Command="{Binding CloseBannerCommand}" Padding="6">
+            <Button Grid.Column="1" Classes="primary-btn"
+                    Content="Выдать права"
+                    MinHeight="32" Padding="12,6" FontSize="12"
+                    IsVisible="{Binding IsPrivilegeActionVisible}"
+                    IsEnabled="{Binding !IsGrantingPrivileges}"
+                    Command="{Binding GrantLinuxPrivilegesCommand}"
+                    VerticalAlignment="Center"/>
+            <Button Grid.Column="2" Classes="ghost-btn" Command="{Binding CloseBannerCommand}" Padding="6">
               <PathIcon Data="{StaticResource IconDismiss16}" Width="12" Height="12"/>
             </Button>
           </Grid>
@@ -139,13 +148,57 @@
           <views:SplitView IsVisible="{Binding IsSplitTab}"/>
         </Grid>
       </Grid>
+
+      <!-- Компактная нижняя панель навигации для узких окон (< 680 px) -->
+      <Border x:Name="BottomNavBorder"
+              Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+              IsVisible="False"
+              Margin="12,0,12,12"
+              Padding="6,6"
+              Background="{StaticResource BgSurfaceBrush}"
+              BorderBrush="{StaticResource BorderSubtleBrush}"
+              BorderThickness="1"
+              CornerRadius="12">
+        <UniformGrid Columns="5">
+          <Button Classes="nav-btn" Classes.active="{Binding IsVpnTab}"
+                  Command="{Binding SelectTabCommand}" CommandParameter="vpn" ToolTip.Tip="VPN"
+                  HorizontalContentAlignment="Center">
+            <PathIcon Data="{StaticResource IconShield24}" Width="20" Height="20"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Button>
+          <Button Classes="nav-btn" Classes.active="{Binding IsProfileTab}"
+                  Command="{Binding SelectTabCommand}" CommandParameter="profile" ToolTip.Tip="{loc:Translate UiNav_Profile}"
+                  HorizontalContentAlignment="Center">
+            <PathIcon Data="{StaticResource IconPerson24}" Width="20" Height="20"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Button>
+          <Button Classes="nav-btn" Classes.active="{Binding IsDevicesTab}"
+                  Command="{Binding SelectTabCommand}" CommandParameter="devices" ToolTip.Tip="{loc:Translate UiNav_Devices}"
+                  HorizontalContentAlignment="Center">
+            <PathIcon Data="{StaticResource IconDevices24}" Width="20" Height="20"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Button>
+          <Button Classes="nav-btn" Classes.active="{Binding IsSettingsTab}"
+                  Command="{Binding SelectTabCommand}" CommandParameter="settings" ToolTip.Tip="{loc:Translate UiNav_Settings}"
+                  HorizontalContentAlignment="Center">
+            <PathIcon Data="{StaticResource IconSettings24}" Width="20" Height="20"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Button>
+          <Button Classes="nav-btn" Classes.active="{Binding IsSplitTab}"
+                  Command="{Binding SelectTabCommand}" CommandParameter="split" ToolTip.Tip="{loc:Translate UiNav_Split}"
+                  HorizontalContentAlignment="Center">
+            <PathIcon Data="{StaticResource IconSplit24}" Width="20" Height="20"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Button>
+        </UniformGrid>
+      </Border>
     </Grid>
 
-    <!-- Модальное окно выбора сервера 1-в-1 с ServerModalCard (CornerRadius=20, Width=420) -->
-    <Border Background="{StaticResource BgOverlayBrush}" IsVisible="{Binding IsServerPickerOpen}">
-      <Border Classes="neo-card" Width="420" MaxHeight="540" Padding="20" CornerRadius="20"
+    <!-- Модальное окно выбора сервера (адаптивно сжимается на узких окнах) -->
+    <Border Background="{StaticResource BgOverlayBrush}" IsVisible="{Binding IsServerPickerOpen}" Padding="16">
+      <Border Classes="neo-card" MaxWidth="420" MaxHeight="540" Padding="20" CornerRadius="20"
               BorderBrush="{StaticResource BorderMediumBrush}" BorderThickness="1.2"
-              HorizontalAlignment="Center" VerticalAlignment="Center">
+              HorizontalAlignment="Stretch" VerticalAlignment="Center">
         <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="14">
           <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
