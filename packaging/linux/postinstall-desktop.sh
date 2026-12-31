@@ -1,8 +1,23 @@
 #!/bin/sh
 set -e
 
-if command -v setcap >/dev/null 2>&1 && [ -x /usr/lib/obxodka-desktop/obxodka.Avalonia ]; then
-  setcap cap_net_admin,cap_net_raw+ep /usr/lib/obxodka-desktop/obxodka.Avalonia || true
+if ! getent group obxodka >/dev/null 2>&1; then
+  if command -v groupadd >/dev/null 2>&1; then
+    groupadd --system obxodka || true
+  fi
+fi
+
+if [ -n "${SUDO_USER:-}" ] && [ "${SUDO_USER}" != "root" ] && getent group obxodka >/dev/null 2>&1; then
+  if command -v usermod >/dev/null 2>&1; then
+    usermod -aG obxodka "${SUDO_USER}" || true
+  fi
+fi
+
+if command -v systemctl >/dev/null 2>&1 && [ -f /usr/lib/systemd/system/obxodkad.service ]; then
+  systemctl daemon-reload || true
+  if [ -x /usr/lib/obxodka-desktop/obxodkad ]; then
+    systemctl enable --now obxodkad.service || true
+  fi
 fi
 
 if command -v update-desktop-database >/dev/null 2>&1; then

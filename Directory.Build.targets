@@ -57,7 +57,7 @@
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)tools\sync_version_assets.ps1&quot; -RootDir &quot;$(MSBuildThisFileDirectory)&quot;"
           Condition="'$(OS)' == 'Windows_NT'"
           ContinueOnError="true" />
-    <Exec Command="pwsh -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)tools/sync_version_assets.ps1&quot; -RootDir &quot;$(MSBuildThisFileDirectory)&quot;"
+    <Exec Command="bash &quot;$(MSBuildThisFileDirectory)tools/sync_version_assets.sh&quot; &quot;$(MSBuildThisFileDirectory)&quot;"
           Condition="'$(OS)' != 'Windows_NT'"
           ContinueOnError="true" />
   </Target>

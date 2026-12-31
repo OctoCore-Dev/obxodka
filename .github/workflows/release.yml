@@ -1112,13 +1112,17 @@ jobs:
 
           for pair in "linux-x64:amd64:stage-desktop-x64" "linux-arm64:arm64:stage-desktop-arm64"; do
             IFS=':' read -r rid arch stage <<< "$pair"
-            echo "[DESKTOP] Публикация ${rid}..."
+            echo "[DESKTOP] Публикация ${rid} (obxodka.Avalonia + obxodkad)..."
             dotnet publish src/apps/obxodka.Avalonia/obxodka.Avalonia.csproj \
               -c Release -r "$rid" --self-contained true \
               -p:DebugType=None -p:DebugSymbols=false -p:RestoreLockedMode=false \
               -o "./${stage}"
+            dotnet publish src/apps/obxodka.Daemon/obxodka.Daemon.csproj \
+              -c Release -r "$rid" --self-contained true \
+              -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -p:RestoreLockedMode=false \
+              -o "./${stage}"
             rm -rf "./${stage}/Engine"
-            chmod +x "./${stage}/obxodka.Avalonia"
+            chmod +x "./${stage}/obxodka.Avalonia" "./${stage}/obxodkad"
             tar -czf "./desktop-dist/obxodka-desktop-${rid}.tar.gz" -C "./${stage}" .
 
             PKG_VERSION="$PKG_VERSION" PKG_ARCH="$arch" STAGE_DIR="./${stage}" \
