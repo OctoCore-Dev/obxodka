@@ -2,6 +2,7 @@
     <Folder Name="/apps/">
         <Project Path="src/apps/obxodka.Avalonia/obxodka.Avalonia.csproj"/>
         <Project Path="src/apps/obxodka.Cli/obxodka.Cli.csproj"/>
+        <Project Path="src/apps/obxodka.Daemon/obxodka.Daemon.csproj"/>
         <Project Path="src/apps/obxodka.Maui/obxodka.Maui.csproj">
             <Deploy Solution="Debug|*"/>
         </Project>

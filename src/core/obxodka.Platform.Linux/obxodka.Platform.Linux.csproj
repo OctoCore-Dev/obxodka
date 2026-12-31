@@ -16,6 +16,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="obxodka"/>
     <InternalsVisibleTo Include="obxodka.Avalonia"/>
+    <InternalsVisibleTo Include="obxodkad"/>
     <InternalsVisibleTo Include="obxodka.Client.Tests"/>
   </ItemGroup>
 
