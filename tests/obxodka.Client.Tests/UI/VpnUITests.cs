@@ -5,7 +5,7 @@ public class VpnUiTests : IDisposable
 {
     private const string WindowsApplicationDriverUrl = "http://127.0.0.1:4723";
     private static readonly string s_tAppId = UiTestHelper.ResolveAppPath();
-    private WindowsDriver? _session;
+    private WincoreDriver? _session;
 
     public VpnUiTests()
     {
@@ -16,7 +16,7 @@ public class VpnUiTests : IDisposable
                 App = s_tAppId,
                 DeviceName = "WindowsPC"
             };
-            _session = new WindowsDriver(new Uri(WindowsApplicationDriverUrl), appiumOptions);
+            _session = new WincoreDriver(new Uri(WindowsApplicationDriverUrl), appiumOptions);
             _session.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(1);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
