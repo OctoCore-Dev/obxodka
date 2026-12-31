@@ -6,7 +6,7 @@
     <SolutionTitle Condition="'$(_FirstSlnx)' != ''">$([System.IO.Path]::GetFileNameWithoutExtension('$(_FirstSlnx)'))</SolutionTitle>
 
     <!-- Версия приложения и метаданные сборки (AppVersion / AppBuildNumber используются CI, MSIX, Google Play и Inno Setup) -->
-    <AppVersion>6.4.8</AppVersion>
+    <AppVersion>6.4.9</AppVersion>
     <AppBuildNumber>124</AppBuildNumber>
     <VersionPrefix>$(AppVersion)</VersionPrefix>
     <Version>$(AppVersion)</Version>
