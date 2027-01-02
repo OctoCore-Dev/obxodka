@@ -1115,11 +1115,11 @@ jobs:
             echo "[DESKTOP] Публикация ${rid} (obxodka.Avalonia + obxodkad)..."
             dotnet publish src/apps/obxodka.Avalonia/obxodka.Avalonia.csproj \
               -c Release -r "$rid" --self-contained true \
-              -p:DebugType=None -p:DebugSymbols=false -p:RestoreLockedMode=false \
+              -p:DebugType=None -p:DebugSymbols=false -p:RestoreLockedMode=false -p:RestoreForceEvaluate=true \
               -o "./${stage}"
             dotnet publish src/apps/obxodka.Daemon/obxodka.Daemon.csproj \
               -c Release -r "$rid" --self-contained true \
-              -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -p:RestoreLockedMode=false \
+              -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -p:RestoreLockedMode=false -p:RestoreForceEvaluate=true \
               -o "./${stage}"
             rm -rf "./${stage}/Engine"
             chmod +x "./${stage}/obxodka.Avalonia" "./${stage}/obxodkad"

@@ -26,18 +26,18 @@
       },
       "MorphNet.Client": {
         "type": "Direct",
-        "requested": "[0.4.0, )",
-        "resolved": "0.4.0",
-        "contentHash": "I8AgLvnCHhqFBJQxyMTXm7A0H5BzXyy0kBcCZooKWXeNws9T9PlTd0zkfjVNv1N72R03my/IFL9u2BvuqQJkbA==",
+        "requested": "[0.5.1, )",
+        "resolved": "0.5.1",
+        "contentHash": "OCkE1xUoeQAP+1JDJ7WNpH48X5TV3scBFTRiSUXamlyOgxQVJX3bhdRlzhG016fG3+/O/5M1Fr80LwNBLBmXZw==",
         "dependencies": {
-          "MorphNet.Core": "0.4.0"
+          "MorphNet.Core": "0.5.1"
         }
       },
       "MorphNet.Core": {
         "type": "Direct",
-        "requested": "[0.4.0, )",
-        "resolved": "0.4.0",
-        "contentHash": "tDWNj0CAz/44FBoZyZspOCkf0CKZYtS5+89WkkXzRwUaKxlnMXt9Sp1g8sVmXDOPbdiZlPB6kFbXvzXj8LPtdw=="
+        "requested": "[0.5.1, )",
+        "resolved": "0.5.1",
+        "contentHash": "zUdbKV0p05hCJvayu9Qdtbo8ORsWw4VSZmyHhN17pvM0Ya9lP9fFB2SqdTd181N/CgIcAQroJiw9wCZRxU05Rw=="
       },
       "PacketDotNet": {
         "type": "Direct",
@@ -91,7 +91,7 @@
       "obxodka.shared": {
         "type": "Project",
         "dependencies": {
-          "MorphNet.Core": "[0.4.0, )",
+          "MorphNet.Core": "[0.5.1, )",
           "PacketDotNet": "[1.4.8, )"
         }
       }

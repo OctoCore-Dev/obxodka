@@ -10,8 +10,8 @@
     <!-- Core & Shared -->
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1" />
-    <PackageVersion Include="MorphNet.Client" Version="0.4.0" />
-    <PackageVersion Include="MorphNet.Core" Version="0.4.0" />
+    <PackageVersion Include="MorphNet.Client" Version="0.5.1" />
+    <PackageVersion Include="MorphNet.Core" Version="0.5.1" />
     <PackageVersion Include="PacketDotNet" Version="1.4.8" />
     <!-- MAUI UI & Platform -->
     <PackageVersion Include="AathifMahir.Maui.MauiIcons.Fluent" Version="6.0.0" />

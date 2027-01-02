@@ -197,10 +197,10 @@
         "dependencies": {
           "Microsoft.Extensions.Http": "[11.0.1, )",
           "System.Security.Cryptography.ProtectedData": "[11.0.1, )",
-          "obxodka.Client": "[6.5.0, )",
-          "obxodka.Platform.Linux": "[6.5.0, )",
-          "obxodka.Platform.Windows": "[6.5.0, )",
-          "obxodka.Shared": "[6.5.0, )"
+          "obxodka.Client": "[6.5.1, )",
+          "obxodka.Platform.Linux": "[6.5.1, )",
+          "obxodka.Platform.Windows": "[6.5.1, )",
+          "obxodka.Shared": "[6.5.1, )"
         }
       },
       "obxodka.client": {
@@ -208,30 +208,30 @@
         "dependencies": {
           "CommunityToolkit.Mvvm": "[8.4.2, )",
           "Microsoft.Extensions.Http": "[11.0.1, )",
-          "MorphNet.Client": "[0.4.0, )",
-          "MorphNet.Core": "[0.4.0, )",
+          "MorphNet.Client": "[0.5.1, )",
+          "MorphNet.Core": "[0.5.1, )",
           "PacketDotNet": "[1.4.8, )",
-          "obxodka.Shared": "[6.5.0, )"
+          "obxodka.Shared": "[6.5.1, )"
         }
       },
       "obxodka.platform.linux": {
         "type": "Project",
         "dependencies": {
-          "obxodka.Client": "[6.5.0, )",
-          "obxodka.Shared": "[6.5.0, )"
+          "obxodka.Client": "[6.5.1, )",
+          "obxodka.Shared": "[6.5.1, )"
         }
       },
       "obxodka.platform.windows": {
         "type": "Project",
         "dependencies": {
-          "obxodka.Client": "[6.5.0, )",
-          "obxodka.Shared": "[6.5.0, )"
+          "obxodka.Client": "[6.5.1, )",
+          "obxodka.Shared": "[6.5.1, )"
         }
       },
       "obxodka.shared": {
         "type": "Project",
         "dependencies": {
-          "MorphNet.Core": "[0.4.0, )",
+          "MorphNet.Core": "[0.5.1, )",
           "PacketDotNet": "[1.4.8, )"
         }
       },
@@ -253,18 +253,18 @@
       },
       "MorphNet.Client": {
         "type": "CentralTransitive",
-        "requested": "[0.4.0, )",
-        "resolved": "0.4.0",
-        "contentHash": "I8AgLvnCHhqFBJQxyMTXm7A0H5BzXyy0kBcCZooKWXeNws9T9PlTd0zkfjVNv1N72R03my/IFL9u2BvuqQJkbA==",
+        "requested": "[0.5.1, )",
+        "resolved": "0.5.1",
+        "contentHash": "OCkE1xUoeQAP+1JDJ7WNpH48X5TV3scBFTRiSUXamlyOgxQVJX3bhdRlzhG016fG3+/O/5M1Fr80LwNBLBmXZw==",
         "dependencies": {
-          "MorphNet.Core": "0.4.0"
+          "MorphNet.Core": "0.5.1"
         }
       },
       "MorphNet.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.4.0, )",
-        "resolved": "0.4.0",
-        "contentHash": "tDWNj0CAz/44FBoZyZspOCkf0CKZYtS5+89WkkXzRwUaKxlnMXt9Sp1g8sVmXDOPbdiZlPB6kFbXvzXj8LPtdw=="
+        "requested": "[0.5.1, )",
+        "resolved": "0.5.1",
+        "contentHash": "zUdbKV0p05hCJvayu9Qdtbo8ORsWw4VSZmyHhN17pvM0Ya9lP9fFB2SqdTd181N/CgIcAQroJiw9wCZRxU05Rw=="
       },
       "PacketDotNet": {
         "type": "CentralTransitive",

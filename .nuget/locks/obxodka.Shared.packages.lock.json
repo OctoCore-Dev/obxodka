@@ -10,9 +10,9 @@
       },
       "MorphNet.Core": {
         "type": "Direct",
-        "requested": "[0.4.0, )",
-        "resolved": "0.4.0",
-        "contentHash": "tDWNj0CAz/44FBoZyZspOCkf0CKZYtS5+89WkkXzRwUaKxlnMXt9Sp1g8sVmXDOPbdiZlPB6kFbXvzXj8LPtdw=="
+        "requested": "[0.5.1, )",
+        "resolved": "0.5.1",
+        "contentHash": "zUdbKV0p05hCJvayu9Qdtbo8ORsWw4VSZmyHhN17pvM0Ya9lP9fFB2SqdTd181N/CgIcAQroJiw9wCZRxU05Rw=="
       },
       "PacketDotNet": {
         "type": "Direct",

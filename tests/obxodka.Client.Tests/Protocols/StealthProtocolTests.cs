@@ -459,12 +459,12 @@ public sealed class StealthProtocolTests
     {
         for (var i = 0; i < 50; i++)
         {
-            // v0.2.0 eliminates the 601..1099B zero-padding dead zone so mid-size records stay padded.
+            // v0.5.0 applies bimodal padding on small packets (up to 280B) and bounded near-MTU jitter on >=1100B.
             Assert.InRange(MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 700), 4, 64);
-            Assert.Equal(0, MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 1100));
+            Assert.InRange(MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 1100), 0, 48);
             Assert.Equal(0, MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 1420));
-            Assert.InRange(MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 64), 8, 64);
-            Assert.InRange(MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 400), 8, 40);
+            Assert.InRange(MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 64), 8, 280);
+            Assert.InRange(MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 400), 8, 64);
         }
     }
 
