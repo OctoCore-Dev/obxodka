@@ -319,7 +319,9 @@ public sealed class ObxV8RealityAndStealthTests
         var spkiPin = Convert.ToBase64String(SHA256.HashData(serverEcdsa.ExportSubjectPublicKeyInfo()));
         var realityPriv = new byte[32];
         var realityPub = new byte[32];
-        MorphRealityAuth.GenerateRealityKeyPair(realityPriv, realityPub);
+#pragma warning disable CS0618 // obxodka.MorphNetHost пока использует spki-деривацию до раздачи DirectServerRealityPublicKey
+        MorphRealityAuth.DeriveNodeRealityKeyPair(spkiPin, realityPriv, realityPub);
+#pragma warning restore CS0618
 
         var prevDynPin = OctopusEngine.DynamicSslPublicKeyHash;
         var prevOriginPin = OctopusEngine.DirectOriginCertHash;
