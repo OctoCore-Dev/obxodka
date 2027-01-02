@@ -155,7 +155,7 @@ internal static partial class LinuxTunNative
     //чтение маски CapEff из /proc/self/status (нужно, чтобы видеть права от setcap при не-root euid)
     private static bool HasEffectiveCapNetAdmin()
     {
-        const ulong CapNetAdminMask = 1UL << 12;
+        const ulong capNetAdminMask = 1UL << 12;
         try
         {
             if (!File.Exists("/proc/self/status"))
@@ -172,7 +172,7 @@ internal static partial class LinuxTunNative
 
                 var hex = line.AsSpan("CapEff:".Length).Trim();
                 return ulong.TryParse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var mask)
-                       && (mask & CapNetAdminMask) != 0;
+                       && (mask & capNetAdminMask) != 0;
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
