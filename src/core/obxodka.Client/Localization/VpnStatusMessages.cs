@@ -113,9 +113,9 @@ public static class VpnStatusMessages
     public static string FormatProtocolName(string? protocolName, bool isShield = false) =>
         protocolName switch
         {
-            "OBXODKA-WS" or "ObxodkaWebSocket" => isShield ? "Cloudflare WS" : "WebSocket",
-            "OBXODKA-XHTTP" or "ObxodkaXhttp" => isShield ? "Cloudflare XHTTP" : "Direct XHTTP",
-            "OBXODKA-REALITY" or "ObxodkaReality" => "Obxodka Reality",
+            "MORPHNET-WS" or "OBXODKA-WS" or "ObxodkaWebSocket" => isShield ? "Cloudflare WS" : "WebSocket",
+            "MORPHNET-XHTTP" or "OBXODKA-XHTTP" or "ObxodkaXhttp" => isShield ? "Cloudflare XHTTP" : "Direct XHTTP",
+            "MORPHNET-REALITY" or "OBXODKA-REALITY" or "ObxodkaReality" => "Obxodka Reality",
             _ => string.IsNullOrWhiteSpace(protocolName) ? "Obxodka" : protocolName
         };
 

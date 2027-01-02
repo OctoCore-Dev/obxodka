@@ -4,10 +4,11 @@
              xmlns:loc="using:obxodka.Avalonia.Helpers"
              x:Class="obxodka.Avalonia.Views.DevicesView"
              x:DataType="vm:MainViewModel">
-  <ScrollViewer Padding="28,24" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Spacing="16" MaxWidth="780" HorizontalAlignment="Left">
-      <Grid ColumnDefinitions="*,Auto">
-        <TextBlock Text="{loc:Translate UiNav_Devices}" FontFamily="{StaticResource AppFontTitle}" FontSize="26" Foreground="{StaticResource TextPrimaryBrush}"/>
+  <ScrollViewer Padding="20,20" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="16" MaxWidth="780" HorizontalAlignment="Stretch">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <TextBlock Text="{loc:Translate UiNav_Devices}" FontFamily="{StaticResource AppFontTitle}" FontSize="26"
+                   Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
         <Button Grid.Column="1" Classes="subtle-btn" Content="{loc:Translate UiDlg_Refresh}" Command="{Binding RefreshDevicesCommand}"/>
       </Grid>
 
@@ -17,10 +18,13 @@
             <Border Classes="neo-card" Margin="0,0,0,10" Padding="16">
               <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                 <StackPanel Spacing="4">
-                  <TextBlock Text="{Binding Name}" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                  <TextBlock Text="{Binding LastActiveText}" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                  <TextBlock Text="{Binding Name}" FontSize="14.5" FontWeight="SemiBold" TextWrapping="Wrap"
+                             Foreground="{StaticResource TextPrimaryBrush}"/>
+                  <TextBlock Text="{Binding LastActiveText}" FontSize="12" TextWrapping="Wrap"
+                             Foreground="{StaticResource TextMutedBrush}"/>
                 </StackPanel>
                 <Button Grid.Column="1" Classes="danger-btn" Content="{loc:Translate UiDlg_Delete}"
+                        VerticalAlignment="Center"
                         IsVisible="{Binding !IsCurrentDevice}"
                         Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveDeviceCommand}"
                         CommandParameter="{Binding}"/>

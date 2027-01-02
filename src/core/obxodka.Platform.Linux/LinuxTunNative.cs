@@ -149,6 +149,37 @@ internal static partial class LinuxTunNative
         return false;
     }
 
-    //проверка прав root для создания tun, настройки ip-маршрутов и dns
-    public static bool HasNetAdminPrivilege() => GetEuid() == 0;
+    //проверка прав root или effective capability CAP_NET_ADMIN (бит 12) для создания tun, настройки ip-маршрутов и dns
+    public static bool HasNetAdminPrivilege() => GetEuid() == 0 || HasEffectiveCapNetAdmin();
+
+    //чтение маски CapEff из /proc/self/status (нужно, чтобы видеть права от setcap при не-root euid)
+    private static bool HasEffectiveCapNetAdmin()
+    {
+        const ulong capNetAdminMask = 1UL << 12;
+        try
+        {
+            if (!File.Exists("/proc/self/status"))
+            {
+                return false;
+            }
+
+            foreach (var line in File.ReadLines("/proc/self/status"))
+            {
+                if (!line.StartsWith("CapEff:", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                var hex = line.AsSpan("CapEff:".Length).Trim();
+                return ulong.TryParse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var mask)
+                       && (mask & capNetAdminMask) != 0;
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+
+        return false;
+    }
 }

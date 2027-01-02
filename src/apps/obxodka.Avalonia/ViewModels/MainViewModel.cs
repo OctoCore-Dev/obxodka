@@ -1,5 +1,6 @@
 using System.Security.Principal;
 using obxodka.Avalonia.Services;
+using obxodka.Platforms.Linux.Daemon;
 
 namespace obxodka.Avalonia.ViewModels;
 
@@ -47,6 +48,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly ITunnelPlatformAdapter? _platformAdapter;
     private readonly IDisposable? _platformAdapterDisposable;
     private readonly VpnSessionOrchestrator? _orchestrator;
+    private readonly ObxodkaDaemonClient? _daemonClient;
+    private CancellationTokenSource? _daemonPollCts;
 
     private DateTimeOffset? _connectedAtUtc;
     private long _lastBalanceSeconds;
@@ -72,6 +75,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         if (OperatingSystem.IsLinux())
         {
+            _daemonClient = new ObxodkaDaemonClient();
             var linux = new LinuxVpnService();
             _platformAdapter = linux;
             _platformAdapterDisposable = linux;
@@ -270,6 +274,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool _isBannerError;
 
+    [ObservableProperty]
+    private bool _isPrivilegeActionVisible;
+
+    [ObservableProperty]
+    private bool _isGrantingPrivileges;
+
     //настройки туннеля (ssot в PlatformServices.Preferences)
     [ObservableProperty]
     private bool _killSwitchEnabled;
@@ -417,7 +427,38 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private void ToggleServerPicker() => IsServerPickerOpen = !IsServerPickerOpen;
 
     [RelayCommand]
-    private void CloseBanner() => IsBannerVisible = false;
+    private void CloseBanner()
+    {
+        IsBannerVisible = false;
+        IsPrivilegeActionVisible = false;
+    }
+
+    [RelayCommand]
+    private async Task GrantLinuxPrivilegesAsync()
+    {
+        if (!OperatingSystem.IsLinux() || IsGrantingPrivileges || _daemonClient is null)
+        {
+            return;
+        }
+
+        IsGrantingPrivileges = true;
+        try
+        {
+            var (daemonOk, daemonErr) = await LinuxPrivilegeHelper.StartDaemonWithPolkitAsync(_daemonClient).ConfigureAwait(false);
+            if (daemonOk)
+            {
+                await Dispatcher.UIThread.InvokeAsync(CloseBanner);
+                await ToggleVpnViaDaemonAsync().ConfigureAwait(false);
+                return;
+            }
+
+            ShowBanner(daemonErr ?? "Не удалось запустить сервис obxodkad.", isError: true, showPrivilegeAction: true);
+        }
+        finally
+        {
+            await Dispatcher.UIThread.InvokeAsync(() => IsGrantingPrivileges = false);
+        }
+    }
 
     [RelayCommand]
     private void ChooseServer(ServerListItem item)
@@ -537,6 +578,28 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task ToggleVpnAsync()
     {
+        try
+        {
+            if (OperatingSystem.IsLinux() && _daemonClient is not null)
+            {
+                var ping = await _daemonClient.PingAsync().ConfigureAwait(false);
+                if (ping is { Ok: true, HasNetAdmin: true })
+                {
+                    await ToggleVpnViaDaemonAsync().ConfigureAwait(false);
+                    return;
+                }
+
+                // если obxodkad есть в поставке, не пытаемся запускать ip через in-process setcap (у дочернего ip нет CapEff)
+                if (LinuxPrivilegeHelper.FindDaemonBinary() is not null && LinuxTunNative.GetEuid() != 0)
+                {
+                    ShowBanner(
+                        "Для настройки TUN и маршрутов требуется запустить фоновый сервис obxodkad (один раз через окно пароля).",
+                        isError: true,
+                        showPrivilegeAction: true);
+                    return;
+                }
+            }
+
         if (_orchestrator is null || _platformAdapter is null)
         {
             ShowBanner(LocalizationService.Get("UiAv_TunNotSupported", "Current OS does not support TUN connection."), isError: true);
@@ -552,7 +615,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var (hasPriv, privMsg) = CheckTunnelPrivileges();
         if (!hasPriv)
         {
-            ShowBanner(privMsg, isError: true);
+            ShowBanner(privMsg, isError: true, showPrivilegeAction: OperatingSystem.IsLinux());
             return;
         }
 
@@ -582,6 +645,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var target = SelectedServer.Dto;
         var fallbacks = _rawServers.Where(s => s.Ip != target.Ip).ToList();
         await _orchestrator.StartVpnAsync(target.Ip, target.Port, fallbacks).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            ShowBanner($"Ошибка запуска VPN: {ex.Message}", isError: true);
+        }
     }
 
     //обновление серверов с параллельным tcp-пингом
@@ -812,6 +880,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             _orchestrator.Dispose();
         }
 
+        _daemonPollCts?.Cancel();
+        _daemonPollCts?.Dispose();
+        _daemonPollCts = null;
         _platformAdapterDisposable?.Dispose();
         _httpClient.Dispose();
         _httpHandler.Dispose();
@@ -936,7 +1007,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             }
         });
 
-    private void OnVpnErrorOccurred(string error) => ShowBanner(error, isError: true);
+    private void OnVpnErrorOccurred(string error) =>
+        ShowBanner(
+            error,
+            isError: true,
+            showPrivilegeAction: OperatingSystem.IsLinux() &&
+                                 error.Contains("Operation not permitted", StringComparison.OrdinalIgnoreCase));
 
     private void OnVpnForceLogout(string reason)
     {
@@ -944,11 +1020,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _ = LogoutAsync();
     }
 
-    private void ShowBanner(string message, bool isError) =>
+    private void ShowBanner(string message, bool isError, bool showPrivilegeAction = false) =>
         Dispatcher.UIThread.Post(() =>
         {
             BannerMessage = message;
             IsBannerError = isError;
+            IsPrivilegeActionVisible = showPrivilegeAction;
             IsBannerVisible = true;
         });
 
@@ -1115,6 +1192,158 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         policy.BypassAllRuTlds = true;
         policy.SetBypassedExecutables(rules.Where(static r => r.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)));
         policy.SetCustomRules(rules.Where(static r => !r.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)));
+    }
+
+    [System.Runtime.Versioning.SupportedOSPlatform("linux")]
+    private async Task ToggleVpnViaDaemonAsync()
+    {
+        if (_daemonClient is null)
+        {
+            return;
+        }
+
+        if (VpnState is AppVpnState.Connected or AppVpnState.Connecting or AppVpnState.Reconnecting)
+        {
+            var stopResp = await _daemonClient.StopVpnAsync().ConfigureAwait(false);
+            if (!stopResp.Ok && !string.IsNullOrWhiteSpace(stopResp.Error))
+            {
+                ShowBanner(stopResp.Error, isError: true);
+                return;
+            }
+
+            if (stopResp.Status is not null)
+            {
+                ApplyDaemonStatus(stopResp.Status);
+            }
+
+            StopDaemonPolling();
+            return;
+        }
+
+        if (SelectedServer is null)
+        {
+            await RefreshServersAsync().ConfigureAwait(false);
+            if (SelectedServer is null)
+            {
+                ShowBanner(LocalizationService.Get("UiAv_NoServers", "No servers available. Check your internet connection."), isError: true);
+                return;
+            }
+        }
+
+        var session = await AuthManager.LoadSessionAsync().ConfigureAwait(false);
+        var target = SelectedServer.Dto;
+        var fallbacks = _rawServers.Where(s => s.Ip != target.Ip).ToList();
+        HandleOrchestratorStateChanged(AppVpnState.Connecting);
+        var resp = await _daemonClient.StartVpnAsync(
+            target.Ip,
+            target.Port,
+            fallbacks,
+            SelectedProtocolOption?.Id,
+            KillSwitchEnabled,
+            AutoReconnectEnabled,
+            AdBlockDnsEnabled,
+            BlockIpv6Enabled,
+            session.JwtToken,
+            session.Password,
+            session.VpnConfig).ConfigureAwait(false);
+
+        if (!resp.Ok && !string.IsNullOrWhiteSpace(resp.Error))
+        {
+            HandleOrchestratorStateChanged(AppVpnState.Error);
+            ShowBanner(resp.Error, isError: true);
+            return;
+        }
+
+        if (resp.Status is not null)
+        {
+            ApplyDaemonStatus(resp.Status);
+        }
+
+        StartDaemonPolling();
+    }
+
+    [System.Runtime.Versioning.SupportedOSPlatform("linux")]
+    private void StartDaemonPolling()
+    {
+        StopDaemonPolling();
+        if (_daemonClient is null)
+        {
+            return;
+        }
+
+        var cts = new CancellationTokenSource();
+        _daemonPollCts = cts;
+        var token = cts.Token;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                while (!token.IsCancellationRequested && !_disposed)
+                {
+                    await Task.Delay(1000, token).ConfigureAwait(false);
+                    var statusResp = await _daemonClient.GetStatusAsync(token).ConfigureAwait(false);
+                    if (statusResp is { Ok: true, Status: not null })
+                    {
+                        ApplyDaemonStatus(statusResp.Status);
+                        if (string.Equals(statusResp.Status.State, nameof(AppVpnState.Disconnected), StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(statusResp.Status.State, nameof(AppVpnState.Error), StringComparison.OrdinalIgnoreCase))
+                        {
+                            break;
+                        }
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // штатная остановка опроса
+            }
+        }, token);
+    }
+
+    private void StopDaemonPolling()
+    {
+        var cts = Interlocked.Exchange(ref _daemonPollCts, null);
+        if (cts is not null)
+        {
+            cts.Cancel();
+            cts.Dispose();
+        }
+    }
+
+    private void ApplyDaemonStatus(DaemonStatusDto dto)
+    {
+        var state = Enum.TryParse<AppVpnState>(dto.State, ignoreCase: true, out var parsed)
+            ? parsed
+            : AppVpnState.Disconnected;
+        HandleOrchestratorStateChanged(state);
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (!string.IsNullOrWhiteSpace(dto.LastError) && state is AppVpnState.Error or AppVpnState.Disconnected)
+            {
+                ShowBanner(dto.LastError, isError: true);
+            }
+
+            if (!string.IsNullOrWhiteSpace(dto.AssignedIp))
+            {
+                AssignedIpText = dto.AssignedIp;
+            }
+
+            if (!string.IsNullOrWhiteSpace(dto.ActiveProtocol))
+            {
+                ActiveProtocolText = dto.ActiveProtocol;
+            }
+
+            if (dto.Mtu > 0)
+            {
+                ActiveMtuText = $"{dto.Mtu} B";
+            }
+
+            DownloadSpeedText = FormatSpeed(dto.DownloadBps);
+            UploadSpeedText = FormatSpeed(dto.UploadBps);
+            TotalTrafficText = $"↓ {FormatBytes(dto.TotalDownloadBytes)}  ·  ↑ {FormatBytes(dto.TotalUploadBytes)}";
+            TotalTrafficShortText = FormatBytes(dto.TotalDownloadBytes + dto.TotalUploadBytes);
+            TrafficSampleReceived?.Invoke(dto.DownloadBps, dto.UploadBps);
+        });
     }
 
     private static (bool HasPrivileges, string Note) CheckTunnelPrivileges()

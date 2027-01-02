@@ -12,7 +12,7 @@ public sealed partial class OctopusEngine
     {
         Volatile.Write(ref _watchdogArmedTicks, Environment.TickCount64);
         Volatile.Write(ref _lastHealthyRxTicks, Stopwatch.GetTimestamp());
-        if (_transport is ObxodkaWebSocketTransport or ObxodkaXhttpTransport or ObxodkaRealityTransport)
+        if (_transport is MorphWebSocketTransport or MorphXhttpTransport or MorphRealityTransport)
         {
             //на облачных edge-каналах не бьем пачками зондов сразу после хэндшейка чтобы не триггерить тспу/waf
             LockEdgeTransportMtu(_transport);

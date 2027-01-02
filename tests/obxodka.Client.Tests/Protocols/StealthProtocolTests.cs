@@ -295,7 +295,7 @@ public sealed class StealthProtocolTests
     [InlineData(127)]
     [InlineData(128)]
     [InlineData(1420)]
-    public void ObxodkaFramingSimdMaskAndUnmaskReversibleAcrossVariousBufferSizes(int length)
+    public void MorphFramingSimdMaskAndUnmaskReversibleAcrossVariousBufferSizes(int length)
     {
         var original = new byte[length];
         Random.Shared.NextBytes(original);
@@ -303,25 +303,25 @@ public sealed class StealthProtocolTests
         var copy = (byte[])original.Clone();
         const byte salt = 0x5C;
 
-        ObxodkaFraming.MaskPayload(copy, salt);
+        MorphFraming.MaskPayload(copy, salt);
         Assert.NotEqual(original, copy);
 
-        ObxodkaFraming.UnmaskPayload(copy, salt);
+        MorphFraming.UnmaskPayload(copy, salt);
         Assert.Equal(original, copy);
     }
 
     [Fact]
-    public void ObxodkaFramingWriteFrameAndTryDecodeHeaderRoundTrip()
+    public void MorphFramingWriteFrameAndTryDecodeHeaderRoundTrip()
     {
         var payload = "Test Obxodka Framing Payload Zero-Copy"u8.ToArray();
-        const byte cmd = ObxodkaFraming.CmdData;
+        const byte cmd = MorphFraming.CmdData;
         const int paddingLen = 16;
-        var totalLen = ObxodkaFraming.HeaderSize + payload.Length + paddingLen;
+        var totalLen = MorphFraming.HeaderSize + payload.Length + paddingLen;
 
         var buffer = new byte[totalLen];
-        ObxodkaFraming.WriteFrame(buffer.AsSpan(), cmd, payload, paddingLen);
+        MorphFraming.WriteFrame(buffer.AsSpan(), cmd, payload, paddingLen);
 
-        var ok = ObxodkaFraming.TryDecodeHeader(buffer.AsSpan(0, ObxodkaFraming.HeaderSize), out var decTotal, out var decPayload,
+        var ok = MorphFraming.TryDecodeHeader(buffer.AsSpan(0, MorphFraming.HeaderSize), out var decTotal, out var decPayload,
             out var decCmd, out var salt);
 
         Assert.True(ok);
@@ -329,8 +329,8 @@ public sealed class StealthProtocolTests
         Assert.Equal(payload.Length, decPayload);
         Assert.Equal(cmd, decCmd);
 
-        var extracted = buffer.AsSpan(ObxodkaFraming.HeaderSize, decPayload).ToArray();
-        ObxodkaFraming.UnmaskPayload(extracted, salt);
+        var extracted = buffer.AsSpan(MorphFraming.HeaderSize, decPayload).ToArray();
+        MorphFraming.UnmaskPayload(extracted, salt);
         Assert.Equal(payload, extracted);
     }
 
@@ -455,15 +455,16 @@ public sealed class StealthProtocolTests
     }
 
     [Fact]
-    public void ObxodkaFramingCalculatePaddingLengthZeroOverheadForBulkPackets()
+    public void MorphFramingCalculatePaddingLengthZeroOverheadForBulkPackets()
     {
         for (var i = 0; i < 50; i++)
         {
-            Assert.Equal(0, ObxodkaFraming.CalculatePaddingLength(ObxodkaFraming.CmdData, 700));
-            Assert.Equal(0, ObxodkaFraming.CalculatePaddingLength(ObxodkaFraming.CmdData, 1100));
-            Assert.Equal(0, ObxodkaFraming.CalculatePaddingLength(ObxodkaFraming.CmdData, 1420));
-            Assert.InRange(ObxodkaFraming.CalculatePaddingLength(ObxodkaFraming.CmdData, 64), 8, 64);
-            Assert.InRange(ObxodkaFraming.CalculatePaddingLength(ObxodkaFraming.CmdData, 400), 8, 40);
+            // v0.2.0 eliminates the 601..1099B zero-padding dead zone so mid-size records stay padded.
+            Assert.InRange(MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 700), 4, 64);
+            Assert.Equal(0, MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 1100));
+            Assert.Equal(0, MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 1420));
+            Assert.InRange(MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 64), 8, 64);
+            Assert.InRange(MorphFraming.CalculatePaddingLength(MorphFraming.CmdData, 400), 8, 40);
         }
     }
 

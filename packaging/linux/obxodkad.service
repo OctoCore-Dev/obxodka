@@ -1,0 +1,27 @@
+[Unit]
+Description=Obxodka VPN privileged helper daemon (TUN, routes, DNS, Kill Switch)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=obxodka
+ExecStart=/usr/lib/obxodka-desktop/obxodkad
+Restart=on-failure
+RestartSec=2
+
+RuntimeDirectory=obxodka
+RuntimeDirectoryMode=0750
+
+# Минимально необходимые привилегии для TUN/маршрутов/DNS
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/run/obxodka /etc/resolv.conf
+
+[Install]
+WantedBy=multi-user.target

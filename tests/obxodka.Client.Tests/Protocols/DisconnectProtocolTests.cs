@@ -6,12 +6,12 @@ namespace obxodka.Client.Tests.Protocols;
 public class DisconnectProtocolTests
 {
     [Fact]
-    public void ObxodkaFramingEncodesAndDecodesDisconnectCommand()
+    public void MorphFramingEncodesAndDecodesDisconnectCommand()
     {
-        var frame = ObxodkaFraming.Pack(ObxodkaFraming.CmdDisconnect, ReadOnlySpan<byte>.Empty, out var totalLen);
-        Assert.True(ObxodkaFraming.TryDecodeHeader(frame.AsSpan(0, ObxodkaFraming.HeaderSize), out var decodedTotal, out var decodedPayload,
+        var frame = MorphFraming.Pack(MorphFraming.CmdDisconnect, ReadOnlySpan<byte>.Empty, out var totalLen);
+        Assert.True(MorphFraming.TryDecodeHeader(frame.AsSpan(0, MorphFraming.HeaderSize), out var decodedTotal, out var decodedPayload,
             out var cmd, out _));
-        Assert.Equal(ObxodkaFraming.CmdDisconnect, cmd);
+        Assert.Equal(MorphFraming.CmdDisconnect, cmd);
         Assert.Equal(0, decodedPayload);
         Assert.Equal(totalLen, decodedTotal);
         ArrayPool<byte>.Shared.Return(frame);

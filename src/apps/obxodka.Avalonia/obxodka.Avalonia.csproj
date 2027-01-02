@@ -14,32 +14,45 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <AvaloniaResource Include="Assets\**"/>
+    <AvaloniaResource Include="Assets\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia"/>
-    <PackageReference Include="Avalonia.Desktop"/>
-    <PackageReference Include="Avalonia.Themes.Fluent"/>
-    <PackageReference Include="Avalonia.Fonts.Inter"/>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Wayland" />
     <PackageReference Include="AvaloniaUI.DiagnosticsSupport">
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="CommunityToolkit.Mvvm"/>
-    <PackageReference Include="Microsoft.Extensions.Http"/>
-    <PackageReference Include="System.Security.Cryptography.ProtectedData"/>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\core\obxodka.Client\obxodka.Client.csproj"/>
-    <ProjectReference Include="..\..\core\obxodka.Shared\obxodka.Shared.csproj"/>
-    <ProjectReference Include="..\..\core\obxodka.Platform.Linux\obxodka.Platform.Linux.csproj"/>
-    <ProjectReference Include="..\..\core\obxodka.Platform.Windows\obxodka.Platform.Windows.csproj"/>
+    <ProjectReference Include="..\..\core\obxodka.Client\obxodka.Client.csproj" />
+    <ProjectReference Include="..\..\core\obxodka.Shared\obxodka.Shared.csproj" />
+    <ProjectReference Include="..\..\core\obxodka.Platform.Linux\obxodka.Platform.Linux.csproj" />
+    <ProjectReference Include="..\..\core\obxodka.Platform.Windows\obxodka.Platform.Windows.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="packaging\obxodka.desktop" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="packaging\obxodka.desktop" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <Target Name="BuildObxodkaDaemon"
+          AfterTargets="Build"
+          Condition="$([MSBuild]::IsOSPlatform('Linux')) and '$(IsPublishing)' != 'true'">
+    <MSBuild Projects="..\obxodka.Daemon\obxodka.Daemon.csproj"
+             Targets="Restore"
+             Condition="!Exists('$(ArtifactsPath)/obj/obxodka.Daemon/project.assets.json')"
+             Properties="Configuration=$(Configuration);ArtifactsPath=$(ArtifactsPath)" />
+    <MSBuild Projects="..\obxodka.Daemon\obxodka.Daemon.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);ArtifactsPath=$(ArtifactsPath)" />
+  </Target>
 
 </Project>

@@ -5,7 +5,7 @@ namespace obxodka.Client.Tests.Fuzzing;
 public class PacketFuzzingTests
 {
     [Fact]
-    public void FuzzObxodkaFramingWithRandomSizesNeverCorruptsMemory()
+    public void FuzzMorphFramingWithRandomSizesNeverCorruptsMemory()
     {
         for (var i = 0; i < 500; i++)
         {
@@ -13,15 +13,15 @@ public class PacketFuzzingTests
             var sample = new byte[packetSize];
             Random.Shared.NextBytes(sample);
 
-            var packed = ObxodkaFraming.Pack(ObxodkaFraming.CmdData, sample, out var totalLen);
+            var packed = MorphFraming.Pack(MorphFraming.CmdData, sample, out var totalLen);
             Assert.NotNull(packed);
-            Assert.True(totalLen >= ObxodkaFraming.HeaderSize + sample.Length);
+            Assert.True(totalLen >= MorphFraming.HeaderSize + sample.Length);
 
-            Assert.True(ObxodkaFraming.TryDecodeHeader(packed.AsSpan(0, ObxodkaFraming.HeaderSize), out var decTotal, out var decPayload,
+            Assert.True(MorphFraming.TryDecodeHeader(packed.AsSpan(0, MorphFraming.HeaderSize), out var decTotal, out var decPayload,
                 out var cmd, out _));
             Assert.Equal(totalLen, decTotal);
             Assert.Equal(sample.Length, decPayload);
-            Assert.Equal(ObxodkaFraming.CmdData, cmd);
+            Assert.Equal(MorphFraming.CmdData, cmd);
 
             ArrayPool<byte>.Shared.Return(packed);
         }

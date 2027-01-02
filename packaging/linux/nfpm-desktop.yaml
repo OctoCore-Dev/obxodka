@@ -25,6 +25,11 @@ overrides:
       - libicu78 | libicu76 | libicu74 | libicu72 | libicu70 | libicu67
     recommends:
       - libcap2-bin
+      - libwayland-client0
+      - libwayland-egl1
+      - libegl1
+      - libxkbcommon0
+      - pkexec | policykit-1
   rpm:
     depends:
       - libX11
@@ -36,6 +41,10 @@ overrides:
       - libicu
     recommends:
       - libcap
+      - wayland-client
+      - mesa-libEGL
+      - libxkbcommon
+      - polkit
   archlinux:
     depends:
       - libx11
@@ -46,6 +55,10 @@ overrides:
       - ca-certificates
       - libcap
       - icu
+      - wayland
+      - libglvnd
+      - libxkbcommon
+      - polkit
 
 contents:
   - src: "${STAGE_DIR}/"
@@ -56,6 +69,10 @@ contents:
       mode: 0755
   - src: src/apps/obxodka.Avalonia/packaging/obxodka.desktop
     dst: /usr/share/applications/obxodka.desktop
+    file_info:
+      mode: 0644
+  - src: packaging/linux/obxodkad.service
+    dst: /usr/lib/systemd/system/obxodkad.service
     file_info:
       mode: 0644
   - src: .github/assets/icons/octo.svg

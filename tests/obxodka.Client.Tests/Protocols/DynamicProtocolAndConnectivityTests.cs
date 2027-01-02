@@ -118,7 +118,7 @@ public sealed class DynamicProtocolAndConnectivityTests
             OctopusEngine.DynamicSslPublicKeyHash = "xZIbvT6/B+lfJmN4F7NEnEF4uZQYdP5sXDKZqsLQS1U=";
         }
 
-        using var transport = new ObxodkaRealityTransport();
+        using var transport = new MorphRealityTransport();
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
         var ex = await Record.ExceptionAsync(() => transport.ConnectAsync(AppConfig.DirectServerIp, "TEST_THUMBPRINT", cts.Token));
 
@@ -146,7 +146,7 @@ public sealed class DynamicProtocolAndConnectivityTests
 
         OctopusEngine.DynamicSslPublicKeyHash = expectedHash;
 
-        using var transport = new ObxodkaRealityTransport();
+        using var transport = new MorphRealityTransport();
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
         string ip;
         try
@@ -238,7 +238,7 @@ public sealed class DynamicProtocolAndConnectivityTests
         };
 
         var hsPayload = "CBDEBFDE826F40C6BF0F77525522E624C7A624BC"u8.ToArray();
-        var hsFrame = ObxodkaFraming.Pack(ObxodkaFraming.CmdHandshake, hsPayload, out var hsTotalLen);
+        var hsFrame = MorphFraming.Pack(MorphFraming.CmdHandshake, hsPayload, out var hsTotalLen);
 
         var pushContent = new PushStreamContent(async (stream, ct) =>
         {

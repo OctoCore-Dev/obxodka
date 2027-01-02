@@ -8,6 +8,12 @@
         "resolved": "5.6.0",
         "contentHash": "Kcobt3pnOdO0A+6CKiMHZdTEluJpsfxiV20axtZdmfBQnDmiWTKPJADlgAfdTuKNAnVarrkJa0UEGwuOo91muw=="
       },
+      "MorphNet.Core": {
+        "type": "Direct",
+        "requested": "[0.4.0, )",
+        "resolved": "0.4.0",
+        "contentHash": "4rLsxFz8uGpI5YKhRPSWPZKun1xnW2uMRkhnfCArTZFXOSFMfIBfrcCyx1MloDFEGvy0Y7/jzODPxRwodNJEcw=="
+      },
       "PacketDotNet": {
         "type": "Direct",
         "requested": "[1.4.8, )",

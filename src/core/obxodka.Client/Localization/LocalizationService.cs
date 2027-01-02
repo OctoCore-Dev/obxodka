@@ -47,8 +47,8 @@ public static class LocalizationService
         new("it", "Italiano", "🇮🇹")
     ];
 
-    private static string _currentLanguageCode = AutoLanguageCode;
-    private static CultureInfo _currentCulture = s_systemUiCulture;
+    private static string s_currentLanguageCode = AutoLanguageCode;
+    private static CultureInfo s_currentCulture = s_systemUiCulture;
 
     //список всех поддерживаемых языков для ui и cli
     public static IReadOnlyList<LanguageOption> SupportedLanguages => s_supportedLanguages;
@@ -60,7 +60,7 @@ public static class LocalizationService
         {
             lock (s_sync)
             {
-                return _currentLanguageCode;
+                return s_currentLanguageCode;
             }
         }
     }
@@ -72,7 +72,7 @@ public static class LocalizationService
         {
             lock (s_sync)
             {
-                return _currentCulture;
+                return s_currentCulture;
             }
         }
     }
@@ -110,11 +110,11 @@ public static class LocalizationService
 
         lock (s_sync)
         {
-            prevCode = _currentLanguageCode;
-            prevCulture = _currentCulture;
+            prevCode = s_currentLanguageCode;
+            prevCulture = s_currentCulture;
             var target = ResolveCulture(cultureName);
-            _currentLanguageCode = NormalizeCode(cultureName);
-            _currentCulture = target;
+            s_currentLanguageCode = NormalizeCode(cultureName);
+            s_currentCulture = target;
             CultureInfo.DefaultThreadCurrentUICulture = target;
             CultureInfo.CurrentUICulture = target;
         }
@@ -123,8 +123,8 @@ public static class LocalizationService
         {
             lock (s_sync)
             {
-                _currentLanguageCode = prevCode;
-                _currentCulture = prevCulture;
+                s_currentLanguageCode = prevCode;
+                s_currentCulture = prevCulture;
                 CultureInfo.DefaultThreadCurrentUICulture = prevDefault;
                 CultureInfo.CurrentUICulture = prevThread;
             }
@@ -173,8 +173,8 @@ public static class LocalizationService
 
         lock (s_sync)
         {
-            _currentLanguageCode = normalized;
-            _currentCulture = nextCulture;
+            s_currentLanguageCode = normalized;
+            s_currentCulture = nextCulture;
             CultureInfo.DefaultThreadCurrentUICulture = string.Equals(normalized, AutoLanguageCode, StringComparison.OrdinalIgnoreCase)
                 ? s_systemUiCulture
                 : nextCulture;
