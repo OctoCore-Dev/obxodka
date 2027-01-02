@@ -7,7 +7,7 @@
 
     <!-- Версия приложения и метаданные сборки (AppVersion / AppBuildNumber используются CI, MSIX, Google Play и Inno Setup) -->
     <AppVersion>6.5.0</AppVersion>
-    <AppBuildNumber>125</AppBuildNumber>
+    <AppBuildNumber>126</AppBuildNumber>
     <VersionPrefix>$(AppVersion)</VersionPrefix>
     <Version>$(AppVersion)</Version>
     <PackageVersion>$(AppVersion)</PackageVersion>
