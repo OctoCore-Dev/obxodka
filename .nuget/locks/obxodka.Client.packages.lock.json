@@ -24,6 +24,21 @@
           "Microsoft.Extensions.Logging": "11.0.1"
         }
       },
+      "MorphNet.Client": {
+        "type": "Direct",
+        "requested": "[0.4.0, )",
+        "resolved": "0.4.0",
+        "contentHash": "2iD1r8YvL1kYRwvQzw42dtO61LXo1NLmJ1atMgkSVTt0/eMeYOhgbQgwCSpyg3fw7vvF+w4rfHZzggSCvG8C6Q==",
+        "dependencies": {
+          "MorphNet.Core": "0.4.0"
+        }
+      },
+      "MorphNet.Core": {
+        "type": "Direct",
+        "requested": "[0.4.0, )",
+        "resolved": "0.4.0",
+        "contentHash": "4rLsxFz8uGpI5YKhRPSWPZKun1xnW2uMRkhnfCArTZFXOSFMfIBfrcCyx1MloDFEGvy0Y7/jzODPxRwodNJEcw=="
+      },
       "PacketDotNet": {
         "type": "Direct",
         "requested": "[1.4.8, )",
@@ -76,6 +91,7 @@
       "obxodka.shared": {
         "type": "Project",
         "dependencies": {
+          "MorphNet.Core": "[0.4.0, )",
           "PacketDotNet": "[1.4.8, )"
         }
       }

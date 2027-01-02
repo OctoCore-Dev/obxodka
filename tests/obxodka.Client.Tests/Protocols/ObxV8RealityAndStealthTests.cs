@@ -1,6 +1,6 @@
 using System.Security.Cryptography.X509Certificates;
 using obxodka.Platforms.Windows;
-using obxodka.Shared.Stealth.Tls13;
+using MorphNet.Core.Stealth.Tls13;
 
 namespace obxodka.Client.Tests.Protocols;
 
@@ -38,12 +38,11 @@ public sealed class ObxV8RealityAndStealthTests
     }
 
     [Fact]
-    public async Task Tls13CryptoStream_And_ObxRealityAuth_CompleteVerifiedDuplexSessionAsync()
+    public async Task Tls13CryptoStream_And_MorphRealityAuth_CompleteVerifiedDuplexSessionAsync()
     {
-        const string spkiPinSeed = "TEST_NODE_SPKI_PIN_V8==";
         Span<byte> realityPriv = stackalloc byte[32];
         Span<byte> realityPub = stackalloc byte[32];
-        ObxRealityAuth.DeriveNodeRealityKeyPair(spkiPinSeed, realityPriv, realityPub);
+        MorphRealityAuth.GenerateRealityKeyPair(realityPriv, realityPub);
         var serverPrivCopy = realityPriv.ToArray();
         var serverPubCopy = realityPub.ToArray();
 
@@ -68,7 +67,7 @@ public sealed class ObxV8RealityAndStealthTests
             var n = await net.ReadAsync(initial, cts.Token);
             Assert.True(n > 100);
 
-            var verified = ObxRealityAuth.TryVerifyClientHello(
+            var verified = MorphRealityAuth.TryVerifyClientHello(
                 initial.AsSpan(0, n),
                 serverPrivCopy,
                 DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
@@ -137,16 +136,16 @@ public sealed class ObxV8RealityAndStealthTests
     }
 
     [Fact]
-    public void ObxRealityAuth_RejectsUnauthenticatedBrowserOrProbeClientHello()
+    public void MorphRealityAuth_RejectsUnauthenticatedBrowserOrProbeClientHello()
     {
         Span<byte> priv = stackalloc byte[32];
         Span<byte> pub = stackalloc byte[32];
-        ObxRealityAuth.DeriveNodeRealityKeyPair("SERVER_KEY", priv, pub);
+        MorphRealityAuth.GenerateRealityKeyPair(priv, pub);
 
         //обычный браузерный clienthello со случайным session_id (активный зонд тспу)
         var probeHello = ChromiumHello.Build("cdn.jsdelivr.net"u8);
 
-        var ok = ObxRealityAuth.TryVerifyClientHello(
+        var ok = MorphRealityAuth.TryVerifyClientHello(
             probeHello,
             priv,
             DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
@@ -173,19 +172,19 @@ public sealed class ObxV8RealityAndStealthTests
         innerTlsPkt[42] = 0x01;
 
         Assert.True(InnerTlsMorpher.IsInnerTlsControlOrHandshake(innerTlsPkt));
-        var morphedPad = InnerTlsMorpher.CalculateAntiMlPadding(innerTlsPkt, ObxodkaFraming.CmdData, 1280, isEarlySession: false);
+        var morphedPad = InnerTlsMorpher.CalculateAntiMlPadding(innerTlsPkt, MorphFraming.CmdData, 1280, isEarlySession: false);
         Assert.True(morphedPad >= 24);
 
         //обычный пакет видеопотока 0x17 application data (1240 байт) вне стартового окна 16кб не получает лишнего оверхеда
         var bulkDataPkt = (byte[])innerTlsPkt.Clone();
         bulkDataPkt[40] = 0x17;
         Assert.False(InnerTlsMorpher.IsInnerTlsControlOrHandshake(bulkDataPkt));
-        var bulkPad = InnerTlsMorpher.CalculateAntiMlPadding(bulkDataPkt, ObxodkaFraming.CmdData, 1280, isEarlySession: false);
+        var bulkPad = InnerTlsMorpher.CalculateAntiMlPadding(bulkDataPkt, MorphFraming.CmdData, 1280, isEarlySession: false);
         Assert.Equal(0, bulkPad);
     }
 
     [Fact]
-    public void ObxodkaFraming_EcdsaHandshakeAndStealthCookie_RoundtripAndRejectTamper()
+    public void MorphFraming_EcdsaHandshakeAndStealthCookie_RoundtripAndRejectTamper()
     {
         using var ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var spki = ecdsa.ExportSubjectPublicKeyInfo();
@@ -193,18 +192,18 @@ public sealed class ObxV8RealityAndStealthTests
         const uint seed = 0x1234ABCDu;
         var ts = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
-        var sig = ObxodkaFraming.SignHandshakeEcdsa(ecdsa, thumb, 0, seed, ts);
+        var sig = MorphFraming.SignHandshakeEcdsa(ecdsa, thumb, 0, seed, ts);
         Assert.False(string.IsNullOrWhiteSpace(sig));
-        Assert.True(ObxodkaFraming.VerifyHandshakeEcdsa(spki, thumb, 0, seed, ts, sig));
-        Assert.False(ObxodkaFraming.VerifyHandshakeEcdsa(spki, thumb, 1, seed, ts, sig));
+        Assert.True(MorphFraming.VerifyHandshakeEcdsa(spki, thumb, 0, seed, ts, sig));
+        Assert.False(MorphFraming.VerifyHandshakeEcdsa(spki, thumb, 1, seed, ts, sig));
 
         var rawHs = $"{thumb}|R:0|M:1360|K:{seed:X8}|T:{ts}|P:ABCDEF0123456789|S:{sig}";
-        var cookie = ObxodkaFraming.PackStealthCookieHeader("down", rawHs, ts);
+        var cookie = MorphFraming.PackStealthCookieHeader("down", rawHs, ts);
         Assert.StartsWith("_cfuvid=", cookie, StringComparison.Ordinal);
         Assert.DoesNotContain("X-Obx", cookie, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(thumb, cookie, StringComparison.OrdinalIgnoreCase);
 
-        Assert.True(ObxodkaFraming.TryUnpackStealthCookieHeader(cookie, out var mode, out var unpackedHs));
+        Assert.True(MorphFraming.TryUnpackStealthCookieHeader(cookie, out var mode, out var unpackedHs));
         Assert.Equal("down", mode);
         Assert.Equal(rawHs, unpackedHs);
     }
@@ -311,7 +310,7 @@ public sealed class ObxV8RealityAndStealthTests
     }
 
     [Fact]
-    public async Task ObxodkaRealityTransport_AutoDetects16KbTspuFreeze_AndActivatesHydraCarouselAsync()
+    public async Task MorphRealityTransport_AutoDetects16KbTspuFreeze_AndActivatesHydraCarouselAsync()
     {
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(15));
         using var serverEcdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);
@@ -320,7 +319,7 @@ public sealed class ObxV8RealityAndStealthTests
         var spkiPin = Convert.ToBase64String(SHA256.HashData(serverEcdsa.ExportSubjectPublicKeyInfo()));
         var realityPriv = new byte[32];
         var realityPub = new byte[32];
-        ObxRealityAuth.DeriveNodeRealityKeyPair(spkiPin, realityPriv, realityPub);
+        MorphRealityAuth.GenerateRealityKeyPair(realityPriv, realityPub);
 
         var prevDynPin = OctopusEngine.DynamicSslPublicKeyHash;
         var prevOriginPin = OctopusEngine.DirectOriginCertHash;
@@ -353,7 +352,7 @@ public sealed class ObxV8RealityAndStealthTests
                     {
                         var initBuf = new byte[4096];
                         var n = await sock.ReceiveAsync(initBuf, SocketFlags.None, cts.Token);
-                        if (!ObxRealityAuth.TryVerifyClientHello(
+                        if (!MorphRealityAuth.TryVerifyClientHello(
                                 initBuf.AsSpan(0, n),
                                 realityPriv,
                                 DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
@@ -387,13 +386,13 @@ public sealed class ObxV8RealityAndStealthTests
 
                             filled += got;
                             var off = 0;
-                            while (filled - off >= ObxodkaFraming.HeaderSize)
+                            while (filled - off >= MorphFraming.HeaderSize)
                             {
                                 var span = rx.AsSpan(off, filled - off);
                                 var key = sessionKey;
-                                if (!ObxodkaFraming.TryDecodeHeader(span, out var total, out var pLen, out var cmd, out var salt, key))
+                                if (!MorphFraming.TryDecodeHeader(span, out var total, out var pLen, out var cmd, out var salt, key))
                                 {
-                                    if (!ObxodkaFraming.TryDecodeHeader(span, out total, out pLen, out cmd, out salt, 0u))
+                                    if (!MorphFraming.TryDecodeHeader(span, out total, out pLen, out cmd, out salt, 0u))
                                     {
                                         return;
                                     }
@@ -406,13 +405,13 @@ public sealed class ObxV8RealityAndStealthTests
                                     break;
                                 }
 
-                                var payload = span.Slice(ObxodkaFraming.HeaderSize, pLen);
+                                var payload = span.Slice(MorphFraming.HeaderSize, pLen);
                                 if (pLen > 0)
                                 {
-                                    ObxodkaFraming.UnmaskPayload(payload, salt, key);
+                                    MorphFraming.UnmaskPayload(payload, salt, key);
                                 }
 
-                                if (cmd == ObxodkaFraming.CmdHandshake)
+                                if (cmd == MorphFraming.CmdHandshake)
                                 {
                                     var hsText = Encoding.UTF8.GetString(payload);
                                     uint seed = 0;
@@ -429,19 +428,19 @@ public sealed class ObxV8RealityAndStealthTests
                                     }
 
                                     var thumb = hsText.Split('|')[0];
-                                    sessionKey = ObxodkaFraming.DeriveSessionKey(thumb, 0, seed);
+                                    sessionKey = MorphFraming.DeriveSessionKey(thumb, 0, seed);
                                     var resp = Encoding.UTF8.GetBytes($"IP:100.64.0.77|fd00::77|{thumb}|MTU:1360");
-                                    var frame = ObxodkaFraming.Pack(ObxodkaFraming.CmdHandshakeResponse, resp, out var fLen, 1360, sessionKey);
+                                    var frame = MorphFraming.Pack(MorphFraming.CmdHandshakeResponse, resp, out var fLen, 1360, sessionKey);
                                     await tls.WriteAsync(frame.AsMemory(0, fLen), cts.Token);
                                     await tls.FlushAsync(cts.Token);
                                     ArrayPool<byte>.Shared.Return(frame);
                                     txSent += fLen;
                                 }
-                                else if (cmd == ObxodkaFraming.CmdPing && pLen >= 1000)
+                                else if (cmd == MorphFraming.CmdPing && pLen >= 1000)
                                 {
                                     if (hydraCap > 0 && txSent + pLen + 32 >= hydraCap)
                                     {
-                                        var handoff = ObxodkaFraming.Pack(ObxodkaFraming.CmdChaff, [], out var hLen, 1360, sessionKey);
+                                        var handoff = MorphFraming.Pack(MorphFraming.CmdChaff, [], out var hLen, 1360, sessionKey);
                                         await tls.WriteAsync(handoff.AsMemory(0, hLen), cts.Token);
                                         await tls.FlushAsync(cts.Token);
                                         ArrayPool<byte>.Shared.Return(handoff);
@@ -452,7 +451,7 @@ public sealed class ObxV8RealityAndStealthTests
                                         pong[0] = 0xAA;
                                         pong[1] = 0xBB;
                                         payload.CopyTo(pong.AsSpan(2));
-                                        var frame = ObxodkaFraming.Pack(ObxodkaFraming.CmdPong, pong, out var fLen, 1360, sessionKey);
+                                        var frame = MorphFraming.Pack(MorphFraming.CmdPong, pong, out var fLen, 1360, sessionKey);
                                         await tls.WriteAsync(frame.AsMemory(0, fLen), cts.Token);
                                         await tls.FlushAsync(cts.Token);
                                         ArrayPool<byte>.Shared.Return(frame);
@@ -484,7 +483,7 @@ public sealed class ObxV8RealityAndStealthTests
                 byteCapPerDirection: 15800,
                 whitelistSnis: ["cdn.jsdelivr.net", "fastly.jsdelivr.net", "www.wikipedia.org", "unpkg.com"]);
 
-            await using var transport = new ObxodkaRealityTransport(tspu.ListenEndpoint.Port, "cdn.jsdelivr.net", forceHydraCarousel: false);
+            await using var transport = new MorphRealityTransport(tspu.ListenEndpoint.Port, "cdn.jsdelivr.net", forceHydraCarousel: false);
             var (ip4, _) = await transport.ConnectAsync("127.0.0.1", "AABBCCDDEEFF00112233445566778899AABBCCDD", cts.Token);
             Assert.Equal("100.64.0.77", ip4);
             Assert.False(transport.IsHydraCarouselActive);
@@ -518,16 +517,6 @@ public sealed class ObxV8RealityAndStealthTests
         Assert.False(OctopusEngine.ShouldRotateForRxStall(controlDeadTicks: 44, bytesSentDuringStall: 8192));
         Assert.True(OctopusEngine.ShouldRotateForRxStall(controlDeadTicks: 45, bytesSentDuringStall: 4096));
         Assert.True(OctopusEngine.ShouldRotateForRxStall(controlDeadTicks: 55, bytesSentDuringStall: 512));
-    }
-
-    [Fact]
-    public void XhttpDownlinkFrameLengthValidation_RejectsZeroAndOversizedFrames()
-    {
-        Assert.False(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(0, 131072));
-        Assert.False(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(ObxodkaFraming.HeaderSize - 1, 131072));
-        Assert.False(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(131073, 131072));
-        Assert.True(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(ObxodkaFraming.HeaderSize, 131072));
-        Assert.True(ObxodkaXhttpTransport.IsValidDownlinkFrameLength(1500, 131072));
     }
 
     [Fact]
@@ -573,34 +562,6 @@ public sealed class ObxV8RealityAndStealthTests
         Assert.False(WindowsVpnService.IsUsablePhysicalGateway("0.0.0.0", 0));
         Assert.False(WindowsVpnService.IsUsablePhysicalGateway("", 12));
         Assert.False(WindowsVpnService.IsUsablePhysicalGateway("fe80::1", 12));
-    }
-
-    [Fact]
-    public void RealityHydraPortOrder_PrefersConnectedPortAndPenalizesBlockedPorts()
-    {
-        int[] candidates = [443, 8443, 2053];
-
-        var firstRotation = ObxodkaRealityTransport.BuildHydraPortOrder(443, candidates, rotationIndex: 1);
-        Assert.Equal([443, 8443, 2053], firstRotation);
-
-        var firstCustomConnected = ObxodkaRealityTransport.BuildHydraPortOrder(8443, candidates, rotationIndex: 1);
-        Assert.Equal([8443, 443, 2053], firstCustomConnected);
-
-        var withPenalized8443 = ObxodkaRealityTransport.BuildHydraPortOrder(
-            443,
-            candidates,
-            rotationIndex: 2,
-            isPortPenalized: static p => p == 8443);
-        Assert.Equal([2053, 443, 8443], withPenalized8443);
-
-        var secondRotationHealthy = ObxodkaRealityTransport.BuildHydraPortOrder(443, candidates, rotationIndex: 2);
-        Assert.Equal([8443, 2053, 443], secondRotationHealthy);
-
-        var singlePort = ObxodkaRealityTransport.BuildHydraPortOrder(9443, [9443], rotationIndex: 1);
-        Assert.Equal([9443], singlePort);
-
-        var missingConnected = ObxodkaRealityTransport.BuildHydraPortOrder(9443, [443, 8443], rotationIndex: 1);
-        Assert.Equal([9443, 443, 8443], missingConnected);
     }
 
     private sealed class CaptureOnlyStream(MemoryStream sink) : Stream

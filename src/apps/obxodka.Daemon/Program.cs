@@ -12,7 +12,7 @@ using obxodka.Models;
 using obxodka.Platforms.Linux;
 using obxodka.Platforms.Linux.Daemon;
 using obxodka.Services;
-using obxodka.Shared.MtuEngine;
+using MorphNet.Core.MtuEngine;
 
 namespace obxodka.Daemon;
 

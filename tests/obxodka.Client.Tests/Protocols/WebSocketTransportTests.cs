@@ -5,10 +5,10 @@ public class WebSocketTransportTests
 {
     [Fact]
     [Trait("Category", "Unit")]
-    public void ObxodkaWebSocketTransportInitializesWithCorrectProtocolNameAndDefaults()
+    public void MorphWebSocketTransportInitializesWithCorrectProtocolNameAndDefaults()
     {
-        using var transport = new ObxodkaWebSocketTransport(443, AppConfig.PrimaryDomain);
-        Assert.Equal("OBXODKA-WS", transport.ProtocolName);
+        using var transport = new MorphWebSocketTransport(443, AppConfig.PrimaryDomain);
+        Assert.Equal("MORPHNET-WS", transport.ProtocolName);
         Assert.Equal(443, transport.EffectivePort);
         Assert.Equal(AppConfig.PrimaryDomain, transport.ActiveSni);
         Assert.False(transport.IsConnected);
@@ -16,13 +16,13 @@ public class WebSocketTransportTests
 
     [Fact]
     [Trait("Category", "Unit")]
-    public void ObxodkaWebSocketTransport_ReportUnhealthyEndpoint_PenalizesIpAndPrefix24()
+    public void MorphWebSocketTransport_ReportUnhealthyEndpoint_PenalizesIpAndPrefix24()
     {
         EdgeEndpointHealth.ClearAll();
         try
         {
-            using var transport = new ObxodkaWebSocketTransport(443, AppConfig.PrimaryDomain);
-            var remoteIpField = typeof(ObxodkaWebSocketTransport).GetField(
+            using var transport = new MorphWebSocketTransport(443, AppConfig.PrimaryDomain);
+            var remoteIpField = typeof(MorphWebSocketTransport).GetField(
                 "_lastConnectedRemoteIp",
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
             Assert.NotNull(remoteIpField);
@@ -44,14 +44,14 @@ public class WebSocketTransportTests
 
     [Fact]
     [Trait("Category", "Live")]
-    public async Task ObxodkaWebSocketTransportCanHandshakeWithLiveServerAsync()
+    public async Task MorphWebSocketTransportCanHandshakeWithLiveServerAsync()
     {
         if (Environment.GetEnvironmentVariable("OBXODKA_RUN_LIVE_TESTS") != "1")
         {
             return;
         }
 
-        using var transport = new ObxodkaWebSocketTransport(443, AppConfig.PrimaryDomain);
+        using var transport = new MorphWebSocketTransport(443, AppConfig.PrimaryDomain);
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         var dummyThumbprint = "0123456789ABCDEF0123456789ABCDEF";
 

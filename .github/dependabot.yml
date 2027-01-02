@@ -4,8 +4,7 @@ updates:
     directory: "/"
     target-branch: "develop"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "daily"
       time: "09:00"
       timezone: "Asia/Yekaterinburg"
     open-pull-requests-limit: 5
@@ -14,6 +13,9 @@ updates:
     labels:
       - "dependencies"
     groups:
+      morphnet:
+        patterns:
+          - "MorphNet.*"
       dotnet-and-maui:
         patterns:
           - "Microsoft.*"

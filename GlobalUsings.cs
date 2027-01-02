@@ -33,15 +33,18 @@ global using obxodka.Client.Telemetry;
 global using obxodka.Config;
 global using obxodka.Core;
 global using obxodka.Core.Pipeline;
-global using obxodka.Core.Transports;
+global using MorphNet.Client;
+global using MorphNet.Client.Engine;
+global using MorphNet.Client.Transports;
+global using MorphNet.Core.MtuEngine;
+global using MorphNet.Core.Stealth;
+global using MorphNet.Core.Stealth.ClientHello;
+global using MorphNet.Core.Stealth.Tls13;
 global using obxodka.Helpers;
 global using obxodka.Models;
 global using obxodka.Models.Responses;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
-global using obxodka.Shared.MtuEngine;
-global using obxodka.Shared.Stealth;
-global using obxodka.Shared.Stealth.ClientHello;
 global using System.Resources;
 #endif
 
@@ -53,10 +56,10 @@ global using obxodka.Client.Platforms;
 global using obxodka.Config;
 global using obxodka.Core;
 global using obxodka.Core.Pipeline;
-global using obxodka.Core.Transports;
+global using MorphNet.Client.Transports;
+global using MorphNet.Core.MtuEngine;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
-global using obxodka.Shared.MtuEngine;
 global using obxodka.Shared.Seasonal;
 #endif
 
@@ -73,12 +76,12 @@ global using obxodka.Config;
 global using obxodka.Core;
 global using obxodka.Core.Models;
 global using obxodka.Core.Pipeline;
-global using obxodka.Core.Transports;
+global using MorphNet.Client.Transports;
+global using MorphNet.Core.MtuEngine;
 global using obxodka.Helpers;
 global using obxodka.Models;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
-global using obxodka.Shared.MtuEngine;
 global using obxodka.Shared.Seasonal;
 #endif
 
@@ -97,7 +100,7 @@ global using obxodka.Platforms.Linux;
 global using obxodka.Platforms.Windows;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
-global using obxodka.Shared.MtuEngine;
+global using MorphNet.Core.MtuEngine;
 global using obxodka.Shared.Seasonal;
 #endif
 
@@ -124,7 +127,7 @@ global using obxodka.Platforms.Linux;
 global using obxodka.Platforms.Windows;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
-global using obxodka.Shared.MtuEngine;
+global using MorphNet.Core.MtuEngine;
 global using obxodka.Shared.Seasonal;
 #endif
 
@@ -152,7 +155,8 @@ global using obxodka.Controls.Ui;
 global using obxodka.Core;
 global using obxodka.Core.Models;
 global using obxodka.Core.Pipeline;
-global using obxodka.Core.Transports;
+global using MorphNet.Client.Transports;
+global using MorphNet.Core.MtuEngine;
 global using obxodka.Helpers;
 global using obxodka.Maui.Services;
 global using obxodka.Maui.Theming.Models;
@@ -166,7 +170,6 @@ global using obxodka.Pages.Store;
 global using obxodka.Pages.Vpn;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
-global using obxodka.Shared.MtuEngine;
 global using obxodka.Shared.Seasonal;
 global using obxodka.Shared.Themes;
 global using Plugin.InAppBilling;
@@ -200,7 +203,7 @@ global using BenchmarkDotNet.Attributes;
 global using BenchmarkDotNet.Running;
 global using obxodka.Core;
 global using obxodka.Models;
-global using obxodka.Shared.Stealth;
+global using MorphNet.Core.Stealth;
 #endif
 
 #if OBXODKA_CLIENT_TESTS
@@ -226,15 +229,18 @@ global using obxodka.Client.Telemetry;
 global using obxodka.Config;
 global using obxodka.Core;
 global using obxodka.Core.Models;
-global using obxodka.Core.Transports;
+global using MorphNet.Client;
+global using MorphNet.Client.Engine;
+global using MorphNet.Client.Transports;
+global using MorphNet.Core.MtuEngine;
+global using MorphNet.Core.Stealth;
+global using MorphNet.Core.Stealth.ClientHello;
+global using MorphNet.Core.Stealth.Tls13;
 global using obxodka.Helpers;
 global using obxodka.Models;
 global using obxodka.Services;
 global using obxodka.Shared.Logging;
-global using obxodka.Shared.MtuEngine;
 global using obxodka.Shared.Seasonal;
-global using obxodka.Shared.Stealth;
-global using obxodka.Shared.Stealth.ClientHello;
 global using obxodka.Shared.Themes;
 global using OpenQA.Selenium.Appium;
 global using OpenQA.Selenium.Appium.Windows;

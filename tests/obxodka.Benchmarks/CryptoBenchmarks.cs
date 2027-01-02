@@ -22,7 +22,7 @@ public sealed class CryptoBenchmarks : IDisposable
         _payload64 = new byte[64];
         RandomNumberGenerator.Fill(_payload64);
 
-        _packed1420 = ObxodkaFraming.Pack(ObxodkaFraming.CmdData, _payload1420, out _);
+        _packed1420 = MorphFraming.Pack(MorphFraming.CmdData, _payload1420, out _);
     }
 
     [GlobalCleanup]
@@ -35,20 +35,20 @@ public sealed class CryptoBenchmarks : IDisposable
         }
     }
 
-    [Benchmark(Description = "ObxodkaFraming Pack MTU (1420 B)")]
+    [Benchmark(Description = "MorphFraming Pack MTU (1420 B)")]
     public void PackMtu()
     {
-        var packed = ObxodkaFraming.Pack(ObxodkaFraming.CmdData, _payload1420, out _);
+        var packed = MorphFraming.Pack(MorphFraming.CmdData, _payload1420, out _);
         ArrayPool<byte>.Shared.Return(packed);
     }
 
-    [Benchmark(Description = "ObxodkaFraming TryDecodeHeader MTU (1420 B)")]
-    public bool DecodeMtu() => ObxodkaFraming.TryDecodeHeader(_packed1420.AsSpan(0, ObxodkaFraming.HeaderSize), out _, out _, out _, out _);
+    [Benchmark(Description = "MorphFraming TryDecodeHeader MTU (1420 B)")]
+    public bool DecodeMtu() => MorphFraming.TryDecodeHeader(_packed1420.AsSpan(0, MorphFraming.HeaderSize), out _, out _, out _, out _);
 
-    [Benchmark(Description = "ObxodkaFraming Pack Small (64 B)")]
+    [Benchmark(Description = "MorphFraming Pack Small (64 B)")]
     public void PackSmall()
     {
-        var packed = ObxodkaFraming.Pack(ObxodkaFraming.CmdData, _payload64, out _);
+        var packed = MorphFraming.Pack(MorphFraming.CmdData, _payload64, out _);
         ArrayPool<byte>.Shared.Return(packed);
     }
 }

@@ -8,6 +8,14 @@ public sealed partial class OctopusEngine : IDisposable, IAsyncDisposable
         LazyThreadSafetyMode.ExecutionAndPublication
     );
 
+    static OctopusEngine()
+    {
+        MorphNetLog.Info = AppLogger.Log;
+        MorphNetLog.Warning = AppLogger.LogWarning;
+        MorphNetLog.Error = msg => AppLogger.LogError(msg);
+        MorphNetClientHost.Current = ObxodkaMorphNetHost.Instance;
+    }
+
     //реестр прямых узлов попавших под лимит объема трафика тспу с временным штрафом 30 минут
     private static readonly ConcurrentDictionary<string, long> s_cappedDirectNodes = new(StringComparer.OrdinalIgnoreCase);
 
@@ -105,12 +113,12 @@ public sealed partial class OctopusEngine : IDisposable, IAsyncDisposable
     public string ActiveProtocolDisplayName { get; private set; } = "Obxodka";
 
     //активное имя sni маскировки
-    public string ActiveSni => (_transport as ObxodkaRealityTransport)?.ActiveSni ??
-                               (_transport as ObxodkaWebSocketTransport)?.ActiveSni ?? string.Empty;
+    public string ActiveSni => (_transport as MorphRealityTransport)?.ActiveSni ??
+                               (_transport as MorphWebSocketTransport)?.ActiveSni ?? string.Empty;
 
     //активный браузерный профиль маскировки tls (ssot)
     public TlsBrowserProfile ActiveBrowserProfile =>
-        (_transport as ObxodkaWebSocketTransport)?.ActiveBrowserProfile ??
+        (_transport as MorphWebSocketTransport)?.ActiveBrowserProfile ??
         TlsBrowserProfile.Chrome;
 
     //активный ip-адрес подключенного сервера (ssot)
@@ -143,7 +151,7 @@ public sealed partial class OctopusEngine : IDisposable, IAsyncDisposable
         bool includePublicKey = false,
         int hydraSocketBudgetBytes = 0)
     {
-        var proof = ObxodkaFraming.ComputeHandshakeProof(thumbprint, ray, sessionSeed, timestampUnixSeconds);
+        var proof = MorphFraming.ComputeHandshakeProof(thumbprint, ray, sessionSeed, timestampUnixSeconds);
         var core = string.IsNullOrEmpty(assignedIp)
             ? $"{thumbprint}|R:{ray}|M:{mtu}|K:{sessionSeed:X8}|T:{timestampUnixSeconds}|P:{proof}"
             : $"{thumbprint}|{assignedIp}|R:{ray}|M:{mtu}|K:{sessionSeed:X8}|T:{timestampUnixSeconds}|P:{proof}";
@@ -166,7 +174,7 @@ public sealed partial class OctopusEngine : IDisposable, IAsyncDisposable
                 return core;
             }
 
-            var sig = ObxodkaFraming.SignHandshakeEcdsa(ecdsa, thumbprint, ray, sessionSeed, timestampUnixSeconds);
+            var sig = MorphFraming.SignHandshakeEcdsa(ecdsa, thumbprint, ray, sessionSeed, timestampUnixSeconds);
             if (string.IsNullOrEmpty(sig))
             {
                 return core;

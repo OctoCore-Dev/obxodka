@@ -146,7 +146,7 @@ public class LeakPreventionTests
         await using var clientStream = client.GetStream();
         await using var serverStream = server.GetStream();
 
-        var sessionKey = ObxodkaFraming.DeriveSessionKey("loopback-bench", 0, 0x12345678u);
+        var sessionKey = MorphFraming.DeriveSessionKey("loopback-bench", 0, 0x12345678u);
         var samplePacket = new byte[packetSize];
         samplePacket[0] = 0x45;
         BinaryPrimitives.WriteUInt16BigEndian(samplePacket.AsSpan(2, 2), packetSize);
@@ -175,9 +175,9 @@ public class LeakPreventionTests
 
                 pending += n;
                 var offset = 0;
-                while (pending - offset >= ObxodkaFraming.HeaderSize)
+                while (pending - offset >= MorphFraming.HeaderSize)
                 {
-                    if (!ObxodkaFraming.TryDecodeHeader(recvBuf.AsSpan(offset, ObxodkaFraming.HeaderSize), out var totalLen,
+                    if (!MorphFraming.TryDecodeHeader(recvBuf.AsSpan(offset, MorphFraming.HeaderSize), out var totalLen,
                             out var payloadLen, out _, out var salt, sessionKey))
                     {
                         throw new InvalidOperationException("Loopback framing decode failed");
@@ -188,7 +188,7 @@ public class LeakPreventionTests
                         break;
                     }
 
-                    ObxodkaFraming.UnmaskPayload(recvBuf.AsSpan(offset + ObxodkaFraming.HeaderSize, payloadLen), salt, sessionKey);
+                    MorphFraming.UnmaskPayload(recvBuf.AsSpan(offset + MorphFraming.HeaderSize, payloadLen), salt, sessionKey);
                     received++;
                     offset += totalLen;
                 }
@@ -209,10 +209,10 @@ public class LeakPreventionTests
         while (sent < totalPackets)
         {
             var batchOffset = 0;
-            while (sent < totalPackets && batchOffset + ObxodkaFraming.HeaderSize + packetSize <= coalesce.Length)
+            while (sent < totalPackets && batchOffset + MorphFraming.HeaderSize + packetSize <= coalesce.Length)
             {
-                var frameLen = ObxodkaFraming.HeaderSize + packetSize;
-                ObxodkaFraming.WriteFrame(coalesce.AsSpan(batchOffset, frameLen), ObxodkaFraming.CmdData, samplePacket, 0, sessionKey);
+                var frameLen = MorphFraming.HeaderSize + packetSize;
+                MorphFraming.WriteFrame(coalesce.AsSpan(batchOffset, frameLen), MorphFraming.CmdData, samplePacket, 0, sessionKey);
                 batchOffset += frameLen;
                 sent++;
             }

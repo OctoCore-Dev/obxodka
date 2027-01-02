@@ -138,7 +138,7 @@ public sealed class ProtocolRotationAndXhttpTests
         Assert.True(ProtocolPipelineRegistry.TryGetFactory(TransportProtocolKind.ObxodkaXhttp, out var xhttpFactory));
         Assert.Equal("OBXODKA-XHTTP", xhttpFactory.DisplayName);
 
-        using var xhttp = Assert.IsType<ObxodkaXhttpTransport>(
+        using var xhttp = Assert.IsType<MorphXhttpTransport>(
             ProtocolPipelineRegistry.CreateTransport(new ProtocolRouteStep(
                 TransportProtocolKind.ObxodkaXhttp,
                 AppConfig.PrimaryDomain,
@@ -146,7 +146,7 @@ public sealed class ProtocolRotationAndXhttpTests
                 AppConfig.PrimaryDomain,
                 true,
                 true)));
-        Assert.Equal("OBXODKA-XHTTP", xhttp.ProtocolName);
+        Assert.Equal("MORPHNET-XHTTP", xhttp.ProtocolName);
         Assert.False(xhttp.IsConnected);
         Assert.Null(xhttp.RemoteConnectedEndpointIp);
 
@@ -168,35 +168,35 @@ public sealed class ProtocolRotationAndXhttpTests
     public void TransportFrameControlMapperClassifiesAllControlAndDataFrames()
     {
         byte[] mtuPkt = [0xCC, 0xDD, 0x05, 0x00];
-        Assert.Equal(ObxodkaFraming.CmdMtuSync,
+        Assert.Equal(MorphFraming.CmdMtuSync,
             TransportFrameControlMapper.ClassifyOutgoingPacket(mtuPkt, mtuPkt.Length, out var off1, out var len1));
         Assert.Equal(2, off1);
         Assert.Equal(2, len1);
 
         byte[] burstPkt = [0xEE, 0x77];
-        Assert.Equal(ObxodkaFraming.CmdMtuBurstRequest,
+        Assert.Equal(MorphFraming.CmdMtuBurstRequest,
             TransportFrameControlMapper.ClassifyOutgoingPacket(burstPkt, burstPkt.Length, out _, out var len2));
         Assert.Equal(0, len2);
 
         byte[] pongPkt = [0xEE, 0x88, 1, 2, 3, 4];
-        Assert.Equal(ObxodkaFraming.CmdPong,
+        Assert.Equal(MorphFraming.CmdPong,
             TransportFrameControlMapper.ClassifyOutgoingPacket(pongPkt, pongPkt.Length, out var off3, out var len3));
         Assert.Equal(2, off3);
         Assert.Equal(4, len3);
 
         byte[] disconnectPkt = [0xEE, 0x99];
-        Assert.Equal(ObxodkaFraming.CmdDisconnect,
+        Assert.Equal(MorphFraming.CmdDisconnect,
             TransportFrameControlMapper.ClassifyOutgoingPacket(disconnectPkt, disconnectPkt.Length, out _, out _));
 
         byte[] pingMarkerPkt = [0xAA, 0xBB, 1, 2, 3, 4, 5, 6, 7, 8];
-        Assert.Equal(ObxodkaFraming.CmdPing,
+        Assert.Equal(MorphFraming.CmdPing,
             TransportFrameControlMapper.ClassifyOutgoingPacket(pingMarkerPkt, pingMarkerPkt.Length, out var off5, out var len5));
         Assert.Equal(2, off5);
         Assert.Equal(8, len5);
 
         var rawData = new byte[64];
         rawData[0] = 0x45;
-        Assert.Equal(ObxodkaFraming.CmdData,
+        Assert.Equal(MorphFraming.CmdData,
             TransportFrameControlMapper.ClassifyOutgoingPacket(rawData, rawData.Length, out var off6, out var len6));
         Assert.Equal(0, off6);
         Assert.Equal(64, len6);
@@ -281,6 +281,6 @@ public sealed class ProtocolRotationAndXhttpTests
         public string DisplayName { get; } = displayName;
 
         public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>
-            new ObxodkaXhttpTransport(step.Port, step.TargetSni, preferredAssignedIp);
+            new MorphXhttpTransport(step.Port, step.TargetSni, preferredAssignedIp);
     }
 }

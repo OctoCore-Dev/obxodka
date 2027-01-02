@@ -1,21 +1,5 @@
 namespace obxodka.Core;
 
-//стратегия выбора транспорта и sni для подключения
-public readonly record struct SniTransportStrategy(
-    bool UseWebSocket,
-    string? EffectiveSni,
-    bool ClearDynamicPinning);
-
-//кандидат подключения для websocket транспорта
-public readonly record struct SniWebSocketCandidate(
-    string ServerHost,
-    string TargetSni,
-    string HostHeader,
-    string ConnectHost,
-    int Port,
-    string Path,
-    TlsBrowserProfile BrowserProfile);
-
 //движок управления sni маскировкой маршрутами и нарезкой сессий
 public static class SniEngine
 {
