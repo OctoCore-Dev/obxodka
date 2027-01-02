@@ -108,22 +108,22 @@ public class ZeroAllocationNetworkTests : IDisposable
     }
 
     [Fact]
-    public void ObxodkaFramingTryDecodeHeaderHasZeroAllocations()
+    public void MorphFramingTryDecodeHeaderHasZeroAllocations()
     {
         Span<byte> frame = stackalloc byte[32];
         Span<byte> payload = stackalloc byte[16];
         payload.Fill(0x42);
-        ObxodkaFraming.WriteFrame(frame, ObxodkaFraming.CmdData, payload, 0);
+        MorphFraming.WriteFrame(frame, MorphFraming.CmdData, payload, 0);
 
         for (var w = 0; w < 50; w++)
         {
-            _ = ObxodkaFraming.TryDecodeHeader(frame, out _, out _, out _, out _);
+            _ = MorphFraming.TryDecodeHeader(frame, out _, out _, out _, out _);
         }
 
         var allocBefore = GC.GetAllocatedBytesForCurrentThread();
         for (var i = 0; i < 5000; i++)
         {
-            _ = ObxodkaFraming.TryDecodeHeader(frame, out var tLen, out var pLen, out var cmd, out var salt);
+            _ = MorphFraming.TryDecodeHeader(frame, out var tLen, out var pLen, out var cmd, out var salt);
             _ = tLen + pLen + cmd + salt;
         }
 
@@ -133,7 +133,7 @@ public class ZeroAllocationNetworkTests : IDisposable
     }
 
     [Fact]
-    public void ObxodkaFramingPackHasZeroGarbageAllocations()
+    public void MorphFramingPackHasZeroGarbageAllocations()
     {
         Span<byte> probe = stackalloc byte[9];
         probe[0] = 0x99;
@@ -141,14 +141,14 @@ public class ZeroAllocationNetworkTests : IDisposable
 
         for (var w = 0; w < 50; w++)
         {
-            var warmup = ObxodkaFraming.Pack(ObxodkaFraming.CmdData, probe, out _);
+            var warmup = MorphFraming.Pack(MorphFraming.CmdData, probe, out _);
             ArrayPool<byte>.Shared.Return(warmup);
         }
 
         var allocBefore = GC.GetAllocatedBytesForCurrentThread();
         for (var i = 0; i < 1000; i++)
         {
-            var packed = ObxodkaFraming.Pack(ObxodkaFraming.CmdData, probe, out var totalLength);
+            var packed = MorphFraming.Pack(MorphFraming.CmdData, probe, out var totalLength);
             _ = totalLength;
             ArrayPool<byte>.Shared.Return(packed);
         }

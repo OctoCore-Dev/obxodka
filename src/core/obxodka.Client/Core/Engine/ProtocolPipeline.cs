@@ -86,13 +86,13 @@ public static class ProtocolPipelineRegistry
             case "auto" or "авто" or "default" or "stream" or "h2" or "http2" or "obxodka-stream":
                 normalizedProtocol = AutoProtocolId;
                 return true;
-            case "ws" or "wss" or "websocket" or "cloudflare" or "obxodka-ws":
+            case "ws" or "wss" or "websocket" or "cloudflare" or "obxodka-ws" or "morphnet-ws":
                 normalizedProtocol = "OBXODKA-WS";
                 return true;
-            case "xhttp" or "split-http" or "splithttp" or "obxodka-xhttp":
+            case "xhttp" or "split-http" or "splithttp" or "obxodka-xhttp" or "morphnet-xhttp":
                 normalizedProtocol = "OBXODKA-XHTTP";
                 return true;
-            case "reality" or "v8" or "obx-v8" or "obxodka-reality":
+            case "reality" or "v8" or "obx-v8" or "obxodka-reality" or "morphnet-reality":
                 normalizedProtocol = "OBXODKA-REALITY";
                 return true;
         }
@@ -201,8 +201,8 @@ public static class ProtocolPipelineRegistry
     public static ActiveTransportTag ResolveActiveTag(string? protocolName) =>
         protocolName switch
         {
-            "OBXODKA-WS" => WebSocketTransportTag.Instance,
-            "OBXODKA-XHTTP" => XhttpTransportTag.Instance,
+            "MORPHNET-WS" or "OBXODKA-WS" => WebSocketTransportTag.Instance,
+            "MORPHNET-XHTTP" or "OBXODKA-XHTTP" => XhttpTransportTag.Instance,
             _ => RealityTransportTag.Instance
         };
 
@@ -257,7 +257,7 @@ internal sealed class ObxodkaWebSocketProtocolFactory : ITransportProtocolFactor
     public int Order => 1;
 
     public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>
-        new ObxodkaWebSocketTransport(step.Port, step.TargetSni, preferredAssignedIp);
+        new MorphWebSocketTransport(step.Port, step.TargetSni, preferredAssignedIp);
 }
 
 internal sealed class ObxodkaXhttpProtocolFactory : ITransportProtocolFactory
@@ -273,7 +273,7 @@ internal sealed class ObxodkaXhttpProtocolFactory : ITransportProtocolFactory
     public int Order => 2;
 
     public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>
-        new ObxodkaXhttpTransport(step.Port, step.TargetSni, preferredAssignedIp);
+        new MorphXhttpTransport(step.Port, step.TargetSni, preferredAssignedIp);
 }
 
 internal sealed class ObxodkaRealityProtocolFactory : ITransportProtocolFactory
@@ -289,7 +289,7 @@ internal sealed class ObxodkaRealityProtocolFactory : ITransportProtocolFactory
     public int Order => 0;
 
     public IVpnTransport CreateTransport(ProtocolRouteStep step, string? preferredAssignedIp) =>
-        new ObxodkaRealityTransport(step.Port, step.TargetSni, preferredAssignedIp);
+        new MorphRealityTransport(step.Port, step.TargetSni, preferredAssignedIp);
 }
 
 //учет заблокированных edge ip cdn и их /24 подсетей для мгновенной ротации к другим адресам

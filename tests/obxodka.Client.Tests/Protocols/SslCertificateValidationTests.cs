@@ -43,7 +43,7 @@ public class SslCertificateValidationTests
         var spkiResult = CertificateValidator.ValidateServerCertificate(cert, null, SslPolicyErrors.RemoteCertificateChainErrors, spkiHash);
         Assert.True(spkiResult);
 
-        //резервные пины содержат только 32-байтовые sha-256 base64 хэши (44 символа)
+        //резервные пины содержат только 32-байтовые sha-256 base64 хэшы (44 символа)
         Assert.NotEmpty(AppSecrets.BackupPublicKeyHashes);
         Assert.All(AppSecrets.BackupPublicKeyHashes, pin => Assert.Equal(32, Convert.FromBase64String(pin).Length));
     }
@@ -245,6 +245,7 @@ public class SslCertificateValidationTests
 
     [Fact]
     [Trait("Category", "Integration")]
+    [Obsolete]
     public async Task ValidateServerCertificateWithRealObxodkaCertAsync()
     {
         const string expectedPin = "xZIbvT6/B+lfJmN4F7NEnEF4uZQYdP5sXDKZqsLQS1U=";
@@ -266,11 +267,16 @@ public class SslCertificateValidationTests
             }
 
             //авторизованный клиент reality проходит строгую проверку spki-пина сервера внутри зашифрованного tls 1.3 рукопожатия
-            var realityPub = obxodka.Shared.Stealth.Tls13.ObxRealityAuth.DeriveNodeRealityPublicKey(expectedPin);
+            var realityPrivateKey = new byte[32];
+            var realityPub = new byte[32];
+            MorphNet.Core.Stealth.Tls13.MorphRealityAuth.DeriveNodeRealityKeyPair(
+                expectedPin,
+                realityPrivateKey,
+                realityPub);
             using var vpnTcp = new TcpClient();
             await vpnTcp.ConnectAsync(AppConfig.DirectServerIp, 443, cts.Token);
             await using var ns = vpnTcp.GetStream();
-            await using var realityTls = await obxodka.Shared.Stealth.Tls13.Tls13CryptoStream.ConnectClientAsync(
+            await using var realityTls = await MorphNet.Core.Stealth.Tls13.Tls13CryptoStream.ConnectClientAsync(
                 ns,
                 "cdn.jsdelivr.net",
                 realityPub,

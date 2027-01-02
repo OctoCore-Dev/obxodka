@@ -10,28 +10,30 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Mvvm"/>
-    <PackageReference Include="Microsoft.Extensions.Http"/>
-    <PackageReference Include="PacketDotNet"/>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="MorphNet.Client" />
+    <PackageReference Include="MorphNet.Core" />
+    <PackageReference Include="PacketDotNet" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\obxodka.Shared\obxodka.Shared.csproj"/>
-    <EmbeddedResource Include="..\..\..\servers.json" LogicalName="obxodka.servers.json"/>
+    <ProjectReference Include="..\obxodka.Shared\obxodka.Shared.csproj" />
+    <EmbeddedResource Include="..\..\..\servers.json" LogicalName="obxodka.servers.json" />
   </ItemGroup>
 
   <ItemGroup>
-    <Using Include="obxodka.Client"/>
-    <Using Include="obxodka.Client.Platforms"/>
+    <Using Include="obxodka.Client" />
+    <Using Include="obxodka.Client.Platforms" />
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="obxodka"/>
-    <InternalsVisibleTo Include="obxodka.Maui"/>
-    <InternalsVisibleTo Include="obxodka.Avalonia"/>
-    <InternalsVisibleTo Include="obxodka.Platform.Windows"/>
-    <InternalsVisibleTo Include="obxodka.Platform.Linux"/>
-    <InternalsVisibleTo Include="obxodka.Benchmarks"/>
+    <InternalsVisibleTo Include="obxodka" />
+    <InternalsVisibleTo Include="obxodka.Maui" />
+    <InternalsVisibleTo Include="obxodka.Avalonia" />
+    <InternalsVisibleTo Include="obxodka.Platform.Windows" />
+    <InternalsVisibleTo Include="obxodka.Platform.Linux" />
+    <InternalsVisibleTo Include="obxodka.Benchmarks" />
   </ItemGroup>
 
 </Project>

@@ -639,8 +639,8 @@ public sealed partial class OctopusEngine
         AppLogger.Log(
             $"[OCTOPUS] Initializing transport (mode: {(strategy.UseWebSocket ? "WebSocket" : "Reality")}) to {serverIp}:{serverPort} with SNI '{strategy.EffectiveSni ?? "none"}'");
         IVpnTransport transport = strategy.UseWebSocket
-            ? new ObxodkaWebSocketTransport(serverPort, strategy.EffectiveSni)
-            : new ObxodkaRealityTransport(serverPort, strategy.EffectiveSni);
+            ? new MorphWebSocketTransport(serverPort, strategy.EffectiveSni)
+            : new MorphRealityTransport(serverPort, strategy.EffectiveSni);
         if (_protectAction is not null)
         {
             transport.ProtectSockets(_protectAction);

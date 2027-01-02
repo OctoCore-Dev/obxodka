@@ -31,12 +31,12 @@ public class VirtualTspuTests
     }
 
     [Fact]
-    public void ObxodkaFramingEvadesVirtualTspuDpi()
+    public void MorphFramingEvadesVirtualTspuDpi()
     {
         var tspu = new VirtualTspuEngine();
         var rawData = new byte[256];
         Random.Shared.NextBytes(rawData);
-        var frame = ObxodkaFraming.Pack(ObxodkaFraming.CmdData, rawData, out var frameLen);
+        var frame = MorphFraming.Pack(MorphFraming.CmdData, rawData, out var frameLen);
         var audit = tspu.InspectPacket(0, frame.AsSpan(0, frameLen), false);
         Assert.False(audit.DetectedThreats.HasFlag(TspuThreat.ObfuscatorStaticLengthHeader));
         ArrayPool<byte>.Shared.Return(frame);
