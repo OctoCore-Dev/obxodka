@@ -28,7 +28,7 @@
         "type": "Direct",
         "requested": "[0.4.0, )",
         "resolved": "0.4.0",
-        "contentHash": "2iD1r8YvL1kYRwvQzw42dtO61LXo1NLmJ1atMgkSVTt0/eMeYOhgbQgwCSpyg3fw7vvF+w4rfHZzggSCvG8C6Q==",
+        "contentHash": "I8AgLvnCHhqFBJQxyMTXm7A0H5BzXyy0kBcCZooKWXeNws9T9PlTd0zkfjVNv1N72R03my/IFL9u2BvuqQJkbA==",
         "dependencies": {
           "MorphNet.Core": "0.4.0"
         }
@@ -37,7 +37,7 @@
         "type": "Direct",
         "requested": "[0.4.0, )",
         "resolved": "0.4.0",
-        "contentHash": "4rLsxFz8uGpI5YKhRPSWPZKun1xnW2uMRkhnfCArTZFXOSFMfIBfrcCyx1MloDFEGvy0Y7/jzODPxRwodNJEcw=="
+        "contentHash": "tDWNj0CAz/44FBoZyZspOCkf0CKZYtS5+89WkkXzRwUaKxlnMXt9Sp1g8sVmXDOPbdiZlPB6kFbXvzXj8LPtdw=="
       },
       "PacketDotNet": {
         "type": "Direct",
